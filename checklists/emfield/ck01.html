@@ -42,14 +42,17 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 .fig-ref { text-decoration: none; color: #1d4ed8; background: #eff6ff; border: 0.5pt solid #bfdbfe; border-radius: 2px; padding: 0 2.5px; margin-right: 2px; font-size: .88em; font-weight: 700; }
 .fig-ref:hover { background: #dbeafe; }
 #figures-section { margin-top: 2mm; }
-.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2mm; }
+.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2.2mm; }
+.fig-card.fig-wide { grid-column: 1 / -1; }
+.force-fig-cols .fig-card.fig-wide { grid-column: auto; }
 @media screen and (max-width: 560px) { .fig-grid { grid-template-columns: 1fr; } }
-.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.2mm 1.5mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: .8mm; }
-.fig-head { display: flex; align-items: baseline; gap: 4px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .5mm; font-size: .92em; }
-.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 3px; border-radius: 2px; }
+.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.4mm 1.8mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: 1mm; }
+.fig-head { display: flex; align-items: baseline; gap: 5px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .6mm; font-size: .95em; }
+.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 4px; border-radius: 2px; }
 .fig-title { font-weight: 700; }
 .fig-svg { width: 100%; overflow: hidden; }
-.fig-svg svg { width: 100%; height: auto; display: block; max-height: 78mm; }
+.fig-svg svg { width: 100%; height: auto; display: block; max-height: 145mm; }
+.fig-svg svg text, .fig-svg svg tspan { paint-order: stroke fill; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round; stroke-linecap: round; }
 .fig-formula { font-size: .85em; color: #111; border-top: 0.5pt dotted #ccc; padding-top: .5mm; }
 .fig-meta-refs { font-size: .82em; color: #333; background: #f7f7f7; padding: .4mm 1mm; border-top: 0.5pt solid #ddd; }
 .katex { font-size: 1em; }
@@ -93,7 +96,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
 <label><input type="checkbox" id="show-figs" checked> 显示配图集</label>
 <label>配图 <select id="fig-cols">
-<option value="2" selected>2列(清晰)</option><option value="3">3列(省纸)</option><option value="1">1列(大图)</option></select></label>
+<option value="smart" selected>智能大图(推荐)</option><option value="1">全1列(超大)</option><option value="2">强制2列(省纸)</option></select></label>
 <label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
 <button type="button" id="print">🖨️ 打印 / 存 PDF</button>
 <button type="button" id="clear">清空勾选</button>
@@ -262,7 +265,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 </tbody></table>
 </section>
 </div>
-<section id="figures-section"><h2>附录 · 本章核心配图集（共 7 张）</h2><div class="fig-grid">
+<section id="figures-section"><h2>附录 · 本章核心配图集（共 7 图 / 7 框，单框 ≤ 4 子图）</h2><div class="fig-grid">
 <figure class="fig-card" id="fig-1"><div class="fig-head"><span class="fig-badge">图 1</span><span class="fig-title">矢量加法、点积投影与叉积右手螺旋</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" class="micro-svg" data-svg-id="f1_fig_ch1_vec_add" data-fig-scope="f1">
 
   <style>[data-fig-scope="f1"] .bg{ fill: #ffffff; }[data-fig-scope="f1"] .panel{ fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }[data-fig-scope="f1"] .axis{ stroke: #475569; stroke-width: 1.7; fill: none; }[data-fig-scope="f1"] .dash{ stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }[data-fig-scope="f1"] .vec-blue{ stroke: #2563eb; stroke-width: 2.5; fill: none; }[data-fig-scope="f1"] .vec-teal{ stroke: #0d9488; stroke-width: 2.5; fill: none; }[data-fig-scope="f1"] .vec-red{ stroke: #dc2626; stroke-width: 2.7; fill: none; }[data-fig-scope="f1"] .vec-amber{ stroke: #d97706; stroke-width: 2.3; fill: none; }[data-fig-scope="f1"] .vec-purple{ stroke: #7c3aed; stroke-width: 2.5; fill: none; }[data-fig-scope="f1"] .surf-blue{ fill: #dbeafe; fill-opacity: 0.42; stroke: #3b82f6; stroke-width: 1.5; }[data-fig-scope="f1"] .surf-teal{ fill: #ccfbf1; fill-opacity: 0.45; stroke: #0d9488; stroke-width: 1.5; }[data-fig-scope="f1"] .surf-amber{ fill: #fef3c7; fill-opacity: 0.48; stroke: #d97706; stroke-width: 1.5; }[data-fig-scope="f1"] .surf-purple{ fill: #ede9fe; fill-opacity: 0.40; stroke: #7c3aed; stroke-width: 1.5; }[data-fig-scope="f1"] text{
@@ -349,7 +352,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
   </g>
 
 </svg></div><div class="fig-meta-refs">知识点：K1.2</div></figure>
-<figure class="fig-card" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">圆柱坐标系三正交面与基矢投影分解</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" class="micro-svg" data-svg-id="f2_fig_ch1_cyl" data-fig-scope="f2">
+<figure class="fig-card fig-wide" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">圆柱坐标系三正交面与基矢投影分解</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" class="micro-svg" data-svg-id="f2_fig_ch1_cyl" data-fig-scope="f2">
 
   <style>[data-fig-scope="f2"] .bg{ fill: #ffffff; }[data-fig-scope="f2"] .panel{ fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }[data-fig-scope="f2"] .axis{ stroke: #475569; stroke-width: 1.7; fill: none; }[data-fig-scope="f2"] .dash{ stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }[data-fig-scope="f2"] .vec-blue{ stroke: #2563eb; stroke-width: 2.5; fill: none; }[data-fig-scope="f2"] .vec-teal{ stroke: #0d9488; stroke-width: 2.5; fill: none; }[data-fig-scope="f2"] .vec-red{ stroke: #dc2626; stroke-width: 2.7; fill: none; }[data-fig-scope="f2"] .vec-amber{ stroke: #d97706; stroke-width: 2.3; fill: none; }[data-fig-scope="f2"] .vec-purple{ stroke: #7c3aed; stroke-width: 2.5; fill: none; }[data-fig-scope="f2"] .surf-blue{ fill: #dbeafe; fill-opacity: 0.42; stroke: #3b82f6; stroke-width: 1.5; }[data-fig-scope="f2"] .surf-teal{ fill: #ccfbf1; fill-opacity: 0.45; stroke: #0d9488; stroke-width: 1.5; }[data-fig-scope="f2"] .surf-amber{ fill: #fef3c7; fill-opacity: 0.48; stroke: #d97706; stroke-width: 1.5; }[data-fig-scope="f2"] .surf-purple{ fill: #ede9fe; fill-opacity: 0.40; stroke: #7c3aed; stroke-width: 1.5; }[data-fig-scope="f2"] text{
       font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
@@ -940,7 +943,14 @@ byId("layout").onchange = (e) => {
   fitDisplayMath();
 };
 byId("fig-cols").onchange = (e) => {
-  root.style.setProperty("--fig-cols", e.target.value);
+  const v = e.target.value;
+  if (v === "smart") {
+    root.style.setProperty("--fig-cols", "2");
+    sheet.classList.remove("force-fig-cols");
+  } else {
+    root.style.setProperty("--fig-cols", v);
+    sheet.classList.add("force-fig-cols");
+  }
   fitDisplayMath();
 };
 for (const [id, className, inverse] of [

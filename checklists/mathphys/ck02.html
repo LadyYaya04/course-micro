@@ -42,14 +42,17 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 .fig-ref { text-decoration: none; color: #1d4ed8; background: #eff6ff; border: 0.5pt solid #bfdbfe; border-radius: 2px; padding: 0 2.5px; margin-right: 2px; font-size: .88em; font-weight: 700; }
 .fig-ref:hover { background: #dbeafe; }
 #figures-section { margin-top: 2mm; }
-.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2mm; }
+.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2.2mm; }
+.fig-card.fig-wide { grid-column: 1 / -1; }
+.force-fig-cols .fig-card.fig-wide { grid-column: auto; }
 @media screen and (max-width: 560px) { .fig-grid { grid-template-columns: 1fr; } }
-.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.2mm 1.5mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: .8mm; }
-.fig-head { display: flex; align-items: baseline; gap: 4px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .5mm; font-size: .92em; }
-.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 3px; border-radius: 2px; }
+.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.4mm 1.8mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: 1mm; }
+.fig-head { display: flex; align-items: baseline; gap: 5px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .6mm; font-size: .95em; }
+.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 4px; border-radius: 2px; }
 .fig-title { font-weight: 700; }
 .fig-svg { width: 100%; overflow: hidden; }
-.fig-svg svg { width: 100%; height: auto; display: block; max-height: 78mm; }
+.fig-svg svg { width: 100%; height: auto; display: block; max-height: 145mm; }
+.fig-svg svg text, .fig-svg svg tspan { paint-order: stroke fill; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round; stroke-linecap: round; }
 .fig-formula { font-size: .85em; color: #111; border-top: 0.5pt dotted #ccc; padding-top: .5mm; }
 .fig-meta-refs { font-size: .82em; color: #333; background: #f7f7f7; padding: .4mm 1mm; border-top: 0.5pt solid #ddd; }
 .katex { font-size: 1em; }
@@ -93,7 +96,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
 <label><input type="checkbox" id="show-figs" checked> 显示配图集</label>
 <label>配图 <select id="fig-cols">
-<option value="2" selected>2列(清晰)</option><option value="3">3列(省纸)</option><option value="1">1列(大图)</option></select></label>
+<option value="smart" selected>智能大图(推荐)</option><option value="1">全1列(超大)</option><option value="2">强制2列(省纸)</option></select></label>
 <label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
 <button type="button" id="print">🖨️ 打印 / 存 PDF</button>
 <button type="button" id="clear">清空勾选</button>
@@ -223,8 +226,8 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 </tbody></table>
 </section>
 </div>
-<section id="figures-section"><h2>附录 · 本章核心配图集（共 8 张）</h2><div class="fig-grid">
-<figure class="fig-card" id="fig-1"><div class="fig-head"><span class="fig-badge">图 1</span><span class="fig-title">一维细杆 · 微元能量守恒与端点热流</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 346" class="micro-svg" data-svg-id="f1_fig_ch8_heat_rod" data-fig-scope="f1">
+<section id="figures-section"><h2>附录 · 本章核心配图集（共 8 图 / 8 框，单框 ≤ 4 子图）</h2><div class="fig-grid">
+<figure class="fig-card fig-wide" id="fig-1"><div class="fig-head"><span class="fig-badge">图 1</span><span class="fig-title">一维细杆 · 微元能量守恒与端点热流</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 346" class="micro-svg" data-svg-id="f1_fig_ch8_heat_rod" data-fig-scope="f1">
 <title>一维细杆 · 微元能量守恒与端点热流</title>
 
 <defs>
@@ -274,7 +277,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="111" y="284" fill="#1d4ed8" text-anchor="start" class="">u_0</text>
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K1.1 ｜ 题目：强化 8-03</div></figure>
-<figure class="fig-card" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">半无界扩散 · 表面条件与薄层收支</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 341" class="micro-svg" data-svg-id="f2_fig_ch8_diffusion_semi" data-fig-scope="f2">
+<figure class="fig-card fig-wide" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">半无界扩散 · 表面条件与薄层收支</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 341" class="micro-svg" data-svg-id="f2_fig_ch8_diffusion_semi" data-fig-scope="f2">
 <title>半无界扩散 · 表面条件与薄层收支</title>
 
 <defs>
@@ -331,7 +334,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="273" y="285" fill="#137254" text-anchor="middle" class="">切线斜率 u_x</text>
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K1.1</div></figure>
-<figure class="fig-card" id="fig-3"><div class="fig-head"><span class="fig-badge">图 3</span><span class="fig-title">同一空间本征值 · 波动与输运的时间演化</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" class="micro-svg" data-svg-id="f3_fig_ch8_wave_vs_transport" data-fig-scope="f3">
+<figure class="fig-card fig-wide" id="fig-3"><div class="fig-head"><span class="fig-badge">图 3</span><span class="fig-title">同一空间本征值 · 波动与输运的时间演化</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" class="micro-svg" data-svg-id="f3_fig_ch8_wave_vs_transport" data-fig-scope="f3">
 <title>同一空间本征值 · 波动与输运的时间演化</title>
 
 <defs>
@@ -444,7 +447,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="592" y="291" fill="#b91c1c" text-anchor="start" class="">n=2</text>
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K2.1 ｜ 题目：强化 8-01, 强化 8-02, 强化 8-04, 强化 8-05</div></figure>
-<figure class="fig-card" id="fig-5"><div class="fig-head"><span class="fig-badge">图 5</span><span class="fig-title">全无界热核 · 峰值与特征长度</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 347" class="micro-svg" data-svg-id="f5_fig_ch8_heat_kernel" data-fig-scope="f5">
+<figure class="fig-card fig-wide" id="fig-5"><div class="fig-head"><span class="fig-badge">图 5</span><span class="fig-title">全无界热核 · 峰值与特征长度</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 347" class="micro-svg" data-svg-id="f5_fig_ch8_heat_kernel" data-fig-scope="f5">
 <title>全无界热核 · 峰值与特征长度</title>
 
 <defs>
@@ -491,7 +494,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 </g>
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K3.1</div></figure>
-<figure class="fig-card" id="fig-6"><div class="fig-head"><span class="fig-badge">图 6</span><span class="fig-title">误差函数 · 函数值与渐近线</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 333" class="micro-svg" data-svg-id="f6_fig_ch8_erf_erfc" data-fig-scope="f6">
+<figure class="fig-card fig-wide" id="fig-6"><div class="fig-head"><span class="fig-badge">图 6</span><span class="fig-title">误差函数 · 函数值与渐近线</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 333" class="micro-svg" data-svg-id="f6_fig_ch8_erf_erfc" data-fig-scope="f6">
 <title>误差函数 · 函数值与渐近线</title>
 
 <defs>
@@ -534,7 +537,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 </g>
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K3.3 ｜ 题目：强化 8-06, 强化 8-10</div></figure>
-<figure class="fig-card" id="fig-7"><div class="fig-head"><span class="fig-badge">图 7</span><span class="fig-title">半无界镜像 · 零值与零斜率</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 336" class="micro-svg" data-svg-id="f7_fig_ch8_odd_even_ext" data-fig-scope="f7">
+<figure class="fig-card fig-wide" id="fig-7"><div class="fig-head"><span class="fig-badge">图 7</span><span class="fig-title">半无界镜像 · 零值与零斜率</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 336" class="micro-svg" data-svg-id="f7_fig_ch8_odd_even_ext" data-fig-scope="f7">
 <title>半无界镜像 · 零值与零斜率</title>
 
 <defs>
@@ -698,7 +701,14 @@ byId("layout").onchange = (e) => {
   fitDisplayMath();
 };
 byId("fig-cols").onchange = (e) => {
-  root.style.setProperty("--fig-cols", e.target.value);
+  const v = e.target.value;
+  if (v === "smart") {
+    root.style.setProperty("--fig-cols", "2");
+    sheet.classList.remove("force-fig-cols");
+  } else {
+    root.style.setProperty("--fig-cols", v);
+    sheet.classList.add("force-fig-cols");
+  }
   fitDisplayMath();
 };
 for (const [id, className, inverse] of [

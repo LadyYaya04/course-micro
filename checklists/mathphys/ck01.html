@@ -42,14 +42,17 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 .fig-ref { text-decoration: none; color: #1d4ed8; background: #eff6ff; border: 0.5pt solid #bfdbfe; border-radius: 2px; padding: 0 2.5px; margin-right: 2px; font-size: .88em; font-weight: 700; }
 .fig-ref:hover { background: #dbeafe; }
 #figures-section { margin-top: 2mm; }
-.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2mm; }
+.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2.2mm; }
+.fig-card.fig-wide { grid-column: 1 / -1; }
+.force-fig-cols .fig-card.fig-wide { grid-column: auto; }
 @media screen and (max-width: 560px) { .fig-grid { grid-template-columns: 1fr; } }
-.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.2mm 1.5mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: .8mm; }
-.fig-head { display: flex; align-items: baseline; gap: 4px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .5mm; font-size: .92em; }
-.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 3px; border-radius: 2px; }
+.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.4mm 1.8mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: 1mm; }
+.fig-head { display: flex; align-items: baseline; gap: 5px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .6mm; font-size: .95em; }
+.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 4px; border-radius: 2px; }
 .fig-title { font-weight: 700; }
 .fig-svg { width: 100%; overflow: hidden; }
-.fig-svg svg { width: 100%; height: auto; display: block; max-height: 78mm; }
+.fig-svg svg { width: 100%; height: auto; display: block; max-height: 145mm; }
+.fig-svg svg text, .fig-svg svg tspan { paint-order: stroke fill; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round; stroke-linecap: round; }
 .fig-formula { font-size: .85em; color: #111; border-top: 0.5pt dotted #ccc; padding-top: .5mm; }
 .fig-meta-refs { font-size: .82em; color: #333; background: #f7f7f7; padding: .4mm 1mm; border-top: 0.5pt solid #ddd; }
 .katex { font-size: 1em; }
@@ -93,7 +96,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
 <label><input type="checkbox" id="show-figs" checked> 显示配图集</label>
 <label>配图 <select id="fig-cols">
-<option value="2" selected>2列(清晰)</option><option value="3">3列(省纸)</option><option value="1">1列(大图)</option></select></label>
+<option value="smart" selected>智能大图(推荐)</option><option value="1">全1列(超大)</option><option value="2">强制2列(省纸)</option></select></label>
 <label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
 <button type="button" id="print">🖨️ 打印 / 存 PDF</button>
 <button type="button" id="clear">清空勾选</button>
@@ -241,8 +244,8 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 </tbody></table>
 </section>
 </div>
-<section id="figures-section"><h2>附录 · 本章核心配图集（共 10 张）</h2><div class="fig-grid">
-<figure class="fig-card" id="fig-1"><div class="fig-head"><span class="fig-badge">图 1</span><span class="fig-title">弦的横振动 · 微元张力正交分解</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-label="弦的横振动 · 微元张力正交分解" class="micro-svg" data-svg-id="f1_fig_7_1_string" data-fig-scope="f1">
+<section id="figures-section"><h2>附录 · 本章核心配图集（共 10 图 / 10 框，单框 ≤ 4 子图）</h2><div class="fig-grid">
+<figure class="fig-card fig-wide" id="fig-1"><div class="fig-head"><span class="fig-badge">图 1</span><span class="fig-title">弦的横振动 · 微元张力正交分解</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-label="弦的横振动 · 微元张力正交分解" class="micro-svg" data-svg-id="f1_fig_7_1_string" data-fig-scope="f1">
   <title>弦的横振动 · 微元张力正交分解</title>
   
   <style>[data-fig-scope="f1"] text{ font-family: "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif; }[data-fig-scope="f1"] path, [data-fig-scope="f1"] line{ stroke-linecap: round; stroke-linejoin: round; }
@@ -325,7 +328,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
     </g>
   </g>
 </svg></div><div class="fig-meta-refs">知识点：K1.2 ｜ 题目：D2</div></figure>
-<figure class="fig-card" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">细杆的纵振动 · 截面受力与轴向应变</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" role="img" aria-label="细杆的纵振动 · 截面受力与轴向应变" class="micro-svg" data-svg-id="f2_fig_7_1_rod" data-fig-scope="f2">
+<figure class="fig-card fig-wide" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">细杆的纵振动 · 截面受力与轴向应变</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" role="img" aria-label="细杆的纵振动 · 截面受力与轴向应变" class="micro-svg" data-svg-id="f2_fig_7_1_rod" data-fig-scope="f2">
 <title >细杆的纵振动 · 截面受力与轴向应变</title>
   
 <style >[data-fig-scope="f2"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f2"] path, [data-fig-scope="f2"] line{stroke-linecap:round;stroke-linejoin:round}</style>
@@ -386,7 +389,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="450" y="415" fill="#475569" font-size="18" text-anchor="middle" xml:space="preserve">伸长量 Δu = u(x+Δx,t) − u(x,t)     应变 u<tspan baseline-shift="sub" font-size="13.0">x</tspan> = lim(Δu/Δx)（Δx→0）</text>
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K1.3 ｜ 题目：D2</div></figure>
-<figure class="fig-card" id="fig-3"><div class="fig-head"><span class="fig-badge">图 3</span><span class="fig-title">弹性支承 · 端面力平衡与撤力初值</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 590" role="img" aria-label="弹性支承 · 端面力平衡与撤力初值" class="micro-svg" data-svg-id="f3_fig_7_1_spring" data-fig-scope="f3">
+<figure class="fig-card fig-wide" id="fig-3"><div class="fig-head"><span class="fig-badge">图 3</span><span class="fig-title">弹性支承 · 端面力平衡与撤力初值</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 590" role="img" aria-label="弹性支承 · 端面力平衡与撤力初值" class="micro-svg" data-svg-id="f3_fig_7_1_spring" data-fig-scope="f3">
 <title >弹性支承 · 端面力平衡与撤力初值</title>
   
 <style >[data-fig-scope="f3"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f3"] path, [data-fig-scope="f3"] line{stroke-linecap:round;stroke-linejoin:round}</style>
@@ -468,7 +471,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="422" y="429" fill="#1d55a5" font-size="18" text-anchor="middle" xml:space="preserve">P = F<tspan baseline-shift="sub" font-size="13.0">0</tspan>/S</text>
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K1.7 ｜ 题目：习题 7-7</div></figure>
-<figure class="fig-card" id="fig-4"><div class="fig-head"><span class="fig-badge">图 4</span><span class="fig-title">集中力拨弦 · 释放前的折线平衡</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" role="img" aria-label="集中力拨弦 · 释放前的折线平衡" class="micro-svg" data-svg-id="f4_fig_7_1_plucked" data-fig-scope="f4">
+<figure class="fig-card fig-wide" id="fig-4"><div class="fig-head"><span class="fig-badge">图 4</span><span class="fig-title">集中力拨弦 · 释放前的折线平衡</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" role="img" aria-label="集中力拨弦 · 释放前的折线平衡" class="micro-svg" data-svg-id="f4_fig_7_1_plucked" data-fig-scope="f4">
 <title >集中力拨弦 · 释放前的折线平衡</title>
   
 <style >[data-fig-scope="f4"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f4"] path, [data-fig-scope="f4"] line{stroke-linecap:round;stroke-linejoin:round}</style>
@@ -531,7 +534,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="597.0" y="423" fill="#955200" font-size="18" text-anchor="middle" xml:space="preserve">l−x<tspan baseline-shift="sub" font-size="13.0">0</tspan></text>
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K1.8 ｜ 题目：习题 7-4</div></figure>
-<figure class="fig-card" id="fig-5"><div class="fig-head"><span class="fig-badge">图 5</span><span class="fig-title">两端固定弦 · 前三阶驻波</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 553" role="img" aria-label="两端固定弦 · 前三阶驻波" class="micro-svg" data-svg-id="f5_fig_7_2_standing_wave" data-fig-scope="f5">
+<figure class="fig-card fig-wide" id="fig-5"><div class="fig-head"><span class="fig-badge">图 5</span><span class="fig-title">两端固定弦 · 前三阶驻波</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 553" role="img" aria-label="两端固定弦 · 前三阶驻波" class="micro-svg" data-svg-id="f5_fig_7_2_standing_wave" data-fig-scope="f5">
 <title >两端固定弦 · 前三阶驻波</title>
 <style >[data-fig-scope="f5"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f5"] path, [data-fig-scope="f5"] line{stroke-linecap:round;stroke-linejoin:round}</style>
 <defs ><marker id="f5_fig_7_2_standing_wave_b" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#1d55a5" stroke-width="0" fill="#1d55a5"/></marker>
@@ -588,7 +591,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <rect x="32" y="494" width="836" height="56" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <text x="450" y="526" fill="#17263c" font-size="20" text-anchor="middle" font-weight="650" xml:space="preserve">每段相邻波节间隔 l/n = 半个波长    →    波长 = 2l/n</text></g>
 </svg></div><div class="fig-meta-refs">题目：7-F6-01, 7-F6-08</div></figure>
-<figure class="fig-card" id="fig-6"><div class="fig-head"><span class="fig-badge">图 6</span><span class="fig-title">四类边界 · 零位移与零斜率</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" role="img" aria-label="四类边界 · 零位移与零斜率" class="micro-svg" data-svg-id="f6_fig_7_2_boundary_modes" data-fig-scope="f6">
+<figure class="fig-card fig-wide" id="fig-6"><div class="fig-head"><span class="fig-badge">图 6</span><span class="fig-title">四类边界 · 零位移与零斜率</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" role="img" aria-label="四类边界 · 零位移与零斜率" class="micro-svg" data-svg-id="f6_fig_7_2_boundary_modes" data-fig-scope="f6">
 <title >四类边界 · 零位移与零斜率</title>
 <style >[data-fig-scope="f6"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f6"] path, [data-fig-scope="f6"] line{stroke-linecap:round;stroke-linejoin:round}</style>
 <defs ><marker id="f6_fig_7_2_boundary_modes_b" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#1d55a5" stroke-width="0" fill="#1d55a5"/></marker>
@@ -663,7 +666,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <rect x="32" y="598" width="836" height="56" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <text x="450" y="630" fill="#17263c" font-size="20" text-anchor="middle" font-weight="650" xml:space="preserve">λ<tspan baseline-shift="sub" font-size="14.4">n</tspan> = (nπ/l)<tspan baseline-shift="super" font-size="14.4">2</tspan>（两端同类）     λ<tspan baseline-shift="sub" font-size="14.4">n</tspan> = [(n+½)π/l]<tspan baseline-shift="super" font-size="14.4">2</tspan>（两端异类）</text></g>
 </svg></div><div class="fig-meta-refs">知识点：K2.4 ｜ 题目：7-F6-02, 7-F6-03</div></figure>
-<figure class="fig-card" id="fig-7"><div class="fig-head"><span class="fig-badge">图 7</span><span class="fig-title">非齐次波动 · 外源投影与单模态响应</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 601" role="img" aria-label="非齐次波动 · 外源投影与单模态响应" class="micro-svg" data-svg-id="f7_fig_7_3_fourier_modes" data-fig-scope="f7">
+<figure class="fig-card fig-wide" id="fig-7"><div class="fig-head"><span class="fig-badge">图 7</span><span class="fig-title">非齐次波动 · 外源投影与单模态响应</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 601" role="img" aria-label="非齐次波动 · 外源投影与单模态响应" class="micro-svg" data-svg-id="f7_fig_7_3_fourier_modes" data-fig-scope="f7">
 <title >非齐次波动 · 外源投影与单模态响应</title>
   
 <style >[data-fig-scope="f7"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f7"] path, [data-fig-scope="f7"] line{stroke-linecap:round;stroke-linejoin:round}</style>
@@ -712,7 +715,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="450" y="555" fill="#b42332" font-size="20" text-anchor="middle" xml:space="preserve">T<tspan baseline-shift="sub" font-size="14.4">m</tspan>(t) = A[sin(ω<tspan baseline-shift="sub" font-size="14.4">m</tspan>t) − ω<tspan baseline-shift="sub" font-size="14.4">m</tspan>t cos(ω<tspan baseline-shift="sub" font-size="14.4">m</tspan>t)]/(2ω<tspan baseline-shift="sub" font-size="14.4">m</tspan><tspan baseline-shift="super" font-size="14.4">2</tspan>)</text>
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K3.1 ｜ 题目：7-F6-04</div></figure>
-<figure class="fig-card" id="fig-8"><div class="fig-head"><span class="fig-badge">图 8</span><span class="fig-title">非齐次边界 · 总位移、辅助线与相对位移</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 356" role="img" aria-label="非齐次边界 · 总位移、辅助线与相对位移" class="micro-svg" data-svg-id="f8_fig_7_4_homogenization" data-fig-scope="f8">
+<figure class="fig-card fig-wide" id="fig-8"><div class="fig-head"><span class="fig-badge">图 8</span><span class="fig-title">非齐次边界 · 总位移、辅助线与相对位移</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 356" role="img" aria-label="非齐次边界 · 总位移、辅助线与相对位移" class="micro-svg" data-svg-id="f8_fig_7_4_homogenization" data-fig-scope="f8">
 <title >非齐次边界 · 总位移、辅助线与相对位移</title>
   
 <style >[data-fig-scope="f8"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f8"] path, [data-fig-scope="f8"] line{stroke-linecap:round;stroke-linejoin:round}</style>
@@ -742,7 +745,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="773" y="330" fill="#475569" font-size="18" text-anchor="middle" xml:space="preserve">l</text>
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K4.1 ｜ 题目：7-F6-05, 7-F6-09</div></figure>
-<figure class="fig-card" id="fig-9"><div class="fig-head"><span class="fig-badge">图 9</span><span class="fig-title">小阻尼自由振动 · 包络、周期与相位</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 402" role="img" aria-label="小阻尼自由振动 · 包络、周期与相位" class="micro-svg" data-svg-id="f9_fig_7_5_damped_wave" data-fig-scope="f9">
+<figure class="fig-card fig-wide" id="fig-9"><div class="fig-head"><span class="fig-badge">图 9</span><span class="fig-title">小阻尼自由振动 · 包络、周期与相位</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 402" role="img" aria-label="小阻尼自由振动 · 包络、周期与相位" class="micro-svg" data-svg-id="f9_fig_7_5_damped_wave" data-fig-scope="f9">
 <title >小阻尼自由振动 · 包络、周期与相位</title>
   
 <style >[data-fig-scope="f9"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f9"] path, [data-fig-scope="f9"] line{stroke-linecap:round;stroke-linejoin:round}</style>
@@ -776,7 +779,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="669" y="276" fill="#1d55a5" font-size="19" text-anchor="middle" xml:space="preserve">T<tspan baseline-shift="sub" font-size="13.7">n</tspan>(t)</text></g>
 </g>
 </svg></div><div class="fig-meta-refs">题目：7-F6-06, 7-F6-07, 7-F6-10</div></figure>
-<figure class="fig-card" id="fig-10"><div class="fig-head"><span class="fig-badge">图 10</span><span class="fig-title">有损传输线 · 电报方程的微元电路</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 504" role="img" aria-label="有损传输线 · 电报方程的微元电路" class="micro-svg" data-svg-id="f10_fig_7_5_telegraph_circuit" data-fig-scope="f10">
+<figure class="fig-card fig-wide" id="fig-10"><div class="fig-head"><span class="fig-badge">图 10</span><span class="fig-title">有损传输线 · 电报方程的微元电路</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 504" role="img" aria-label="有损传输线 · 电报方程的微元电路" class="micro-svg" data-svg-id="f10_fig_7_5_telegraph_circuit" data-fig-scope="f10">
 <title >有损传输线 · 电报方程的微元电路</title>
   
 <style >[data-fig-scope="f10"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f10"] path, [data-fig-scope="f10"] line{stroke-linecap:round;stroke-linejoin:round}</style>
@@ -892,7 +895,14 @@ byId("layout").onchange = (e) => {
   fitDisplayMath();
 };
 byId("fig-cols").onchange = (e) => {
-  root.style.setProperty("--fig-cols", e.target.value);
+  const v = e.target.value;
+  if (v === "smart") {
+    root.style.setProperty("--fig-cols", "2");
+    sheet.classList.remove("force-fig-cols");
+  } else {
+    root.style.setProperty("--fig-cols", v);
+    sheet.classList.add("force-fig-cols");
+  }
   fitDisplayMath();
 };
 for (const [id, className, inverse] of [

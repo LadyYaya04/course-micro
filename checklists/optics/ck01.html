@@ -42,14 +42,17 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 .fig-ref { text-decoration: none; color: #1d4ed8; background: #eff6ff; border: 0.5pt solid #bfdbfe; border-radius: 2px; padding: 0 2.5px; margin-right: 2px; font-size: .88em; font-weight: 700; }
 .fig-ref:hover { background: #dbeafe; }
 #figures-section { margin-top: 2mm; }
-.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2mm; }
+.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2.2mm; }
+.fig-card.fig-wide { grid-column: 1 / -1; }
+.force-fig-cols .fig-card.fig-wide { grid-column: auto; }
 @media screen and (max-width: 560px) { .fig-grid { grid-template-columns: 1fr; } }
-.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.2mm 1.5mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: .8mm; }
-.fig-head { display: flex; align-items: baseline; gap: 4px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .5mm; font-size: .92em; }
-.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 3px; border-radius: 2px; }
+.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.4mm 1.8mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: 1mm; }
+.fig-head { display: flex; align-items: baseline; gap: 5px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .6mm; font-size: .95em; }
+.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 4px; border-radius: 2px; }
 .fig-title { font-weight: 700; }
 .fig-svg { width: 100%; overflow: hidden; }
-.fig-svg svg { width: 100%; height: auto; display: block; max-height: 78mm; }
+.fig-svg svg { width: 100%; height: auto; display: block; max-height: 145mm; }
+.fig-svg svg text, .fig-svg svg tspan { paint-order: stroke fill; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round; stroke-linecap: round; }
 .fig-formula { font-size: .85em; color: #111; border-top: 0.5pt dotted #ccc; padding-top: .5mm; }
 .fig-meta-refs { font-size: .82em; color: #333; background: #f7f7f7; padding: .4mm 1mm; border-top: 0.5pt solid #ddd; }
 .katex { font-size: 1em; }
@@ -93,7 +96,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
 <label><input type="checkbox" id="show-figs" checked> 显示配图集</label>
 <label>配图 <select id="fig-cols">
-<option value="2" selected>2列(清晰)</option><option value="3">3列(省纸)</option><option value="1">1列(大图)</option></select></label>
+<option value="smart" selected>智能大图(推荐)</option><option value="1">全1列(超大)</option><option value="2">强制2列(省纸)</option></select></label>
 <label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
 <button type="button" id="print">🖨️ 打印 / 存 PDF</button>
 <button type="button" id="clear">清空勾选</button>
@@ -212,8 +215,8 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 </tbody></table>
 </section>
 </div>
-<section id="figures-section"><h2>附录 · 本章核心配图集（共 15 张）</h2><div class="fig-grid">
-<figure class="fig-card" id="fig-1"><div class="fig-head"><span class="fig-badge">图 1</span><span class="fig-title">几何光学的适用边界与波面法线</span></div><div class="fig-svg"><svg class="fig_ch1_optic_limit micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" role="img" data-svg-id="f1_fig_ch1_optic_limit" data-fig-scope="f1">
+<section id="figures-section"><h2>附录 · 本章核心配图集（共 15 图 / 15 框，单框 ≤ 4 子图）</h2><div class="fig-grid">
+<figure class="fig-card fig-wide" id="fig-1"><div class="fig-head"><span class="fig-badge">图 1</span><span class="fig-title">几何光学的适用边界与波面法线</span></div><div class="fig-svg"><svg class="fig_ch1_optic_limit micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" role="img" data-svg-id="f1_fig_ch1_optic_limit" data-fig-scope="f1">
 <title>几何光学的适用边界与波面法线</title>
 
 <defs><style>[data-fig-scope="f1"] .fig_ch1_optic_limit text{font:15px "Microsoft YaHei",sans-serif;fill:#223452}[data-fig-scope="f1"] .fig_ch1_optic_limit .tl{font-size:25px;font-weight:700}[data-fig-scope="f1"] .fig_ch1_optic_limit .hd{font-size:18px;font-weight:700}[data-fig-scope="f1"] .fig_ch1_optic_limit .sm{font-size:13px}[data-fig-scope="f1"] .fig_ch1_optic_limit .sym{font-style:italic;font-weight:600}[data-fig-scope="f1"] .fig_ch1_optic_limit .axis{stroke:#8391a8;stroke-dasharray:6 4}[data-fig-scope="f1"] .fig_ch1_optic_limit .dim{stroke:#677991}[data-fig-scope="f1"] .fig_ch1_optic_limit .ghost{stroke-dasharray:7 5}</style>
@@ -270,7 +273,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="210" y="215" class="sym">P</text>
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K1.1, K1.3 ｜ 题目：PPT思考题 1-1</div></figure>
-<figure class="fig-card" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">三类光束及其波面</span></div><div class="fig-svg"><svg class="fig_ch1_bundle_type micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 378" role="img" data-svg-id="f2_fig_ch1_bundle_type" data-fig-scope="f2">
+<figure class="fig-card fig-wide" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">三类光束及其波面</span></div><div class="fig-svg"><svg class="fig_ch1_bundle_type micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 378" role="img" data-svg-id="f2_fig_ch1_bundle_type" data-fig-scope="f2">
 <title>三类光束及其波面</title>
 
 <defs><style>[data-fig-scope="f2"] .fig_ch1_bundle_type text{font:15px "Microsoft YaHei",sans-serif;fill:#223452}[data-fig-scope="f2"] .fig_ch1_bundle_type .tl{font-size:25px;font-weight:700}[data-fig-scope="f2"] .fig_ch1_bundle_type .hd{font-size:18px;font-weight:700}[data-fig-scope="f2"] .fig_ch1_bundle_type .sm{font-size:13px}[data-fig-scope="f2"] .fig_ch1_bundle_type .sym{font-style:italic;font-weight:600}[data-fig-scope="f2"] .fig_ch1_bundle_type .axis{stroke:#8391a8;stroke-dasharray:6 4}[data-fig-scope="f2"] .fig_ch1_bundle_type .dim{stroke:#677991}[data-fig-scope="f2"] .fig_ch1_bundle_type .ghost{stroke-dasharray:7 5}</style>
@@ -322,7 +325,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="144" y="266" class="sm" text-anchor="middle">T、S 为不同轴向位置的正交焦线</text>
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K1.4</div></figure>
-<figure class="fig-card" id="fig-3"><div class="fig-head"><span class="fig-badge">图 3</span><span class="fig-title">反射、折射与平面镜旋转</span></div><div class="fig-svg"><svg class="fig_ch1_refract_reflect micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 745" role="img" data-svg-id="f3_fig_ch1_refract_reflect" data-fig-scope="f3">
+<figure class="fig-card fig-wide" id="fig-3"><div class="fig-head"><span class="fig-badge">图 3</span><span class="fig-title">反射、折射与平面镜旋转</span></div><div class="fig-svg"><svg class="fig_ch1_refract_reflect micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 745" role="img" data-svg-id="f3_fig_ch1_refract_reflect" data-fig-scope="f3">
 <title>反射、折射与平面镜旋转</title>
 
 <defs><style>[data-fig-scope="f3"] .fig_ch1_refract_reflect text{font:15px "Microsoft YaHei",sans-serif;fill:#223452}[data-fig-scope="f3"] .fig_ch1_refract_reflect .tl{font-size:25px;font-weight:700}[data-fig-scope="f3"] .fig_ch1_refract_reflect .hd{font-size:18px;font-weight:700}[data-fig-scope="f3"] .fig_ch1_refract_reflect .sm{font-size:13px}[data-fig-scope="f3"] .fig_ch1_refract_reflect .sym{font-style:italic;font-weight:600}[data-fig-scope="f3"] .fig_ch1_refract_reflect .axis{stroke:#8391a8;stroke-dasharray:6 4}[data-fig-scope="f3"] .fig_ch1_refract_reflect .dim{stroke:#677991}[data-fig-scope="f3"] .fig_ch1_refract_reflect .ghost{stroke-dasharray:7 5}</style>
@@ -409,7 +412,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="193" y="121" class="sm">法线</text>
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K1.6, K1.7 ｜ 题目：变式 7-9</div></figure>
-<figure class="fig-card" id="fig-4"><div class="fig-head"><span class="fig-badge">图 4</span><span class="fig-title">折射定律与全反射临界角光路图</span></div><div class="fig-svg"><svg class="fig_ch1_refraction_tir micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 805" role="img" data-svg-id="f4_fig_ch1_refraction_tir" data-fig-scope="f4">
+<figure class="fig-card fig-wide" id="fig-4"><div class="fig-head"><span class="fig-badge">图 4</span><span class="fig-title">折射定律与全反射临界角光路图</span></div><div class="fig-svg"><svg class="fig_ch1_refraction_tir micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 805" role="img" data-svg-id="f4_fig_ch1_refraction_tir" data-fig-scope="f4">
 <title>全反射、三棱镜与装甲窗光路总览</title>
 
 <defs><style>[data-fig-scope="f4"] .fig_ch1_refraction_tir text{font:15px "Microsoft YaHei",sans-serif;fill:#223452}[data-fig-scope="f4"] .fig_ch1_refraction_tir .tl{font-size:25px;font-weight:700}[data-fig-scope="f4"] .fig_ch1_refraction_tir .hd{font-size:18px;font-weight:700}[data-fig-scope="f4"] .fig_ch1_refraction_tir .sm{font-size:13px}[data-fig-scope="f4"] .fig_ch1_refraction_tir .sym{font-style:italic;font-weight:600}[data-fig-scope="f4"] .fig_ch1_refraction_tir .axis{stroke:#8391a8;stroke-dasharray:6 4}[data-fig-scope="f4"] .fig_ch1_refraction_tir .dim{stroke:#677991}[data-fig-scope="f4"] .fig_ch1_refraction_tir .ghost{stroke-dasharray:7 5}</style>
@@ -517,7 +520,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <circle cx="400" cy="215" r="3.6" fill="#223452"/>
 </g>
 </svg></div><div class="fig-meta-refs">所属：专题 3：光路可逆与全反射及其工程应用（§1.5）</div></figure>
-<figure class="fig-card" id="fig-5"><div class="fig-head"><span class="fig-badge">图 5</span><span class="fig-title">临界角、全反射与阿贝折射计</span></div><div class="fig-svg"><svg class="fig_ch1_total_reflect micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 438" role="img" data-svg-id="f5_fig_ch1_total_reflect" data-fig-scope="f5">
+<figure class="fig-card fig-wide" id="fig-5"><div class="fig-head"><span class="fig-badge">图 5</span><span class="fig-title">临界角、全反射与阿贝折射计</span></div><div class="fig-svg"><svg class="fig_ch1_total_reflect micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 438" role="img" data-svg-id="f5_fig_ch1_total_reflect" data-fig-scope="f5">
 <title>临界角、全反射与阿贝折射计</title>
 
 <defs><style>[data-fig-scope="f5"] .fig_ch1_total_reflect text{font:15px "Microsoft YaHei",sans-serif;fill:#223452}[data-fig-scope="f5"] .fig_ch1_total_reflect .tl{font-size:25px;font-weight:700}[data-fig-scope="f5"] .fig_ch1_total_reflect .hd{font-size:18px;font-weight:700}[data-fig-scope="f5"] .fig_ch1_total_reflect .sm{font-size:13px}[data-fig-scope="f5"] .fig_ch1_total_reflect .sym{font-style:italic;font-weight:600}[data-fig-scope="f5"] .fig_ch1_total_reflect .axis{stroke:#8391a8;stroke-dasharray:6 4}[data-fig-scope="f5"] .fig_ch1_total_reflect .dim{stroke:#677991}[data-fig-scope="f5"] .fig_ch1_total_reflect .ghost{stroke-dasharray:7 5}</style>
@@ -579,7 +582,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="252" y="319" class="sm">明暗分界方向</text>
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K1.9, K1.10 ｜ 题目：变式 7-2, 变式 7-3, 变式 7-4</div></figure>
-<figure class="fig-card" id="fig-6"><div class="fig-head"><span class="fig-badge">图 6</span><span class="fig-title">马吕斯等光程与费马原理</span></div><div class="fig-svg"><svg class="fig_ch1_fermat_malus micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" role="img" data-svg-id="f6_fig_ch1_fermat_malus" data-fig-scope="f6">
+<figure class="fig-card fig-wide" id="fig-6"><div class="fig-head"><span class="fig-badge">图 6</span><span class="fig-title">马吕斯等光程与费马原理</span></div><div class="fig-svg"><svg class="fig_ch1_fermat_malus micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" role="img" data-svg-id="f6_fig_ch1_fermat_malus" data-fig-scope="f6">
 <title>马吕斯等光程与费马原理</title>
 
 <defs><style>[data-fig-scope="f6"] .fig_ch1_fermat_malus text{font:15px "Microsoft YaHei",sans-serif;fill:#223452}[data-fig-scope="f6"] .fig_ch1_fermat_malus .tl{font-size:25px;font-weight:700}[data-fig-scope="f6"] .fig_ch1_fermat_malus .hd{font-size:18px;font-weight:700}[data-fig-scope="f6"] .fig_ch1_fermat_malus .sm{font-size:13px}[data-fig-scope="f6"] .fig_ch1_fermat_malus .sym{font-style:italic;font-weight:600}[data-fig-scope="f6"] .fig_ch1_fermat_malus .axis{stroke:#8391a8;stroke-dasharray:6 4}[data-fig-scope="f6"] .fig_ch1_fermat_malus .dim{stroke:#677991}[data-fig-scope="f6"] .fig_ch1_fermat_malus .ghost{stroke-dasharray:7 5}</style>
@@ -653,7 +656,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="337" y="248" class="sym">x</text>
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K1.12, K1.14</div></figure>
-<figure class="fig-card" id="fig-7"><div class="fig-head"><span class="fig-badge">图 7</span><span class="fig-title">实物、虚物、实像与虚像的光线判定</span></div><div class="fig-svg"><svg class="fig_ch1_object_image micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 682" role="img" data-svg-id="f7_fig_ch1_object_image" data-fig-scope="f7">
+<figure class="fig-card fig-wide" id="fig-7"><div class="fig-head"><span class="fig-badge">图 7</span><span class="fig-title">实物、虚物、实像与虚像的光线判定</span></div><div class="fig-svg"><svg class="fig_ch1_object_image micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 682" role="img" data-svg-id="f7_fig_ch1_object_image" data-fig-scope="f7">
 <title>实物、虚物、实像与虚像的光线判定</title>
 
 <defs><style>[data-fig-scope="f7"] .fig_ch1_object_image text{font:15px "Microsoft YaHei",sans-serif;fill:#223452}[data-fig-scope="f7"] .fig_ch1_object_image .tl{font-size:25px;font-weight:700}[data-fig-scope="f7"] .fig_ch1_object_image .hd{font-size:18px;font-weight:700}[data-fig-scope="f7"] .fig_ch1_object_image .sm{font-size:13px}[data-fig-scope="f7"] .fig_ch1_object_image .sym{font-style:italic;font-weight:600}[data-fig-scope="f7"] .fig_ch1_object_image .axis{stroke:#8391a8;stroke-dasharray:6 4}[data-fig-scope="f7"] .fig_ch1_object_image .dim{stroke:#677991}[data-fig-scope="f7"] .fig_ch1_object_image .ghost{stroke-dasharray:7 5}</style>
@@ -738,7 +741,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="819" y="64" class="sym">空气 n′＝1.00</text>
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K1.16, K1.17, K1.18 ｜ 题目：变式 7-7</div></figure>
-<figure class="fig-card" id="fig-8"><div class="fig-head"><span class="fig-badge">图 8</span><span class="fig-title">共轴理想系统中的垂轴共轭面</span></div><div class="fig-svg"><svg class="fig_ch1_ideal_system micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" role="img" data-svg-id="f8_fig_ch1_ideal_system" data-fig-scope="f8">
+<figure class="fig-card fig-wide" id="fig-8"><div class="fig-head"><span class="fig-badge">图 8</span><span class="fig-title">共轴理想系统中的垂轴共轭面</span></div><div class="fig-svg"><svg class="fig_ch1_ideal_system micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" role="img" data-svg-id="f8_fig_ch1_ideal_system" data-fig-scope="f8">
 <title>共轴理想系统中的垂轴共轭面</title>
 
 <defs><style>[data-fig-scope="f8"] .fig_ch1_ideal_system text{font:15px "Microsoft YaHei",sans-serif;fill:#223452}[data-fig-scope="f8"] .fig_ch1_ideal_system .tl{font-size:25px;font-weight:700}[data-fig-scope="f8"] .fig_ch1_ideal_system .hd{font-size:18px;font-weight:700}[data-fig-scope="f8"] .fig_ch1_ideal_system .sm{font-size:13px}[data-fig-scope="f8"] .fig_ch1_ideal_system .sym{font-style:italic;font-weight:600}[data-fig-scope="f8"] .fig_ch1_ideal_system .axis{stroke:#8391a8;stroke-dasharray:6 4}[data-fig-scope="f8"] .fig_ch1_ideal_system .dim{stroke:#677991}[data-fig-scope="f8"] .fig_ch1_ideal_system .ghost{stroke-dasharray:7 5}</style>
@@ -796,7 +799,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="766" y="365" class="sm">像方子午面</text>
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K1.22</div></figure>
-<figure class="fig-card" id="fig-9"><div class="fig-head"><span class="fig-badge">图 9</span><span class="fig-title">水池视深与双层介质视深</span></div><div class="fig-svg"><svg class="fig_ch1_apparent_depth micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 446" role="img" data-svg-id="f9_fig_ch1_apparent_depth" data-fig-scope="f9">
+<figure class="fig-card fig-wide" id="fig-9"><div class="fig-head"><span class="fig-badge">图 9</span><span class="fig-title">水池视深与双层介质视深</span></div><div class="fig-svg"><svg class="fig_ch1_apparent_depth micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 446" role="img" data-svg-id="f9_fig_ch1_apparent_depth" data-fig-scope="f9">
 <title>单层与分层介质的近轴视深</title>
 
 <defs><style>[data-fig-scope="f9"] .fig_ch1_apparent_depth text{font:15px "Microsoft YaHei",sans-serif;fill:#223452}[data-fig-scope="f9"] .fig_ch1_apparent_depth .tl{font-size:25px;font-weight:700}[data-fig-scope="f9"] .fig_ch1_apparent_depth .hd{font-size:18px;font-weight:700}[data-fig-scope="f9"] .fig_ch1_apparent_depth .sm{font-size:13px}[data-fig-scope="f9"] .fig_ch1_apparent_depth .sym{font-style:italic;font-weight:600}[data-fig-scope="f9"] .fig_ch1_apparent_depth .axis{stroke:#8391a8;stroke-dasharray:6 4}[data-fig-scope="f9"] .fig_ch1_apparent_depth .dim{stroke:#677991}[data-fig-scope="f9"] .fig_ch1_apparent_depth .ghost{stroke-dasharray:7 5}</style>
@@ -889,7 +892,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 </g>
 </g>
 </svg></div><div class="fig-meta-refs">题目：习题 1-2, 变式 7-5</div></figure>
-<figure class="fig-card" id="fig-10"><div class="fig-head"><span class="fig-badge">图 10</span><span class="fig-title">平行平板出射光线平行性证明</span></div><div class="fig-svg"><svg class="fig_ch1_parallel_plate micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 756" role="img" data-svg-id="f10_fig_ch1_parallel_plate" data-fig-scope="f10">
+<figure class="fig-card fig-wide" id="fig-10"><div class="fig-head"><span class="fig-badge">图 10</span><span class="fig-title">平行平板出射光线平行性证明</span></div><div class="fig-svg"><svg class="fig_ch1_parallel_plate micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 756" role="img" data-svg-id="f10_fig_ch1_parallel_plate" data-fig-scope="f10">
 <title>平行平板的出射方向、侧移与轴向像移</title>
 
 <defs><style>[data-fig-scope="f10"] .fig_ch1_parallel_plate text{font:15px "Microsoft YaHei",sans-serif;fill:#223452}[data-fig-scope="f10"] .fig_ch1_parallel_plate .tl{font-size:25px;font-weight:700}[data-fig-scope="f10"] .fig_ch1_parallel_plate .hd{font-size:18px;font-weight:700}[data-fig-scope="f10"] .fig_ch1_parallel_plate .sm{font-size:13px}[data-fig-scope="f10"] .fig_ch1_parallel_plate .sym{font-style:italic;font-weight:600}[data-fig-scope="f10"] .fig_ch1_parallel_plate .axis{stroke:#8391a8;stroke-dasharray:6 4}[data-fig-scope="f10"] .fig_ch1_parallel_plate .dim{stroke:#677991}[data-fig-scope="f10"] .fig_ch1_parallel_plate .ghost{stroke-dasharray:7 5}</style>
@@ -983,7 +986,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="341" y="281" class="sm">第二面法线</text>
 </g>
 </svg></div><div class="fig-meta-refs">题目：变形 1-a, 习题 1-1, 变式 7-6</div></figure>
-<figure class="fig-card" id="fig-11"><div class="fig-head"><span class="fig-badge">图 11</span><span class="fig-title">装甲观察窗的视场角</span></div><div class="fig-svg"><svg class="fig_ch1_tank_window micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 425" role="img" data-svg-id="f11_fig_ch1_tank_window" data-fig-scope="f11">
+<figure class="fig-card fig-wide" id="fig-11"><div class="fig-head"><span class="fig-badge">图 11</span><span class="fig-title">装甲观察窗的视场角</span></div><div class="fig-svg"><svg class="fig_ch1_tank_window micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 425" role="img" data-svg-id="f11_fig_ch1_tank_window" data-fig-scope="f11">
 <title>装甲观察窗的视场角</title>
 
 <defs><style>[data-fig-scope="f11"] .fig_ch1_tank_window text{font:15px "Microsoft YaHei",sans-serif;fill:#223452}[data-fig-scope="f11"] .fig_ch1_tank_window .tl{font-size:25px;font-weight:700}[data-fig-scope="f11"] .fig_ch1_tank_window .hd{font-size:18px;font-weight:700}[data-fig-scope="f11"] .fig_ch1_tank_window .sm{font-size:13px}[data-fig-scope="f11"] .fig_ch1_tank_window .sym{font-style:italic;font-weight:600}[data-fig-scope="f11"] .fig_ch1_tank_window .axis{stroke:#8391a8;stroke-dasharray:6 4}[data-fig-scope="f11"] .fig_ch1_tank_window .dim{stroke:#677991}[data-fig-scope="f11"] .fig_ch1_tank_window .ghost{stroke-dasharray:7 5}</style>
@@ -1045,7 +1048,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 </g>
 </g>
 </svg></div><div class="fig-meta-refs">题目：习题 1-3, 变形 1-b</div></figure>
-<figure class="fig-card" id="fig-12"><div class="fig-head"><span class="fig-badge">图 12</span><span class="fig-title">棱镜的对称折射与斜面全反射</span></div><div class="fig-svg"><svg class="fig_ch1_prism_sym micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 420" role="img" data-svg-id="f12_fig_ch1_prism_sym" data-fig-scope="f12">
+<figure class="fig-card fig-wide" id="fig-12"><div class="fig-head"><span class="fig-badge">图 12</span><span class="fig-title">棱镜的对称折射与斜面全反射</span></div><div class="fig-svg"><svg class="fig_ch1_prism_sym micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 420" role="img" data-svg-id="f12_fig_ch1_prism_sym" data-fig-scope="f12">
 <title>棱镜的对称折射与斜面全反射</title>
 
 <defs><style>[data-fig-scope="f12"] .fig_ch1_prism_sym text{font:15px "Microsoft YaHei",sans-serif;fill:#223452}[data-fig-scope="f12"] .fig_ch1_prism_sym .tl{font-size:25px;font-weight:700}[data-fig-scope="f12"] .fig_ch1_prism_sym .hd{font-size:18px;font-weight:700}[data-fig-scope="f12"] .fig_ch1_prism_sym .sm{font-size:13px}[data-fig-scope="f12"] .fig_ch1_prism_sym .sym{font-style:italic;font-weight:600}[data-fig-scope="f12"] .fig_ch1_prism_sym .axis{stroke:#8391a8;stroke-dasharray:6 4}[data-fig-scope="f12"] .fig_ch1_prism_sym .dim{stroke:#677991}[data-fig-scope="f12"] .fig_ch1_prism_sym .ghost{stroke-dasharray:7 5}</style>
@@ -1113,7 +1116,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <text x="338" y="312" class="sym">空气 n₀＝1</text>
 </g>
 </svg></div><div class="fig-meta-refs">题目：习题 1-4, 变形 1-c, 变式 7-1</div></figure>
-<figure class="fig-card" id="fig-13"><div class="fig-head"><span class="fig-badge">图 13</span><span class="fig-title">虚像的反向延长线与实际二次成像</span></div><div class="fig-svg"><svg class="fig_ch1_virtual_observe micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 389" role="img" data-svg-id="f13_fig_ch1_virtual_observe" data-fig-scope="f13">
+<figure class="fig-card fig-wide" id="fig-13"><div class="fig-head"><span class="fig-badge">图 13</span><span class="fig-title">虚像的反向延长线与实际二次成像</span></div><div class="fig-svg"><svg class="fig_ch1_virtual_observe micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 389" role="img" data-svg-id="f13_fig_ch1_virtual_observe" data-fig-scope="f13">
 <title>虚像的反向延长线与实际二次成像</title>
 
 <defs><style>[data-fig-scope="f13"] .fig_ch1_virtual_observe text{font:15px "Microsoft YaHei",sans-serif;fill:#223452}[data-fig-scope="f13"] .fig_ch1_virtual_observe .tl{font-size:25px;font-weight:700}[data-fig-scope="f13"] .fig_ch1_virtual_observe .hd{font-size:18px;font-weight:700}[data-fig-scope="f13"] .fig_ch1_virtual_observe .sm{font-size:13px}[data-fig-scope="f13"] .fig_ch1_virtual_observe .sym{font-style:italic;font-weight:600}[data-fig-scope="f13"] .fig_ch1_virtual_observe .axis{stroke:#8391a8;stroke-dasharray:6 4}[data-fig-scope="f13"] .fig_ch1_virtual_observe .dim{stroke:#677991}[data-fig-scope="f13"] .fig_ch1_virtual_observe .ghost{stroke-dasharray:7 5}</style>
@@ -1155,7 +1158,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 </g>
 </g>
 </svg></div><div class="fig-meta-refs">题目：习题 1-5, PPT思考题 1-5, 变式 7-8</div></figure>
-<figure class="fig-card" id="fig-14"><div class="fig-head"><span class="fig-badge">图 14</span><span class="fig-title">平面镜转动后的反射光与接收线交点</span></div><div class="fig-svg"><svg class="fig_ch1_draw_mirror_2alpha micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 459" role="img" data-svg-id="f14_fig_ch1_draw_mirror_2alpha" data-fig-scope="f14">
+<figure class="fig-card fig-wide" id="fig-14"><div class="fig-head"><span class="fig-badge">图 14</span><span class="fig-title">平面镜转动后的反射光与接收线交点</span></div><div class="fig-svg"><svg class="fig_ch1_draw_mirror_2alpha micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 459" role="img" data-svg-id="f14_fig_ch1_draw_mirror_2alpha" data-fig-scope="f14">
 <title>平面镜转动后的反射光与接收线交点</title>
 
 <defs><style>[data-fig-scope="f14"] .fig_ch1_draw_mirror_2alpha text{font:15px "Microsoft YaHei",sans-serif;fill:#223452}[data-fig-scope="f14"] .fig_ch1_draw_mirror_2alpha .tl{font-size:25px;font-weight:700}[data-fig-scope="f14"] .fig_ch1_draw_mirror_2alpha .hd{font-size:18px;font-weight:700}[data-fig-scope="f14"] .fig_ch1_draw_mirror_2alpha .sm{font-size:13px}[data-fig-scope="f14"] .fig_ch1_draw_mirror_2alpha .sym{font-style:italic;font-weight:600}[data-fig-scope="f14"] .fig_ch1_draw_mirror_2alpha .axis{stroke:#8391a8;stroke-dasharray:6 4}[data-fig-scope="f14"] .fig_ch1_draw_mirror_2alpha .dim{stroke:#677991}[data-fig-scope="f14"] .fig_ch1_draw_mirror_2alpha .ghost{stroke-dasharray:7 5}</style>
@@ -1209,7 +1212,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 </g>
 </g>
 </svg></div><div class="fig-meta-refs">题目：作图 1-1</div></figure>
-<figure class="fig-card" id="fig-15"><div class="fig-head"><span class="fig-badge">图 15</span><span class="fig-title">直角棱镜的临界掠射与反射支路</span></div><div class="fig-svg"><svg class="fig_ch1_draw_prism_critical micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 553" role="img" data-svg-id="f15_fig_ch1_draw_prism_critical" data-fig-scope="f15">
+<figure class="fig-card fig-wide" id="fig-15"><div class="fig-head"><span class="fig-badge">图 15</span><span class="fig-title">直角棱镜的临界掠射与反射支路</span></div><div class="fig-svg"><svg class="fig_ch1_draw_prism_critical micro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 553" role="img" data-svg-id="f15_fig_ch1_draw_prism_critical" data-fig-scope="f15">
 <title>直角棱镜的临界掠射与反射支路</title>
 
 <defs><style>[data-fig-scope="f15"] .fig_ch1_draw_prism_critical text{font:15px "Microsoft YaHei",sans-serif;fill:#223452}[data-fig-scope="f15"] .fig_ch1_draw_prism_critical .tl{font-size:25px;font-weight:700}[data-fig-scope="f15"] .fig_ch1_draw_prism_critical .hd{font-size:18px;font-weight:700}[data-fig-scope="f15"] .fig_ch1_draw_prism_critical .sm{font-size:13px}[data-fig-scope="f15"] .fig_ch1_draw_prism_critical .sym{font-style:italic;font-weight:600}[data-fig-scope="f15"] .fig_ch1_draw_prism_critical .axis{stroke:#8391a8;stroke-dasharray:6 4}[data-fig-scope="f15"] .fig_ch1_draw_prism_critical .dim{stroke:#677991}[data-fig-scope="f15"] .fig_ch1_draw_prism_critical .ghost{stroke-dasharray:7 5}</style>
@@ -1325,7 +1328,14 @@ byId("layout").onchange = (e) => {
   fitDisplayMath();
 };
 byId("fig-cols").onchange = (e) => {
-  root.style.setProperty("--fig-cols", e.target.value);
+  const v = e.target.value;
+  if (v === "smart") {
+    root.style.setProperty("--fig-cols", "2");
+    sheet.classList.remove("force-fig-cols");
+  } else {
+    root.style.setProperty("--fig-cols", v);
+    sheet.classList.add("force-fig-cols");
+  }
   fitDisplayMath();
 };
 for (const [id, className, inverse] of [
