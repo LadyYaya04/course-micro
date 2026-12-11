@@ -37,7 +37,21 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 .note { display: none; width: 12%; }
 .show-notes .note { display: table-cell; }
 .show-notes .note-column { display: table-column-group; }
-.hide-stems .stem, .hide-page-zero #page-zero { display: none; }
+.hide-stems .stem, .hide-page-zero #page-zero, .hide-figs #figures-section { display: none; }
+.fig-refs { margin-left: .35em; white-space: nowrap; }
+.fig-ref { text-decoration: none; color: #1d4ed8; background: #eff6ff; border: 0.5pt solid #bfdbfe; border-radius: 2px; padding: 0 2.5px; margin-right: 2px; font-size: .88em; font-weight: 700; }
+.fig-ref:hover { background: #dbeafe; }
+#figures-section { margin-top: 2mm; }
+.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2mm; }
+@media screen and (max-width: 560px) { .fig-grid { grid-template-columns: 1fr; } }
+.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.2mm 1.5mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: .8mm; }
+.fig-head { display: flex; align-items: baseline; gap: 4px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .5mm; font-size: .92em; }
+.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 3px; border-radius: 2px; }
+.fig-title { font-weight: 700; }
+.fig-svg { width: 100%; overflow: hidden; }
+.fig-svg svg { width: 100%; height: auto; display: block; max-height: 78mm; }
+.fig-formula { font-size: .85em; color: #111; border-top: 0.5pt dotted #ccc; padding-top: .5mm; }
+.fig-meta-refs { font-size: .82em; color: #333; background: #f7f7f7; padding: .4mm 1mm; border-top: 0.5pt solid #ddd; }
 .katex { font-size: 1em; }
 .katex-display { margin: .12em 0; }
 .katex-display > .katex { max-width: 100%; }
@@ -50,6 +64,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
   .no-print { display: none !important; }
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .sheet { max-width: none; }
+  .fig-ref { color: #000; background: #f2f2f2; border-color: #666; }
 }
 </style>
 </head>
@@ -76,13 +91,16 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <option value="single">单栏</option><option value="double">双栏超省纸</option></select></label>
 <label><input type="checkbox" id="show-stems" checked> 显示完整题干</label>
 <label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
+<label><input type="checkbox" id="show-figs" checked> 显示配图集</label>
+<label>配图 <select id="fig-cols">
+<option value="2" selected>2列(清晰)</option><option value="3">3列(省纸)</option><option value="1">1列(大图)</option></select></label>
 <label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
 <button type="button" id="print">🖨️ 打印 / 存 PDF</button>
 <button type="button" id="clear">清空勾选</button>
 </div>
 </nav>
 
-<header class="page-header"><h1>大学物理 · 第11章 真空中的静电场</h1><span>共 140 项 ｜ 完成 <span id="done">___</span> / 140 ｜ 日期 ______</span></header>
+<header class="page-header"><h1>大学物理 · 第11章 真空中的静电场</h1><span>共 140 项 ｜ 配图 9 张 ｜ 完成 <span id="done">___</span> / 140 ｜ 日期 ______</span></header>
 <div class="content">
 <section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
 <table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
@@ -113,43 +131,43 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 </tbody></table>
 </section>
 <section><h2>第一部分 · 核心知识点</h2>
-<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 1：§11.1 电荷与库仑定律</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 1：§11.1 电荷与库仑定律<span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
 <tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.1" aria-label="完成 K1.1电荷的三大基本性质[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K1.1</span>电荷的三大基本性质<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　1. <strong>电荷守恒定律</strong>：孤立系统中总电荷量代数和保持不变。 · 2. <strong>电荷量子化</strong>（密立根油滴实验）： · $$q = ne \quad (n\in\mathbb{Z},\text{ 或大小 }\lvert q\rvert=ne,\ n=0,1,2,\cdots)$$ · 其中元电荷 $e = 1.602\times 10^{-19}\text{ C}$。 · 3. <strong>相对论不变性</strong>：同一带电粒子电量与参考系运动状态无关。</span></td><td class="note"></td></tr>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.2" aria-label="完成 K1.2库仑定律（有理化矢量式）[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K1.2</span>库仑定律（有理化矢量式）<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　真空中静止点电荷 $q_1$ 对 $q_2$ 的作用力： · $$\vec{F} = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r^2}\vec{e}_r = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r^3}\vec{r}$$ · 其中 $k = \frac{1}{4\pi\varepsilon_0} \approx 8.99\times 10^9\text{ N}\cdot\text{m}^2/\text{C}^2$； · 真空介电常量 $\varepsilon_0 = 8.85\times 10^{-12}\text{ C}^2/(\text{N}\cdot\text{m}^2)$。</span></td><td class="note"></td></tr>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.3" aria-label="完成 K1.3静电力的叠加原理[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K1.3</span>静电力的叠加原理<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　$n$ 个静止点电荷对试验电荷 $q$ 的总静电力： · $$\vec{F} = \vec{F}_1 + \vec{F}_2 + \cdots + \vec{F}_n = \sum_{i=1}^n \frac{1}{4\pi\varepsilon_0}\frac{q q_i}{r_i^3}\vec{r}_i$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.2" aria-label="完成 K1.2库仑定律（有理化矢量式）[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K1.2</span>库仑定律（有理化矢量式）<code>[PPT]</code> <code>[教材]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="detail">　真空中静止点电荷 $q_1$ 对 $q_2$ 的作用力： · $$\vec{F} = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r^2}\vec{e}_r = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r^3}\vec{r}$$ · 其中 $k = \frac{1}{4\pi\varepsilon_0} \approx 8.99\times 10^9\text{ N}\cdot\text{m}^2/\text{C}^2$； · 真空介电常量 $\varepsilon_0 = 8.85\times 10^{-12}\text{ C}^2/(\text{N}\cdot\text{m}^2)$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.3" aria-label="完成 K1.3静电力的叠加原理[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K1.3</span>静电力的叠加原理<code>[PPT]</code> <code>[教材]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="detail">　$n$ 个静止点电荷对试验电荷 $q$ 的总静电力： · $$\vec{F} = \vec{F}_1 + \vec{F}_2 + \cdots + \vec{F}_n = \sum_{i=1}^n \frac{1}{4\pi\varepsilon_0}\frac{q q_i}{r_i^3}\vec{r}_i$$</span></td><td class="note"></td></tr>
 </tbody></table>
-<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 2：§11.2 电场和电场强度</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 2：§11.2 电场和电场强度<span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a><a class="fig-ref" href="#fig-3">[图3]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
 <tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.1" aria-label="完成 K2.1电场强度的定义[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K2.1</span>电场强度的定义<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　空间某点引入正试验电荷 $q_0$，其所受电场力 $\vec{F}$ 与 $q_0$ 之比定义为该点电场强度： · $$\vec{E} = \frac{\vec{F}}{q_0}$$ · 单位：牛顿每库仑（$\text{N/C}$）或伏特每米（$\text{V/m}$）。 · 电荷在已知场中受力：$\vec{F} = q\vec{E}$</span></td><td class="note"></td></tr>
 <tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.2" aria-label="完成 K2.2点电荷与点电荷系场强[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K2.2</span>点电荷与点电荷系场强<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　1. <strong>静止点电荷场强</strong>： · $$\vec{E} = \frac{1}{4\pi\varepsilon_0}\frac{q}{r^2}\vec{e}_r = \frac{1}{4\pi\varepsilon_0}\frac{q}{r^3}\vec{r}$$ · 2. <strong>点电荷系场强叠加原理</strong>： · $$\vec{E} = \sum_{i=1}^n \vec{E}_i = \sum_{i=1}^n \frac{1}{4\pi\varepsilon_0}\frac{q_i}{r_i^3}\vec{r}_i$$</span></td><td class="note"></td></tr>
 <tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.3" aria-label="完成 K2.3电偶极子场强与受力矩[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K2.3</span>电偶极子场强与受力矩<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　1. <strong>电偶极矩</strong>：$\vec{p} = q\vec{l}$（$\vec{l}$ 从 $-q$ 指向 $+q$）。 · 2. <strong>中垂线上远场场强（$r\gg l$）</strong>： · $$\vec{E} \simeq -\frac{\vec{p}}{4\pi\varepsilon_0 r^3}$$ · 轴线延长线上远场场强（$x\gg l$）：$\vec{E} \simeq \frac{2\vec{p}}{4\pi\varepsilon_0 x^3}$。 · 3. <strong>均匀电场中所受力矩</strong>（教材 例 11-6）： · $$\vec{M} = \vec{p} \times \vec{E}$$</span></td><td class="note"></td></tr>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.4" aria-label="完成 K2.4连续带电体场强微元积分法（五步法）[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K2.4</span>连续带电体场强微元积分法（五步法）<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　1. 建立坐标系； · 2. 确定电荷密度（体 $\rho$ / 面 $\sigma$ / 线 $\lambda$）； · 3. 写出电荷元：$\mathrm{d}q = \rho\,\mathrm{d}V$ 或 $\sigma\,\mathrm{d}S$ 或 $\lambda\,\mathrm{d}l$； · 4. 写电荷元场强： · $$\mathrm{d}\vec{E} = \frac{1}{4\pi\varepsilon_0}\frac{\mathrm{d}q}{r^2}\vec{e}_r$$ · 5. 分解并积分求总场： · $$E_x = \int \mathrm{d}E_x,\; E_y = \int \mathrm{d}E_y,\; E_z = \int \mathrm{d}E_z,\; E = \sqrt{E_x^2+E_y^2+E_z^2}$$</span></td><td class="note"></td></tr>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.5" aria-label="完成 K2.5三大经典连续带电体场强结论[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K2.5</span>三大经典连续带电体场强结论<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　1. <strong>有限长均匀带电细直棒</strong>（教材 例 11-3 / PPT 例 11-4）： · $$E_x = \frac{\lambda}{4\pi\varepsilon_0 a}(\sin\theta_2 - \sin\theta_1), \quad E_y = \frac{\lambda}{4\pi\varepsilon_0 a}(\cos\theta_1 - \cos\theta_2)$$ · 无限长（$\theta_1=0, \theta_2=\pi$）：$E_y = \frac{\lambda}{2\pi\varepsilon_0 a}$。 · 2. <strong>均匀带电细圆环轴线</strong>（PPT 例 11-5 / 教材 例 11-4）： · $$E_x = \frac{qx}{4\pi\varepsilon_0 (x^2+R^2)^{3/2}}$$ · 3. <strong>均匀带电薄圆盘轴线</strong>（PPT 例 11-6 / 教材 例 11-5）： · $$E_x = \frac{\sigma}{2\varepsilon_0}\left(\operatorname{sgn} x - \frac{x}{\sqrt{x^2+R_0^2}}\right) \quad (x\neq 0)$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.4" aria-label="完成 K2.4连续带电体场强微元积分法（五步法）[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K2.4</span>连续带电体场强微元积分法（五步法）<code>[PPT]</code> <code>[教材]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="detail">　1. 建立坐标系； · 2. 确定电荷密度（体 $\rho$ / 面 $\sigma$ / 线 $\lambda$）； · 3. 写出电荷元：$\mathrm{d}q = \rho\,\mathrm{d}V$ 或 $\sigma\,\mathrm{d}S$ 或 $\lambda\,\mathrm{d}l$； · 4. 写电荷元场强： · $$\mathrm{d}\vec{E} = \frac{1}{4\pi\varepsilon_0}\frac{\mathrm{d}q}{r^2}\vec{e}_r$$ · 5. 分解并积分求总场： · $$E_x = \int \mathrm{d}E_x,\; E_y = \int \mathrm{d}E_y,\; E_z = \int \mathrm{d}E_z,\; E = \sqrt{E_x^2+E_y^2+E_z^2}$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.5" aria-label="完成 K2.5三大经典连续带电体场强结论[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K2.5</span>三大经典连续带电体场强结论<code>[PPT]</code> <code>[教材]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="detail">　1. <strong>有限长均匀带电细直棒</strong>（教材 例 11-3 / PPT 例 11-4）： · $$E_x = \frac{\lambda}{4\pi\varepsilon_0 a}(\sin\theta_2 - \sin\theta_1), \quad E_y = \frac{\lambda}{4\pi\varepsilon_0 a}(\cos\theta_1 - \cos\theta_2)$$ · 无限长（$\theta_1=0, \theta_2=\pi$）：$E_y = \frac{\lambda}{2\pi\varepsilon_0 a}$。 · 2. <strong>均匀带电细圆环轴线</strong>（PPT 例 11-5 / 教材 例 11-4）： · $$E_x = \frac{qx}{4\pi\varepsilon_0 (x^2+R^2)^{3/2}}$$ · 3. <strong>均匀带电薄圆盘轴线</strong>（PPT 例 11-6 / 教材 例 11-5）： · $$E_x = \frac{\sigma}{2\varepsilon_0}\left(\operatorname{sgn} x - \frac{x}{\sqrt{x^2+R_0^2}}\right) \quad (x\neq 0)$$</span></td><td class="note"></td></tr>
 </tbody></table>
-<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 3：§11.3 真空中的高斯定理</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 3：§11.3 真空中的高斯定理<span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a><a class="fig-ref" href="#fig-5">[图5]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
 <tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.1" aria-label="完成 K3.1电场线及其四大性质[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K3.1</span>电场线及其四大性质<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　规定：切线方向为 $\vec{E}$ 方向；垂直单位面积通过的条数等于场强大小： · $$E = \frac{\mathrm{d}\Phi_e}{\mathrm{d}S_\perp}$$ · 静电场电场线特点： · 1. 起自正电荷（或无穷远），止于负电荷（或无穷远），无电荷处不中断； · 2. 任意两条电场线<strong>不相交</strong>； · 3. <strong>不闭合</strong>（由环路定理决定）； · 4. 密处场强大，疏处场强小。</span></td><td class="note"></td></tr>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.2" aria-label="完成 K3.2电通量的定义与正负约定[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K3.2</span>电通量的定义与正负约定<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　1. <strong>面元矢量</strong>：$\mathrm{d}\vec{S} = \mathrm{d}S\,\vec{e}_n$（闭合曲面规定<strong>由内指向外</strong>为正法线方向）。 · 2. <strong>一般曲面电通量</strong>： · $$\Phi_e = \int_S \vec{E}\cdot\mathrm{d}\vec{S} = \int_S E\cos\theta\,\mathrm{d}S$$ · 3. <strong>闭合曲面电通量</strong>： · $$\Phi_e = \oint_S \vec{E}\cdot\mathrm{d}\vec{S}$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.2" aria-label="完成 K3.2电通量的定义与正负约定[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K3.2</span>电通量的定义与正负约定<code>[PPT]</code> <code>[教材]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="detail">　1. <strong>面元矢量</strong>：$\mathrm{d}\vec{S} = \mathrm{d}S\,\vec{e}_n$（闭合曲面规定<strong>由内指向外</strong>为正法线方向）。 · 2. <strong>一般曲面电通量</strong>： · $$\Phi_e = \int_S \vec{E}\cdot\mathrm{d}\vec{S} = \int_S E\cos\theta\,\mathrm{d}S$$ · 3. <strong>闭合曲面电通量</strong>： · $$\Phi_e = \oint_S \vec{E}\cdot\mathrm{d}\vec{S}$$</span></td><td class="note"></td></tr>
 <tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.3" aria-label="完成 K3.3真空中的高斯定理[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K3.3</span>真空中的高斯定理<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　真空中任意静电场，通过任一闭合曲面（高斯面）的电通量，等于该曲面<strong>内部</strong>所包围电荷电量代数和的 $\frac{1}{\varepsilon_0}$ 倍： · $$\Phi_e = \oint_S \vec{E}\cdot\mathrm{d}\vec{S} = \frac{1}{\varepsilon_0}\sum_i q_i(\text{内})$$ · 连续带电体：$\Phi_e = \frac{1}{\varepsilon_0}\int_V \rho\,\mathrm{d}V$。 · 物理意义：反映静电场是<strong>有源场</strong>（正电荷是源，负电荷是汇）。</span></td><td class="note"></td></tr>
 <tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.4" aria-label="完成 K3.4高斯面选取原则与三步解题法[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K3.4</span>高斯面选取原则与三步解题法<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　<strong>三步法</strong>：① 对称性分析 → ② 选高斯面 → ③ 算通量代定理。 · <strong>选面两条铁律</strong>： · 1. 高斯面必须经过所求场点 $P$； · 2. 组成高斯面的各子面上，$\vec{E}$ 的法向分量 $E_n$ 要么处处相等（如与法线平行 $\cos\theta=\pm 1$ 且大小相等）、要么处处为零（如垂直法线 $\cos\theta=0$，此时即使大小不均通量仍为零）。</span></td><td class="note"></td></tr>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.5" aria-label="完成 K3.5四大典型对称带电体场强结论[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K3.5</span>四大典型对称带电体场强结论<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　1. <strong>均匀带电球壳/球面</strong>（半径 $R$，电量 $Q$）： · $$E_r = \begin{cases} 0 &amp; (r &lt; R) \\ \dfrac{Q}{4\pi\varepsilon_0 r^2} &amp; (r &gt; R) \end{cases}$$ · 2. <strong>均匀带电球体</strong>（半径 $R$，电量 $q$）： · $$E_r = \begin{cases} \dfrac{qr}{4\pi\varepsilon_0 R^3} = \dfrac{\rho r}{3\varepsilon_0} &amp; (r &lt; R) \\ \dfrac{q}{4\pi\varepsilon_0 r^2} &amp; (r \ge R) \end{cases}$$ · 3. <strong>无限长均匀带电直线</strong>（线密度 $\lambda$）： · $$E_r = \frac{\lambda}{2\pi\varepsilon_0 r}$$ · 4. <strong>无限大均匀带电平面</strong>（面密度 $\sigma$）： · $$E_n = \frac{\sigma}{2\varepsilon_0}\text{（大小 }\frac{\lvert\sigma\rvert}{2\varepsilon_0}\text{，两侧对称背离/指向平面）}$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.5" aria-label="完成 K3.5四大典型对称带电体场强结论[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K3.5</span>四大典型对称带电体场强结论<code>[PPT]</code> <code>[教材]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-5">[图5]</a></span><span class="detail">　1. <strong>均匀带电球壳/球面</strong>（半径 $R$，电量 $Q$）： · $$E_r = \begin{cases} 0 &amp; (r &lt; R) \\ \dfrac{Q}{4\pi\varepsilon_0 r^2} &amp; (r &gt; R) \end{cases}$$ · 2. <strong>均匀带电球体</strong>（半径 $R$，电量 $q$）： · $$E_r = \begin{cases} \dfrac{qr}{4\pi\varepsilon_0 R^3} = \dfrac{\rho r}{3\varepsilon_0} &amp; (r &lt; R) \\ \dfrac{q}{4\pi\varepsilon_0 r^2} &amp; (r \ge R) \end{cases}$$ · 3. <strong>无限长均匀带电直线</strong>（线密度 $\lambda$）： · $$E_r = \frac{\lambda}{2\pi\varepsilon_0 r}$$ · 4. <strong>无限大均匀带电平面</strong>（面密度 $\sigma$）： · $$E_n = \frac{\sigma}{2\varepsilon_0}\text{（大小 }\frac{\lvert\sigma\rvert}{2\varepsilon_0}\text{，两侧对称背离/指向平面）}$$</span></td><td class="note"></td></tr>
 </tbody></table>
-<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 4：§11.4 电势</th><th class="note" scope="col">备注</th></tr></thead><tbody>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.1" aria-label="完成 K4.1静电力做功与环路定理[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K4.1</span>静电力做功与环路定理<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　1. <strong>点电荷场中做功</strong>： · $$W_{ab} = \int_a^b q_0\vec{E}\cdot\mathrm{d}\vec{l} = \frac{q q_0}{4\pi\varepsilon_0}\left(\frac{1}{r_a} - \frac{1}{r_b}\right)$$ · （只与始末位置有关，<strong>与路径无关</strong>）。 · 2. <strong>静电场环路定理</strong>： · $$\oint_L \vec{E}\cdot\mathrm{d}\vec{l} = 0$$ · 性质：静电场是<strong>保守场</strong>（有源、无旋场）。</span></td><td class="note"></td></tr>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 4：§11.4 电势<span class="fig-refs"><a class="fig-ref" href="#fig-6">[图6]</a><a class="fig-ref" href="#fig-7">[图7]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.1" aria-label="完成 K4.1静电力做功与环路定理[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K4.1</span>静电力做功与环路定理<code>[PPT]</code> <code>[教材]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-6">[图6]</a></span><span class="detail">　1. <strong>点电荷场中做功</strong>： · $$W_{ab} = \int_a^b q_0\vec{E}\cdot\mathrm{d}\vec{l} = \frac{q q_0}{4\pi\varepsilon_0}\left(\frac{1}{r_a} - \frac{1}{r_b}\right)$$ · （只与始末位置有关，<strong>与路径无关</strong>）。 · 2. <strong>静电场环路定理</strong>： · $$\oint_L \vec{E}\cdot\mathrm{d}\vec{l} = 0$$ · 性质：静电场是<strong>保守场</strong>（有源、无旋场）。</span></td><td class="note"></td></tr>
 <tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.2" aria-label="完成 K4.2电势能、电势与电势差[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K4.2</span>电势能、电势与电势差<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　1. <strong>电势能</strong>：$W_{ab} = E_{pa} - E_{pb}$，$E_{pa} = \int_a^{E_p=0} q_0\vec{E}\cdot\mathrm{d}\vec{l}$。 · 2. <strong>电势定义</strong>： · $$V_a = \frac{E_{pa}}{q_0} = \int_a^{\text{零势点}} \vec{E}\cdot\mathrm{d}\vec{l}$$ · （有限带电体通常取 $V_\infty=0$；工程实际常取大地 $V=0$）。 · 3. <strong>电势差（电压）</strong>： · $$V_{ab} = V_a - V_b = \int_a^b \vec{E}\cdot\mathrm{d}\vec{l}$$ · 4. <strong>电场力做功</strong>：$A_{ab} = q_0 V_{ab} = q_0(V_a - V_b)$。 · 能量单位：$1\text{ eV} = 1.602\times 10^{-19}\text{ J}$。</span></td><td class="note"></td></tr>
 <tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.3" aria-label="完成 K4.3求电势的两大核心方法[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K4.3</span>求电势的两大核心方法<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　<strong>方法一：定义法（场强积分法）</strong>——已知各区 $\vec{E}(r)$： · $$V_P = \int_P^{V=0\text{点}} \vec{E}\cdot\mathrm{d}\vec{r}$$ · （若 $\vec{E}$ 分段，必须<strong>分段拆开积分</strong>！） · <strong>方法二：电势叠加法</strong>——已知电荷分布（<strong>前提：有限大带电体且 $V_\infty=0$</strong>）： · 1. 点电荷电势：$V = \frac{q}{4\pi\varepsilon_0 r}$； · 2. 点电荷系：$V = \sum_i \frac{q_i}{4\pi\varepsilon_0 r_i}$； · 3. 连续带电体：$V = \int \frac{\mathrm{d}q}{4\pi\varepsilon_0 r}$。</span></td><td class="note"></td></tr>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.4" aria-label="完成 K4.4经典电势分布结论[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K4.4</span>经典电势分布结论<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　1. <strong>均匀带电球壳</strong>（半径 $R$，电量 $Q$，$V_\infty=0$）： · $$V(r) = \begin{cases} \dfrac{Q}{4\pi\varepsilon_0 R} &amp; (r \le R) \\ \dfrac{Q}{4\pi\varepsilon_0 r} &amp; (r &gt; R) \end{cases}$$ · 2. <strong>均匀带电细圆环轴线</strong>（PPT 例 11-13 / 教材 例 11-18）： · $$V_P = \frac{q}{4\pi\varepsilon_0\sqrt{x^2+R^2}}$$ · 3. <strong>电偶极子远场电势</strong>（$r\gg l$，教材 例 11-17）： · $$V_P \approx \frac{p\cos\theta}{4\pi\varepsilon_0 r^2} = \frac{\vec{p}\cdot\vec{r}}{4\pi\varepsilon_0 r^3}$$ · 4. <strong>无限长带电直线</strong>（选 $r_B$ 为零点，PPT 例 11-15）： · $$V_P = \frac{\lambda}{2\pi\varepsilon_0}\ln\frac{r_B}{r}$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.4" aria-label="完成 K4.4经典电势分布结论[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K4.4</span>经典电势分布结论<code>[PPT]</code> <code>[教材]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-7">[图7]</a></span><span class="detail">　1. <strong>均匀带电球壳</strong>（半径 $R$，电量 $Q$，$V_\infty=0$）： · $$V(r) = \begin{cases} \dfrac{Q}{4\pi\varepsilon_0 R} &amp; (r \le R) \\ \dfrac{Q}{4\pi\varepsilon_0 r} &amp; (r &gt; R) \end{cases}$$ · 2. <strong>均匀带电细圆环轴线</strong>（PPT 例 11-13 / 教材 例 11-18）： · $$V_P = \frac{q}{4\pi\varepsilon_0\sqrt{x^2+R^2}}$$ · 3. <strong>电偶极子远场电势</strong>（$r\gg l$，教材 例 11-17）： · $$V_P \approx \frac{p\cos\theta}{4\pi\varepsilon_0 r^2} = \frac{\vec{p}\cdot\vec{r}}{4\pi\varepsilon_0 r^3}$$ · 4. <strong>无限长带电直线</strong>（选 $r_B$ 为零点，PPT 例 11-15）： · $$V_P = \frac{\lambda}{2\pi\varepsilon_0}\ln\frac{r_B}{r}$$</span></td><td class="note"></td></tr>
 </tbody></table>
-<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 5：§11.5 等势面与电势梯度</th><th class="note" scope="col">备注</th></tr></thead><tbody>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K5.1" aria-label="完成 K5.1等势面及与电场线的三大关系[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K5.1</span>等势面及与电场线的三大关系<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　<strong>等势面</strong>：空间电势相等的点连接成的面（通常规定相邻两等势面电势差相等）。 · <strong>三大关系</strong>： · 1. 电场线与等势面<strong>处处正交</strong>（沿等势面移电荷做功为零 $\Rightarrow \vec{E}\perp\mathrm{d}\vec{r}$）； · 2. 电场线总是指向<strong>电势降低</strong>的方向； · 3. 等势面<strong>密处场强大</strong>，疏处场强小。</span></td><td class="note"></td></tr>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K5.2" aria-label="完成 K5.2电势梯度与场强的微分关系[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K5.2</span>电势梯度与场强的微分关系<code>[PPT]</code> <code>[教材]</code></strong><span class="detail">　1. <strong>方向导数关系</strong>：$E_l = -\frac{\mathrm{d}V}{\mathrm{d}l}$。 · 2. <strong>直角坐标系电势梯度</strong>： · $$\vec{E} = -\left(\frac{\partial V}{\partial x}\vec{i} + \frac{\partial V}{\partial y}\vec{j} + \frac{\partial V}{\partial z}\vec{k}\right) = -\text{grad } V = -\nabla V$$ · 3. <strong>法向形式</strong>：$\vec{E} = -\frac{\mathrm{d}V}{\mathrm{d}n}\vec{e}_n$（$\vec{e}_n$ 指向电势增大方向）。</span></td><td class="note"></td></tr>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 5：§11.5 等势面与电势梯度<span class="fig-refs"><a class="fig-ref" href="#fig-8">[图8]</a><a class="fig-ref" href="#fig-9">[图9]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K5.1" aria-label="完成 K5.1等势面及与电场线的三大关系[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K5.1</span>等势面及与电场线的三大关系<code>[PPT]</code> <code>[教材]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-8">[图8]</a></span><span class="detail">　<strong>等势面</strong>：空间电势相等的点连接成的面（通常规定相邻两等势面电势差相等）。 · <strong>三大关系</strong>： · 1. 电场线与等势面<strong>处处正交</strong>（沿等势面移电荷做功为零 $\Rightarrow \vec{E}\perp\mathrm{d}\vec{r}$）； · 2. 电场线总是指向<strong>电势降低</strong>的方向； · 3. 等势面<strong>密处场强大</strong>，疏处场强小。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K5.2" aria-label="完成 K5.2电势梯度与场强的微分关系[PPT] [教材]"></td><td><strong class="item-title"><span class="code">K5.2</span>电势梯度与场强的微分关系<code>[PPT]</code> <code>[教材]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-9">[图9]</a></span><span class="detail">　1. <strong>方向导数关系</strong>：$E_l = -\frac{\mathrm{d}V}{\mathrm{d}l}$。 · 2. <strong>直角坐标系电势梯度</strong>： · $$\vec{E} = -\left(\frac{\partial V}{\partial x}\vec{i} + \frac{\partial V}{\partial y}\vec{j} + \frac{\partial V}{\partial z}\vec{k}\right) = -\text{grad } V = -\nabla V$$ · 3. <strong>法向形式</strong>：$\vec{E} = -\frac{\mathrm{d}V}{\mathrm{d}n}\vec{e}_n$（$\vec{e}_n$ 指向电势增大方向）。</span></td><td class="note"></td></tr>
 <tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K5.3" aria-label="完成 K5.3求电场强度 $\vec{E}$ 的三大方法总结[PPT]"></td><td><strong class="item-title"><span class="code">K5.3</span>求电场强度 $\vec{E}$ 的三大方法总结<code>[PPT]</code></strong><span class="detail">　1. <strong>电场强度叠加原理</strong>（$\vec{E}=\int \mathrm{d}\vec{E}$）：通用，但需矢量分解积分； · 2. <strong>高斯定理</strong>（$\oint \vec{E}\cdot\mathrm{d}\vec{S}=\frac{1}{\varepsilon_0}\sum q_i$）：最快，但仅限球/柱/面对称； · 3. <strong>电势梯度法</strong>（$\vec{E}=-\nabla V$）：先标量积分求 $V(x,y,z)$，再求偏导得 $\vec{E}$，避开矢量分解难题（典型应用：电偶极子任意点场强）。</span></td><td class="note"></td></tr>
 </tbody></table>
 </section>
 <section><h2>第二部分 · 题目追踪</h2>
 <table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">教材例题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-1-例-11-1" aria-label="完成 【例 11-1】氢原子中电子与质子的库仑力与万有引力之比"></td><td><strong class="item-title">【例 11-1】氢原子中电子与质子的库仑力与万有引力之比</strong><span class="stem">　（教材 P4 / PPT <code>01</code>）经典的氢原子中电子绕核旋转，距离 $r=5.3\times 10^{-11}\text{ m}$（教材给出），质子质量 $m_p=1.67\times 10^{-27}\text{ kg}$（教材取 $1.7\times 10^{-27}\text{ kg}$），电子质量 $m_e=9.11\times 10^{-31}\text{ kg}$（教材取 $9.1\times 10^{-31}\text{ kg}$），电子电量 $e=1.6\times 10^{-19}\text{ C}$，$k=\frac{1}{4\pi\varepsilon_0}=9.0\times 10^9\text{ N}\cdot\text{m}^2/\text{C}^2$，$G=6.7\times 10^{-11}\text{ N}\cdot\text{m}^2/\text{kg}^2$，求库仑力 $F_e$ 与万有引力 $F_g$ 之比。</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-2-例-11-2" aria-label="完成 【例 11-2】正方形四角点电荷对中心电荷的合力"></td><td><strong class="item-title">【例 11-2】正方形四角点电荷对中心电荷的合力</strong><span class="stem">　（PPT <code>01</code> 例 11-2）在边长为 $a$ 的正方形的四角，依次放置点电荷 $q$、$2q$、$-4q$ 和 $2q$（注：PPT 题干文字误印为 $4q$，配图与解答过程均按 $-4q$ 计算，此处双版标明并以图解 $-4q$ 为准），它的正中放着一个单位正电荷 $q_0$（即 $q_0=1$ 单位或保留符号 $q_0$），求这个电荷受力的大小和方向。</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-29-例-11-10" aria-label="完成 【例 11-10】无限长均匀带电直线的电场强度"></td><td><strong class="item-title">【例 11-10】无限长均匀带电直线的电场强度</strong><span class="stem">　（PPT <code>03</code> / 教材 P17 例 11-10）无限长均匀带电直线，单位长度上的电荷（即线电荷密度）为 $\lambda$，求距直线为 $r$ 处的电场强度。</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-30-例-11-11" aria-label="完成 【例 11-11】无限大均匀带电平面的电场强度"></td><td><strong class="item-title">【例 11-11】无限大均匀带电平面的电场强度</strong><span class="stem">　（PPT <code>03</code> / 教材 P17–18 例 11-11）无限大均匀带电平面，电荷面密度为 $\sigma$，求距平面为 $r$ 处的电场强度。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-1-例-11-1" aria-label="完成 【例 11-1】氢原子中电子与质子的库仑力与万有引力之比"></td><td><strong class="item-title">【例 11-1】氢原子中电子与质子的库仑力与万有引力之比</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="stem">　（教材 P4 / PPT <code>01</code>）经典的氢原子中电子绕核旋转，距离 $r=5.3\times 10^{-11}\text{ m}$（教材给出），质子质量 $m_p=1.67\times 10^{-27}\text{ kg}$（教材取 $1.7\times 10^{-27}\text{ kg}$），电子质量 $m_e=9.11\times 10^{-31}\text{ kg}$（教材取 $9.1\times 10^{-31}\text{ kg}$），电子电量 $e=1.6\times 10^{-19}\text{ C}$，$k=\frac{1}{4\pi\varepsilon_0}=9.0\times 10^9\text{ N}\cdot\text{m}^2/\text{C}^2$，$G=6.7\times 10^{-11}\text{ N}\cdot\text{m}^2/\text{kg}^2$，求库仑力 $F_e$ 与万有引力 $F_g$ 之比。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-2-例-11-2" aria-label="完成 【例 11-2】正方形四角点电荷对中心电荷的合力"></td><td><strong class="item-title">【例 11-2】正方形四角点电荷对中心电荷的合力</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="stem">　（PPT <code>01</code> 例 11-2）在边长为 $a$ 的正方形的四角，依次放置点电荷 $q$、$2q$、$-4q$ 和 $2q$（注：PPT 题干文字误印为 $4q$，配图与解答过程均按 $-4q$ 计算，此处双版标明并以图解 $-4q$ 为准），它的正中放着一个单位正电荷 $q_0$（即 $q_0=1$ 单位或保留符号 $q_0$），求这个电荷受力的大小和方向。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-29-例-11-10" aria-label="完成 【例 11-10】无限长均匀带电直线的电场强度"></td><td><strong class="item-title">【例 11-10】无限长均匀带电直线的电场强度</strong><span class="fig-refs"><a class="fig-ref" href="#fig-5">[图5]</a></span><span class="stem">　（PPT <code>03</code> / 教材 P17 例 11-10）无限长均匀带电直线，单位长度上的电荷（即线电荷密度）为 $\lambda$，求距直线为 $r$ 处的电场强度。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-30-例-11-11" aria-label="完成 【例 11-11】无限大均匀带电平面的电场强度"></td><td><strong class="item-title">【例 11-11】无限大均匀带电平面的电场强度</strong><span class="fig-refs"><a class="fig-ref" href="#fig-5">[图5]</a></span><span class="stem">　（PPT <code>03</code> / 教材 P17–18 例 11-11）无限大均匀带电平面，电荷面密度为 $\sigma$，求距平面为 $r$ 处的电场强度。</span></td><td class="note"></td></tr>
 </tbody></table>
 <table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课后习题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-3-习题-11-1" aria-label="完成 【习题 11-1】三个相同金属小球依次接触后的库仑力"></td><td><strong class="item-title">【习题 11-1】三个相同金属小球依次接触后的库仑力</strong><span class="stem">　（教材 P29 / §11.1 作业）有三个直径相同的金属小球，小球 1 和小球 2 带等量异号电荷，两者的距离远大于小球的直径，相互作用力大小为 $F$。小球 3 不带电并装有绝缘手柄，用小球 3 先和小球 1 碰一下，接着又和小球 2 碰一下，然后移去，此时，小球 1 和小球 2 之间的相互作用力大小为（ ） · (A) $0$   (B) $\frac{F}{2}$   (C) $\frac{F}{4}$   (D) $\frac{F}{8}$</span></td><td class="note"></td></tr>
@@ -190,23 +208,23 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 </tbody></table>
 <table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课堂例题／思考题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-7-PPT-例-11-3" aria-label="完成 【PPT 例 11-3】已知点电荷受力求电场强度"></td><td><strong class="item-title">【PPT 例 11-3】已知点电荷受力求电场强度</strong><span class="stem">　（PPT <code>02</code>）把一个点电荷（$q=-62\times 10^{-9}\text{ C}$）放在电场中某点处，该电荷受到的电场力为 $\vec{F}=3.2\times 10^{-6}\vec{i}+1.3\times 10^{-6}\vec{j}\text{ N}$，求该电荷所在处的电场强度。</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-9-PPT-例-11-4-教材例-11-3" aria-label="完成 【PPT 例 11-4 / 教材例 11-3】有限长均匀带电细直棒的电场强度"></td><td><strong class="item-title">【PPT 例 11-4 / 教材例 11-3】有限长均匀带电细直棒的电场强度</strong><span class="stem">　（教材 P8–P9）真空中有一均匀带电的细直棒，长为 $l$，总带电量为 $q$，直棒外一点 $P$ 到直棒的垂直距离为 $a$，$P$ 点到直棒两端的连线与直棒的夹角分别为 $\theta_1$ 和 $\theta_2$（图 11-3），求 $P$ 点的电场强度。</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-10-PPT-例-11-5-教材例-11-4" aria-label="完成 【PPT 例 11-5 / 教材例 11-4】均匀带电细圆环轴线上的电场强度"></td><td><strong class="item-title">【PPT 例 11-5 / 教材例 11-4】均匀带电细圆环轴线上的电场强度</strong><span class="stem">　（PPT <code>02</code> 例 11-5 / 教材 P9–P10 例 11-4）正电荷 $q$ 均匀分布在半径为 $R$ 的细圆环上，计算在环的轴线上任一点 $P$（距环心为 $x$）的电场强度。</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-11-PPT-例-11-6-教材例-11-5" aria-label="完成 【PPT 例 11-6 / 教材例 11-5】均匀带电薄圆盘轴线上的电场强度"></td><td><strong class="item-title">【PPT 例 11-6 / 教材例 11-5】均匀带电薄圆盘轴线上的电场强度</strong><span class="stem">　（PPT <code>02</code> 例 11-6 / 教材 P10 例 11-5）有一半径为 $R_0$（教材记为 $R$）、电荷面密度为 $\sigma$（$\sigma&gt;0$）的均匀带电薄圆盘，求通过盘心且垂直盘面的轴线上任一点 $P$（距盘心 $x&gt;0$）的电场强度。</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-22-PPT-例-11-7" aria-label="完成 【PPT 例 11-7】三棱柱体在均匀电场中的电通量"></td><td><strong class="item-title">【PPT 例 11-7】三棱柱体在均匀电场中的电通量</strong><span class="stem">　（PPT <code>03</code> 例 11-7）如图所示，有一个三棱柱体放置在电场强度 $\vec{E}=200\vec{i}\text{ N}\cdot\text{C}^{-1}$ 的匀强电场中，求通过此三棱柱体的电场强度通量。（注：PPT 原图给出 $\vec{E}$ 沿 $+x$ 轴垂直穿过左侧矩形面，斜面 $MNPQR$ 外法线 $\vec{e}_n$ 与 $\vec{E}$ 夹角为 $\theta$，前、后、下三面均与 $\vec{E}$ 平行。）</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-25-PPT-讨论-3-1" aria-label="完成 【PPT 讨论 3-1】移走高斯面外电荷 $q_2$ 对场强与电通量的影响"></td><td><strong class="item-title">【PPT 讨论 3-1】移走高斯面外电荷 $q_2$ 对场强与电通量的影响</strong><span class="stem">　（PPT <code>03</code> 讨论）如图所示，闭合高斯面 $S$ 内有一电荷 $q_1$，面外有一电荷 $q_2$，$P$ 为高斯面 $S$ 上一点。将 $q_2$ 从 $A$ 移到 $B$： · 1. 点 $P$ 的电场强度是否变化？ · 2. 穿过高斯面 $S$ 的电通量 $\Phi_e$ 有否变化？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-9-PPT-例-11-4-教材例-11-3" aria-label="完成 【PPT 例 11-4 / 教材例 11-3】有限长均匀带电细直棒的电场强度"></td><td><strong class="item-title">【PPT 例 11-4 / 教材例 11-3】有限长均匀带电细直棒的电场强度</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="stem">　（教材 P8–P9）真空中有一均匀带电的细直棒，长为 $l$，总带电量为 $q$，直棒外一点 $P$ 到直棒的垂直距离为 $a$，$P$ 点到直棒两端的连线与直棒的夹角分别为 $\theta_1$ 和 $\theta_2$（图 11-3），求 $P$ 点的电场强度。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-10-PPT-例-11-5-教材例-11-4" aria-label="完成 【PPT 例 11-5 / 教材例 11-4】均匀带电细圆环轴线上的电场强度"></td><td><strong class="item-title">【PPT 例 11-5 / 教材例 11-4】均匀带电细圆环轴线上的电场强度</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　（PPT <code>02</code> 例 11-5 / 教材 P9–P10 例 11-4）正电荷 $q$ 均匀分布在半径为 $R$ 的细圆环上，计算在环的轴线上任一点 $P$（距环心为 $x$）的电场强度。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-11-PPT-例-11-6-教材例-11-5" aria-label="完成 【PPT 例 11-6 / 教材例 11-5】均匀带电薄圆盘轴线上的电场强度"></td><td><strong class="item-title">【PPT 例 11-6 / 教材例 11-5】均匀带电薄圆盘轴线上的电场强度</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　（PPT <code>02</code> 例 11-6 / 教材 P10 例 11-5）有一半径为 $R_0$（教材记为 $R$）、电荷面密度为 $\sigma$（$\sigma&gt;0$）的均匀带电薄圆盘，求通过盘心且垂直盘面的轴线上任一点 $P$（距盘心 $x&gt;0$）的电场强度。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-22-PPT-例-11-7" aria-label="完成 【PPT 例 11-7】三棱柱体在均匀电场中的电通量"></td><td><strong class="item-title">【PPT 例 11-7】三棱柱体在均匀电场中的电通量</strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="stem">　（PPT <code>03</code> 例 11-7）如图所示，有一个三棱柱体放置在电场强度 $\vec{E}=200\vec{i}\text{ N}\cdot\text{C}^{-1}$ 的匀强电场中，求通过此三棱柱体的电场强度通量。（注：PPT 原图给出 $\vec{E}$ 沿 $+x$ 轴垂直穿过左侧矩形面，斜面 $MNPQR$ 外法线 $\vec{e}_n$ 与 $\vec{E}$ 夹角为 $\theta$，前、后、下三面均与 $\vec{E}$ 平行。）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-25-PPT-讨论-3-1" aria-label="完成 【PPT 讨论 3-1】移走高斯面外电荷 $q_2$ 对场强与电通量的影响"></td><td><strong class="item-title">【PPT 讨论 3-1】移走高斯面外电荷 $q_2$ 对场强与电通量的影响</strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="stem">　（PPT <code>03</code> 讨论）如图所示，闭合高斯面 $S$ 内有一电荷 $q_1$，面外有一电荷 $q_2$，$P$ 为高斯面 $S$ 上一点。将 $q_2$ 从 $A$ 移到 $B$： · 1. 点 $P$ 的电场强度是否变化？ · 2. 穿过高斯面 $S$ 的电通量 $\Phi_e$ 有否变化？</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-26-PPT-随堂例-3-1" aria-label="完成 【PPT 随堂例 3-1】三个闭合面围绕 $+q$ 和 $-q$ 的电通量"></td><td><strong class="item-title">【PPT 随堂例 3-1】三个闭合面围绕 $+q$ 和 $-q$ 的电通量</strong><span class="stem">　（PPT <code>03</code> 随堂例）在点电荷 $+q$ 和 $-q$ 的静电场中，作如图所示的三个闭合面 $S_1, S_2, S_3$（$S_1$ 包围 $+q$，$S_2$ 内无电荷，$S_3$ 包围 $-q$），求通过各闭合面的电通量。</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-27-PPT-例-11-8-教材例-11-9" aria-label="完成 【PPT 例 11-8 / 教材例 11-9】均匀带电球壳的电场强度"></td><td><strong class="item-title">【PPT 例 11-8 / 教材例 11-9】均匀带电球壳的电场强度</strong><span class="stem">　（PPT <code>03</code> 例 11-8 / 教材 P16 例 11-9）一半径为 $R$、均匀带电量为 $Q$（教材记为 $q$）的薄球壳（或球面），求球壳内外任意一点的电场强度，并画出 $E-r$ 分布曲线。</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-28-PPT-例-11-9-教材-P17" aria-label="完成 【PPT 例 11-9 / 教材 P17】均匀带电球体的电场强度"></td><td><strong class="item-title">【PPT 例 11-9 / 教材 P17】均匀带电球体的电场强度</strong><span class="stem">　（PPT <code>03</code> 例 11-9 / 教材 P17 图 11-13）半径为 $R$、总带电量为 $q$ 的均匀带电实心球体，计算球体内、外的电场强度分布，并画出 $E-r$ 曲线。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-27-PPT-例-11-8-教材例-11-9" aria-label="完成 【PPT 例 11-8 / 教材例 11-9】均匀带电球壳的电场强度"></td><td><strong class="item-title">【PPT 例 11-8 / 教材例 11-9】均匀带电球壳的电场强度</strong><span class="fig-refs"><a class="fig-ref" href="#fig-5">[图5]</a></span><span class="stem">　（PPT <code>03</code> 例 11-8 / 教材 P16 例 11-9）一半径为 $R$、均匀带电量为 $Q$（教材记为 $q$）的薄球壳（或球面），求球壳内外任意一点的电场强度，并画出 $E-r$ 分布曲线。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-28-PPT-例-11-9-教材-P17" aria-label="完成 【PPT 例 11-9 / 教材 P17】均匀带电球体的电场强度"></td><td><strong class="item-title">【PPT 例 11-9 / 教材 P17】均匀带电球体的电场强度</strong><span class="fig-refs"><a class="fig-ref" href="#fig-5">[图5]</a></span><span class="stem">　（PPT <code>03</code> 例 11-9 / 教材 P17 图 11-13）半径为 $R$、总带电量为 $q$ 的均匀带电实心球体，计算球体内、外的电场强度分布，并画出 $E-r$ 曲线。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-31-PPT-例-11-12-教材例-11-12" aria-label="完成 【PPT 例 11-12 / 教材例 11-12】两个平行无限大均匀带电平面各区域的场强"></td><td><strong class="item-title">【PPT 例 11-12 / 教材例 11-12】两个平行无限大均匀带电平面各区域的场强</strong><span class="stem">　（教材 P18 例 11-12）两个平行的无限大均匀带电平面，其面电荷密度分别为 $\sigma_1 = +\sigma$ 和 $\sigma_2 = -\sigma$（$\sigma&gt;0$），求这一带电系统各区域（左外区 A、板间 B、右外区 C）的电场强度分布。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-44-PPT-03-随堂例" aria-label="完成 【PPT 03 随堂例】五电荷高斯面总电通量速算"></td><td><strong class="item-title">【PPT 03 随堂例】五电荷高斯面总电通量速算</strong><span class="stem">　（PPT <code>03</code> P11 随堂例）空间存在五个点电荷，其中 $+q_1, +q_2, -q_3$ 位于闭合高斯面 $S$ 内部，$+q_4, -q_5$ 位于高斯面 $S$ 外部，求穿过闭合高斯面 $S$ 的总电通量 $\Phi_e$。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-48-PPT-例-11-13-教材例-11-18" aria-label="完成 【PPT 例 11-13 / 教材例 11-18】均匀带电细圆环轴线上的电势"></td><td><strong class="item-title">【PPT 例 11-13 / 教材例 11-18】均匀带电细圆环轴线上的电势</strong><span class="stem">　（PPT <code>04</code> 例 11-13 / 教材 P24 例 11-18）正电荷 $q$ 均匀分布在半径为 $R$ 的细圆环上，求圆环轴线上距环心为 $x$ 处点 $P$ 的电势（设 $V_\infty=0$）。</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-49-PPT-例-11-14-教材例-11-16" aria-label="完成 【PPT 例 11-14 / 教材例 11-16】均匀带电球壳的电势分布"></td><td><strong class="item-title">【PPT 例 11-14 / 教材例 11-16】均匀带电球壳的电势分布</strong><span class="stem">　（PPT <code>04</code> 例 11-14 / 教材 P22–23 例 11-16）真空中，有一带电为 $Q$、半径为 $R$ 的均匀带电球壳。试求： <b>(1)</b> 球壳外两点 $A(r_A), B(r_B)$ 间的电势差；<b>(2)</b> 球壳内两点间的电势差；<b>(3)</b> 球壳外任意点电势；<b>(4)</b> 球壳内任意点电势（取无穷远处为零势点）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-49-PPT-例-11-14-教材例-11-16" aria-label="完成 【PPT 例 11-14 / 教材例 11-16】均匀带电球壳的电势分布"></td><td><strong class="item-title">【PPT 例 11-14 / 教材例 11-16】均匀带电球壳的电势分布</strong><span class="fig-refs"><a class="fig-ref" href="#fig-7">[图7]</a></span><span class="stem">　（PPT <code>04</code> 例 11-14 / 教材 P22–23 例 11-16）真空中，有一带电为 $Q$、半径为 $R$ 的均匀带电球壳。试求： <b>(1)</b> 球壳外两点 $A(r_A), B(r_B)$ 间的电势差；<b>(2)</b> 球壳内两点间的电势差；<b>(3)</b> 球壳外任意点电势；<b>(4)</b> 球壳内任意点电势（取无穷远处为零势点）。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-50-PPT-例-11-15" aria-label="完成 【PPT 例 11-15】“无限长”带电直导线的电势"></td><td><strong class="item-title">【PPT 例 11-15】“无限长”带电直导线的电势</strong><span class="stem">　（PPT <code>04</code> 例 11-15）求线电荷密度为 $\lambda$ 的“无限长”带电直导线的电势，并讨论能否选 $V_\infty = 0$？</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-51-PPT-例-11-16" aria-label="完成 【PPT 例 11-16】电偶极子旁点电荷 $Q$ 移动时电场力做的功"></td><td><strong class="item-title">【PPT 例 11-16】电偶极子旁点电荷 $Q$ 移动时电场力做的功</strong><span class="stem">　（PPT <code>04</code> 例 11-16）如图所示，在一个电偶极子（$-q$ 与 $+q$ 相距 $l$，连成正方形底边）旁边有一个电量为 $Q$ 的点电荷位于正方形左上角 $A$ 点（$B$ 为右上角），试求把 $Q$ 从 $A$ 点移到 $B$ 点以及把 $Q$ 从 $A$ 点移到电偶极子中点时电场力所做的功。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-54-PPT-讨论-4-1" aria-label="完成 【PPT 讨论 4-1】求电势的两种方法及适用前提辨析"></td><td><strong class="item-title">【PPT 讨论 4-1】求电势的两种方法及适用前提辨析</strong><span class="stem">　（PPT <code>04</code> 讨论）对比求电势的两个常用公式：① $V_P = \int \frac{\mathrm{d}q}{4\pi\varepsilon_0 r}$；② $V_a = \int_a^{V=0\text{点}} \vec{E}\cdot\mathrm{d}\vec{r}$，说明它们各自的前提条件与适用场景。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-63-PPT-04-随堂例" aria-label="完成 【PPT 04 随堂例】均匀带电薄圆盘轴线上的电势分布"></td><td><strong class="item-title">【PPT 04 随堂例】均匀带电薄圆盘轴线上的电势分布</strong><span class="stem">　（PPT <code>04</code> P17 无编号随堂例）一半径为 $R$、面电荷密度为 $\sigma$ 的均匀带电薄圆盘，取无穷远处为电势零点，求圆盘轴线上距盘心为 $x$ 处的电势 $V(x)$，并讨论 $\lvert x\rvert\gg R$ 时的远场近似。</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-70-PPT-例-11-17-教材例-11-20" aria-label="完成 【PPT 例 11-17 / 教材例 11-20】用电势梯度求均匀带电细圆环轴线场强"></td><td><strong class="item-title">【PPT 例 11-17 / 教材例 11-20】用电势梯度求均匀带电细圆环轴线场强</strong><span class="stem">　（PPT <code>05</code> 例 11-17 / 教材 P27 例 11-20）由例 11-18（PPT 例 11-13）可知，均匀带电细圆环轴线上的电势分布为 $V(x)=\frac{1}{4\pi\varepsilon_0}\frac{q}{\sqrt{x^2+R^2}}$（教材记 $U(x)$），试用梯度法求电场强度沿轴线的分布。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-70-PPT-例-11-17-教材例-11-20" aria-label="完成 【PPT 例 11-17 / 教材例 11-20】用电势梯度求均匀带电细圆环轴线场强"></td><td><strong class="item-title">【PPT 例 11-17 / 教材例 11-20】用电势梯度求均匀带电细圆环轴线场强</strong><span class="fig-refs"><a class="fig-ref" href="#fig-9">[图9]</a></span><span class="stem">　（PPT <code>05</code> 例 11-17 / 教材 P27 例 11-20）由例 11-18（PPT 例 11-13）可知，均匀带电细圆环轴线上的电势分布为 $V(x)=\frac{1}{4\pi\varepsilon_0}\frac{q}{\sqrt{x^2+R^2}}$（教材记 $U(x)$），试用梯度法求电场强度沿轴线的分布。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-71-PPT-例-11-18" aria-label="完成 【PPT 例 11-18】用电势梯度求电偶极子电场中任意点 $A$ 的电势和场强"></td><td><strong class="item-title">【PPT 例 11-18】用电势梯度求电偶极子电场中任意点 $A$ 的电势和场强</strong><span class="stem">　（PPT <code>05</code> 例 11-18）求电偶极子（$-q$ 与 $+q$ 相距 $r_0$，电矩 $p=qr_0$，$r_0\ll r$）电场中任意一点 $A$（距中心 $O$ 为 $r$，矢径与电矩夹角为 $\theta$）的电势和电场强度。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-72-PPT-讨论-5-1" aria-label="完成 【PPT 讨论 5-1】场强与电势关系的三个经典判断"></td><td><strong class="item-title">【PPT 讨论 5-1】场强与电势关系的三个经典判断</strong><span class="stem">　（PPT <code>05</code> 讨论）判断下列说法是否正确，并说明理由： · 1) 电场弱的地方电势低，电场强的地方电势高吗？ · 2) $V=0$ 的地方，$\vec{E}=0$ 吗？ · 3) $\vec{E}$ 相等的地方，$V$ 一定相等吗？等势面上 $\vec{E}$ 一定相等吗？</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-73-PPT-单选-2-1" aria-label="完成 【PPT 单选 2-1】大导体球附近放置非足够小正电荷测场强"></td><td><strong class="item-title">【PPT 单选 2-1】大导体球附近放置非足够小正电荷测场强</strong><span class="stem">　（PPT <code>02</code> 单选题 / 对应教材 P27 思考题 11-1）在一个带正电的大导体球附近 $P$ 点放置一正点电荷 $q$，测得它受力大小为 $F$。若点电荷 $q$ 的电量不是足够小，则由 $E=F/q$ 得出的电场强度值比原来 $P$ 点的电场强度是否变化？如变化，变大还是变小？若大导体球带负电，情况又如何？（选项：(A) 变大，变小；(B) 变大，变大；(C) 变小，变大；(D) 变小，变小；(E) 不变）</span></td><td class="note"></td></tr>
@@ -228,28 +246,28 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-41-变形-3-a" aria-label="完成 【变形 3-a】挖空球体外部连线延长线 $M$ 点的场强"></td><td><strong class="item-title">【变形 3-a】挖空球体外部连线延长线 $M$ 点的场强</strong><span class="stem">　其余参数与【习题 11-28】完全相同（大球半径 $R$，挖去半径 $r$、球心 $O'$ 距 $O$ 为 $a$ 的小球），现改为求 $OO'$ 连线延长线上位于大球<strong>外部</strong>、距大球心 $O$ 为 $d$（$d &gt; R$，且 $M$ 在 $O'$ 一侧即距 $O'$ 为 $d-a$）处的 $M$ 点电场强度。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-69-变形-4-a" aria-label="完成 【变形 4-a】均匀带电实心球体内部及外部的电势分布"></td><td><strong class="item-title">【变形 4-a】均匀带电实心球体内部及外部的电势分布</strong><span class="stem">　其余条件与母题【PPT 例 11-14 / 教材例 11-16】相同，仅将“均匀带电薄球壳”改为“均匀带电实心球体”（半径 $R$，总电量 $Q$，取 $V_\infty=0$），求球体内、外任意一点的电势 $V(r)$。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-85-变形-5-a" aria-label="完成 【变形 5-a】已知圆盘轴线电势 $V(x)$ 用电势梯度反求轴线场强"></td><td><strong class="item-title">【变形 5-a】已知圆盘轴线电势 $V(x)$ 用电势梯度反求轴线场强</strong><span class="stem">　已知半径为 $R_0$、面电荷密度为 $\sigma$ 的均匀带电薄圆盘轴线上 $x&gt;0$ 处的电势分布为 $V(x)=\frac{\sigma}{2\varepsilon_0}\left(\sqrt{x^2+R_0^2} - x\right)$，试用梯度法反求该圆盘轴线上的电场强度 $\vec{E}$。</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-86-同点多题型-6-1" aria-label="完成 【同点多题型 6-1】球壳中心增设点电荷后的分段场强"></td><td><strong class="item-title">【同点多题型 6-1】球壳中心增设点电荷后的分段场强</strong><span class="stem">　一半径为 $R$、均匀带电量为 $Q$ 的薄球壳，在其球心 $O$ 处再放置一点电荷 $+q_1$，则球壳内部（$0&lt;r&lt;R$）的电场强度大小为 $\underline{\hspace{2cm}}$，球壳外部（$r&gt;R$）的电场强度大小为 $\underline{\hspace{2cm}}$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-86-同点多题型-6-1" aria-label="完成 【同点多题型 6-1】球壳中心增设点电荷后的分段场强"></td><td><strong class="item-title">【同点多题型 6-1】球壳中心增设点电荷后的分段场强</strong><span class="fig-refs"><a class="fig-ref" href="#fig-5">[图5]</a></span><span class="stem">　一半径为 $R$、均匀带电量为 $Q$ 的薄球壳，在其球心 $O$ 处再放置一点电荷 $+q_1$，则球壳内部（$0&lt;r&lt;R$）的电场强度大小为 $\underline{\hspace{2cm}}$，球壳外部（$r&gt;R$）的电场强度大小为 $\underline{\hspace{2cm}}$。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-87-真题同构克隆-6-2" aria-label="完成 【真题同构克隆 6-2】无限大带电平面与点电荷叠加场强"></td><td><strong class="item-title">【真题同构克隆 6-2】无限大带电平面与点电荷叠加场强</strong><span class="stem">　一无限大均匀带电平面面电荷密度为 $+\sigma$，在距平面垂距为 $d$ 处放置一点电荷 $+q$。则在该点电荷与平面之间、距点电荷 $\frac{d}{2}$ 的中点处，合电场强度的大小为 $\underline{\hspace{2cm}}$。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-88-独立变形变式-6-3" aria-label="完成 【独立变形变式 6-3】场强随 $x$ 平方变化穿过立方体的净电荷"></td><td><strong class="item-title">【独立变形变式 6-3】场强随 $x$ 平方变化穿过立方体的净电荷</strong><span class="stem">　将【习题 11-26】中的电场强度分布改为 $E_x = k x^2, E_y = 0, E_z = 0$（立方体边长为 $a$，一角在原点，其余沿正半轴），则穿过该闭合立方体的电通量为 $\underline{\hspace{2cm}}$，立方体内包含的净电荷为 $\underline{\hspace{2cm}}$。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-89-同点多题型-6-4" aria-label="完成 【同点多题型 6-4】径向非均匀带电球体内部场强分布"></td><td><strong class="item-title">【同点多题型 6-4】径向非均匀带电球体内部场强分布</strong><span class="stem">　一半径为 $R$ 的绝缘球体，其电荷体密度分布为 $\rho = Ar$（$A$ 为正常数，$r$ 为距球心距离），则球体内部（$r&lt;R$）的电场强度大小为（ ） · (A) $\frac{Ar^2}{3\varepsilon_0}$   (B) $\frac{Ar^2}{4\varepsilon_0}$   (C) $\frac{Ar^3}{4\varepsilon_0}$   (D) $\frac{AR^2}{4\varepsilon_0}$</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-90-真题同构克隆-6-5" aria-label="完成 【真题同构克隆 6-5】同心球壳内球接地后的感应电量"></td><td><strong class="item-title">【真题同构克隆 6-5】同心球壳内球接地后的感应电量</strong><span class="stem">　半径为 $R_1$ 的导体球 1 外同心套一半径为 $R_2$（$R_2&gt;R_1$）的均匀带电球壳 2（带电量为 $+Q$）。若用细导线穿过球壳小孔将内球 1 接地（令大地电势为零），则内球 1 上感应出的电荷量 $q_1$ 为（ ） · (A) $0$   (B) $-Q$   (C) $-Q\frac{R_1}{R_2}$   (D) $-Q\frac{R_2}{R_1}$</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-91-跨知识点组合-6-6" aria-label="完成 【跨知识点组合 6-6】电偶极子等势面与电势梯度综合辨析"></td><td><strong class="item-title">【跨知识点组合 6-6】电偶极子等势面与电势梯度综合辨析</strong><span class="stem">　关于真空中静止电偶极子激发的静电场，下列说法正确的是（ ） · (A) 中垂面上电势处处为零，故中垂面上各点电场强度也处处为零 · (B) 沿电偶极矩 $\vec{p}$ 指向的延长线方向，电场强度方向与 $\vec{p}$ 反向 · (C) 穿过包围整个电偶极子的任意闭合球面的总电通量为零，故球面上处处 $\vec{E}=\vec{0}$ · (D) 远场处电势按 $1/r^2$ 衰减，电场强度按 $1/r^3$ 衰减</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-92-同点多题型-6-7" aria-label="完成 【同点多题型 6-7】无限长直线为何可用高斯定理求场强却不能以无穷远为零势点"></td><td><strong class="item-title">【同点多题型 6-7】无限长直线为何可用高斯定理求场强却不能以无穷远为零势点</strong><span class="stem">　请从数学积分与物理模型角度解释：为什么“无限长均匀带电直导线”可以直接用高斯定理求出全场电场强度，却不能像点电荷那样取无穷远处作为电势零点？</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-93-独立变形变式-6-8" aria-label="完成 【独立变形变式 6-8】平行直线非均匀静电场存在性反证"></td><td><strong class="item-title">【独立变形变式 6-8】平行直线非均匀静电场存在性反证</strong><span class="stem">　某静电场区域内，有人画出了一簇相互平行的直线电场线，且场强大小满足 $E_y = k x$（$k&gt;0$ 常数，在 $x&gt;0$ 区域电场线沿 $+y$ 轴方向）。试用静电场环路定理判断这种静电场是否可能存在，并给出严格证明。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-93-独立变形变式-6-8" aria-label="完成 【独立变形变式 6-8】平行直线非均匀静电场存在性反证"></td><td><strong class="item-title">【独立变形变式 6-8】平行直线非均匀静电场存在性反证</strong><span class="fig-refs"><a class="fig-ref" href="#fig-6">[图6]</a></span><span class="stem">　某静电场区域内，有人画出了一簇相互平行的直线电场线，且场强大小满足 $E_y = k x$（$k&gt;0$ 常数，在 $x&gt;0$ 区域电场线沿 $+y$ 轴方向）。试用静电场环路定理判断这种静电场是否可能存在，并给出严格证明。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-94-跨知识点组合-6-9" aria-label="完成 【跨知识点组合 6-9】牛顿第三定律与平板自场不施力原理解析"></td><td><strong class="item-title">【跨知识点组合 6-9】牛顿第三定律与平板自场不施力原理解析</strong><span class="stem">　两块面积均为 $S$ 的大平行带电平面（板线度远大于板间距，忽略边缘效应），分别带电 $+q$ 与 $-q$。请结合力学中的牛顿第三定律（内力抵消）与静电场叠加原理，解释为什么计算其中一块板受到另一块板的库仑吸引力时，必须用 $\frac{\sigma}{2\varepsilon_0}q$ 而不是 $\frac{\sigma}{\varepsilon_0}q$？</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-95-跨知识点组合-6-10" aria-label="完成 【跨知识点组合 6-10】非均匀带电球体 ($\rho=kr$) 的场强、电势与做功"></td><td><strong class="item-title">【跨知识点组合 6-10】非均匀带电球体 ($\rho=kr$) 的场强、电势与做功</strong><span class="stem">　一半径为 $R$ 的绝缘球体，电荷体密度分布为 $\rho = k r$（$k&gt;0$ 为常数，$r$ 为到球心距离）。设无穷远处为电势零点，求： <b>(1)</b> 球体内、外的电场强度分布 $E(r)$； <b>(2)</b> 球体内、外的电势分布 $V(r)$； <b>(3)</b> 把一点电荷 $q_0$ 从球心移到球表面过程中电场力做的功。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-96-真题同构克隆-6-11" aria-label="完成 【真题同构克隆 6-11】四分之三圆环在圆心处的场强与电势"></td><td><strong class="item-title">【真题同构克隆 6-11】四分之三圆环在圆心处的场强与电势</strong><span class="stem">　将一半径为 $R$ 的均匀带电细圆环（线电荷密度为 $+\lambda$）截去第一象限内的四分之一圆弧，剩下位于第二、三、四象限的四分之三圆弧，求圆心 $O$ 处的电场强度 $\vec{E}$ 与电势 $V_O$（取无穷远处为零势点）。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-97-独立变形变式-6-12" aria-label="完成 【独立变形变式 6-12】三维多项式电势反求电场强度及点电荷受力"></td><td><strong class="item-title">【独立变形变式 6-12】三维多项式电势反求电场强度及点电荷受力</strong><span class="stem">　空间某静电场中的电势分布函数为 $V(x,y,z) = 2x^2 - 3y^2 + 4z$（单位：SI 制），求： <b>(1)</b> 空间任一点的电场强度矢量 $\vec{E}(x,y,z)$； <b>(2)</b> 在点 $(1, -1, 2)\text{ m}$ 处放置一电荷量 $q = -2.0\times 10^{-6}\text{ C}$ 的点电荷所受电场力 $\vec{F}$。</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-98-同点多题型-6-13" aria-label="完成 【同点多题型 6-13】带电实心球与异号同心球壳的 $E-r$ 分布作图"></td><td><strong class="item-title">【同点多题型 6-13】带电实心球与异号同心球壳的 $E-r$ 分布作图</strong><span class="stem">　半径为 $R_1$ 的均匀带电实心球（总电量 $+Q$）外，同心套一半径为 $R_2$（$R_2&gt;R_1$）的均匀带电薄球壳（总电量 $-2Q$）。请计算各区域场强分布并定性画出径向电场强度 $E_r$ 随距离 $r$ 变化的曲线图。</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-99-独立变形变式-6-14" aria-label="完成 【独立变形变式 6-14】实心球与空心球壳 $U-r$ 电势分布对比作图"></td><td><strong class="item-title">【独立变形变式 6-14】实心球与空心球壳 $U-r$ 电势分布对比作图</strong><span class="stem">　在同一坐标系中，定量对比并画出半径均为 $R$、总电量均为 $+Q$ 的<strong>(a) 均匀带电薄球壳</strong>与<strong>(b) 均匀带电实心球体</strong>的电势 $U(r)-r$ 分布曲线（均取 $U_\infty=0$），并标出关键节点坐标。</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-100-跨知识点组合-6-15" aria-label="完成 【跨知识点组合 6-15】等量同号正点电荷电场线与等势面正交作图"></td><td><strong class="item-title">【跨知识点组合 6-15】等量同号正点电荷电场线与等势面正交作图</strong><span class="stem">　在纸面内画出两个相距为 $2a$ 的等量同号正点电荷 $+q, +q$ 周围的电场线（实线带箭头）与等势面（虚线）分布示意图，并标出中点 $O$ 处的场强与电势特征。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-98-同点多题型-6-13" aria-label="完成 【同点多题型 6-13】带电实心球与异号同心球壳的 $E-r$ 分布作图"></td><td><strong class="item-title">【同点多题型 6-13】带电实心球与异号同心球壳的 $E-r$ 分布作图</strong><span class="fig-refs"><a class="fig-ref" href="#fig-5">[图5]</a></span><span class="stem">　半径为 $R_1$ 的均匀带电实心球（总电量 $+Q$）外，同心套一半径为 $R_2$（$R_2&gt;R_1$）的均匀带电薄球壳（总电量 $-2Q$）。请计算各区域场强分布并定性画出径向电场强度 $E_r$ 随距离 $r$ 变化的曲线图。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-99-独立变形变式-6-14" aria-label="完成 【独立变形变式 6-14】实心球与空心球壳 $U-r$ 电势分布对比作图"></td><td><strong class="item-title">【独立变形变式 6-14】实心球与空心球壳 $U-r$ 电势分布对比作图</strong><span class="fig-refs"><a class="fig-ref" href="#fig-7">[图7]</a></span><span class="stem">　在同一坐标系中，定量对比并画出半径均为 $R$、总电量均为 $+Q$ 的<strong>(a) 均匀带电薄球壳</strong>与<strong>(b) 均匀带电实心球体</strong>的电势 $U(r)-r$ 分布曲线（均取 $U_\infty=0$），并标出关键节点坐标。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-100-跨知识点组合-6-15" aria-label="完成 【跨知识点组合 6-15】等量同号正点电荷电场线与等势面正交作图"></td><td><strong class="item-title">【跨知识点组合 6-15】等量同号正点电荷电场线与等势面正交作图</strong><span class="fig-refs"><a class="fig-ref" href="#fig-8">[图8]</a></span><span class="stem">　在纸面内画出两个相距为 $2a$ 的等量同号正点电荷 $+q, +q$ 周围的电场线（实线带箭头）与等势面（虚线）分布示意图，并标出中点 $O$ 处的场强与电势特征。</span></td><td class="note"></td></tr>
 </tbody></table>
 <table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">其他练习</th><th class="note" scope="col">备注</th></tr></thead><tbody>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-8-教材例-11-2" aria-label="完成 【教材例 11-2】电偶极子中垂线上任一点的电场强度"></td><td><strong class="item-title">【教材例 11-2】电偶极子中垂线上任一点的电场强度</strong><span class="stem">　（教材 P7–P8）求电偶极子中垂线上任一点的电场强度。已知电偶极子为一对等量异号点电荷 $+q$ 和 $-q$，间距为 $l$，电偶极矩 $\vec{p}_e=q\vec{l}$（$r\gg l$）。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-12-教材例-11-6" aria-label="完成 【教材例 11-6】电偶极子在均匀电场中所受的力矩"></td><td><strong class="item-title">【教材例 11-6】电偶极子在均匀电场中所受的力矩</strong><span class="stem">　（教材 P11）计算电偶极子（电矩 $\vec{p}=q\vec{l}$）在均匀电场 $\vec{E}$ 中所受的力矩。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-23-教材例-11-7" aria-label="完成 【教材例 11-7】均匀电场中闭合圆柱面的电通量"></td><td><strong class="item-title">【教材例 11-7】均匀电场中闭合圆柱面的电通量</strong><span class="stem">　（教材 P13 例 11-7）如图 11-10 所示，均匀电场中有一半径为 $R$ 的闭合圆柱面，其轴线与 $\vec{E}$ 平行，求穿过此闭合圆柱面的电通量。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-24-教材例-11-8" aria-label="完成 【教材例 11-8】由高斯定理推导点电荷在自由空间的电场分布"></td><td><strong class="item-title">【教材例 11-8】由高斯定理推导点电荷在自由空间的电场分布</strong><span class="stem">　（教材 P15 例 11-8）试用高斯定理求在点电荷 $q$ 静止的参考系中自由空间的电场分布。</span></td><td class="note"></td></tr>
-<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-45-教材例-11-13" aria-label="完成 【教材例 11-13】用环路定理证明不均匀平行直线静电场不存在"></td><td><strong class="item-title">【教材例 11-13】用环路定理证明不均匀平行直线静电场不存在</strong><span class="stem">　（教材 P20 例 11-13）试用静电场的环路定理证明：电场线为一系列不均匀分布的平行直线的静电场不存在。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-45-教材例-11-13" aria-label="完成 【教材例 11-13】用环路定理证明不均匀平行直线静电场不存在"></td><td><strong class="item-title">【教材例 11-13】用环路定理证明不均匀平行直线静电场不存在</strong><span class="fig-refs"><a class="fig-ref" href="#fig-6">[图6]</a></span><span class="stem">　（教材 P20 例 11-13）试用静电场的环路定理证明：电场线为一系列不均匀分布的平行直线的静电场不存在。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-46-教材例-11-14" aria-label="完成 【教材例 11-14】点电荷电场中点电荷的电势能与电势能差"></td><td><strong class="item-title">【教材例 11-14】点电荷电场中点电荷的电势能与电势能差</strong><span class="stem">　（教材 P20–21 例 11-14）在点电荷 $Q$ 所产生的静电场中，有一点电荷 $q$，如图 11-19 所示（$a$ 点距 $Q$ 为 $r_a$，$b$ 点距 $Q$ 为 $r_b$，$c$ 点距 $Q$ 为 $r_c$），试求点电荷 $q$ 在 $a$ 点和 $b$ 点的电势能及电势能差。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-47-教材例-11-15" aria-label="完成 【教材例 11-15】定义法求点电荷电场的电势分布"></td><td><strong class="item-title">【教材例 11-15】定义法求点电荷电场的电势分布</strong><span class="stem">　（教材 P22 例 11-15）求点电荷 $q$ 电场中的电势分布。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-52-教材例-11-17" aria-label="完成 【教材例 11-17】电偶极子电场中任一点的电势"></td><td><strong class="item-title">【教材例 11-17】电偶极子电场中任一点的电势</strong><span class="stem">　（教材 P23–24 例 11-17）求电偶极子电场中任一点 $P$ 的电势。已知电偶极子中由点电荷 $-q$ 指向 $+q$ 的径矢为 $\vec{l}$，电偶极矩 $\vec{p}=q\vec{l}$（取 $r\gg l$）。</span></td><td class="note"></td></tr>
@@ -257,6 +275,811 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 </tbody></table>
 </section>
 </div>
+<section id="figures-section"><h2>附录 · 本章核心配图集（共 9 张）</h2><div class="fig-grid">
+<figure class="fig-card" id="fig-1"><div class="fig-head"><span class="fig-badge">图 1</span><span class="fig-title">库仑定律矢量式与正方形多电荷矢量叠加</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" class="micro-svg" data-svg-id="f1_fig_ch11_coulomb" data-fig-scope="f1">
+
+  <style>[data-fig-scope="f1"] .bg{ fill: #ffffff; }[data-fig-scope="f1"] .panel{ fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }[data-fig-scope="f1"] .axis{ stroke: #475569; stroke-width: 1.6; fill: none; }[data-fig-scope="f1"] .dash{ stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }[data-fig-scope="f1"] .vec-blue{ stroke: #2563eb; stroke-width: 2.3; fill: none; }[data-fig-scope="f1"] .vec-teal{ stroke: #0d9488; stroke-width: 2.3; fill: none; }[data-fig-scope="f1"] .vec-red{ stroke: #dc2626; stroke-width: 2.5; fill: none; }[data-fig-scope="f1"] .vec-amber{ stroke: #d97706; stroke-width: 2.2; fill: none; }[data-fig-scope="f1"] .vec-purple{ stroke: #7c3aed; stroke-width: 2.3; fill: none; }[data-fig-scope="f1"] .surf-blue{ fill: #dbeafe; fill-opacity: 0.45; stroke: #3b82f6; stroke-width: 1.5; }[data-fig-scope="f1"] .surf-teal{ fill: #ccfbf1; fill-opacity: 0.45; stroke: #0d9488; stroke-width: 1.5; }[data-fig-scope="f1"] .surf-amber{ fill: #fef3c7; fill-opacity: 0.48; stroke: #d97706; stroke-width: 1.5; }[data-fig-scope="f1"] text{
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 11.8px;
+      font-weight: 600;
+      fill: #0f172a;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }[data-fig-scope="f1"] .title{ font-size: 13.2px; font-weight: 700; fill: #1e293b; }[data-fig-scope="f1"] .v{ font-weight: 800; font-style: normal; }[data-fig-scope="f1"] .s{ font-weight: 500; font-style: italic; }[data-fig-scope="f1"] .sub{ font-size: 8.6px; baseline-shift: sub; }[data-fig-scope="f1"] .t-blue{ fill: #1d4ed8; }[data-fig-scope="f1"] .t-teal{ fill: #0f766e; }[data-fig-scope="f1"] .t-red{ fill: #b91c1c; }[data-fig-scope="f1"] .t-amber{ fill: #b45309; }[data-fig-scope="f1"] .t-purple{ fill: #6d28d9; }[data-fig-scope="f1"] .t-muted{ fill: #475569; font-weight: 500; font-size: 11px; }
+  </style>
+  <defs>
+    <marker id="f1_fig_ch11_coulomb_arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f1_fig_ch11_coulomb_arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f1_fig_ch11_coulomb_arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="f1_fig_ch11_coulomb_arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="f1_fig_ch11_coulomb_arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="f1_fig_ch11_coulomb_arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="680" height="340"/>
+
+  <rect class="panel" x="14" y="14" width="318" height="312"/>
+  <rect class="panel" x="344" y="14" width="322" height="312"/>
+  <text class="title" x="28" y="38">库仑定律矢量式（同号斥力 / 异号引力）</text>
+  <text class="title" x="358" y="38">正方形四角点电荷矢量叠加（例 11-2）</text>
+
+  <g data-focus="coulomb_vec" data-part="coulomb_vec">
+    <!-- 上排同号斥力: q1=(66,118), q2=(198,118) -->
+    <line class="vec-blue" x1="66" y1="118" x2="186" y2="118" marker-end="url(#f1_fig_ch11_coulomb_arr-blue)"/>
+    <line class="vec-teal" x1="198" y1="118" x2="236" y2="118" marker-end="url(#f1_fig_ch11_coulomb_arr-teal)"/>
+    <line class="vec-red" x1="198" y1="118" x2="296" y2="118" marker-end="url(#f1_fig_ch11_coulomb_arr-red)"/>
+    <circle cx="66" cy="118" r="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <circle cx="198" cy="118" r="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text class="t-red" x="54" y="98">+q<tspan class="sub">1</tspan></text>
+    <text class="t-red" x="186" y="98">+q<tspan class="sub">2</tspan></text>
+    <text class="t-blue" x="114" y="108"><tspan class="v">r</tspan></text>
+    <text class="t-teal" x="224" y="138"><tspan class="v">e</tspan><tspan class="sub">r</tspan></text>
+    <text class="t-red" x="242" y="106"><tspan class="v">F</tspan>(斥力同向)</text>
+
+    <!-- 下排异号引力: q1=(66,204), -q2=(226,204) -->
+    <line class="vec-blue" x1="66" y1="204" x2="214" y2="204" marker-end="url(#f1_fig_ch11_coulomb_arr-blue)"/>
+    <line class="vec-purple" x1="226" y1="204" x2="132" y2="204" marker-end="url(#f1_fig_ch11_coulomb_arr-purple)"/>
+    <circle cx="66" cy="204" r="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <circle cx="226" cy="204" r="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text class="t-red" x="54" y="184">+q<tspan class="sub">1</tspan></text>
+    <text class="t-blue" x="216" y="184">-q<tspan class="sub">2</tspan></text>
+    <text class="t-purple" x="128" y="228"><tspan class="v">F</tspan>(引力反向，与 <tspan class="v">r</tspan> 相反)</text>
+    <text class="t-purple" x="26" y="274"><tspan class="v">F</tspan> = (1/4πε<tspan class="sub">0</tspan>)(<tspan class="s">q</tspan><tspan class="sub">1</tspan><tspan class="s">q</tspan><tspan class="sub">2</tspan>/<tspan class="s">r</tspan>²)<tspan class="v">e</tspan><tspan class="sub">r</tspan> = (<tspan class="s">q</tspan><tspan class="sub">1</tspan><tspan class="s">q</tspan><tspan class="sub">2</tspan>/4πε<tspan class="sub">0</tspan><tspan class="s">r</tspan>³)<tspan class="v">r</tspan></text>
+    <text class="t-muted" x="26" y="302">径矢 <tspan class="v">r</tspan> 始终由施力电荷指向受力电荷</text>
+  </g>
+
+  <g data-focus="superpos" data-part="superpos">
+    <rect x="432" y="96" width="144" height="144" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+    <line class="dash" x1="432" y1="96" x2="576" y2="240"/>
+    <line class="dash" x1="576" y1="96" x2="432" y2="240"/>
+    <!-- 边长 a 与半对角线 r -->
+    <text class="s" x="498" y="88">a</text>
+    <text class="t-muted s" x="458" y="138">r</text>
+    <!-- 四个分力：F2(左下), F4(右上) 等大反向；F1(右下短16px), F3(右下长64px, F1:F3=1:4) -->
+    <line class="vec-teal" x1="504" y1="168" x2="466" y2="206" marker-end="url(#f1_fig_ch11_coulomb_arr-teal)"/>
+    <line class="vec-teal" x1="504" y1="168" x2="542" y2="130" marker-end="url(#f1_fig_ch11_coulomb_arr-teal)"/>
+    <line class="vec-amber" x1="504" y1="168" x2="520" y2="184" marker-end="url(#f1_fig_ch11_coulomb_arr-amber)"/>
+    <line class="vec-red" x1="504" y1="168" x2="564" y2="228" marker-end="url(#f1_fig_ch11_coulomb_arr-red)"/>
+
+    <circle cx="432" cy="96" r="8.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <circle cx="576" cy="96" r="8.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <circle cx="432" cy="240" r="8.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <circle cx="576" cy="240" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <circle cx="504" cy="168" r="6.5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text class="t-red" x="404" y="88">+<tspan class="s">q</tspan></text>
+    <text class="t-red" x="586" y="88">+2<tspan class="s">q</tspan></text>
+    <text class="t-red" x="398" y="256">+2<tspan class="s">q</tspan></text>
+    <text class="t-blue" x="586" y="256">-4<tspan class="s">q</tspan></text>
+    <text class="t-amber" x="492" y="156"><tspan class="s">q</tspan><tspan class="sub">0</tspan></text>
+    <text class="t-teal" x="536" y="122"><tspan class="v">F</tspan><tspan class="sub">4</tspan>抵消</text>
+    <text class="t-teal" x="444" y="220"><tspan class="v">F</tspan><tspan class="sub">2</tspan></text>
+    <text class="t-red" x="526" y="198"><tspan class="v">F</tspan><tspan class="sub">1</tspan>:<tspan class="v">F</tspan><tspan class="sub">3</tspan>=1:4</text>
+    <text class="t-muted" x="360" y="294"><tspan class="s">r</tspan>=√2<tspan class="s">a</tspan>/2，合力 <tspan class="s">F</tspan>=<tspan class="s">F</tspan><tspan class="sub">1</tspan>+<tspan class="s">F</tspan><tspan class="sub">3</tspan>=5<tspan class="s">qq</tspan><tspan class="sub">0</tspan>/(2πε<tspan class="sub">0</tspan><tspan class="s">a</tspan>²)</text>
+  </g>
+
+</svg></div><div class="fig-meta-refs">知识点：K1.2, K1.3 ｜ 题目：例 11-1, 例 11-2</div></figure>
+<figure class="fig-card" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">连续带电体微元法与有限长细直棒正交分解</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" class="micro-svg" data-svg-id="f2_fig_ch11_efield_continuous" data-fig-scope="f2">
+
+  <style>[data-fig-scope="f2"] .bg{ fill: #ffffff; }[data-fig-scope="f2"] .panel{ fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }[data-fig-scope="f2"] .axis{ stroke: #475569; stroke-width: 1.6; fill: none; }[data-fig-scope="f2"] .dash{ stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }[data-fig-scope="f2"] .vec-blue{ stroke: #2563eb; stroke-width: 2.3; fill: none; }[data-fig-scope="f2"] .vec-teal{ stroke: #0d9488; stroke-width: 2.3; fill: none; }[data-fig-scope="f2"] .vec-red{ stroke: #dc2626; stroke-width: 2.5; fill: none; }[data-fig-scope="f2"] .vec-amber{ stroke: #d97706; stroke-width: 2.2; fill: none; }[data-fig-scope="f2"] .vec-purple{ stroke: #7c3aed; stroke-width: 2.3; fill: none; }[data-fig-scope="f2"] .surf-blue{ fill: #dbeafe; fill-opacity: 0.45; stroke: #3b82f6; stroke-width: 1.5; }[data-fig-scope="f2"] .surf-teal{ fill: #ccfbf1; fill-opacity: 0.45; stroke: #0d9488; stroke-width: 1.5; }[data-fig-scope="f2"] .surf-amber{ fill: #fef3c7; fill-opacity: 0.48; stroke: #d97706; stroke-width: 1.5; }[data-fig-scope="f2"] text{
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 11.8px;
+      font-weight: 600;
+      fill: #0f172a;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }[data-fig-scope="f2"] .title{ font-size: 13.2px; font-weight: 700; fill: #1e293b; }[data-fig-scope="f2"] .v{ font-weight: 800; font-style: normal; }[data-fig-scope="f2"] .s{ font-weight: 500; font-style: italic; }[data-fig-scope="f2"] .sub{ font-size: 8.6px; baseline-shift: sub; }[data-fig-scope="f2"] .t-blue{ fill: #1d4ed8; }[data-fig-scope="f2"] .t-teal{ fill: #0f766e; }[data-fig-scope="f2"] .t-red{ fill: #b91c1c; }[data-fig-scope="f2"] .t-amber{ fill: #b45309; }[data-fig-scope="f2"] .t-purple{ fill: #6d28d9; }[data-fig-scope="f2"] .t-muted{ fill: #475569; font-weight: 500; font-size: 11px; }
+  </style>
+  <defs>
+    <marker id="f2_fig_ch11_efield_continuous_arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f2_fig_ch11_efield_continuous_arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f2_fig_ch11_efield_continuous_arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="f2_fig_ch11_efield_continuous_arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="f2_fig_ch11_efield_continuous_arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="f2_fig_ch11_efield_continuous_arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="680" height="340"/>
+
+  <rect class="panel" x="14" y="14" width="290" height="312"/>
+  <rect class="panel" x="316" y="14" width="350" height="312"/>
+  <text class="title" x="28" y="38">连续带电体微元法（dq → dE）</text>
+  <text class="title" x="330" y="38">有限长细直棒角度换元与正交分解</text>
+
+  <g data-focus="element_dq" data-part="element_dq">
+    <path d="M 48,186 C 36,132 94,96 144,126 C 176,144 168,218 116,238 C 72,254 56,226 48,186 Z" class="surf-blue"/>
+    <rect x="96" y="164" width="16" height="16" fill="#dc2626" fill-opacity="0.75" stroke="#991b1b" stroke-width="1.4"/>
+    <text class="t-red" x="78" y="198">d<tspan class="s">q</tspan></text>
+    <line class="vec-blue" x1="112" y1="168" x2="218" y2="119" marker-end="url(#f2_fig_ch11_efield_continuous_arr-blue)"/>
+    <circle cx="224" cy="116" r="4" fill="#0f172a"/>
+    <line class="vec-red" x1="224" y1="116" x2="284" y2="88" marker-end="url(#f2_fig_ch11_efield_continuous_arr-red)"/>
+    <text x="214" y="104">P</text>
+    <text class="t-blue" x="162" y="134"><tspan class="v">r</tspan></text>
+    <text class="t-red" x="260" y="114">d<tspan class="v">E</tspan></text>
+    <text class="t-purple" x="28" y="280">d<tspan class="v">E</tspan> = (1/4πε<tspan class="sub">0</tspan>)(d<tspan class="s">q</tspan>/<tspan class="s">r</tspan>²)<tspan class="v">e</tspan><tspan class="sub">r</tspan></text>
+    <text class="t-muted" x="28" y="306">先投影分解 d<tspan class="s">E</tspan><tspan class="sub">x</tspan>, d<tspan class="s">E</tspan><tspan class="sub">y</tspan> 再各自积分</text>
+  </g>
+
+  <g data-focus="decomp_theta" data-part="decomp_theta">
+    <line class="axis" x1="336" y1="244" x2="648" y2="244" marker-end="url(#f2_fig_ch11_efield_continuous_arr-gray)"/>
+    <line class="axis" x1="472" y1="266" x2="472" y2="58" marker-end="url(#f2_fig_ch11_efield_continuous_arr-gray)"/>
+    <text class="s" x="652" y="248">x</text>
+    <text class="s" x="454" y="66">y</text>
+    <text x="458" y="262">O</text>
+
+    <line x1="376" y1="244" x2="610" y2="244" stroke="#2563eb" stroke-width="5"/>
+    <rect x="412" y="239" width="12" height="10" fill="#dc2626"/>
+    <text class="t-red" x="404" y="268">d<tspan class="s">x</tspan></text>
+
+    <line class="dash" x1="376" y1="244" x2="472.0" y2="138.0"/>
+    <line class="dash" x1="610" y1="244" x2="472.0" y2="138.0"/>
+    <line class="vec-blue" x1="418.0" y1="244.0" x2="472.0" y2="138.0"/>
+
+    <!-- 三个从 +x 逆时针量起的精确角弧（含右端钝角 θ2） -->
+    <polyline points="400.00,244.00 399.94,242.33 399.77,240.67 399.48,239.03 399.08,237.41 398.56,235.82 397.94,234.27 397.21,232.77 396.38,231.32 395.45,229.94 394.42,228.62 393.31,227.37 392.11,226.21" fill="none" stroke="#d97706" stroke-width="1.8"/>
+    <polyline points="442.00,244.00 441.90,241.80 441.60,239.63 441.10,237.49 440.41,235.40 439.52,233.38 438.46,231.46 437.23,229.64 435.83,227.94 434.29,226.38 432.61,224.96 430.81,223.70 428.89,222.62" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+    <polyline points="632.00,244.00 631.53,239.47 630.14,235.14 627.88,231.19 624.87,227.78 621.21,225.07 617.08,223.17 612.64,222.16 608.09,222.08 603.62,222.94 599.43,224.71 595.68,227.30 592.55,230.60" fill="none" stroke="#d97706" stroke-width="1.8"/>
+
+    <text class="t-muted s" x="478" y="198">a</text>
+    <text class="t-blue s" x="424" y="186">r</text>
+    <text class="t-amber" x="398" y="234">θ<tspan class="sub">1</tspan></text>
+    <text class="t-purple" x="440" y="234">θ</text>
+    <text class="t-amber" x="614" y="220">θ<tspan class="sub">2</tspan></text>
+
+    <!-- 严格共线的 dE 及其正交分解直角三角形 -->
+    <circle cx="472.0" cy="138.0" r="4" fill="#0f172a"/>
+    <text x="454" y="138">P</text>
+    <line class="vec-red" x1="472.0" y1="138.0" x2="504.68" y2="73.85" marker-end="url(#f2_fig_ch11_efield_continuous_arr-red)"/>
+    <line class="vec-teal" x1="472.0" y1="138.0" x2="504.68" y2="138.0" marker-end="url(#f2_fig_ch11_efield_continuous_arr-teal)"/>
+    <line class="vec-purple" x1="472.0" y1="138.0" x2="472.0" y2="73.85" marker-end="url(#f2_fig_ch11_efield_continuous_arr-purple)"/>
+    <line class="dash" x1="504.68" y1="73.85" x2="504.68" y2="138.0"/>
+    <line class="dash" x1="504.68" y1="73.85" x2="472.0" y2="73.85"/>
+    <text class="t-red" x="510.7" y="77.8">d<tspan class="v">E</tspan></text>
+    <text class="t-teal" x="510.7" y="144.0">d<tspan class="s">E</tspan><tspan class="sub">x</tspan>=d<tspan class="s">E</tspan>cosθ</text>
+    <text class="t-purple" x="372" y="87.8">d<tspan class="s">E</tspan><tspan class="sub">y</tspan>=d<tspan class="s">E</tspan>sinθ</text>
+    <text class="t-muted" x="330" y="306"><tspan class="s">x</tspan>=-<tspan class="s">a</tspan>cotθ ⇒ d<tspan class="s">x</tspan>=<tspan class="s">a</tspan>csc²θ dθ，<tspan class="s">r</tspan>=<tspan class="s">a</tspan>cscθ</text>
+  </g>
+
+</svg></div><div class="fig-meta-refs">知识点：K2.4 ｜ 题目：PPT 例 11-4 / 教材例 11-3</div></figure>
+<figure class="fig-card" id="fig-3"><div class="fig-head"><span class="fig-badge">图 3</span><span class="fig-title">均匀带电细圆环与薄圆盘轴线场强</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" class="micro-svg" data-svg-id="f3_fig_ch11_ring_disk" data-fig-scope="f3">
+
+  <style>[data-fig-scope="f3"] .bg{ fill: #ffffff; }[data-fig-scope="f3"] .panel{ fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }[data-fig-scope="f3"] .axis{ stroke: #475569; stroke-width: 1.6; fill: none; }[data-fig-scope="f3"] .dash{ stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }[data-fig-scope="f3"] .vec-blue{ stroke: #2563eb; stroke-width: 2.3; fill: none; }[data-fig-scope="f3"] .vec-teal{ stroke: #0d9488; stroke-width: 2.3; fill: none; }[data-fig-scope="f3"] .vec-red{ stroke: #dc2626; stroke-width: 2.5; fill: none; }[data-fig-scope="f3"] .vec-amber{ stroke: #d97706; stroke-width: 2.2; fill: none; }[data-fig-scope="f3"] .vec-purple{ stroke: #7c3aed; stroke-width: 2.3; fill: none; }[data-fig-scope="f3"] .surf-blue{ fill: #dbeafe; fill-opacity: 0.45; stroke: #3b82f6; stroke-width: 1.5; }[data-fig-scope="f3"] .surf-teal{ fill: #ccfbf1; fill-opacity: 0.45; stroke: #0d9488; stroke-width: 1.5; }[data-fig-scope="f3"] .surf-amber{ fill: #fef3c7; fill-opacity: 0.48; stroke: #d97706; stroke-width: 1.5; }[data-fig-scope="f3"] text{
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 11.8px;
+      font-weight: 600;
+      fill: #0f172a;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }[data-fig-scope="f3"] .title{ font-size: 13.2px; font-weight: 700; fill: #1e293b; }[data-fig-scope="f3"] .v{ font-weight: 800; font-style: normal; }[data-fig-scope="f3"] .s{ font-weight: 500; font-style: italic; }[data-fig-scope="f3"] .sub{ font-size: 8.6px; baseline-shift: sub; }[data-fig-scope="f3"] .t-blue{ fill: #1d4ed8; }[data-fig-scope="f3"] .t-teal{ fill: #0f766e; }[data-fig-scope="f3"] .t-red{ fill: #b91c1c; }[data-fig-scope="f3"] .t-amber{ fill: #b45309; }[data-fig-scope="f3"] .t-purple{ fill: #6d28d9; }[data-fig-scope="f3"] .t-muted{ fill: #475569; font-weight: 500; font-size: 11px; }
+  </style>
+  <defs>
+    <marker id="f3_fig_ch11_ring_disk_arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f3_fig_ch11_ring_disk_arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f3_fig_ch11_ring_disk_arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="f3_fig_ch11_ring_disk_arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="f3_fig_ch11_ring_disk_arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="f3_fig_ch11_ring_disk_arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="680" height="340"/>
+
+  <rect class="panel" x="14" y="14" width="320" height="312"/>
+  <rect class="panel" x="346" y="14" width="320" height="312"/>
+  <text class="title" x="28" y="38">均匀带电细圆环（对称抵消与投影）</text>
+  <text class="title" x="360" y="38">均匀带电薄圆盘（同心细环元 dr）</text>
+
+  <g data-focus="ring_cone" data-part="ring_cone">
+    <line class="axis" x1="42" y1="172" x2="316" y2="172" marker-end="url(#f3_fig_ch11_ring_disk_arr-gray)"/>
+    <text class="s" x="320" y="176">x</text>
+    <ellipse cx="100" cy="172" rx="24" ry="74" fill="none" stroke="#2563eb" stroke-width="3"/>
+    <circle cx="100" cy="98" r="4.5" fill="#dc2626"/>
+    <circle cx="100" cy="246" r="4.5" fill="#0d9488"/>
+    <text class="t-red" x="72" y="88">d<tspan class="s">q</tspan><tspan class="sub">1</tspan></text>
+    <text class="t-teal" x="72" y="266">d<tspan class="s">q</tspan><tspan class="sub">2</tspan></text>
+    <line class="dash" x1="100" y1="172" x2="100" y2="98"/>
+    <text class="t-blue s" x="82" y="142">R</text>
+    <text class="t-muted s" x="150" y="188">x</text>
+
+    <line class="dash" x1="100" y1="98" x2="220" y2="172"/>
+    <line class="dash" x1="100" y1="246" x2="220" y2="172"/>
+    <circle cx="220" cy="172" r="4" fill="#0f172a"/>
+    <text x="206" y="158">P</text>
+    <text class="t-muted s" x="158" y="128">r</text>
+
+    <!-- 严格共线的 dE1, dE2 与竖直抵消分量 dE⊥、夹角 θ -->
+    <line class="vec-red" x1="220" y1="172" x2="279.6" y2="208.7" marker-end="url(#f3_fig_ch11_ring_disk_arr-red)"/>
+    <line class="vec-teal" x1="220" y1="172" x2="279.6" y2="135.3" marker-end="url(#f3_fig_ch11_ring_disk_arr-teal)"/>
+    <line class="vec-purple" x1="220" y1="172" x2="291.6" y2="172" marker-end="url(#f3_fig_ch11_ring_disk_arr-purple)"/>
+    <line class="dash" x1="279.6" y1="208.7" x2="279.6" y2="172"/>
+    <line class="dash" x1="279.6" y1="135.3" x2="279.6" y2="172"/>
+    <line class="vec-amber" x1="220" y1="172" x2="220" y2="135.3" marker-end="url(#f3_fig_ch11_ring_disk_arr-amber)"/>
+    <line class="vec-amber" x1="220" y1="172" x2="220" y2="208.7" marker-end="url(#f3_fig_ch11_ring_disk_arr-amber)"/>
+    <path d="M 248,172 A 28,28 0 0 1 244,187" fill="none" stroke="#475569" stroke-width="1.5"/>
+    <text class="s" x="252" y="186">θ</text>
+    <text class="t-amber" x="226" y="120">d<tspan class="s">E</tspan><tspan class="sub">⊥</tspan>(抵消)</text>
+    <text class="t-red" x="283.6" y="216.7">d<tspan class="v">E</tspan><tspan class="sub">1</tspan></text>
+    <text class="t-teal" x="283.6" y="133.3">d<tspan class="v">E</tspan><tspan class="sub">2</tspan></text>
+    <text class="t-purple" x="285.6" y="166">d<tspan class="s">E</tspan><tspan class="sub">x</tspan></text>
+    <text class="t-blue" x="28" y="302"><tspan class="s">E</tspan><tspan class="sub">x</tspan> = <tspan class="s">qx</tspan> / [4πε<tspan class="sub">0</tspan>(<tspan class="s">x</tspan>²+<tspan class="s">R</tspan>²)<tspan class="sub">3/2</tspan>]</text>
+  </g>
+
+  <g data-focus="disk_ringlet" data-part="disk_ringlet">
+    <line class="axis" x1="376" y1="172" x2="648" y2="172" marker-end="url(#f3_fig_ch11_ring_disk_arr-gray)"/>
+    <text class="s" x="652" y="176">x</text>
+    <ellipse cx="436" cy="172" rx="30" ry="80" class="surf-blue"/>
+    <!-- 双同心椭圆边界清晰示出环元宽度 dr -->
+    <ellipse cx="436" cy="172" rx="20" ry="52" fill="#fee2e2" fill-opacity="0.55" stroke="#dc2626" stroke-width="1.6"/>
+    <ellipse cx="436" cy="172" rx="15" ry="39" fill="#dbeafe" fill-opacity="0.85" stroke="#dc2626" stroke-width="1.6"/>
+    <line class="vec-red" x1="436" y1="172" x2="436" y2="133"/>
+    <line class="dash" x1="436" y1="120" x2="572" y2="172"/>
+    <circle cx="572" cy="172" r="4" fill="#0f172a"/>
+    <line class="vec-red" x1="572" y1="172" x2="632" y2="172" marker-end="url(#f3_fig_ch11_ring_disk_arr-red)"/>
+    <text class="t-blue" x="392" y="96"><tspan class="s">R</tspan><tspan class="sub">0</tspan></text>
+    <text class="t-red" x="456" y="148"><tspan class="s">r</tspan>, 宽 d<tspan class="s">r</tspan></text>
+    <text x="564" y="158">P</text>
+    <text class="t-red" x="602" y="160">d<tspan class="v">E</tspan><tspan class="sub">x</tspan></text>
+    <text class="t-amber" x="360" y="280">d<tspan class="s">q</tspan> = σ·2π<tspan class="s">r</tspan> d<tspan class="s">r</tspan>（<tspan class="s">r</tspan>: 0 → <tspan class="s">R</tspan><tspan class="sub">0</tspan>）</text>
+    <text class="t-purple" x="360" y="306"><tspan class="s">E</tspan><tspan class="sub">x</tspan> = (σ/2ε<tspan class="sub">0</tspan>)[sgn <tspan class="s">x</tspan> - <tspan class="s">x</tspan>/√(<tspan class="s">x</tspan>²+<tspan class="s">R</tspan><tspan class="sub">0</tspan>²)]</text>
+  </g>
+
+</svg></div><div class="fig-meta-refs">知识点：K2.5 ｜ 题目：PPT 例 11-5 / 教材例 11-4, PPT 例 11-6 / 教材例 11-5</div></figure>
+<figure class="fig-card" id="fig-4"><div class="fig-head"><span class="fig-badge">图 4</span><span class="fig-title">倾斜平面电通量与闭合高斯面内外电荷</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" class="micro-svg" data-svg-id="f4_fig_ch11_eflux" data-fig-scope="f4">
+
+  <style>[data-fig-scope="f4"] .bg{ fill: #ffffff; }[data-fig-scope="f4"] .panel{ fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }[data-fig-scope="f4"] .axis{ stroke: #475569; stroke-width: 1.6; fill: none; }[data-fig-scope="f4"] .dash{ stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }[data-fig-scope="f4"] .vec-blue{ stroke: #2563eb; stroke-width: 2.3; fill: none; }[data-fig-scope="f4"] .vec-teal{ stroke: #0d9488; stroke-width: 2.3; fill: none; }[data-fig-scope="f4"] .vec-red{ stroke: #dc2626; stroke-width: 2.5; fill: none; }[data-fig-scope="f4"] .vec-amber{ stroke: #d97706; stroke-width: 2.2; fill: none; }[data-fig-scope="f4"] .vec-purple{ stroke: #7c3aed; stroke-width: 2.3; fill: none; }[data-fig-scope="f4"] .surf-blue{ fill: #dbeafe; fill-opacity: 0.45; stroke: #3b82f6; stroke-width: 1.5; }[data-fig-scope="f4"] .surf-teal{ fill: #ccfbf1; fill-opacity: 0.45; stroke: #0d9488; stroke-width: 1.5; }[data-fig-scope="f4"] .surf-amber{ fill: #fef3c7; fill-opacity: 0.48; stroke: #d97706; stroke-width: 1.5; }[data-fig-scope="f4"] text{
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 11.8px;
+      font-weight: 600;
+      fill: #0f172a;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }[data-fig-scope="f4"] .title{ font-size: 13.2px; font-weight: 700; fill: #1e293b; }[data-fig-scope="f4"] .v{ font-weight: 800; font-style: normal; }[data-fig-scope="f4"] .s{ font-weight: 500; font-style: italic; }[data-fig-scope="f4"] .sub{ font-size: 8.6px; baseline-shift: sub; }[data-fig-scope="f4"] .t-blue{ fill: #1d4ed8; }[data-fig-scope="f4"] .t-teal{ fill: #0f766e; }[data-fig-scope="f4"] .t-red{ fill: #b91c1c; }[data-fig-scope="f4"] .t-amber{ fill: #b45309; }[data-fig-scope="f4"] .t-purple{ fill: #6d28d9; }[data-fig-scope="f4"] .t-muted{ fill: #475569; font-weight: 500; font-size: 11px; }
+  </style>
+  <defs>
+    <marker id="f4_fig_ch11_eflux_arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f4_fig_ch11_eflux_arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f4_fig_ch11_eflux_arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="f4_fig_ch11_eflux_arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="f4_fig_ch11_eflux_arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="f4_fig_ch11_eflux_arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="680" height="340"/>
+
+  <rect class="panel" x="14" y="14" width="320" height="312"/>
+  <rect class="panel" x="346" y="14" width="320" height="312"/>
+  <text class="title" x="28" y="38">倾斜平面电通量与法向夹角 θ</text>
+  <text class="title" x="360" y="38">闭合高斯面：面内净电荷 vs 面外电荷</text>
+
+  <g data-focus="flux_angle" data-part="flux_angle">
+    <line class="vec-blue" x1="34" y1="108" x2="296" y2="108" marker-end="url(#f4_fig_ch11_eflux_arr-blue)"/>
+    <line class="vec-blue" x1="34" y1="158" x2="296" y2="158" marker-end="url(#f4_fig_ch11_eflux_arr-blue)"/>
+    <line class="vec-blue" x1="34" y1="208" x2="296" y2="208" marker-end="url(#f4_fig_ch11_eflux_arr-blue)"/>
+    <text class="t-blue v" x="278" y="96">E</text>
+
+    <polygon class="surf-amber" points="148,96 202,226 178,242 124,112"/>
+    <line class="dash" x1="148" y1="96" x2="148" y2="226"/>
+    <!-- 同点 (164,158) 引出 E 与 e_n -->
+    <circle cx="164" cy="158" r="3.5" fill="#0f172a"/>
+    <line class="vec-red" x1="164" y1="158" x2="230.5" y2="130.4" marker-end="url(#f4_fig_ch11_eflux_arr-red)"/>
+    <path d="M 206.0,158.0 A 42,42 0 0 0 202.8,141.9" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+    <text class="t-red s" x="210" y="152">θ</text>
+    <text class="t-red" x="236" y="132"><tspan class="v">e</tspan><tspan class="sub">n</tspan></text>
+    <text class="t-amber" x="196" y="246">S</text>
+    <text class="t-muted" x="86" y="246">投影 S'=S cosθ</text>
+    <text class="t-purple" x="28" y="294">Φ<tspan class="sub">e</tspan> = ∫<tspan class="sub">S</tspan> <tspan class="v">E</tspan>·d<tspan class="v">S</tspan> = ∫<tspan class="sub">S</tspan> <tspan class="s">E</tspan> cosθ d<tspan class="s">S</tspan></text>
+  </g>
+
+  <g data-focus="gauss_inout" data-part="gauss_inout">
+    <ellipse cx="472" cy="166" rx="92" ry="70" class="surf-teal"/>
+    <text class="t-teal" x="392" y="84">闭合高斯面 S</text>
+    <!-- 场点 P 与外向面元矢量 dS -->
+    <circle cx="526" cy="109" r="3.5" fill="#0f172a"/>
+    <line class="vec-teal" x1="526" y1="109" x2="554" y2="76" marker-end="url(#f4_fig_ch11_eflux_arr-teal)"/>
+    <text x="512" y="124">P</text>
+    <text class="t-teal" x="558" y="80">d<tspan class="v">S</tspan></text>
+
+    <!-- 面内电荷 +q1, +q2, -q3 -->
+    <circle cx="426" cy="144" r="8.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+    <circle cx="478" cy="196" r="8.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+    <circle cx="508" cy="152" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+    <text class="t-red" x="412" y="130">+q<tspan class="sub">1</tspan></text>
+    <text class="t-red" x="472" y="220">+q<tspan class="sub">2</tspan></text>
+    <text class="t-blue" x="520" y="156">-q<tspan class="sub">3</tspan></text>
+
+    <!-- 面外电荷 +q4, -q5 -->
+    <circle cx="624" cy="128" r="8.5" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+    <text class="t-amber" x="610" y="112">+q<tspan class="sub">4</tspan>(外)</text>
+    <circle cx="624" cy="218" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+    <text class="t-blue" x="610" y="242">-q<tspan class="sub">5</tspan>(外)</text>
+    <line class="vec-amber" x1="615" y1="133" x2="364" y2="206" marker-end="url(#f4_fig_ch11_eflux_arr-amber)"/>
+    <text class="t-amber" x="568" y="176">穿入(-)</text>
+    <text class="t-amber" x="356" y="224">穿出(+)</text>
+    <text class="t-red" x="360" y="280">Φ<tspan class="sub">e</tspan> = (q<tspan class="sub">1</tspan>+q<tspan class="sub">2</tspan>-q<tspan class="sub">3</tspan>)/ε<tspan class="sub">0</tspan>（仅看面内）</text>
+    <text class="t-muted" x="360" y="306">面外 +q<tspan class="sub">4</tspan>, -q<tspan class="sub">5</tspan> 进出相消，总通量贡献为 0</text>
+  </g>
+
+</svg></div><div class="fig-meta-refs">知识点：K3.2 ｜ 题目：PPT 例 11-7, PPT 讨论 3-1</div></figure>
+<figure class="fig-card" id="fig-5"><div class="fig-head"><span class="fig-badge">图 5</span><span class="fig-title">球壳球体场强对比与直线平面柱形高斯面</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" class="micro-svg" data-svg-id="f5_fig_ch11_gauss_surfaces" data-fig-scope="f5">
+
+  <style>[data-fig-scope="f5"] .bg{ fill: #ffffff; }[data-fig-scope="f5"] .panel{ fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }[data-fig-scope="f5"] .axis{ stroke: #475569; stroke-width: 1.6; fill: none; }[data-fig-scope="f5"] .dash{ stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }[data-fig-scope="f5"] .vec-blue{ stroke: #2563eb; stroke-width: 2.3; fill: none; }[data-fig-scope="f5"] .vec-teal{ stroke: #0d9488; stroke-width: 2.3; fill: none; }[data-fig-scope="f5"] .vec-red{ stroke: #dc2626; stroke-width: 2.5; fill: none; }[data-fig-scope="f5"] .vec-amber{ stroke: #d97706; stroke-width: 2.2; fill: none; }[data-fig-scope="f5"] .vec-purple{ stroke: #7c3aed; stroke-width: 2.3; fill: none; }[data-fig-scope="f5"] .surf-blue{ fill: #dbeafe; fill-opacity: 0.45; stroke: #3b82f6; stroke-width: 1.5; }[data-fig-scope="f5"] .surf-teal{ fill: #ccfbf1; fill-opacity: 0.45; stroke: #0d9488; stroke-width: 1.5; }[data-fig-scope="f5"] .surf-amber{ fill: #fef3c7; fill-opacity: 0.48; stroke: #d97706; stroke-width: 1.5; }[data-fig-scope="f5"] text{
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 11.8px;
+      font-weight: 600;
+      fill: #0f172a;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }[data-fig-scope="f5"] .title{ font-size: 13.2px; font-weight: 700; fill: #1e293b; }[data-fig-scope="f5"] .v{ font-weight: 800; font-style: normal; }[data-fig-scope="f5"] .s{ font-weight: 500; font-style: italic; }[data-fig-scope="f5"] .sub{ font-size: 8.6px; baseline-shift: sub; }[data-fig-scope="f5"] .t-blue{ fill: #1d4ed8; }[data-fig-scope="f5"] .t-teal{ fill: #0f766e; }[data-fig-scope="f5"] .t-red{ fill: #b91c1c; }[data-fig-scope="f5"] .t-amber{ fill: #b45309; }[data-fig-scope="f5"] .t-purple{ fill: #6d28d9; }[data-fig-scope="f5"] .t-muted{ fill: #475569; font-weight: 500; font-size: 11px; }
+  </style>
+  <defs>
+    <marker id="f5_fig_ch11_gauss_surfaces_arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f5_fig_ch11_gauss_surfaces_arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f5_fig_ch11_gauss_surfaces_arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="f5_fig_ch11_gauss_surfaces_arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="f5_fig_ch11_gauss_surfaces_arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="f5_fig_ch11_gauss_surfaces_arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="680" height="340"/>
+
+  <rect class="panel" x="14" y="14" width="320" height="312"/>
+  <rect class="panel" x="346" y="14" width="320" height="312"/>
+  <text class="title" x="28" y="38">球壳 vs 实心球体 E-r 分布对比</text>
+  <text class="title" x="360" y="38">无限长直线与无限大平面柱形高斯面</text>
+
+  <g data-focus="sphere_shell" data-part="sphere_shell">
+    <line class="axis" x1="58" y1="240" x2="314" y2="240" marker-end="url(#f5_fig_ch11_gauss_surfaces_arr-gray)"/>
+    <line class="axis" x1="58" y1="248" x2="58" y2="66" marker-end="url(#f5_fig_ch11_gauss_surfaces_arr-gray)"/>
+    <text class="s" x="318" y="244">r</text>
+    <text class="s" x="42" y="72">E</text>
+    <text x="44" y="254">0</text>
+    <line class="dash" x1="158" y1="110" x2="158" y2="240"/>
+    <text class="s" x="154" y="258">R</text>
+    <!-- 实心球：内部线性上升 + 外部 1/r^2 -->
+    <line class="vec-blue" x1="58" y1="240" x2="158" y2="110"/>
+    <polyline points="158.00,110.00 164.00,124.30 170.00,136.36 176.00,146.64 182.00,155.45 188.00,163.08 194.00,169.71 200.00,175.53 206.00,180.65 212.00,185.18 218.00,189.22 224.00,192.82 230.00,196.06 236.00,198.97 242.00,201.60 248.00,203.99 254.00,206.16 260.00,208.14 266.00,209.95 272.00,211.61 278.00,213.14 284.00,214.55 290.00,215.85 296.00,217.05 302.00,218.16" class="vec-blue"/>
+    <!-- 球壳：r<R 严格落在零轴 y=240 上，r=R 处用空心圆区分单侧极限 E(R-)=0 与 E(R+) -->
+    <line x1="58" y1="240" x2="154" y2="240" stroke="#dc2626" stroke-width="3.2"/>
+    <circle cx="158" cy="240" r="4" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+    <circle cx="158" cy="110" r="4" fill="#2563eb" stroke="#dc2626" stroke-width="1.6"/>
+    <text class="t-blue" x="68" y="146">球体：E∝r</text>
+    <text class="t-red" x="68" y="226">球壳(r&lt;R)：E=0</text>
+    <text class="t-purple" x="168" y="102">E(R+)=Q/(4πε<tspan class="sub">0</tspan>R²)</text>
+    <text class="t-blue" x="214" y="182">外部：E∝1/r²</text>
+    <text class="t-muted" x="28" y="294">r=R 处球壳有跃变(E(R-)=0)；实心球连续斜率突变</text>
+  </g>
+
+  <g data-focus="line_plane" data-part="line_plane">
+    <line x1="428" y1="62" x2="428" y2="178" stroke="#dc2626" stroke-width="3"/>
+    <ellipse cx="428" cy="88" rx="44" ry="12" fill="#dbeafe" fill-opacity="0.4" stroke="#2563eb" stroke-width="1.5"/>
+    <ellipse cx="428" cy="154" rx="44" ry="12" fill="#dbeafe" fill-opacity="0.3" stroke="#2563eb" stroke-width="1.5"/>
+    <line x1="384" y1="88" x2="384" y2="154" stroke="#2563eb" stroke-width="1.5"/>
+    <line x1="472" y1="88" x2="472" y2="154" stroke="#2563eb" stroke-width="1.5"/>
+    <line class="vec-red" x1="472" y1="120" x2="508" y2="120" marker-end="url(#f5_fig_ch11_gauss_surfaces_arr-red)"/>
+    <text class="t-red" x="514" y="116">仅侧面 2πrh</text>
+    <text class="t-blue" x="514" y="138">E<tspan class="sub">r</tspan> = λ/(2πε<tspan class="sub">0</tspan>r)</text>
+
+    <polygon class="surf-amber" points="440,192 468,208 468,296 440,280"/>
+    <ellipse cx="400" cy="244" rx="10" ry="24" fill="#ccfbf1" fill-opacity="0.7" stroke="#0d9488" stroke-width="1.6"/>
+    <ellipse cx="508" cy="244" rx="10" ry="24" fill="#ccfbf1" fill-opacity="0.7" stroke="#0d9488" stroke-width="1.6"/>
+    <line x1="400" y1="220" x2="508" y2="220" stroke="#0d9488" stroke-width="1.6"/>
+    <line x1="400" y1="268" x2="508" y2="268" stroke="#0d9488" stroke-width="1.6"/>
+    <line class="vec-red" x1="396" y1="244" x2="362" y2="244" marker-end="url(#f5_fig_ch11_gauss_surfaces_arr-red)"/>
+    <line class="vec-red" x1="512" y1="244" x2="546" y2="244" marker-end="url(#f5_fig_ch11_gauss_surfaces_arr-red)"/>
+    <text class="t-teal" x="554" y="238">双底面 2S'</text>
+    <text class="t-purple" x="554" y="262">E<tspan class="sub">n</tspan> = σ/(2ε<tspan class="sub">0</tspan>)</text>
+    <text class="t-muted" x="360" y="314">直线算侧面(2πrh)；平面算双底面(2S' 得 2ε<tspan class="sub">0</tspan>)</text>
+  </g>
+
+</svg></div><div class="fig-meta-refs">知识点：K3.5 ｜ 题目：PPT 例 11-8 / 教材例 11-9, PPT 例 11-9 / 教材 P17, 例 11-10, 例 11-11, 同点多题型 6-1, 同点多题型 6-13</div></figure>
+<figure class="fig-card" id="fig-6"><div class="fig-head"><span class="fig-badge">图 6</span><span class="fig-title">点电荷做功路径无关与矩形环路反证法</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" class="micro-svg" data-svg-id="f6_fig_ch11_circulation" data-fig-scope="f6">
+
+  <style>[data-fig-scope="f6"] .bg{ fill: #ffffff; }[data-fig-scope="f6"] .panel{ fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }[data-fig-scope="f6"] .axis{ stroke: #475569; stroke-width: 1.6; fill: none; }[data-fig-scope="f6"] .dash{ stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }[data-fig-scope="f6"] .vec-blue{ stroke: #2563eb; stroke-width: 2.3; fill: none; }[data-fig-scope="f6"] .vec-teal{ stroke: #0d9488; stroke-width: 2.3; fill: none; }[data-fig-scope="f6"] .vec-red{ stroke: #dc2626; stroke-width: 2.5; fill: none; }[data-fig-scope="f6"] .vec-amber{ stroke: #d97706; stroke-width: 2.2; fill: none; }[data-fig-scope="f6"] .vec-purple{ stroke: #7c3aed; stroke-width: 2.3; fill: none; }[data-fig-scope="f6"] .surf-blue{ fill: #dbeafe; fill-opacity: 0.45; stroke: #3b82f6; stroke-width: 1.5; }[data-fig-scope="f6"] .surf-teal{ fill: #ccfbf1; fill-opacity: 0.45; stroke: #0d9488; stroke-width: 1.5; }[data-fig-scope="f6"] .surf-amber{ fill: #fef3c7; fill-opacity: 0.48; stroke: #d97706; stroke-width: 1.5; }[data-fig-scope="f6"] text{
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 11.8px;
+      font-weight: 600;
+      fill: #0f172a;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }[data-fig-scope="f6"] .title{ font-size: 13.2px; font-weight: 700; fill: #1e293b; }[data-fig-scope="f6"] .v{ font-weight: 800; font-style: normal; }[data-fig-scope="f6"] .s{ font-weight: 500; font-style: italic; }[data-fig-scope="f6"] .sub{ font-size: 8.6px; baseline-shift: sub; }[data-fig-scope="f6"] .t-blue{ fill: #1d4ed8; }[data-fig-scope="f6"] .t-teal{ fill: #0f766e; }[data-fig-scope="f6"] .t-red{ fill: #b91c1c; }[data-fig-scope="f6"] .t-amber{ fill: #b45309; }[data-fig-scope="f6"] .t-purple{ fill: #6d28d9; }[data-fig-scope="f6"] .t-muted{ fill: #475569; font-weight: 500; font-size: 11px; }
+  </style>
+  <defs>
+    <marker id="f6_fig_ch11_circulation_arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f6_fig_ch11_circulation_arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f6_fig_ch11_circulation_arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="f6_fig_ch11_circulation_arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="f6_fig_ch11_circulation_arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="f6_fig_ch11_circulation_arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="680" height="340"/>
+
+  <rect class="panel" x="14" y="14" width="320" height="312"/>
+  <rect class="panel" x="346" y="14" width="320" height="312"/>
+  <text class="title" x="28" y="38">点电荷做功与路径无关（环路定理）</text>
+  <text class="title" x="360" y="38">矩形环路反证不均匀平行静电场</text>
+
+  <g data-focus="path_indep" data-part="path_indep">
+    <circle cx="74.0" cy="230.0" r="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text class="t-red" x="66" y="234">+q</text>
+    <path d="M 74,158 A 72,72 0 0 1 146,230" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4 4"/>
+    <path d="M 74,74 A 156,156 0 0 1 230,230" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4 4"/>
+
+    <!-- 路径 L1 (a->b) 与 L2 (b->a) 端点精确落在两圆弧上 -->
+    <path d="M 118.33,173.26 Q 148,108 206.30,147.33" fill="none" stroke="#2563eb" stroke-width="2.3" marker-end="url(#f6_fig_ch11_circulation_arr-blue)"/>
+    <path d="M 206.30,147.33 Q 204,214 118.33,173.26" fill="none" stroke="#0d9488" stroke-width="2.3" marker-end="url(#f6_fig_ch11_circulation_arr-teal)"/>
+    <!-- 局部 dl 与径向投影 dr -->
+    <line class="dash" x1="74.0" y1="230.0" x2="170.3" y2="107.7"/>
+    <line class="vec-red" x1="148.0" y1="136.0" x2="178.0" y2="132.0" marker-end="url(#f6_fig_ch11_circulation_arr-red)"/>
+    <line class="vec-amber" x1="148.0" y1="136.0" x2="162.8" y2="117.1" marker-end="url(#f6_fig_ch11_circulation_arr-amber)"/>
+    <text class="t-red" x="168.0" y="126.0">d<tspan class="v">l</tspan></text>
+    <text class="t-amber" x="134.0" y="120.0">d<tspan class="s">r</tspan></text>
+
+    <circle cx="118.33" cy="173.26" r="4" fill="#0f172a"/>
+    <circle cx="206.30" cy="147.33" r="4" fill="#0f172a"/>
+    <text x="102.3" y="169.3">a</text>
+    <text x="214.3" y="149.3">b</text>
+    <text class="t-blue" x="150" y="96">L<tspan class="sub">1</tspan></text>
+    <text class="t-teal" x="184" y="206">L<tspan class="sub">2</tspan></text>
+    <text class="t-muted" x="234" y="228">r<tspan class="sub">b</tspan></text>
+    <text class="t-muted" x="148" y="228">r<tspan class="sub">a</tspan></text>
+    <text class="t-purple" x="28" y="280">∮<tspan class="sub">L</tspan> <tspan class="v">E</tspan>·d<tspan class="v">l</tspan> = 0（静电场是保守场）</text>
+    <text class="t-muted" x="28" y="306">d<tspan class="v">l</tspan>·<tspan class="v">e</tspan><tspan class="sub">r</tspan> = d<tspan class="s">r</tspan>，只取决于 r<tspan class="sub">a</tspan>, r<tspan class="sub">b</tspan></text>
+  </g>
+
+  <g data-focus="rect_loop" data-part="rect_loop">
+    <line class="vec-blue" x1="370" y1="88" x2="640" y2="88" marker-end="url(#f6_fig_ch11_circulation_arr-blue)"/>
+    <line class="vec-blue" x1="370" y1="108" x2="640" y2="108" marker-end="url(#f6_fig_ch11_circulation_arr-blue)"/>
+    <line class="vec-blue" x1="370" y1="138" x2="640" y2="138" marker-end="url(#f6_fig_ch11_circulation_arr-blue)"/>
+    <line class="vec-blue" x1="370" y1="184" x2="640" y2="184" marker-end="url(#f6_fig_ch11_circulation_arr-blue)"/>
+    <line class="vec-blue" x1="370" y1="234" x2="640" y2="234" marker-end="url(#f6_fig_ch11_circulation_arr-blue)"/>
+    <!-- 矩形闭合回路 ABCDA 四边均标明顺时针绕向 -->
+    <rect x="424" y="108" width="164" height="110" fill="#fef3c7" fill-opacity="0.35" stroke="#dc2626" stroke-width="2.2"/>
+    <line class="vec-red" x1="484" y1="108" x2="532" y2="108" marker-end="url(#f6_fig_ch11_circulation_arr-red)"/>
+    <line class="vec-red" x1="588" y1="146" x2="588" y2="182" marker-end="url(#f6_fig_ch11_circulation_arr-red)"/>
+    <line class="vec-red" x1="532" y1="218" x2="484" y2="218" marker-end="url(#f6_fig_ch11_circulation_arr-red)"/>
+    <line class="vec-red" x1="424" y1="182" x2="424" y2="146" marker-end="url(#f6_fig_ch11_circulation_arr-red)"/>
+    <text class="t-red" x="408" y="104">A</text>
+    <text class="t-red" x="594" y="104">B</text>
+    <text class="t-red" x="594" y="232">C</text>
+    <text class="t-red" x="408" y="232">D</text>
+    <text class="t-blue" x="486" y="80">E<tspan class="sub">1</tspan>（密）</text>
+    <text class="t-blue" x="486" y="254">E<tspan class="sub">2</tspan>（疏）</text>
+    <text class="t-red" x="364" y="284">∮ <tspan class="v">E</tspan>·d<tspan class="v">l</tspan> = (E<tspan class="sub">1</tspan> - E<tspan class="sub">2</tspan>)|AB| ≠ 0</text>
+    <text class="t-muted" x="364" y="308">违背环路定理 ⇒ 这种静电场不可能存在</text>
+  </g>
+
+</svg></div><div class="fig-meta-refs">知识点：K4.1 ｜ 题目：教材例 11-13, 独立变形变式 6-8</div></figure>
+<figure class="fig-card" id="fig-7"><div class="fig-head"><span class="fig-badge">图 7</span><span class="fig-title">均匀带电球壳分段积分与球壳球体电势对比</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" class="micro-svg" data-svg-id="f7_fig_ch11_potential_shell" data-fig-scope="f7">
+
+  <style>[data-fig-scope="f7"] .bg{ fill: #ffffff; }[data-fig-scope="f7"] .panel{ fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }[data-fig-scope="f7"] .axis{ stroke: #475569; stroke-width: 1.6; fill: none; }[data-fig-scope="f7"] .dash{ stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }[data-fig-scope="f7"] .vec-blue{ stroke: #2563eb; stroke-width: 2.3; fill: none; }[data-fig-scope="f7"] .vec-teal{ stroke: #0d9488; stroke-width: 2.3; fill: none; }[data-fig-scope="f7"] .vec-red{ stroke: #dc2626; stroke-width: 2.5; fill: none; }[data-fig-scope="f7"] .vec-amber{ stroke: #d97706; stroke-width: 2.2; fill: none; }[data-fig-scope="f7"] .vec-purple{ stroke: #7c3aed; stroke-width: 2.3; fill: none; }[data-fig-scope="f7"] .surf-blue{ fill: #dbeafe; fill-opacity: 0.45; stroke: #3b82f6; stroke-width: 1.5; }[data-fig-scope="f7"] .surf-teal{ fill: #ccfbf1; fill-opacity: 0.45; stroke: #0d9488; stroke-width: 1.5; }[data-fig-scope="f7"] .surf-amber{ fill: #fef3c7; fill-opacity: 0.48; stroke: #d97706; stroke-width: 1.5; }[data-fig-scope="f7"] text{
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 11.8px;
+      font-weight: 600;
+      fill: #0f172a;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }[data-fig-scope="f7"] .title{ font-size: 13.2px; font-weight: 700; fill: #1e293b; }[data-fig-scope="f7"] .v{ font-weight: 800; font-style: normal; }[data-fig-scope="f7"] .s{ font-weight: 500; font-style: italic; }[data-fig-scope="f7"] .sub{ font-size: 8.6px; baseline-shift: sub; }[data-fig-scope="f7"] .t-blue{ fill: #1d4ed8; }[data-fig-scope="f7"] .t-teal{ fill: #0f766e; }[data-fig-scope="f7"] .t-red{ fill: #b91c1c; }[data-fig-scope="f7"] .t-amber{ fill: #b45309; }[data-fig-scope="f7"] .t-purple{ fill: #6d28d9; }[data-fig-scope="f7"] .t-muted{ fill: #475569; font-weight: 500; font-size: 11px; }
+  </style>
+  <defs>
+    <marker id="f7_fig_ch11_potential_shell_arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f7_fig_ch11_potential_shell_arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f7_fig_ch11_potential_shell_arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="f7_fig_ch11_potential_shell_arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="f7_fig_ch11_potential_shell_arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="f7_fig_ch11_potential_shell_arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="680" height="340"/>
+
+  <rect class="panel" x="14" y="14" width="302" height="312"/>
+  <rect class="panel" x="328" y="14" width="338" height="312"/>
+  <text class="title" x="28" y="38">均匀带电球壳与分段积分路径</text>
+  <text class="title" x="342" y="38">球壳 vs 实心球体 U-r 电势图像</text>
+
+  <g data-focus="shell_vr" data-part="shell_vr">
+    <!-- 球壳 R + 内外虚线高斯面 S1, S2 -->
+    <circle cx="116" cy="156" r="80" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 4"/>
+    <circle cx="116" cy="156" r="56" class="surf-blue"/>
+    <circle cx="116" cy="156" r="32" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <circle cx="116" cy="156" r="3" fill="#0f172a"/>
+    <text x="102" y="172">O</text>
+    <line class="axis" x1="116" y1="156" x2="296" y2="156" marker-end="url(#f7_fig_ch11_potential_shell_arr-gray)"/>
+    <text class="s" x="300" y="160">r</text>
+    <text class="t-blue" x="128" y="114">R, +Q</text>
+    <circle cx="148" cy="156" r="3.5" fill="#dc2626"/>
+    <circle cx="196" cy="156" r="3.5" fill="#0d9488"/>
+    <circle cx="250" cy="156" r="3.5" fill="#7c3aed"/>
+    <text class="t-red" x="136" y="144">P<tspan class="sub">内</tspan></text>
+    <text class="t-teal" x="184" y="144">A(r<tspan class="sub">A</tspan>)</text>
+    <text class="t-purple" x="238" y="144">B(r<tspan class="sub">B</tspan>)</text>
+    <text class="t-red" x="26" y="262">内区 r≤R：V = Q/(4πε<tspan class="sub">0</tspan>R)（V<tspan class="sub">∞</tspan>=0）</text>
+    <text class="t-teal" x="26" y="286">外区 r&gt;R：V(r) = Q/(4πε<tspan class="sub">0</tspan>r)</text>
+    <text class="t-muted" x="26" y="310">r=R 处 E 跳变，但电势 U 连续无断点</text>
+
+    <line class="axis" x1="392" y1="262" x2="646" y2="262" marker-end="url(#f7_fig_ch11_potential_shell_arr-gray)"/>
+    <line class="axis" x1="392" y1="270" x2="392" y2="66" marker-end="url(#f7_fig_ch11_potential_shell_arr-gray)"/>
+    <text class="s" x="650" y="266">r</text>
+    <text class="s" x="374" y="72">U</text>
+    <text x="378" y="276">0</text>
+    <line class="dash" x1="492" y1="156" x2="492" y2="262"/>
+    <text class="s" x="488" y="278">R</text>
+    <line class="vec-red" x1="392" y1="156" x2="492" y2="156"/>
+    <polyline points="492.00,156.00 498.00,162.00 504.00,167.36 510.00,172.17 516.00,176.52 522.00,180.46 528.00,184.06 534.00,187.35 540.00,190.38 546.00,193.17 552.00,195.75 558.00,198.14 564.00,200.37 570.00,202.45 576.00,204.39 582.00,206.21 588.00,207.92 594.00,209.52 600.00,211.04 606.00,212.47 612.00,213.82 618.00,215.10 624.00,216.31 630.00,217.46 636.00,218.56 642.00,219.60" class="vec-red"/>
+    <polyline points="392.00,103.00 397.00,103.13 402.00,103.53 407.00,104.19 412.00,105.12 417.00,106.31 422.00,107.77 427.00,109.49 432.00,111.48 437.00,113.73 442.00,116.25 447.00,119.03 452.00,122.08 457.00,125.39 462.00,128.97 467.00,132.81 472.00,136.92 477.00,141.29 482.00,145.93 487.00,150.83 492.00,156.00" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="6 3" fill="none"/>
+    <circle cx="492" cy="156" r="4" fill="#dc2626"/>
+    <text class="t-blue" x="402" y="96">球体：1.5 U<tspan class="sub">R</tspan></text>
+    <text class="t-red" x="398" y="146">球壳等势平台 U<tspan class="sub">R</tspan></text>
+    <text class="t-red" x="546" y="182">外部：U ∝ 1/r</text>
+    <text class="t-muted" x="342" y="308">U<tspan class="sub">R</tspan>=Q/(4πε<tspan class="sub">0</tspan>R)；实心球心为表面电势 1.5 倍</text>
+  </g>
+
+</svg></div><div class="fig-meta-refs">知识点：K4.4 ｜ 题目：PPT 例 11-14 / 教材例 11-16, 独立变形变式 6-14</div></figure>
+<figure class="fig-card" id="fig-8"><div class="fig-head"><span class="fig-badge">图 8</span><span class="fig-title">点电荷平行板与电偶极子等势面正交网格</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" class="micro-svg" data-svg-id="f8_fig_ch11_equipotential" data-fig-scope="f8">
+
+  <style>[data-fig-scope="f8"] .bg{ fill: #ffffff; }[data-fig-scope="f8"] .panel{ fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }[data-fig-scope="f8"] .axis{ stroke: #475569; stroke-width: 1.6; fill: none; }[data-fig-scope="f8"] .dash{ stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }[data-fig-scope="f8"] .vec-blue{ stroke: #2563eb; stroke-width: 2.3; fill: none; }[data-fig-scope="f8"] .vec-teal{ stroke: #0d9488; stroke-width: 2.3; fill: none; }[data-fig-scope="f8"] .vec-red{ stroke: #dc2626; stroke-width: 2.5; fill: none; }[data-fig-scope="f8"] .vec-amber{ stroke: #d97706; stroke-width: 2.2; fill: none; }[data-fig-scope="f8"] .vec-purple{ stroke: #7c3aed; stroke-width: 2.3; fill: none; }[data-fig-scope="f8"] .surf-blue{ fill: #dbeafe; fill-opacity: 0.45; stroke: #3b82f6; stroke-width: 1.5; }[data-fig-scope="f8"] .surf-teal{ fill: #ccfbf1; fill-opacity: 0.45; stroke: #0d9488; stroke-width: 1.5; }[data-fig-scope="f8"] .surf-amber{ fill: #fef3c7; fill-opacity: 0.48; stroke: #d97706; stroke-width: 1.5; }[data-fig-scope="f8"] text{
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 11.8px;
+      font-weight: 600;
+      fill: #0f172a;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }[data-fig-scope="f8"] .title{ font-size: 13.2px; font-weight: 700; fill: #1e293b; }[data-fig-scope="f8"] .v{ font-weight: 800; font-style: normal; }[data-fig-scope="f8"] .s{ font-weight: 500; font-style: italic; }[data-fig-scope="f8"] .sub{ font-size: 8.6px; baseline-shift: sub; }[data-fig-scope="f8"] .t-blue{ fill: #1d4ed8; }[data-fig-scope="f8"] .t-teal{ fill: #0f766e; }[data-fig-scope="f8"] .t-red{ fill: #b91c1c; }[data-fig-scope="f8"] .t-amber{ fill: #b45309; }[data-fig-scope="f8"] .t-purple{ fill: #6d28d9; }[data-fig-scope="f8"] .t-muted{ fill: #475569; font-weight: 500; font-size: 11px; }
+  </style>
+  <defs>
+    <marker id="f8_fig_ch11_equipotential_arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f8_fig_ch11_equipotential_arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f8_fig_ch11_equipotential_arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="f8_fig_ch11_equipotential_arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="f8_fig_ch11_equipotential_arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="f8_fig_ch11_equipotential_arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="680" height="340"/>
+
+  <rect class="panel" x="14" y="14" width="206" height="312"/>
+  <rect class="panel" x="232" y="14" width="206" height="312"/>
+  <rect class="panel" x="450" y="14" width="216" height="312"/>
+  <text class="title" x="34" y="38">(a) 正点电荷</text>
+  <text class="title" x="252" y="38">(b) 异号平行板</text>
+  <text class="title" x="470" y="38">(c) 电偶极子</text>
+
+  <g data-focus="ortho_grid" data-part="ortho_grid">
+    <!-- (a) 严格等电势差 r=20, 30, 60 (1/20-1/30 = 1/30-1/60) -->
+    <line class="vec-blue" x1="130.0" y1="174.0" x2="192.0" y2="174.0" marker-end="url(#f8_fig_ch11_equipotential_arr-blue)"/>
+    <line class="vec-blue" x1="125.9" y1="183.9" x2="169.7" y2="227.7" marker-end="url(#f8_fig_ch11_equipotential_arr-blue)"/>
+    <line class="vec-blue" x1="116.0" y1="188.0" x2="116.0" y2="250.0" marker-end="url(#f8_fig_ch11_equipotential_arr-blue)"/>
+    <line class="vec-blue" x1="106.1" y1="183.9" x2="62.3" y2="227.7" marker-end="url(#f8_fig_ch11_equipotential_arr-blue)"/>
+    <line class="vec-blue" x1="102.0" y1="174.0" x2="40.0" y2="174.0" marker-end="url(#f8_fig_ch11_equipotential_arr-blue)"/>
+    <line class="vec-blue" x1="106.1" y1="164.1" x2="62.3" y2="120.3" marker-end="url(#f8_fig_ch11_equipotential_arr-blue)"/>
+    <line class="vec-blue" x1="116.0" y1="160.0" x2="116.0" y2="98.0" marker-end="url(#f8_fig_ch11_equipotential_arr-blue)"/>
+    <line class="vec-blue" x1="125.9" y1="164.1" x2="169.7" y2="120.3" marker-end="url(#f8_fig_ch11_equipotential_arr-blue)"/>
+    <circle cx="116" cy="174" r="20" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <circle cx="116" cy="174" r="30" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <circle cx="116" cy="174" r="60" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <circle cx="116" cy="174" r="9.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text class="t-red" x="108" y="179">+q</text>
+    <text class="t-muted" x="26" y="294">等 ΔV 半径比 2:3:6(内密外疏)</text>
+
+    <!-- (b) 平行板 -->
+    <rect x="260" y="88" width="8" height="168" fill="#dc2626"/>
+    <rect x="404" y="88" width="8" height="168" fill="#2563eb"/>
+    <text class="t-red" x="258" y="80">+</text>
+    <text class="t-blue" x="404" y="80">-</text>
+    <line class="vec-blue" x1="270" y1="116" x2="398" y2="116" marker-end="url(#f8_fig_ch11_equipotential_arr-blue)"/>
+    <line class="vec-blue" x1="270" y1="172" x2="398" y2="172" marker-end="url(#f8_fig_ch11_equipotential_arr-blue)"/>
+    <line class="vec-blue" x1="270" y1="228" x2="398" y2="228" marker-end="url(#f8_fig_ch11_equipotential_arr-blue)"/>
+    <line x1="302" y1="88" x2="302" y2="256" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <line x1="336" y1="88" x2="336" y2="256" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <line x1="370" y1="88" x2="370" y2="256" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <rect x="336" y="162" width="10" height="10" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+    <text class="t-muted" x="248" y="294">匀强场等势面平行等距</text>
+
+    <!-- (c) 真实解析电偶极子等势线 -->
+    <line x1="558" y1="68" x2="558" y2="266" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3"/>
+    <polygon points="537.71,172.00 537.43,175.78 536.58,179.49 535.16,183.06 533.17,186.40 530.62,189.42 527.55,192.00 524.02,194.04 520.13,195.44 516.00,196.13 511.76,196.06 507.55,195.21 503.54,193.59 499.85,191.24 496.63,188.25 494.00,184.70 492.05,180.72 490.85,176.44 490.44,172.00 490.85,167.56 492.05,163.28 494.00,159.30 496.63,155.75 499.85,152.76 503.54,150.41 507.55,148.79 511.76,147.94 516.00,147.87 520.13,148.56 524.02,149.96 527.55,152.00 530.62,154.58 533.17,157.60 535.16,160.94 536.58,164.51 537.43,168.22" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <polygon points="545.87,172.00 545.58,177.22 544.68,182.44 543.11,187.65 540.77,192.78 537.56,197.70 533.43,202.20 528.39,206.03 522.52,208.95 516.00,210.74 509.08,211.24 502.04,210.35 495.19,208.05 488.80,204.41 483.17,199.55 478.52,193.64 475.05,186.90 472.91,179.60 472.19,172.00 472.91,164.40 475.05,157.10 478.52,150.36 483.17,144.45 488.80,139.59 495.19,135.95 502.04,133.65 509.08,132.76 516.00,133.26 522.52,135.05 528.39,137.97 533.43,141.80 537.56,146.30 540.77,151.22 543.11,156.35 544.68,161.56 545.58,166.78" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <polygon points="625.56,172.00 625.15,176.44 623.95,180.72 622.00,184.70 619.37,188.25 616.15,191.24 612.46,193.59 608.45,195.21 604.24,196.06 600.00,196.13 595.87,195.44 591.98,194.04 588.45,192.00 585.38,189.42 582.83,186.40 580.84,183.06 579.42,179.49 578.57,175.78 578.29,172.00 578.57,168.22 579.42,164.51 580.84,160.94 582.83,157.60 585.38,154.58 588.45,152.00 591.98,149.96 595.87,148.56 600.00,147.87 604.24,147.94 608.45,148.79 612.46,150.41 616.15,152.76 619.37,155.75 622.00,159.30 623.95,163.28 625.15,167.56" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <polygon points="643.81,172.00 643.09,179.60 640.95,186.90 637.48,193.64 632.83,199.55 627.20,204.41 620.81,208.05 613.96,210.35 606.92,211.24 600.00,210.74 593.48,208.95 587.61,206.03 582.57,202.20 578.44,197.70 575.23,192.78 572.89,187.65 571.32,182.44 570.42,177.22 570.13,172.00 570.42,166.78 571.32,161.56 572.89,156.35 575.23,151.22 578.44,146.30 582.57,141.80 587.61,137.97 593.48,135.05 600.00,133.26 606.92,132.76 613.96,133.65 620.81,135.95 627.20,139.59 632.83,144.45 637.48,150.36 640.95,157.10 643.09,164.40" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <path d="M 522,172 L 590,172" class="vec-blue" marker-end="url(#f8_fig_ch11_equipotential_arr-blue)"/>
+    <path d="M 516,162 Q 558,98 598,162" class="vec-blue" marker-end="url(#f8_fig_ch11_equipotential_arr-blue)"/>
+    <path d="M 516,182 Q 558,246 598,182" class="vec-blue" marker-end="url(#f8_fig_ch11_equipotential_arr-blue)"/>
+    <circle cx="516" cy="172" r="8.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <circle cx="600" cy="172" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text class="t-red" x="511" y="177">+</text>
+    <text class="t-blue" x="596" y="177">-</text>
+    <text class="t-red" x="564" y="84">V=0, E≠0</text>
+    <text class="t-muted" x="464" y="294">电场线处处正交于等势面</text>
+  </g>
+
+</svg></div><div class="fig-meta-refs">知识点：K5.1 ｜ 题目：跨知识点组合 6-15</div></figure>
+<figure class="fig-card" id="fig-9"><div class="fig-head"><span class="fig-badge">图 9</span><span class="fig-title">电势梯度与电场强度微分关系</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" class="micro-svg" data-svg-id="f9_fig_ch11_gradient" data-fig-scope="f9">
+
+  <style>[data-fig-scope="f9"] .bg{ fill: #ffffff; }[data-fig-scope="f9"] .panel{ fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }[data-fig-scope="f9"] .axis{ stroke: #475569; stroke-width: 1.6; fill: none; }[data-fig-scope="f9"] .dash{ stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }[data-fig-scope="f9"] .vec-blue{ stroke: #2563eb; stroke-width: 2.3; fill: none; }[data-fig-scope="f9"] .vec-teal{ stroke: #0d9488; stroke-width: 2.3; fill: none; }[data-fig-scope="f9"] .vec-red{ stroke: #dc2626; stroke-width: 2.5; fill: none; }[data-fig-scope="f9"] .vec-amber{ stroke: #d97706; stroke-width: 2.2; fill: none; }[data-fig-scope="f9"] .vec-purple{ stroke: #7c3aed; stroke-width: 2.3; fill: none; }[data-fig-scope="f9"] .surf-blue{ fill: #dbeafe; fill-opacity: 0.45; stroke: #3b82f6; stroke-width: 1.5; }[data-fig-scope="f9"] .surf-teal{ fill: #ccfbf1; fill-opacity: 0.45; stroke: #0d9488; stroke-width: 1.5; }[data-fig-scope="f9"] .surf-amber{ fill: #fef3c7; fill-opacity: 0.48; stroke: #d97706; stroke-width: 1.5; }[data-fig-scope="f9"] text{
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 11.8px;
+      font-weight: 600;
+      fill: #0f172a;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }[data-fig-scope="f9"] .title{ font-size: 13.2px; font-weight: 700; fill: #1e293b; }[data-fig-scope="f9"] .v{ font-weight: 800; font-style: normal; }[data-fig-scope="f9"] .s{ font-weight: 500; font-style: italic; }[data-fig-scope="f9"] .sub{ font-size: 8.6px; baseline-shift: sub; }[data-fig-scope="f9"] .t-blue{ fill: #1d4ed8; }[data-fig-scope="f9"] .t-teal{ fill: #0f766e; }[data-fig-scope="f9"] .t-red{ fill: #b91c1c; }[data-fig-scope="f9"] .t-amber{ fill: #b45309; }[data-fig-scope="f9"] .t-purple{ fill: #6d28d9; }[data-fig-scope="f9"] .t-muted{ fill: #475569; font-weight: 500; font-size: 11px; }
+  </style>
+  <defs>
+    <marker id="f9_fig_ch11_gradient_arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f9_fig_ch11_gradient_arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f9_fig_ch11_gradient_arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="f9_fig_ch11_gradient_arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="f9_fig_ch11_gradient_arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="f9_fig_ch11_gradient_arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="680" height="340"/>
+
+  <rect class="panel" x="14" y="14" width="652" height="312"/>
+  <text class="title" x="28" y="38">电势梯度与场强微分关系（E = -∇V，指向电势降低侧）</text>
+
+  <g data-focus="grad_vec" data-part="grad_vec">
+    <path d="M 60,248 Q 240,204 420,248" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+    <path d="M 60,148 Q 240,104 420,148" fill="none" stroke="#0d9488" stroke-width="2.8"/>
+    <text class="t-blue" x="34" y="274">等势面 <tspan class="s">V</tspan></text>
+    <text class="t-teal" x="34" y="122">等势面 <tspan class="s">V</tspan> + d<tspan class="s">V</tspan> (d<tspan class="s">V</tspan>&gt;0)</text>
+
+    <line class="dash" x1="146" y1="226" x2="344" y2="226"/>
+    <circle cx="240" cy="226" r="4.5" fill="#0f172a"/>
+    <text x="210" y="218">点 1</text>
+
+    <line class="vec-teal" x1="240" y1="226" x2="240" y2="76" marker-end="url(#f9_fig_ch11_gradient_arr-teal)"/>
+    <line class="vec-red" x1="240" y1="226" x2="240" y2="306" marker-end="url(#f9_fig_ch11_gradient_arr-red)"/>
+    <rect x="240" y="214" width="12" height="12" fill="none" stroke="#0d9488" stroke-width="1.4"/>
+    <text class="t-teal" x="166" y="88"><tspan class="v">e</tspan><tspan class="sub">n</tspan>（∇<tspan class="s">V</tspan> 升高向）</text>
+    <text class="t-red" x="252" y="302"><tspan class="v">E</tspan> = -∇<tspan class="s">V</tspan>（降低向）</text>
+
+    <!-- 斜向位移 dl 到点 2 + 反向延长线上的投影直角三角形 E_l = E cosθ -->
+    <line class="vec-purple" x1="240" y1="226" x2="320.24" y2="130.37" marker-end="url(#f9_fig_ch11_gradient_arr-purple)"/>
+    <line class="vec-amber" x1="240" y1="226" x2="200.61" y2="272.95" marker-end="url(#f9_fig_ch11_gradient_arr-amber)"/>
+    <line class="dash" x1="240" y1="306" x2="200.61" y2="272.95"/>
+    <text class="t-amber" x="154.6" y="284.9"><tspan class="s">E</tspan><tspan class="sub">l</tspan>=<tspan class="s">E</tspan>cosθ</text>
+
+    <circle cx="320.24" cy="130.37" r="4" fill="#7c3aed"/>
+    <text class="t-purple" x="328.2" y="132.4">点 2</text>
+    <text class="t-purple" x="292.1" y="190.2">d<tspan class="v">l</tspan></text>
+    <path d="M 240,266 A 40,40 0 0 0 266,195" fill="none" stroke="#d97706" stroke-width="1.8"/>
+    <text class="t-amber s" x="274" y="248">θ</text>
+
+    <rect x="444" y="132" width="208" height="172" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text class="t-purple" x="458" y="160">d<tspan class="s">V</tspan> = -<tspan class="v">E</tspan>·d<tspan class="v">l</tspan> = -<tspan class="s">E</tspan><tspan class="sub">l</tspan> d<tspan class="s">l</tspan></text>
+    <text class="t-red" x="458" y="190"><tspan class="s">E</tspan><tspan class="sub">l</tspan> = -d<tspan class="s">V</tspan>/d<tspan class="s">l</tspan></text>
+    <text class="t-teal" x="458" y="220"><tspan class="v">E</tspan> = -(d<tspan class="s">V</tspan>/d<tspan class="s">n</tspan>)<tspan class="v">e</tspan><tspan class="sub">n</tspan> = -∇<tspan class="s">V</tspan></text>
+    <text class="t-muted" x="458" y="252">θ≈140° 为钝角 ⇒ <tspan class="s">E</tspan><tspan class="sub">l</tspan>&lt;0</text>
+    <text class="t-muted" x="458" y="278">有限位移须用 Δ<tspan class="s">V</tspan> = -∫<tspan class="v">E</tspan>·d<tspan class="v">l</tspan></text>
+  </g>
+
+</svg></div><div class="fig-meta-refs">知识点：K5.2 ｜ 题目：PPT 例 11-17 / 教材例 11-20</div></figure>
+</div></section>
 </main>
 <script>
 const byId = (id) => document.getElementById(id);
@@ -309,9 +1132,13 @@ byId("layout").onchange = (e) => {
   sheet.classList.toggle("two-columns", e.target.value === "double");
   fitDisplayMath();
 };
+byId("fig-cols").onchange = (e) => {
+  root.style.setProperty("--fig-cols", e.target.value);
+  fitDisplayMath();
+};
 for (const [id, className, inverse] of [
   ["show-stems", "hide-stems", true], ["show-zero", "hide-page-zero", true],
-  ["show-notes", "show-notes", false],
+  ["show-figs", "hide-figs", true], ["show-notes", "show-notes", false],
 ]) {
   const control = byId(id);
   const apply = () => {
@@ -335,7 +1162,7 @@ setFontSize(fontSize);
 
 document.addEventListener("DOMContentLoaded", () => {
   if (typeof renderMathInElement === "function") {
-    renderMathInElement(document.querySelector(".content"), {
+    renderMathInElement(sheet, {
       delimiters: [
         {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false},
         {left: "\\(", right: "\\)", display: false}, {left: "\\[", right: "\\]", display: true},
