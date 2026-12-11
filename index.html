@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>实战微课 · 全科总目录</title>
+<style>
+:root{--bg:#f6f5f0;--paper:#fff;--ink:#1e293b;--muted:#64748b;--rule:#e2e0d8;--pri:#1d4ed8;--pri-bg:#eff6ff;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans);padding:18px 14px 64px;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1020px;margin:0 auto}
+.hero{background:var(--paper);border:1.5px solid var(--rule);border-radius:18px;padding:20px 22px;margin-bottom:16px;box-shadow:0 4px 16px rgba(15,23,42,.04)}
+.hero h1{margin:0 0 6px;font-size:22px;font-weight:800}
+.hero p{margin:0;font-size:13.5px;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tab{appearance:none;border:1.5px solid var(--rule);background:#fafaf9;color:var(--ink);font:13.5px/1.2 var(--sans);font-weight:700;padding:8px 14px;border-radius:99px;cursor:pointer;transition:.15s}
+.tab.active,.tab:hover{background:var(--pri);color:#fff;border-color:var(--pri)}
+.subj-sec{margin-top:20px}
+.subj-sec.hidden{display:none}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;padding:0 2px}
+.sec-head h2{margin:0;font-size:17.5px;font-weight:800;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sec-link{font-size:12.5px;font-weight:700;text-decoration:none;padding:4px 11px;border-radius:99px;border:1px solid}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-decoration:none;color:inherit;background:var(--paper);border:1.5px solid var(--rule);border-radius:14px;padding:15px 17px;transition:.16s;box-shadow:0 2px 8px rgba(15,23,42,.03)}
+.card:hover{border-color:var(--pri);transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,23,42,.08)}
+.c-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.c-title{font-size:15.5px;font-weight:800;color:var(--ink)}
+.bd{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.bd-audio{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+.bd-lite{background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd}
+.c-sub{font-size:13px;color:var(--muted)}
+.c-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#64748b;padding-top:8px;border-top:1px dashed var(--rule)}
+.go{font-weight:800}
+.ck-list{display:flex;flex-wrap:wrap;gap:9px}
+.ck-pill{text-decoration:none;color:var(--ink);background:var(--paper);border:1.5px solid var(--rule);border-radius:11px;padding:9px 13px;font-size:13.5px;font-weight:700}
+.ck-pill:hover{border-color:var(--pri);color:var(--pri)}
+.foot{margin-top:28px;text-align:center;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>🎓 实战微课 · 全科总目录</h1>
+    <p>共 4 个科目 · 10 份章节微课（手机 / 平板 / 电脑收藏本页即可，更新自动同步）</p>
+    <div class="tabs"><button class="tab active" data-subj="all" onclick="filterSubj('all', this)">全部科目 (10)</button><button class="tab" data-subj="optics" onclick="filterSubj('optics', this)">应用光学 (3)</button><button class="tab" data-subj="mathphys" onclick="filterSubj('mathphys', this)">数学物理方法 (2)</button><button class="tab" data-subj="analog" onclick="filterSubj('analog', this)">模拟电子技术基础 (4)</button><button class="tab" data-subj="emfield" onclick="filterSubj('emfield', this)">电磁场 (1)</button><button class="tab" data-subj="checklists" onclick="filterSubj('checklists', this)">🖨️ 打卡表 (8)</button></div>
+  </div>
+  <section class="subj-sec" data-subj="optics"><div class="sec-head">  <h2><span class="dot" style="background:#1d4ed8"></span>应用光学</h2>  <a class="sec-link" style="color:#1d4ed8;background:#eff6ff;border-color:#bfdbfe" href="optics/index.html">科目独立页 →</a></div><div class="grid"><a class="card" href="optics/ch01.html"><div class="c-top"><span class="c-title">应用光学 · 第 1 章《几何光学基本原理》实战讲义底稿</span><span class="bd bd-audio">🎧 有声 · 240段</span></div><div class="c-sub">实战微课章节网页</div><div class="c-meta"><span>⚡ 614 KB</span><span>🕒 2026-12-10 19:10</span><span class="go" style="color:#1d4ed8">开始学习 →</span></div></a><a class="card" href="optics/ch02.html"><div class="c-top"><span class="c-title">应用光学 · 第 2 章《共轴球面系统的物像关系》实战讲义底稿</span><span class="bd bd-audio">🎧 有声 · 388段</span></div><div class="c-sub">实战微课章节网页</div><div class="c-meta"><span>⚡ 819 KB</span><span>🕒 2026-12-10 19:34</span><span class="go" style="color:#1d4ed8">开始学习 →</span></div></a><a class="card" href="optics/ch03.html"><div class="c-top"><span class="c-title">应用光学（第 1–5 章）多列对齐实战讲义底稿（PPT 最高权重定稿 · 有声微课母版）</span><span class="bd bd-lite">📄 纯图文</span></div><div class="c-sub">实战微课章节网页</div><div class="c-meta"><span>⚡ 2.00 MB</span><span>🕒 2026-12-05 10:29</span><span class="go" style="color:#1d4ed8">开始学习 →</span></div></a></div></section><section class="subj-sec" data-subj="mathphys"><div class="sec-head">  <h2><span class="dot" style="background:#7c3aed"></span>数学物理方法</h2>  <a class="sec-link" style="color:#7c3aed;background:#f5f3ff;border-color:#ddd6fe" href="mathphys/index.html">科目独立页 →</a></div><div class="grid"><a class="card" href="mathphys/ch07.html"><div class="c-top"><span class="c-title">数学物理方法 · 第七章《一维有限区间中的波动方程》实战讲义底稿</span><span class="bd bd-audio">🎧 有声 · 393段</span></div><div class="c-sub">实战微课章节网页</div><div class="c-meta"><span>⚡ 804 KB</span><span>🕒 2026-12-10 19:12</span><span class="go" style="color:#7c3aed">开始学习 →</span></div></a><a class="card" href="mathphys/ch08.html"><div class="c-top"><span class="c-title">数学物理方法 · 第八章《一维输运问题》多列对齐实战讲义（2026-12-04 全规范单文件母版）</span><span class="bd bd-audio">🎧 有声 · 285段</span></div><div class="c-sub">实战微课章节网页</div><div class="c-meta"><span>⚡ 658 KB</span><span>🕒 2026-12-10 19:12</span><span class="go" style="color:#7c3aed">开始学习 →</span></div></a></div></section><section class="subj-sec" data-subj="analog"><div class="sec-head">  <h2><span class="dot" style="background:#0f766e"></span>模拟电子技术基础</h2>  <a class="sec-link" style="color:#0f766e;background:#f0fdfa;border-color:#99f6e4" href="analog/index.html">科目独立页 →</a></div><div class="grid"><a class="card" href="analog/ch01.html"><div class="c-top"><span class="c-title">《模拟电子技术基础》第 1 章 · 常用半导体器件（全量实战讲义底稿）</span><span class="bd bd-audio">🎧 有声 · 293段</span></div><div class="c-sub">实战微课章节网页</div><div class="c-meta"><span>⚡ 687 KB</span><span>🕒 2026-12-10 19:10</span><span class="go" style="color:#0f766e">开始学习 →</span></div></a><a class="card" href="analog/ch02.html"><div class="c-top"><span class="c-title">《模拟电子技术基础》第 2 章 · 基本放大电路（全量实战讲义底稿）</span><span class="bd bd-audio">🎧 有声 · 241段</span></div><div class="c-sub">实战微课章节网页</div><div class="c-meta"><span>⚡ 1.07 MB</span><span>🕒 2026-12-10 19:11</span><span class="go" style="color:#0f766e">开始学习 →</span></div></a><a class="card" href="analog/ch03.html"><div class="c-top"><span class="c-title">《模拟电子技术基础》第 3 章 · 集成运算放大电路（全量实战讲义底稿）</span><span class="bd bd-audio">🎧 有声 · 233段</span></div><div class="c-sub">实战微课章节网页</div><div class="c-meta"><span>⚡ 1020 KB</span><span>🕒 2026-12-10 19:11</span><span class="go" style="color:#0f766e">开始学习 →</span></div></a><a class="card" href="analog/ch04.html"><div class="c-top"><span class="c-title">模拟电子技术 · 第 4 章《放大电路的频率响应》实战讲义底稿</span><span class="bd bd-audio">🎧 有声 · 245段</span></div><div class="c-sub">实战微课章节网页</div><div class="c-meta"><span>⚡ 560 KB</span><span>🕒 2026-12-10 19:12</span><span class="go" style="color:#0f766e">开始学习 →</span></div></a></div></section><section class="subj-sec" data-subj="emfield"><div class="sec-head">  <h2><span class="dot" style="background:#b45309"></span>电磁场</h2>  <a class="sec-link" style="color:#b45309;background:#fffbeb;border-color:#fde68a" href="emfield/index.html">科目独立页 →</a></div><div class="grid"><a class="card" href="emfield/ch01.html"><div class="c-top"><span class="c-title">电磁场与电磁波 · 第 1 章《矢量分析》实战讲义底稿</span><span class="bd bd-audio">🎧 有声 · 354段</span></div><div class="c-sub">实战微课章节网页</div><div class="c-meta"><span>⚡ 720 KB</span><span>🕒 2026-12-11 17:10</span><span class="go" style="color:#b45309">开始学习 →</span></div></a></div></section>
+  <section class="subj-sec ck-sec" data-subj="checklists"><div class="sec-head"><h2><span class="dot" style="background:#475569"></span>A4 打印打卡表</h2></div><div class="ck-list"><a class="ck-pill" href="checklists/optics/ck01.html">🖨️ 应用光学 · 01_第1章_几何光学基本原理</a><a class="ck-pill" href="checklists/optics/ck02.html">🖨️ 应用光学 · 02_第2章_共轴球面系统的物像关系</a><a class="ck-pill" href="checklists/mathphys/ck01.html">🖨️ 数学物理方法 · 07_第7章_一维有限区间中的波动方程</a><a class="ck-pill" href="checklists/mathphys/ck02.html">🖨️ 数学物理方法 · 08_第8章_一维输运问题</a><a class="ck-pill" href="checklists/analog/ck01.html">🖨️ 模拟电子技术基础 · 01_第1章_常用半导体器件</a><a class="ck-pill" href="checklists/analog/ck02.html">🖨️ 模拟电子技术基础 · 02_第2章_基本放大电路</a><a class="ck-pill" href="checklists/analog/ck03.html">🖨️ 模拟电子技术基础 · 03_第3章_集成运算放大电路</a><a class="ck-pill" href="checklists/analog/ck04.html">🖨️ 模拟电子技术基础 · 04_第4章_放大电路的频率响应</a></div></section>
+  <div class="foot">站点同步于 2026-12-11 17:15 · 外置 MP3 按需加载版</div>
+</div>
+<script>
+function filterSubj(slug, btn) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.subj-sec').forEach(sec => {
+    if (slug === 'all') sec.classList.remove('hidden');
+    else sec.classList.toggle('hidden', sec.dataset.subj !== slug);
+  });
+}
+</script>
+</body>
+</html>

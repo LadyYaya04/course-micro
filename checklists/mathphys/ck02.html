@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学物理方法 · 第8章 一维输运问题 · 打卡表</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: A4 portrait; margin: 7mm 8mm; }
+:root { --fs: 8.5pt; --lh: 1.30; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; background: #fff; font: var(--fs)/var(--lh) "Microsoft YaHei", "PingFang SC", sans-serif; }
+.sheet { max-width: 194mm; margin: auto; }
+.toolbar { margin: 0 0 2mm; padding: 1.5mm 0; border-bottom: 0.5pt solid #888; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 2px 0; }
+.controls label { margin-right: 6px; }
+button, select { font: inherit; color: inherit; background: #fff; border: 0.5pt solid #888; border-radius: 2px; padding: 1px 5px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: #f2f2f2; font-weight: bold; border-color: #222; }
+.page-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5mm; padding-bottom: .8mm; font-variant-numeric: tabular-nums; break-after: avoid; }
+h1 { font-size: 1.17em; margin: 0; }
+h2 { font-size: 1.10em; margin: 1.5mm 0 .5mm; }
+h2, .sec-row { break-after: avoid; page-break-after: avoid; }
+.two-columns .content { column-count: 2; column-gap: 5mm; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0 0 .8mm; }
+td, th { border: 0.5pt solid #888; padding: .25mm .9mm; vertical-align: top; overflow-wrap: anywhere; }
+th { text-align: left; background: #f2f2f2; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+.tick-column { width: 5mm; }
+.tick { text-align: center; padding: .28mm 0; }
+.tick input { appearance: none; display: inline-block; position: relative; vertical-align: text-bottom; padding: 0; margin: 0; width: 10px; height: 10px; border: 1px solid #222; border-radius: 0; background: #fff; cursor: pointer; }
+.tick input:checked::after { content: ""; position: absolute; left: 2px; top: 0; width: 3px; height: 6px; border: solid #000; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); }
+.code { margin-right: .45em; white-space: nowrap; }
+code { font: inherit; }
+.note { display: none; width: 12%; }
+.show-notes .note { display: table-cell; }
+.show-notes .note-column { display: table-column-group; }
+.hide-stems .stem, .hide-page-zero #page-zero { display: none; }
+.katex { font-size: 1em; }
+.katex-display { margin: .12em 0; }
+.katex-display > .katex { max-width: 100%; }
+.katex-display .katex-html { display: inline-block; }
+@media screen {
+  .sheet { padding: 0 2mm 3mm; }
+  .controls { font-size: 9pt; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { max-width: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet" data-chapter="数学物理方法 · 第8章 一维输运问题">
+
+<nav class="toolbar no-print" aria-label="打印设置">
+<div class="controls" role="group" aria-label="字号">
+<button type="button" data-size="7.5">7.5pt 超省纸</button>
+<button type="button" data-size="8.5">8.5pt 紧凑</button>
+<button type="button" data-size="9.5">9.5pt 标准</button>
+<button type="button" data-size="10.5">10.5pt 舒适</button>
+<button type="button" id="smaller" aria-label="减小字号">A−</button>
+<button type="button" id="larger" aria-label="增大字号">A+</button>
+<output id="font-size" aria-live="polite">8.5pt</output>
+</div>
+<div class="controls">
+<label>行距 <select id="line-height">
+<option value="1.20">极紧 (1.20)</option><option value="1.30" selected>紧凑 (1.30)</option>
+<option value="1.42">适中 (1.42)</option></select></label>
+<label>排版 <select id="layout">
+<option value="single">单栏</option><option value="double">双栏超省纸</option></select></label>
+<label><input type="checkbox" id="show-stems" checked> 显示完整题干</label>
+<label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
+<label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
+<button type="button" id="print">🖨️ 打印 / 存 PDF</button>
+<button type="button" id="clear">清空勾选</button>
+</div>
+</nav>
+
+<header class="page-header"><h1>数学物理方法 · 第8章 一维输运问题</h1><span>共 86 项 ｜ 完成 <span id="done">___</span> / 86 ｜ 日期 ______</span></header>
+<div class="content">
+<section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q1" aria-label="完成 Q1比热容、能量守恒与一维梯度符号（中学+大物）"></td><td><strong class="item-title"><span class="code">Q1</span>比热容、能量守恒与一维梯度符号（中学+大物）</strong><span class="detail">　• <strong>吸热公式</strong>：$\Delta Q = cm\Delta u = \rho S\Delta x\cdot c\cdot\Delta u$ • <strong>通量守恒</strong>：$[\text{左进} - \text{右出}]\cdot S\Delta t = \text{微元内增量}$ • <strong>一维梯度</strong>：$\frac{\partial u}{\partial x}&amp;gt;0$ 表示右边比左边热/浓</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q2" aria-label="完成 Q2一阶线性 ODE分离与衰减解（高数下）"></td><td><strong class="item-title"><span class="code">Q2</span>一阶线性 ODE分离与衰减解（高数下）</strong><span class="detail">　• 齐次：$T'(t)+\alpha T(t)=0 \implies T(t)=Ce^{-\alpha t}$ • 非齐次（零初值 $T(0)=0$）：$T'+\alpha T=f(t)$ · $\implies T(t)=\displaystyle\int_0^t f(\tau)e^{-\alpha(t-\tau)}\mathrm d\tau$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q3" aria-label="完成 Q3一阶拉氏变换与部分分式分解（本课程第 5 章）"></td><td><strong class="item-title"><span class="code">Q3</span>一阶拉氏变换与部分分式分解（本课程第 5 章）</strong><span class="detail">　• $\mathscr L[T']=p\bar T(p)-T(0)$ • $\mathscr L[1]=\dfrac{1}{p}$，$\mathscr L[e^{-\alpha t}]=\dfrac{1}{p+\alpha}$ • <strong>部分分式分解</strong>：$\dfrac{1}{p(p+\alpha)}=\dfrac{1}{\alpha}\left(\dfrac{1}{p}-\dfrac{1}{p+\alpha}\right)$ • <strong>卷积</strong>：$\mathscr L^{-1}\!\left[\dfrac{\bar F(p)}{p+\alpha}\right]=\displaystyle\int_0^t f(\tau)e^{-\alpha(t-\tau)}\mathrm d\tau$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q4" aria-label="完成 Q4第 7 章四大标准边界与表格积分（直接复用第 7 章）"></td><td><strong class="item-title"><span class="code">Q4</span>第 7 章四大标准边界与表格积分（直接复用第 7 章）</strong><span class="detail">　有限区间 $[0,l]$ 的空间方程依然是 $X''+\lambda X=0$，四大基底 100% 照搬第 7 章 <code>K2.4</code>： • 固-固（$u\vert_0=u\vert_l=0$）：$\sin\frac{n\pi x}{l}\ (n\ge 1)$ • 绝-绝（$u_x\vert_0=u_x\vert_l=0$）：$\cos\frac{n\pi x}{l}\ (n\ge 0)$ • 固-绝（$u\vert_0=u_x\vert_l=0$）：$\sin\frac{(n+\frac12)\pi x}{l}\ (n\ge 0)$ • 绝-固（$u_x\vert_0=u\vert_l=0$）：$\cos\frac{(n+\frac12)\pi x}{l}\ (n\ge 0)$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q5" aria-label="完成 Q5傅里叶积分变换与求导性质（本课程第 6 章）"></td><td><strong class="item-title"><span class="code">Q5</span>傅里叶积分变换与求导性质（本课程第 6 章）</strong><span class="detail">　对称型定义（林福民教材统一约定）： • 正变换：$\bar f(\omega)=\dfrac{1}{\sqrt{2\pi}}\displaystyle\int_{-\infty}^{+\infty}f(x)e^{-\mathrm i\omega x}\mathrm dx$ • 逆变换：$f(x)=\dfrac{1}{\sqrt{2\pi}}\displaystyle\int_{-\infty}^{+\infty}\bar f(\omega)e^{\mathrm i\omega x}\mathrm d\omega$ • <strong>空间二阶导</strong>：$u_{xx} \longleftrightarrow (\mathrm i\omega)^2 T(\omega,t) = -\omega^2 T(\omega,t)$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q6" aria-label="完成 Q6高斯积分与配方法核心公式（高数+教材式 8.11）"></td><td><strong class="item-title"><span class="code">Q6</span>高斯积分与配方法核心公式（高数+教材式 8.11）</strong><span class="detail">　• <strong>基础高斯积分</strong>：$\displaystyle\int_{-\infty}^{+\infty}e^{-z^2}\mathrm dz=\sqrt{\pi}$，$\displaystyle\int_0^{+\infty}e^{-z^2}\mathrm dz=\dfrac{\sqrt{\pi}}{2}$ • <strong>教材式 (8.11)</strong>（$\alpha&amp;gt;0$，$\beta$ 可为纯虚数）： · $\displaystyle\int_{-\infty}^{+\infty}e^{-\omega^2\alpha^2}\cdot e^{\beta\omega}\mathrm d\omega=\dfrac{\sqrt{\pi}}{\alpha}e^{(\beta/2\alpha)^2}$ ✔</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q7" aria-label="完成 Q7误差函数 $\operatorname{erf}$ 与余误差函数 $\operatorname{erfc}$（附录 III+式 8.12）"></td><td><strong class="item-title"><span class="code">Q7</span>误差函数 $\operatorname{erf}$ 与余误差函数 $\operatorname{erfc}$（附录 III+式 8.12）</strong><span class="detail">　• <strong>定义</strong>：$\operatorname{erf}(x)=\dfrac{2}{\sqrt{\pi}}\displaystyle\int_0^x e^{-z^2}\mathrm dz$ • <strong>余误差函数</strong>：$\operatorname{erfc}(x)=1-\operatorname{erf}(x)=\dfrac{2}{\sqrt{\pi}}\displaystyle\int_x^{+\infty}e^{-z^2}\mathrm dz$ • <strong>四条必背值</strong>：$\operatorname{erf}(0)=0$，$\operatorname{erf}(+\infty)=1$，$\operatorname{erf}(-x)=-\operatorname{erf}(x)$（奇函数）；$\operatorname{erfc}(0)=1,\ \operatorname{erfc}(+\infty)=0,\ \operatorname{erfc}(-\infty)=2$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q8" aria-label="完成 Q8奇延拓、偶延拓与 $\delta$ 函数筛选（本课程第 6 章）"></td><td><strong class="item-title"><span class="code">Q8</span>奇延拓、偶延拓与 $\delta$ 函数筛选（本课程第 6 章）</strong><span class="detail">　• <strong>奇延拓</strong>（用于 $w\vert_{x=0}=0$）：$v(x,t)=\begin{cases}w(x,t),&amp;x&amp;gt;0\\ -w(-x,t),&amp;x&amp;lt;0\end{cases}$ • <strong>偶延拓</strong>（用于 $u_x\vert_{x=0}=0$）：$v(x,t)=\begin{cases}u(x,t),&amp;x\ge 0\\ u(-x,t),&amp;x\le 0\end{cases}$ • <strong>$\delta$ 筛选性</strong>：$\displaystyle\int_a^b f(\xi)\delta(\xi-\xi_0)\mathrm d\xi=f(\xi_0)$（当 $\xi_0\in(a,b)$）</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q9" aria-label="完成 Q9第 8 章 问题分类总路由 &amp;amp; 复数法（实战总导航）"></td><td><strong class="item-title"><span class="code">Q9</span>第 8 章 问题分类总路由 &amp; 复数法（实战总导航）</strong><span class="detail">　<strong>分类三问</strong>（拿到任何第 8 章输运题）： · 1. <strong>看区间</strong>：有限 $[0,l]$ → 走 §8.2（分离变量/傅里叶级数）；全无界 $(-\infty,+\infty)$ → 直套例 8.5 泊松热核；半无界 $[0,+\infty)$ → 走 §8.3（先齐次化再奇/偶延拓）； · 2. <strong>看边界是否齐次</strong>：非齐次 → 先请辅助函数齐次化（常边界用线性稳态解，含 $t$ 边界用一次式或例 8.8）； · 3. <strong>看边界是否简谐周期且求稳态热波</strong>（习题 8-6）：直接设复数解 $u=\operatorname{Im}[U(x)e^{\mathrm i\omega_0 t}]$！</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">同级变体 · 课本原形 ⇄ 考场变体</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;A. 物理量与系数&lt;/strong&gt;" aria-label="完成 A. 物理量与系数"></td><td><strong class="item-title"><strong>A. 物理量与系数</strong></strong><span class="detail">　$u_t-Ku_{xx}=0,\ K=k/(\rho c)$；$u_t-Du_{xx}=0$；$u_t-a^2u_{xx}=0$。 ⇄ 1. &lt;mark&gt;$u_t=a^2u_{xx},\quad \rho c u_t=ku_{xx}$&lt;/mark&gt; · 2. $u_t-a^2u_{xx}=0$ → &lt;mark&gt;$u_t-a^2u_{xx}=f(x,t)$&lt;/mark&gt; · 3. $u_t-a^2u_{xx}=0$ → &lt;mark&gt;$u_t-a^2u_{xx}=-h(u-u_{\text{环}})$&lt;/mark&gt;（$u_{\text{环}}$ 为常数时，&lt;mark&gt;$u-u_{\text{环}}=e^{-ht}v,\ v_t=a^2v_{xx}$&lt;/mark&gt;） · ★ 统一化成 $u_t-a^2u_{xx}=f$ 认出扩散率 $a^2$（即 $K$ 或 $D$）；带侧面散热 $-hu$ 时令 $u=e^{-ht}v$ 立刻消掉散热项还原标准输运方程 ✔</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;B. 热流/扩散流边界方向&lt;/strong&gt;" aria-label="完成 B. 热流/扩散流边界方向"></td><td><strong class="item-title"><strong>B. 热流/扩散流边界方向</strong></strong><span class="detail">　例 8.1：$q(l,t)=-q_0,\ u_x(l,t)=q_0/k$；例 8.2：$q(0,t)=-q_0,\ u_x(0,t)=q_0/D$。 ⇄ 1. $q(l,t)=-q_0,\ u_x(l,t)=q_0/k$ → &lt;mark&gt;$q(0,t)=q_0,\ u_x(0,t)=-q_0/k$&lt;/mark&gt; · 2. $q(l,t)=-q_0$ → &lt;mark&gt;$q(l,t)=q_0,\ u_x(l,t)=-q_0/k$&lt;/mark&gt; · 3. &lt;mark&gt;$q=0,\quad u_x=0$&lt;/mark&gt; · 4. &lt;mark&gt;$-k\partial_{\boldsymbol n}u=h(u-u_{\text{环}})$&lt;/mark&gt; · ★ 使用定义 $q=-ku_x$：向 $+x$ 流取正、向 $-x$ 流取负，定出符号！</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;C. 有限区间四边界组合&lt;/strong&gt;" aria-label="完成 C. 有限区间四边界组合"></td><td><strong class="item-title"><strong>C. 有限区间四边界组合</strong></strong><span class="detail">　固–绝 $w(0)=w_x(l)=0$；固–固 $w(0)=w(l)=0$；绝–绝 $w_x(0)=w_x(l)=0$；绝–固 $w_x(0)=w(l)=0$。 ⇄ 1. &lt;mark&gt;$u(0)=u_1,\ u(l)=u_2,\ v=u_1+(u_2-u_1)x/l$&lt;/mark&gt; · 2. &lt;mark&gt;$u_x(0)=0,\ u(l)=u_0,\ v=u_0$&lt;/mark&gt; · 3. &lt;mark&gt;$u(0,t)=g_1(t),\ u(l,t)=g_2(t),\ v=g_1(t)(1-x/l)+g_2(t)x/l,\ w_t-Kw_{xx}=-v_t$&lt;/mark&gt; · ★ 稳态边界不含 $t$ 直接设线性/常数 $w(x)$ 同时满足方程与边界；两端含 $t$ 用线性插值 $w=g_1(t)(1-\frac{x}{l})+g_2(t)\frac{x}{l}$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;D. 有限区间初温与积分&lt;/strong&gt;" aria-label="完成 D. 有限区间初温与积分"></td><td><strong class="item-title"><strong>D. 有限区间初温与积分</strong></strong><span class="detail">　习题 8-1：$\varphi=bl^2x(l-x)$；例 8.3：$\varphi=u_0,\ w(x,0)=-q_0 x/k$；习题 8-3：$\varphi=4\cos(3\pi x/l)-3\cos(5\pi x/l)$。 ⇄ 1. &lt;mark&gt;$\varphi=\sum_{j=1}^m b_jX_j\ \Rightarrow\ u=\sum_{j=1}^m b_je^{-K\lambda_jt}X_j$&lt;/mark&gt; · 2. &lt;mark&gt;$A_n=\frac{2}{l}\int_a^b\varphi(x)\cos(n\pi x/l)\mathrm dx\quad(\varphi=0\text{ 于 }[a,b]\text{ 外})$&lt;/mark&gt; · 3. $A_0=0$ → &lt;mark&gt;$A_0=\frac1l\int_0^l\varphi(x)\mathrm dx,\quad \lambda_0=0$&lt;/mark&gt; · ★ 绝-绝杆 $t\to\infty$ 后所有 $n\ge 1$ 项 $e^{-\lambda_n Kt}\to 0$，最终稳态温度恰为初始平均温度 $A_0=\frac1l\int_0^l\varphi\mathrm dx$ ✔！</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;E. 全无界初始分布变体&lt;/strong&gt;" aria-label="完成 E. 全无界初始分布变体"></td><td><strong class="item-title"><strong>E. 全无界初始分布变体</strong></strong><span class="detail">　例 8.5：$G_D(y,t)=e^{-y^2/(4Dt)}/\sqrt{4\pi Dt}$，$u(x,t)=\int_{-\infty}^{\infty}\varphi(\xi)G_D(x-\xi,t)\mathrm d\xi$。 ⇄ 1. &lt;mark&gt;$\varphi=u_0\mathbf 1_{x&amp;gt;0},\quad u=\frac{u_0}{2}[1+\operatorname{erf}(x/(2\sqrt{Dt}))]$&lt;/mark&gt; · 2. &lt;mark&gt;$\varphi=u_0\mathbf 1_{\lvert x\rvert&amp;lt;a},\quad u=\frac{u_0}{2}[\operatorname{erf}((x+a)/(2\sqrt{Dt}))-\operatorname{erf}((x-a)/(2\sqrt{Dt}))]$&lt;/mark&gt; · 3. &lt;mark&gt;$\varphi=e^{-\beta x^2},\quad u=\frac{\exp[-\beta x^2/(1+4\beta Dt)]}{\sqrt{1+4\beta Dt}}\quad(\beta&amp;gt;0)$&lt;/mark&gt; · 4. &lt;mark&gt;$\varphi=Q\delta(x-x_0),\quad u=QG_D(x-x_0,t)$&lt;/mark&gt; · ★ 全都直套式 (8.10) 后做换元 $z=\frac{\xi-x}{2\sqrt{Dt}}$，把积分化为 $\operatorname{erf}$ / $\operatorname{erfc}$ 差！</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;F. 半无界延拓与镜像源&lt;/strong&gt;" aria-label="完成 F. 半无界延拓与镜像源"></td><td><strong class="item-title"><strong>F. 半无界延拓与镜像源</strong></strong><span class="detail">　奇核 $G_D(x-\xi,t)-G_D(x+\xi,t)$；偶核 $G_D(x-\xi,t)+G_D(x+\xi,t)$。 ⇄ 1. &lt;mark&gt;$\tilde\varphi=\delta(x-x_0)-\delta(x+x_0),\quad u=G_D(x-x_0,t)-G_D(x+x_0,t),\quad u(0,t)=0$&lt;/mark&gt; · 2. &lt;mark&gt;$\tilde\varphi=\delta(x-x_0)+\delta(x+x_0),\quad u=G_D(x-x_0,t)+G_D(x+x_0,t),\quad u_x(0,t)=0$&lt;/mark&gt; · ★ 口诀：<strong>第一类奇延拓放异号镜像，第二类偶延拓放同号镜像</strong>！</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;G. 误差函数等价写法&lt;/strong&gt;" aria-label="完成 G. 误差函数等价写法"></td><td><strong class="item-title"><strong>G. 误差函数等价写法</strong></strong><span class="detail">　$\operatorname{erf}(z)=\frac{2}{\sqrt\pi}\int_0^z e^{-s^2}\mathrm ds$，$u=N_0[1-\operatorname{erf}(z)]$。 ⇄ 1. $1-\operatorname{erf}(z)$ → &lt;mark&gt;$\operatorname{erfc}(z)$&lt;/mark&gt; · 2. &lt;mark&gt;$\operatorname{erf}(-z)=-\operatorname{erf}(z),\quad \operatorname{erfc}(-z)=2-\operatorname{erfc}(z)$&lt;/mark&gt; · 3. &lt;mark&gt;$\Phi_{\rm N}(z)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{z}e^{-s^2/2}\mathrm ds=\frac12[1+\operatorname{erf}(z/\sqrt2)]$&lt;/mark&gt;（此处取标准正态累积分布约定） · ★ 核对答案时若形式不同，一律统一改写成 $\operatorname{erf}$ 或 $\operatorname{erfc}$ 即可直接验算是否等价！</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;H. 指数初值配方法&lt;/strong&gt;" aria-label="完成 H. 指数初值配方法"></td><td><strong class="item-title"><strong>H. 指数初值配方法</strong></strong><span class="detail">　习题 8-5：$\varphi=A(1-e^{-\lambda x})$，系数 $K$；习题 8-7：$\varphi=e^{-x}$，系数 $D$。 ⇄ 1. $e^{-\lambda \xi}G_K(x-\xi,t)$ → &lt;mark&gt;$e^{+\lambda \xi}G_K(x-\xi,t)$&lt;/mark&gt; · 2. &lt;mark&gt;$\int_0^\infty e^{\lambda\xi}G_D(x-\xi,t)\mathrm d\xi=\frac12e^{\lambda^2Dt+\lambda x}\operatorname{erfc}\!\left(\frac{-2D\lambda t-x}{2\sqrt{Dt}}\right)$&lt;/mark&gt; · ★ 记住通用核心积分：$\frac{1}{2\sqrt{\pi Kt}}\int_0^\infty e^{-\lambda\xi}e^{-(x-\xi)^2/(4Kt)}\mathrm d\xi = \frac12 e^{\lambda^2Kt-\lambda x}\operatorname{erfc}\!\left(\frac{2K\lambda t-x}{2\sqrt{Kt}}\right)$ ✔（习题 8-5、8-7 一步通用！）</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:**I. 半无界含 $t$ 边界**" aria-label="完成 I. 半无界含 $t$ 边界"></td><td><strong class="item-title"><strong>I. 半无界含 $t$ 边界</strong></strong><span class="detail">　习题 8-8：$u(0,t)=At$；习题 8-6：$-ku_x(0,t)=B\sin\omega_0t$。 ⇄ 1. $u(0,t)=At$ → &lt;mark&gt;$u(0,t)=g(t),\quad u=\int_0^t g^{\prime}(\tau)\operatorname{erfc}(x/(2a\sqrt{t-\tau}))\mathrm d\tau\quad(g(0)=0)$&lt;/mark&gt; · 2. $-ku_x(0,t)=B\sin\omega_0t$ → &lt;mark&gt;$u(0,t)=T_0\cos\omega_0t,\quad u=T_0e^{-\beta x}\cos(\omega_0t-\beta x),\quad\beta=\sqrt{\omega_0/(2K)}$&lt;/mark&gt; · ★ 题目给简谐边界且问“热波/稳态温度分布”优先用复数法；给幂函数 $At$ 用齐次化 + 例 8.8 化出 $\operatorname{erfc}$ 积分！</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;J. 一阶 ODE 解法互换&lt;/strong&gt;" aria-label="完成 J. 一阶 ODE 解法互换"></td><td><strong class="item-title"><strong>J. 一阶 ODE 解法互换</strong></strong><span class="detail">　$T^{\prime}+\alpha T=f,\ T(0)=0\ \Rightarrow\ \bar T=\bar f/(p+\alpha)$。 ⇄ 1. $(p+\alpha)\bar T=\bar f$ → &lt;mark&gt;$(e^{\alpha t}T)^{\prime}=e^{\alpha t}f(t),\quad T(t)=e^{-\alpha t}\int_0^t e^{\alpha\tau}f(\tau)\mathrm d\tau$&lt;/mark&gt; · ☆ 两种方法结果完全一致：乘积分因子 $e^{\alpha t}$ 得 $(e^{\alpha t}T)'=e^{\alpha t}f(t)$，积分即得 $T(t)=\int_0^t f(\tau)e^{-\alpha(t-\tau)}\mathrm d\tau$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">本章术语</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:一维输运方程" aria-label="完成 一维输运方程"></td><td><strong class="item-title">一维输运方程</strong><span class="detail">　在本章的无源模型中，固定位置的温度或浓度变化率等于扩散系数乘该位置的空间二阶导数。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:傅里叶热传导定律" aria-label="完成 傅里叶热传导定律"></td><td><strong class="item-title">傅里叶热传导定律</strong><span class="detail">　将温度沿 $x$ 方向的变化率乘以 $-k$，得到以 $+x$ 为正方向的热流密度。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:菲克扩散定律" aria-label="完成 菲克扩散定律"></td><td><strong class="item-title">菲克扩散定律</strong><span class="detail">　将浓度沿 $x$ 方向的变化率乘以 $-D$，得到以 $+x$ 为正方向的扩散通量密度。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:热扩散率" aria-label="完成 热扩散率"></td><td><strong class="item-title">热扩散率</strong><span class="detail">　热扩散率 $K=k/(\rho c)$ 用热传导系数除以单位体积热容，决定温度分布随时间变化的快慢。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:初始条件" aria-label="完成 初始条件"></td><td><strong class="item-title">初始条件</strong><span class="detail">　初始条件给出 $t=0$ 时介质内各位置的温度或浓度。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:第一类边界条件" aria-label="完成 第一类边界条件"></td><td><strong class="item-title">第一类边界条件</strong><span class="detail">　第一类边界条件直接给定端点在各时刻的温度或浓度。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:第二类边界条件" aria-label="完成 第二类边界条件"></td><td><strong class="item-title">第二类边界条件</strong><span class="detail">　第二类边界条件给定端点的法向导数，绝热或封闭时该导数为零。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:第三类边界条件" aria-label="完成 第三类边界条件"></td><td><strong class="item-title">第三类边界条件</strong><span class="detail">　第三类边界条件用端点温度与环境温度之差确定向外的热流密度。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:自然边界条件" aria-label="完成 自然边界条件"></td><td><strong class="item-title">自然边界条件</strong><span class="detail">　对本章的无界模型，在区域延伸到无穷远的方向上要求温度或浓度保持有界。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:边界齐次化" aria-label="完成 边界齐次化"></td><td><strong class="item-title">边界齐次化</strong><span class="detail">　从原解减去满足原边界条件的辅助函数，使新未知量的边界条件变为零，并据此重写初值和方程。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:本征函数与本征值" aria-label="完成 本征函数与本征值"></td><td><strong class="item-title">本征函数与本征值</strong><span class="detail">　本征函数满足指定的齐次边界条件及 $X''+\lambda X=0$，相应本征值 $\lambda$ 决定该模态的衰减率 $K\lambda$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:零模态" aria-label="完成 零模态"></td><td><strong class="item-title">零模态</strong><span class="detail">　两端绝热时，本征值为零的空间常数项保持初始平均温度。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:泊松热核" aria-label="完成 泊松热核"></td><td><strong class="item-title">泊松热核</strong><span class="detail">　泊松热核给出全轴上单位初始点源在时刻 $t&amp;gt;0$ 的分布，沿全轴积分等于 $1$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:误差函数与余误差函数" aria-label="完成 误差函数与余误差函数"></td><td><strong class="item-title">误差函数与余误差函数</strong><span class="detail">　$\operatorname{erf}(z)$ 是从 $0$ 到 $z$ 的归一化高斯积分，$\operatorname{erfc}(z)$ 是从 $z$ 到正无穷的归一化高斯积分。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:奇延拓" aria-label="完成 奇延拓"></td><td><strong class="item-title">奇延拓</strong><span class="detail">　把正半轴的数据取反号延拓到负半轴，使扩散后的两项在原点相消，从而满足零值边界。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:偶延拓" aria-label="完成 偶延拓"></td><td><strong class="item-title">偶延拓</strong><span class="detail">　把正半轴的数据同号延拓到负半轴，使扩散后的解关于原点对称，从而在原点得到零空间导数。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:杜哈梅尔原理" aria-label="完成 杜哈梅尔原理"></td><td><strong class="item-title">杜哈梅尔原理</strong><span class="detail">　将每个过去时刻的输入按它到当前时刻的时间差计算响应，再对所有输入时刻积分。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:简谐稳态热波" aria-label="完成 简谐稳态热波"></td><td><strong class="item-title">简谐稳态热波</strong><span class="detail">　半无界介质受周期驱动后，周期稳态温度以输入角频率振荡，振幅随深度指数减小，相位滞后随深度增大。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第一部分 · 核心知识点</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">第 1A 页：§8.1（上）热传导与扩散方程微元建模</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.1" aria-label="完成 K1.1热传导定律（傅里叶定律）[教材核心]"></td><td><strong class="item-title"><span class="code">K1.1</span>热传导定律（傅里叶定律）<code>[教材核心]</code></strong><span class="detail">　一维热流密度（单位时间过单位截面积热量）： · $q(x,t)=-k\dfrac{\partial u(x,t)}{\partial x}$（式 8.1） • $k&amp;gt;0$：热传导系数； • $q&amp;gt;0$ 表示热流沿 $+x$ 方向，$q&amp;lt;0$ 沿 $-x$ 方向。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.2" aria-label="完成 K1.2一维热传导方程微元推导[教材核心]"></td><td><strong class="item-title"><span class="code">K1.2</span>一维热传导方程微元推导<code>[教材核心]</code></strong><span class="detail">　取微元 $[x,x+\Delta x]$（截面积 $S$、密度 $\rho$、比热 $c$），在 $\Delta t$ 内由能量守恒： · $[q(x,t)-q(x+\Delta x,t)]S\Delta t=\rho S\Delta x\cdot c\cdot\Delta\bar u$（式 8.2） · 约去 $S$ 除以 $\Delta x\Delta t$ 取极限得 $-\dfrac{\partial q}{\partial x}=\rho c\dfrac{\partial u}{\partial t}$，代入式 (8.1) 得标准<strong>一维齐次热传导方程</strong>： · $\dfrac{\partial u}{\partial t}-K\dfrac{\partial^2 u}{\partial x^2}=0,\quad K=\dfrac{k}{\rho c}$（式 8.5）</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.3" aria-label="完成 K1.3一维扩散定律与扩散方程推导[教材核心]"></td><td><strong class="item-title"><span class="code">K1.3</span>一维扩散定律与扩散方程推导<code>[教材核心]</code></strong><span class="detail">　杂质浓度 $u(x,t)$，扩散流强度 $q(x,t)$（单位时间过单位截面积的杂质质量）： • <strong>扩散定律（菲克定律）</strong>：$q(x,t)=-D\dfrac{\partial u}{\partial x}$（式 8.6，$D&amp;gt;0$ 为扩散系数） • <strong>物质守恒</strong>：$[q(x,t)-q(x+\Delta x,t)]S\Delta t=\Delta\bar u\cdot S\Delta x$（式 8.7） • 合并得<strong>一维齐次扩散方程</strong>： · $\dfrac{\partial u}{\partial t}-D\dfrac{\partial^2 u}{\partial x^2}=0$（式 8.9）</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.4" aria-label="完成 K1.4输运三类边界与“流入/流出”符号铁律[教材头号坑]"></td><td><strong class="item-title"><span class="code">K1.4</span>输运三类边界与“流入/流出”符号铁律<code>[教材头号坑]</code></strong><span class="detail">　• <strong>第一类（定温/定浓度）</strong>：$u=u_0$ 或 $g(t)$（接触恒温源/恒定浓度大气） • <strong>第二类（绝热/定热流）</strong>：绝热/封闭端 $u_x=0$；给热流须由 $q=-ku_x$ 判方向： · &amp;nbsp;&amp;nbsp;– <strong>右端 $x=l$ 流入 $q_0$</strong>（沿 $-x$，例 8.1）：$-ku_x\vert_l=-q_0\Rightarrow u_x\vert_l=+\dfrac{q_0}{k}$ · &amp;nbsp;&amp;nbsp;– <strong>左端 $x=0$ 流入 $q_0$</strong>（沿 $+x$，习题 8-6）：$-ku_x\vert_0=+q_0\Rightarrow u_x\vert_0=-\dfrac{q_0}{k}$ • <strong>第三类（对流散热）</strong>：$(u_x\pm hu)=0$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">第 1B 页：§8.1（下）输运 vs 波动全景对照 &amp; 非完全边界</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.5" aria-label="完成 K1.5输运方程 vs波动方程核心对照[AI补齐·防混]"></td><td><strong class="item-title"><span class="code">K1.5</span>输运方程 vs波动方程核心对照<code>[AI补齐·防混]</code></strong><span class="detail">　• <strong>方程阶数</strong>：波动 $u_{tt}-a^2u_{xx}=0$（对 $t$ <strong>二阶</strong>）；输运 $u_t-Ku_{xx}=0$（对 $t$ <strong>一阶</strong>） • <strong>初始条件个数</strong>：波动必给 <strong>2 个</strong>（$\varphi,\psi$）；输运只需 <strong>1 个</strong>（$u\vert_{t=0}=\varphi(x)$） • <strong>时间行为</strong>：波动为往返振荡 $\cos\omega_nt,\sin\omega_nt$；输运为<strong>单调指数衰减 $e^{-\lambda_nKt}$</strong>（不可逆衰减）</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.6" aria-label="完成 K1.6非完全边界与自然边界条件[教材概念]"></td><td><strong class="item-title"><span class="code">K1.6</span>非完全边界与自然边界条件<code>[教材概念]</code></strong><span class="detail">　• <strong>半无界区间</strong> $0\le x&amp;lt;+\infty$：仅给定 1 个显式边界（$x=0$ 处），称<strong>非完全边界条件</strong> • <strong>全无界区间</strong> $-\infty&amp;lt;x&amp;lt;+\infty$：无显式边界（纯初值问题） • <strong>自然边界条件</strong>：物理必然要求无穷远处 $x\to\pm\infty$ 时温度/浓度保持<strong>有限值</strong>（绝不能发散到 $\infty$）</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">第 2 页：§8.2 一维有限区间中输运问题的解法</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.1" aria-label="完成 K2.1有限区间齐次分离变量通解[教材核心]"></td><td><strong class="item-title"><span class="code">K2.1</span>有限区间齐次分离变量通解<code>[教材核心]</code></strong><span class="detail">　对 $u_t-Ku_{xx}=0$ + 齐次边界（$0\le x\le l$）： · 1. 设 $u=X(x)T(t) \Rightarrow \dfrac{X''}{X}=\dfrac{T'}{KT}=-\lambda$； · 2. 空间 $X''+\lambda X=0$ + 齐次边界 $\Rightarrow$ <strong>直接复用第 7 章四大表 <code>Q4</code></strong> 得 $\lambda_n, X_n(x)$； · 3. 时间 $T_n'+\lambda_n KT_n=0 \Rightarrow T_n(t)=C_n e^{-\lambda_n Kt}$； · 4. 叠加 $u(x,t)=\sum C_n e^{-\lambda_n Kt}X_n(x)$，正交定 $C_n$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.2" aria-label="完成 K2.2常边界稳态齐次化双杀（含 4 要素前后文）[教材核心]"></td><td><strong class="item-title"><span class="code">K2.2</span>常边界稳态齐次化双杀（含 4 要素前后文）<code>[教材核心]</code></strong><span class="detail">　当边界不含 $t$（如 $u\vert_0=u_1,\ u\vert_l=u_2$ 或 $u\vert_0=u_0,\ u_x\vert_l=\frac{q_0}{k}$）： · 解稳态方程 $v''(x)=0$ + 原边界（即一条直线 $v(x)=c_1x+c_2$），令 $u(x,t)=v(x)+w(x,t)$： • $w$ 满足<strong>齐次方程 + 齐次边界</strong>； • 仅初值改写为 $w\vert_{t=0}=\varphi(x)-v(x)$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.3" aria-label="完成 K2.3含 $t$ 非齐次边界齐次化 + 展开法[教材核心]"></td><td><strong class="item-title"><span class="code">K2.3</span>含 $t$ 非齐次边界齐次化 + 展开法<code>[教材核心]</code></strong><span class="detail">　当边界含 $t$（如例 8.4 $u\vert_0=At,\ u\vert_l=0$）： · 1. 凑线性插值 $v(x,t)=At(1-\frac{x}{l})$，令 $u=v+w$； · 2. $w$ 满足<strong>非齐次方程</strong> $w_t-Kw_{xx}=-v_t$ + <strong>齐次边界</strong> + 同步修改初值 $w\vert_{t=0}=\varphi-v\vert_{t=0}$； · 3. 按齐次基底展开 $w, f$，得一阶 ODE $T_n'+\lambda_n KT_n=f_n(t)$，用 <code>Q3</code> 一阶拉氏变换求解！</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.4" aria-label="完成 K2.4有限区间本征组合免积分[教材习题 8-3]"></td><td><strong class="item-title"><span class="code">K2.4</span>有限区间本征组合免积分<code>[教材习题 8-3]</code></strong><span class="detail">　若齐次初温 $\varphi(x)$ 恰好已经是对应齐次边界本征函数 $X_n(x)$ 的有限项线性组合，如 $\varphi(x)=c_1 X_{m_1}(x)+c_2 X_{m_2}(x)$： · <strong>严禁盲算傅里叶积分！</strong>直接按正交性每项乘上各自的衰减因子 $e^{-\lambda_m Kt}$ 一步写出精确解！</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">第 3A 页：§8.3（上）全无界区间与泊松热核公式</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.1" aria-label="完成 K3.1无界区间为何用傅里叶积分变换[教材核心]"></td><td><strong class="item-title"><span class="code">K3.1</span>无界区间为何用傅里叶积分变换<code>[教材核心]</code></strong><span class="detail">　无界区间 $(-\infty,+\infty)$ 没有有限端点，<strong>不存在分立本征值 $\lambda_n$</strong>，所有连续波数 $\omega\in(-\infty,+\infty)$ 皆合法： • 设 $u(x,t)=\dfrac{1}{\sqrt{2\pi}}\displaystyle\int_{-\infty}^{+\infty}T(\omega,t)e^{\mathrm i\omega x}\mathrm d\omega$ • 代入 $u_t-Du_{xx}=0 \Rightarrow T_t(\omega,t)+D\omega^2T(\omega,t)=0$ • 解得 $T(\omega,t)=A(\omega)e^{-\omega^2Dt}$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.2" aria-label="完成 K3.2全无界泊松热核公式（式 8.10）[教材头号母式]"></td><td><strong class="item-title"><span class="code">K3.2</span>全无界泊松热核公式（式 8.10）<code>[教材头号母式]</code></strong><span class="detail">　由初值定 $A(\omega)=\dfrac{1}{\sqrt{2\pi}}\displaystyle\int_{-\infty}^{+\infty}\varphi(\xi)e^{-\mathrm i\omega\xi}\mathrm d\xi$，回代交换积分顺序并套用高斯积分式 (8.11) 得<strong>泊松热核公式</strong>： · $u(x,t)=\displaystyle\int_{-\infty}^{+\infty}\varphi(\xi)\left[\dfrac{1}{2\sqrt{\pi Dt}}e^{-\frac{(x-\xi)^2}{4Dt}}\right]\mathrm d\xi\quad(t&amp;gt;0)$（式 8.10）</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">第 3B 页：§8.3（下）半无界镜像延拓法、误差函数与非齐次源</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.3" aria-label="完成 K3.3误差函数 $\operatorname{erf}$与余误差函数[教材必背]"></td><td><strong class="item-title"><span class="code">K3.3</span>误差函数 $\operatorname{erf}$与余误差函数<code>[教材必背]</code></strong><span class="detail">　$\operatorname{erf}(z)=\dfrac{2}{\sqrt{\pi}}\displaystyle\int_0^z e^{-\eta^2}\mathrm d\eta$（式 8.12）， · $\operatorname{erfc}(z)=1-\operatorname{erf}(z)=\dfrac{2}{\sqrt{\pi}}\displaystyle\int_z^{+\infty}e^{-\eta^2}\mathrm d\eta$。 · 恒定源半无界经典解（例 8.6）： · $u(x,t)=N_0\left[1-\operatorname{erf}\!\left(\dfrac{x}{2\sqrt{Dt}}\right)\right]=N_0\operatorname{erfc}\!\left(\dfrac{x}{2\sqrt{Dt}}\right)$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.4" aria-label="完成 K3.4第一类齐次边界必做奇延拓（含 4 要素前后文）[教材核心]"></td><td><strong class="item-title"><span class="code">K3.4</span>第一类齐次边界必做奇延拓（含 4 要素前后文）<code>[教材核心]</code></strong><span class="detail">　半无界 $x&amp;gt;0$、左端 $w\vert_{x=0}=0$： · 定义全轴奇延拓 $v(x,t)=\begin{cases}w(x,t),&amp;x&amp;gt;0\\ -w(-x,t),&amp;x&amp;lt;0\end{cases}$， · 初值同步奇延拓 $\tilde\varphi(x)=-\varphi(-x)\ (x&amp;lt;0)$，代泊松公式 (8.10) 后仅取 $x\ge 0$ 得原解： · $w(x,t)=\dfrac{1}{2\sqrt{\pi Dt}}\displaystyle\int_0^{+\infty}\varphi(\xi)\left[e^{-\frac{(x-\xi)^2}{4Dt}}-e^{-\frac{(x+\xi)^2}{4Dt}}\right]\mathrm d\xi$ ✔</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.5" aria-label="完成 K3.5第二类齐次边界必做偶延拓[教材核心]"></td><td><strong class="item-title"><span class="code">K3.5</span>第二类齐次边界必做偶延拓<code>[教材核心]</code></strong><span class="detail">　半无界 $x&amp;gt;0$、左端绝热/封闭 $u_x\vert_{x=0}=0$： · 定义全轴偶延拓 $v(x,t)=\begin{cases}u(x,t),&amp;x\ge 0\\ u(-x,t),&amp;x\le 0\end{cases}$， · 初值同步偶延拓 $\tilde\varphi(x)=\varphi(-x)\ (x&amp;lt;0)$，代泊松公式后取 $x\ge 0$ 得： · $u(x,t)=\dfrac{1}{2\sqrt{\pi Dt}}\displaystyle\int_0^{+\infty}\varphi(\xi)\left[e^{-\frac{(x-\xi)^2}{4Dt}}+e^{-\frac{(x+\xi)^2}{4Dt}}\right]\mathrm d\xi$ ✔</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.6" aria-label="完成 K3.6半无界非齐次源与含 $t$ 边界[教材核心+压轴]"></td><td><strong class="item-title"><span class="code">K3.6</span>半无界非齐次源与含 $t$ 边界<code>[教材核心+压轴]</code></strong><span class="detail">　• <strong>半无界非齐次方程（例 8.8）</strong>：$u_t-a^2u_{xx}=f(x,t),\ u\vert_0=0,\ u\vert_{t=0}=0$，将 $f$ <strong>奇延拓</strong>为 $F(x,t)$，傅里叶 + 拉氏双变换得： · $u(x,t)=\displaystyle\int_0^t\mathrm d\tau\int_{-\infty}^{+\infty}\dfrac{F(\xi,\tau)}{2a\sqrt{\pi(t-\tau)}}e^{-\frac{(x-\xi)^2}{4a^2(t-\tau)}}\mathrm d\xi$ • <strong>半无界含 $t$ 边界</strong>：① $u\vert_0=At$（习题 8-8）先令 $w=u-At$ 化为例 8.8；② 简谐周期热流 $-ku_x\vert_0=B\sin\omega_0 t$（习题 8-6）求稳态热波用复数法 $u=\operatorname{Im}[U(x)e^{\mathrm i\omega_0 t}]$！</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第二部分 · 题目追踪</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">教材例题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-1-p-1" aria-label="完成 例 8.1 均匀细杆热传导建模（含右端热流流入符号陷阱）"></td><td><strong class="item-title">例 8.1 均匀细杆热传导建模（含右端热流流入符号陷阱）</strong><span class="stem">　有一根长为 $l$、横截面积为 $S$ 的均匀细杆，侧面绝热，初始温度均为 $u_0$。$t&amp;gt;0$ 时左端 $x=0$ 维持恒温 $u_0$，右端 $x=l$ 处持续有恒定热流 $q_0$（$q_0&amp;gt;0$）流进细杆。已知热传导系数 $k$、密度 $\rho$、比热容 $c$，试列出温度分布 $u(x,t)$ 满足的定解问题。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-2-p-2" aria-label="完成 例 8.2 半无限一维杂质扩散建模（非完全边界与自然边界）"></td><td><strong class="item-title">例 8.2 半无限一维杂质扩散建模（非完全边界与自然边界）</strong><span class="stem">　在纯净材料表面（取为 $x=0$ 平面，材料占据半无限区域 $0\le x&amp;lt;+\infty$）均匀涂敷杂质，设杂质只沿垂直表面的 $x$ 轴一维扩散，初始浓度分布为 $\varphi(x)$，表面 $x=0$ 处保持恒定浓度 $N_0$（或已知扩散流 $q_0$），扩散系数为 $D$。列出杂质浓度 $u(x,t)$ 的定解问题。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-3-p-3" aria-label="完成 例 8.3 求解例 8.1（有限区间常边界稳态齐次化 + 固-绝分离变量）"></td><td><strong class="item-title">例 8.3 求解例 8.1（有限区间常边界稳态齐次化 + 固-绝分离变量）</strong><span class="stem">　求例 8.1 细杆温度分布：$\begin{cases}u_t-Ku_{xx}=0\ (0&amp;lt;x&amp;lt;l,\ t&amp;gt;0)\\ u\vert_{x=0}=u_0,\ u_x\vert_{x=l}=\frac{q_0}{k}\\ u\vert_{t=0}=u_0\end{cases}$。（图式步进：<code>Step 0 原题模型 → Step 1 稳态斜线齐次化变形 → Step 2~4 逐项计算 → 变图破局</code>）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-4-p-4" aria-label="完成 例 8.4 有限区间含 $t$ 非齐次边界（齐次化 + 展开 + 一阶拉氏变换）"></td><td><strong class="item-title">例 8.4 有限区间含 $t$ 非齐次边界（齐次化 + 展开 + 一阶拉氏变换）</strong><span class="stem">　求解 $\begin{cases}u_t-Ku_{xx}=0 &amp; (0&amp;lt;x&amp;lt;l,\ t&amp;gt;0)\\ u\vert_{x=0}=At,\quad u\vert_{x=l}=0 &amp; (t&amp;gt;0)\\ u\vert_{t=0}=0 &amp; (0\le x\le l)\end{cases}$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-5-p-5" aria-label="完成 例 8.5 全无界输运问题与泊松热核公式（式 8.10）推导"></td><td><strong class="item-title">例 8.5 全无界输运问题与泊松热核公式（式 8.10）推导</strong><span class="stem">　求全无界区间 $(-\infty,+\infty)$ 的初值问题：$\begin{cases}u_t-Du_{xx}=0 &amp; (-\infty&amp;lt;x&amp;lt;+\infty,\ t&amp;gt;0)\\ u\vert_{t=0}=\varphi(x) &amp; (-\infty&amp;lt;x&amp;lt;+\infty)\end{cases}$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-6-p-6" aria-label="完成 例 8.6 半无界恒定表面源扩散（先齐次化 + 奇延拓 + 误差函数）"></td><td><strong class="item-title">例 8.6 半无界恒定表面源扩散（先齐次化 + 奇延拓 + 误差函数）</strong><span class="stem">　求半无界扩散问题（半导体恒定源预沉积经典模型）：$\begin{cases}u_t-Du_{xx}=0 &amp; (0&amp;lt;x&amp;lt;+\infty,\ t&amp;gt;0)\\ u\vert_{x=0}=N_0,\quad u\vert_{t=0}=0\end{cases}$。（图式步进：<code>Step 0 原题模型 → Step 1 齐次化与奇延拓镜像变形 → Step 2~3 换元逐项计算 → 变图破局</code>）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-7-p-7" aria-label="完成 例 8.7 半无界限定源扩散（绝热/封闭壁偶延拓 + $\delta$ 函数翻倍）"></td><td><strong class="item-title">例 8.7 半无界限定源扩散（绝热/封闭壁偶延拓 + $\delta$ 函数翻倍）</strong><span class="stem">　在半无界材料 $x\ge 0$ 表面 $x=0$ 预淀积一层总量为 $\phi_0$（单位面积质量）的极薄杂质后将表面封闭（无杂质外逸），即求解：$\begin{cases}u_t-Du_{xx}=0 &amp; (0&amp;lt;x&amp;lt;+\infty,\ t&amp;gt;0)\\ u_x\vert_{x=0}=0,\quad u\vert_{t=0}=\phi_0\delta(x-0) &amp; (x&amp;gt;0)\end{cases}$。（图式步进：<code>Step 0 原题模型 → Step 1 偶延拓镜像变形 → Step 2 热核筛选计算 → 变图破局</code>）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-8-p-8" aria-label="完成 例 8.8 半无界非齐次输运方程（奇延拓 + 傅里叶 &amp;amp; 拉氏双变换）"></td><td><strong class="item-title">例 8.8 半无界非齐次输运方程（奇延拓 + 傅里叶 &amp; 拉氏双变换）</strong><span class="stem">　求半无界非齐次问题：$\begin{cases}u_t-a^2u_{xx}=f(x,t) &amp; (0&amp;lt;x&amp;lt;+\infty,\ t&amp;gt;0)\\ u\vert_{x=0}=0,\quad u\vert_{t=0}=0\end{cases}$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课后习题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-9-p-9" aria-label="完成 习题 8-1 有限区间两端零温 + 抛物线初温（固-固分离变量）"></td><td><strong class="item-title">习题 8-1 有限区间两端零温 + 抛物线初温（固-固分离变量）</strong><span class="stem">　有一根长为 $l$ 的细杆，侧面绝热，初始温度分布为 $u\vert_{t=0}=bx(l-x)l^2$（$b$ 为常数），两端维持零度（$u\vert_{x=0}=u\vert_{x=l}=0$），求细杆内温度分布 $u(x,t)$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-10-p-10" aria-label="完成 习题 8-2 有限区间两端不同恒温 $u_1,u_2$ + 常初温 $u_0$（稳态斜线齐次化）"></td><td><strong class="item-title">习题 8-2 有限区间两端不同恒温 $u_1,u_2$ + 常初温 $u_0$（稳态斜线齐次化）</strong><span class="stem">　一根长为 $l$、侧面绝热的细杆，初始温度处处为常数 $u_0$。$t&amp;gt;0$ 时左端 $x=0$ 维持恒温 $u_1$，右端 $x=l$ 维持恒温 $u_2$，求细杆温度分布 $u(x,t)$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-11-p-11" aria-label="完成 习题 8-3 有限区间两端绝热 + 同族余弦组合初温（本征免积分秒杀！）"></td><td><strong class="item-title">习题 8-3 有限区间两端绝热 + 同族余弦组合初温（本征免积分秒杀！）</strong><span class="stem">　一根长为 $l$ 的细杆，侧面与两端均绝热（$u_x\vert_{x=0}=u_x\vert_{x=l}=0$），初始温度为 $\varphi(x)=4\cos\dfrac{3\pi x}{l}-3\cos\dfrac{5\pi x}{l}$，求杆内温度分布 $u(x,t)$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-12-p-12" aria-label="完成 习题 8-4 圆柱玻璃管气体扩散（一端封闭 + 一端通大气，绝-固模型）"></td><td><strong class="item-title">习题 8-4 圆柱玻璃管气体扩散（一端封闭 + 一端通大气，绝-固模型）</strong><span class="stem">　一长为 $l$ 的圆柱形玻璃管，$x=0$ 端封闭（$u_x\vert_{x=0}=0$），初始管内无某种气体（$u\vert_{t=0}=0$）。$t&amp;gt;0$ 时把 $x=l$ 端打开与外界浓度恒为 $u_0$ 的该气体接触（$u\vert_{x=l}=u_0$），设扩散系数为 $D$，求管内气体浓度分布 $u(x,t)$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-13-p-13" aria-label="完成 习题 8-5 半无界零温端 + 指数初温 $A(1-e^{-\lambda x})$（奇延拓 + 配方化 $\operatorname{erfc}$）"></td><td><strong class="item-title">习题 8-5 半无界零温端 + 指数初温 $A(1-e^{-\lambda x})$（奇延拓 + 配方化 $\operatorname{erfc}$）</strong><span class="stem">　半无界均匀细杆 $0\le x&amp;lt;+\infty$，侧面绝热，热导率为 $K$，左端维持零度 $u\vert_{x=0}=0$，初始温度分布为 $u\vert_{t=0}=A(1-e^{-\lambda x})$（$A,\lambda$ 为正常数），求杆内温度分布 $u(x,t)$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-14-p-14" aria-label="完成 习题 8-6 半无界简谐周期热流输入（复数法求稳态热波）"></td><td><strong class="item-title">习题 8-6 半无界简谐周期热流输入（复数法求稳态热波）</strong><span class="stem">　半无界均匀细杆 $0\le x&amp;lt;+\infty$，侧面绝热，初始温度为零（$u\vert_{t=0}=0$）。$t&amp;gt;0$ 时左端 $x=0$ 处有按正弦规律变化的热流 $q_0=B\sin\omega_0 t$ 流入细杆（$-ku_x\vert_{x=0}=B\sin\omega_0 t$），求细杆内的稳态温度分布（热波解）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-15-p-15" aria-label="完成 习题 8-7 半无界绝热端 + 指数初值 $e^{-x}$（偶延拓 + 配方化 $\operatorname{erf}/\operatorname{erfc}$）"></td><td><strong class="item-title">习题 8-7 半无界绝热端 + 指数初值 $e^{-x}$（偶延拓 + 配方化 $\operatorname{erf}/\operatorname{erfc}$）</strong><span class="stem">　求解半无界扩散定解问题：$\begin{cases}u_t-Du_{xx}=0 &amp; (0&amp;lt;x&amp;lt;+\infty,\ t&amp;gt;0)\\ u_x\vert_{x=0}=0,\quad u\vert_{t=0}=e^{-x} &amp; (0\le x&amp;lt;+\infty)\end{cases}$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-16-p-16" aria-label="完成 习题 8-8 半无界含 $t$ 边界 $u\vert_{x=0}=At$（齐次化 + 例 8.8 卷积）"></td><td><strong class="item-title">习题 8-8 半无界含 $t$ 边界 $u\vert_{x=0}=At$（齐次化 + 例 8.8 卷积）</strong><span class="stem">　求解半无界定解问题：$\begin{cases}u_t-a^2u_{xx}=0 &amp; (0&amp;lt;x&amp;lt;+\infty,\ t&amp;gt;0)\\ u\vert_{x=0}=At,\quad u\vert_{t=0}=0 &amp; (x&amp;gt;0,\ t&amp;gt;0)\end{cases}$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">变形／变式题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-24-强化-8-01" aria-label="完成 【强化 8-01】常边界与两个离散模态"></td><td><strong class="item-title">【强化 8-01】常边界与两个离散模态</strong><span class="stem">　在 $0&amp;lt;x&amp;lt;4$ 上，均匀细杆满足 $u_t=4u_{xx}$，两端恒温 $u(0,t)=10$、$u(4,t)=2$，初温 $u(x,0)=10-2x+3\sin(\pi x/2)-2\sin(3\pi x/4)$。先填稳态 $v(x)=\underline{\qquad}$ 和模态 $\sin(3\pi x/4)$ 的衰减率 $\underline{\qquad}$，再写出 $u(x,t)$ 并核对定解条件。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-25-强化-8-02" aria-label="完成 【强化 8-02】绝热杆矩形初温的余弦谱"></td><td><strong class="item-title">【强化 8-02】绝热杆矩形初温的余弦谱</strong><span class="stem">　一根长为 $6$ 的细杆满足 $u_t=u_{xx}$，两端绝热。初温在 $2&amp;lt;x&amp;lt;4$ 为 $9$，在 $0&amp;lt;x&amp;lt;2$ 和 $4&amp;lt;x&amp;lt;6$ 为 $0$。写出 $t&amp;gt;0$ 的完整余弦级数、最低两阶非零的衰减项及长期极限。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-26-强化-8-03" aria-label="完成 【强化 8-03】双端输入与平均温度"></td><td><strong class="item-title">【强化 8-03】双端输入与平均温度</strong><span class="stem">　长 $l$ 的均匀细杆满足 $u_t=Ku_{xx}$，其中 $K=k/(\rho c)$，初温均匀为 $T_0$。从 $t=0$ 起，左、右端分别以大小 $2J$、$J$ 的热流密度持续向杆内送热，$J&amp;gt;0$。填 $u_x(0,t)$、$u_x(l,t)$ 和平均温度 $\bar u(t)$，并用能量收支解释平均温度的变化。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-27-强化-8-04" aria-label="完成 【强化 8-04】由两阶幅值比反求时刻"></td><td><strong class="item-title">【强化 8-04】由两阶幅值比反求时刻</strong><span class="stem">　长 $l$ 的两端绝热细杆满足 $u_t=Ku_{xx}$，初温为 $5+2\cos(\pi x/l)+2\cos(3\pi x/l)$。令 $\alpha=K\pi^2/l^2$。第 $3$ 阶模态的幅值首次降到同一时刻第 $1$ 阶模态幅值的 $1/4$，对应的时刻是哪个？ · A. $\ln4/(9\alpha)$ B. $\ln4/(8\alpha)$ C. $\ln4/(3\alpha)$ D. $\ln4/\alpha$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-28-强化-8-05" aria-label="完成 【强化 8-05】模态幅值下降与局部温度转折"></td><td><strong class="item-title">【强化 8-05】模态幅值下降与局部温度转折</strong><span class="stem">　在 $0&amp;lt;x&amp;lt;\pi$ 上，$u_t=u_{xx}$，两端绝热，初温 $5+\cos x-2\cos(2x)$。有人根据两个非零频率模态的幅值都在减小，断言任一点的温度都随时间单调。用 $x=0$ 的温度和导数判断该断言，并说明长期极限。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-29-强化-8-06" aria-label="完成 【强化 8-06】相同浓度比例的到达时间"></td><td><strong class="item-title">【强化 8-06】相同浓度比例的到达时间</strong><span class="stem">　半无界材料 $x&amp;gt;0$ 初始浓度为常数 $C_i$，表面从 $t=0$ 起恒为 $C_s&amp;gt;C_i$，扩散系数 $D&amp;gt;0$，远处浓度有界。定义 $t_d$ 为深度 $d&amp;gt;0$ 初次达到 $C_i+(C_s-C_i)/3$ 的时刻。用 $\operatorname{erfc}^{-1}$ 填出 $t_d$，再填 $t_{3d}/t_d$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-30-强化-8-07" aria-label="完成 【强化 8-07】从边界值识别点源镜像"></td><td><strong class="item-title">【强化 8-07】从边界值识别点源镜像</strong><span class="stem">　半无界扩散问题初值为 $M\delta(x-a)$，其中 $a,M&amp;gt;0$。设 $G(y,t)=e^{-y^2/(4Dt)}/\sqrt{4\pi Dt}$，并记 $u_\pm=M[G(x-a,t)\pm G(x+a,t)]$。同一初值分别配边界甲 $u(0,t)=0$ 和乙 $u_x(0,t)=0$，哪一项正确？ · A. 甲 $u_+$、乙 $u_-$ B. 甲 $u_-$、乙 $u_+$ C. 都用 $u_+$ D. 都用 $u_-$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-31-强化-8-08" aria-label="完成 【强化 8-08】两种边界下的剩余质量"></td><td><strong class="item-title">【强化 8-08】两种边界下的剩余质量</strong><span class="stem">　设 $x&amp;gt;0$ 上发生扩散，方程为 $u_t=Du_{xx}$，$D&amp;gt;0$，初值为 $M\delta(x-a)$，$M,a&amp;gt;0$。分别对零浓度端 $u(0,t)=0$ 和封闭端 $u_x(0,t)=0$，求单位截面上的剩余质量 $N(t)=\int_0^{\infty}u(x,t)\,\mathrm dx$，并用边界通量解释两者的长期差别。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-32-强化-8-09" aria-label="完成 【强化 8-09】由两探头反推热扩散率"></td><td><strong class="item-title">【强化 8-09】由两探头反推热扩散率</strong><span class="stem">　半无界介质满足 $u_t=Ku_{xx}$，表面温度作角频率 $\omega&amp;gt;0$ 的简谐变化。周期稳态下，深度 $x_1$、$x_2=x_1+L$ 处的温度振幅分别为 $A_1$、$A_2$，测得 $A_2/A_1=e^{-2}$。选择热扩散率 $K$，并填深探头相对浅探头的相位滞后（取连续相位差）及对应时间滞后。 · A. $\omega L^2/2$ B. $\omega L^2/4$ C. $\omega L^2/8$ D. $2\omega L^2$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-33-强化-8-10" aria-label="完成 【强化 8-10】矩形边界脉冲及撤源后的热量"></td><td><strong class="item-title">【强化 8-10】矩形边界脉冲及撤源后的热量</strong><span class="stem">　在 $x&amp;gt;0$ 上，温升满足 $u_t=Ku_{xx}$，初始温升为零，远处温升趋于零。边界温升在 $0&amp;lt;t&amp;lt;\tau$ 恒为 $B&amp;gt;0$，在 $t&amp;gt;\tau$ 恢复为零。求两段温升 $u(x,t)$，以及 $t=2\tau$ 时的积分温升 $I(2\tau)=\int_0^\infty u(x,2\tau)\,\mathrm dx$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">填空题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-17-填空-8-1" aria-label="完成 【填空 8-1】一维热传导与扩散方程系数及初值个数"></td><td><strong class="item-title">【填空 8-1】一维热传导与扩散方程系数及初值个数</strong><span class="stem">　<b>(1)</b> 均匀细杆热传导方程 $\dfrac{\partial u}{\partial t}-K\dfrac{\partial^2 u}{\partial x^2}=0$ 中，热导率 $K=$ <code>______</code>（用 $k,\rho,c$ 表示）；<b>(2)</b> 与第 7 章波动方程不同，一维输运方程对时间 $t$ 是 <code>______</code> 阶偏导，因此定解问题只需要给定 <code>______</code> 个初始条件。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-18-填空-8-2" aria-label="完成 【填空 8-2】泊松热核公式与误差函数特殊值"></td><td><strong class="item-title">【填空 8-2】泊松热核公式与误差函数特殊值</strong><span class="stem">　<b>(1)</b> 全无界一维扩散问题 $u_t-Du_{xx}=0,\ u\vert_{t=0}=\varphi(x)$ 的泊松热核解为 $u(x,t)=\displaystyle\int_{-\infty}^{+\infty}\varphi(\xi)\cdot$ <code>______</code> $\mathrm d\xi\ (t&amp;gt;0)$；<b>(2)</b> 误差函数与余误差函数满足 $\operatorname{erf}(0)=$ <code>______</code>，$\operatorname{erfc}(0)=$ <code>______</code>，$\operatorname{erfc}(-\infty)=$ <code>______</code>。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-19-填空-8-3" aria-label="完成 【填空 8-3】两端绝热细杆 $t\to\infty$ 稳态温度与同族免积分"></td><td><strong class="item-title">【填空 8-3】两端绝热细杆 $t\to\infty$ 稳态温度与同族免积分</strong><span class="stem">　长 $l$ 侧面与两端均绝热（$u_x\vert_0=u_x\vert_l=0$）的细杆，初始温度为 $\varphi(x)=10+4\cos\dfrac{3\pi x}{l}$，则杆内温度分布 $u(x,t)=$ <code>______</code>，当 $t\to+\infty$ 时全杆稳态温度为 <code>______</code>。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">选择题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-20-选择-8-1" aria-label="完成 【选择 8-1】热流 $q_0$ 流入细杆左右端边界符号辨析"></td><td><strong class="item-title">【选择 8-1】热流 $q_0$ 流入细杆左右端边界符号辨析</strong><span class="stem">　一维细杆占据区间 $[0,l]$，热传导系数为 $k$。若恒定热流 $q_0&amp;gt;0$ 分别从<strong>左端 $x=0$ 流入<strong>细杆和从</strong>右端 $x=l$ 流入</strong>细杆，则对应的第二类边界条件分别是（ ） · A. 左 $u_x\vert_0=+\dfrac{q_0}{k}$，右 $u_x\vert_l=+\dfrac{q_0}{k}$ B. 左 $u_x\vert_0=-\dfrac{q_0}{k}$，右 $u_x\vert_l=+\dfrac{q_0}{k}$ C. 左 $u_x\vert_0=+\dfrac{q_0}{k}$，右 $u_x\vert_l=-\dfrac{q_0}{k}$ D. 左 $u_x\vert_0=-\dfrac{q_0}{k}$，右 $u_x\vert_l=-\dfrac{q_0}{k}$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-21-选择-8-2" aria-label="完成 【选择 8-2】半无界问题边界类型与镜像延拓选型"></td><td><strong class="item-title">【选择 8-2】半无界问题边界类型与镜像延拓选型</strong><span class="stem">　用镜像延拓法求解半无界热传导问题 $u_t-Ku_{xx}=0\ (x&amp;gt;0,\ t&amp;gt;0)$ 时，下列说法完全正确的是（ ） · A. 对 $u\vert_{x=0}=N_0$ 可直接做奇延拓后套泊松公式 · B. 第一类齐次边界 $w\vert_{x=0}=0$ 做偶延拓，第二类齐次边界 $u_x\vert_{x=0}=0$ 做奇延拓 · C. 必须先将非齐次边界齐次化为 $0$，再对第一类齐次边界做奇延拓、对第二类齐次边界做偶延拓 · D. 偶延拓后点源 $\phi_0\delta(x-0)$ 的总强度保持 $\phi_0$ 不变</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-22-选择-8-3" aria-label="完成 【选择 8-3】半无界简谐周期热波衰减深度与相位滞后"></td><td><strong class="item-title">【选择 8-3】半无界简谐周期热波衰减深度与相位滞后</strong><span class="stem">　半无界均匀细杆左端受简谐热流 $-ku_x\vert_{x=0}=B\sin\omega_0 t$ 驱动（习题 8-6），关于其稳态热波解，下列说法错误的是（ ） · A. 温度波振幅按 $e^{-x\sqrt{\omega_0/(2K)}}$ 随深度指数衰减 · B. 驱动频率 $\omega_0$ 越高，热波穿透深度 $\delta=\sqrt{2K/\omega_0}$ 越浅 · C. 求解特征根 $r=\pm(1+\mathrm i)\sqrt{\omega_0/(2K)}$ 时，由自然边界条件舍去正实部根 · D. 表面 $x=0$ 处温度波动与输入热流完全同相，无相位滞后</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">其他练习</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-23-简答-8-1" aria-label="完成 【简答 8-1】输运方程与波动方程的三大本质区别及半无界延拓原理"></td><td><strong class="item-title">【简答 8-1】输运方程与波动方程的三大本质区别及半无界延拓原理</strong><span class="stem">　简述一维输运方程（第 8 章）与一维波动方程（第 7 章）的三大本质区别，并说明半无界问题中“非完全边界条件”与“自然边界条件”的含义。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+</div>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const root = document.documentElement;
+const sheet = document.querySelector(".sheet");
+const boxes = [...document.querySelectorAll("[data-key]")];
+const storageKey = "course-print-checklist:" + sheet.dataset.chapter;
+const sizes = [...document.querySelectorAll("[data-size]")];
+let fontSize = 8.5;
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+const checked = new Set(Array.isArray(saved) ? saved : []);
+for (const box of boxes) box.checked = checked.has(box.dataset.key);
+
+function updateCount() {
+  const count = boxes.filter(box => box.checked).length;
+  byId("done").textContent = count || "___";
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(boxes.filter(box => box.checked).map(box => box.dataset.key)));
+  } catch {}
+  updateCount();
+}
+
+function fitDisplayMath() {
+  for (const display of sheet.querySelectorAll(".katex-display")) {
+    const math = display.querySelector(".katex-html");
+    if (!math || !display.clientWidth) continue;
+    math.style.zoom = "";
+    const width = math.getBoundingClientRect().width;
+    if (width > display.clientWidth) math.style.zoom = display.clientWidth / width;
+  }
+}
+
+function setFontSize(value) {
+  fontSize = Math.max(6, Math.min(16, value));
+  root.style.setProperty("--fs", fontSize.toFixed(1) + "pt");
+  byId("font-size").textContent = fontSize.toFixed(1) + "pt";
+  for (const button of sizes) button.setAttribute("aria-pressed", Number(button.dataset.size) === fontSize);
+  fitDisplayMath();
+}
+
+for (const button of sizes) button.onclick = () => setFontSize(Number(button.dataset.size));
+byId("smaller").onclick = () => setFontSize(fontSize - 0.5);
+byId("larger").onclick = () => setFontSize(fontSize + 0.5);
+byId("line-height").onchange = (e) => root.style.setProperty("--lh", e.target.value);
+byId("layout").onchange = (e) => {
+  sheet.classList.toggle("two-columns", e.target.value === "double");
+  fitDisplayMath();
+};
+for (const [id, className, inverse] of [
+  ["show-stems", "hide-stems", true], ["show-zero", "hide-page-zero", true],
+  ["show-notes", "show-notes", false],
+]) {
+  const control = byId(id);
+  const apply = () => {
+    sheet.classList.toggle(className, control.checked !== inverse);
+    fitDisplayMath();
+  };
+  control.addEventListener("change", apply);
+  apply();
+}
+for (const box of boxes) box.addEventListener("change", save);
+byId("clear").onclick = () => {
+  for (const box of boxes) box.checked = false;
+  save();
+};
+byId("print").onclick = () => window.print();
+window.addEventListener("resize", fitDisplayMath);
+window.addEventListener("beforeprint", fitDisplayMath);
+window.addEventListener("afterprint", fitDisplayMath);
+updateCount();
+setFontSize(fontSize);
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.querySelector(".content"), {
+      delimiters: [
+        {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}, {left: "\\[", right: "\\]", display: true},
+      ],
+      throwOnError: false,
+    });
+    fitDisplayMath();
+    if (document.fonts) document.fonts.ready.then(fitDisplayMath);
+  }
+});
+</script>
+
+</body></html>

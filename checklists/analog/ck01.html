@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模拟电子技术基础 · 第1章 常用半导体器件 · 打卡表</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: A4 portrait; margin: 7mm 8mm; }
+:root { --fs: 8.5pt; --lh: 1.30; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; background: #fff; font: var(--fs)/var(--lh) "Microsoft YaHei", "PingFang SC", sans-serif; }
+.sheet { max-width: 194mm; margin: auto; }
+.toolbar { margin: 0 0 2mm; padding: 1.5mm 0; border-bottom: 0.5pt solid #888; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 2px 0; }
+.controls label { margin-right: 6px; }
+button, select { font: inherit; color: inherit; background: #fff; border: 0.5pt solid #888; border-radius: 2px; padding: 1px 5px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: #f2f2f2; font-weight: bold; border-color: #222; }
+.page-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5mm; padding-bottom: .8mm; font-variant-numeric: tabular-nums; break-after: avoid; }
+h1 { font-size: 1.17em; margin: 0; }
+h2 { font-size: 1.10em; margin: 1.5mm 0 .5mm; }
+h2, .sec-row { break-after: avoid; page-break-after: avoid; }
+.two-columns .content { column-count: 2; column-gap: 5mm; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0 0 .8mm; }
+td, th { border: 0.5pt solid #888; padding: .25mm .9mm; vertical-align: top; overflow-wrap: anywhere; }
+th { text-align: left; background: #f2f2f2; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+.tick-column { width: 5mm; }
+.tick { text-align: center; padding: .28mm 0; }
+.tick input { appearance: none; display: inline-block; position: relative; vertical-align: text-bottom; padding: 0; margin: 0; width: 10px; height: 10px; border: 1px solid #222; border-radius: 0; background: #fff; cursor: pointer; }
+.tick input:checked::after { content: ""; position: absolute; left: 2px; top: 0; width: 3px; height: 6px; border: solid #000; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); }
+.code { margin-right: .45em; white-space: nowrap; }
+code { font: inherit; }
+.note { display: none; width: 12%; }
+.show-notes .note { display: table-cell; }
+.show-notes .note-column { display: table-column-group; }
+.hide-stems .stem, .hide-page-zero #page-zero { display: none; }
+.katex { font-size: 1em; }
+.katex-display { margin: .12em 0; }
+.katex-display > .katex { max-width: 100%; }
+.katex-display .katex-html { display: inline-block; }
+@media screen {
+  .sheet { padding: 0 2mm 3mm; }
+  .controls { font-size: 9pt; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { max-width: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet" data-chapter="模拟电子技术基础 · 第1章 常用半导体器件">
+
+<nav class="toolbar no-print" aria-label="打印设置">
+<div class="controls" role="group" aria-label="字号">
+<button type="button" data-size="7.5">7.5pt 超省纸</button>
+<button type="button" data-size="8.5">8.5pt 紧凑</button>
+<button type="button" data-size="9.5">9.5pt 标准</button>
+<button type="button" data-size="10.5">10.5pt 舒适</button>
+<button type="button" id="smaller" aria-label="减小字号">A−</button>
+<button type="button" id="larger" aria-label="增大字号">A+</button>
+<output id="font-size" aria-live="polite">8.5pt</output>
+</div>
+<div class="controls">
+<label>行距 <select id="line-height">
+<option value="1.20">极紧 (1.20)</option><option value="1.30" selected>紧凑 (1.30)</option>
+<option value="1.42">适中 (1.42)</option></select></label>
+<label>排版 <select id="layout">
+<option value="single">单栏</option><option value="double">双栏超省纸</option></select></label>
+<label><input type="checkbox" id="show-stems" checked> 显示完整题干</label>
+<label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
+<label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
+<button type="button" id="print">🖨️ 打印 / 存 PDF</button>
+<button type="button" id="clear">清空勾选</button>
+</div>
+</nav>
+
+<header class="page-header"><h1>模拟电子技术基础 · 第1章 常用半导体器件</h1><span>共 91 项 ｜ 完成 <span id="done">___</span> / 91 ｜ 日期 ______</span></header>
+<div class="content">
+<section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q1" aria-label="完成 Q1电位、电压与参考地"></td><td><strong class="item-title"><span class="code">Q1</span>电位、电压与参考地</strong><span class="detail">　接地符号 $\perp$ 规定为 $0\text{ V}$；两点间电压 $U_{AB}=V_A-V_B$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q2" aria-label="完成 Q2欧姆定律、KCL、KVL 与分压"></td><td><strong class="item-title"><span class="code">Q2</span>欧姆定律、KCL、KVL 与分压</strong><span class="detail">　$U=IR$；节点 $\sum I_{\text{入}}=\sum I_{\text{出}}$；回路 $\sum U=0$；串联分压 $U_1=\dfrac{R_1}{R_1+R_2}U$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q3" aria-label="完成 Q3戴维宁等效电路"></td><td><strong class="item-title"><span class="code">Q3</span>戴维宁等效电路</strong><span class="detail">　任意含源线性二端网络 = 开路电压 $U_{oc}$ 串联等效内阻 $R_{eq}$（独立源置零：电压源短路、电流源开路）。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q4" aria-label="完成 Q4电容与电感的交直流特性"></td><td><strong class="item-title"><span class="code">Q4</span>电容与电感的交直流特性</strong><span class="detail">　容抗 $X_C=\dfrac{1}{2\pi f C}$；感抗 $X_L=2\pi f L$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q5" aria-label="完成 Q5交直流符号与大小写铁律"></td><td><strong class="item-title"><span class="code">Q5</span>交直流符号与大小写铁律</strong><span class="detail">　直流：<code>大写+大写下标</code>（$U_{CEQ}, I_{CQ}$）；纯交流：<code>小写+小写下标</code>（$u_{ce}, i_c$）；总瞬时：<code>小写+大写下标</code>（$u_{CE}=U_{CEQ}+u_{ce}$）；有效值：<code>大写+小写下标</code>（$U_o, I_b$）。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q6" aria-label="完成 Q6直线方程、斜率与负载线"></td><td><strong class="item-title"><span class="code">Q6</span>直线方程、斜率与负载线</strong><span class="detail">　$y = b - kx$：纵截距 $b$，横截距 $b/k$，斜率 $-k$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q7" aria-label="完成 Q7一元二次方程求根与舍根"></td><td><strong class="item-title"><span class="code">Q7</span>一元二次方程求根与舍根</strong><span class="detail">　$ax^2+bx+c=0 \Rightarrow x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q8" aria-label="完成 Q8指数函数与自然对数"></td><td><strong class="item-title"><span class="code">Q8</span>指数函数与自然对数</strong><span class="detail">　$y=e^x$ 增长极快；$x=\ln y$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q9" aria-label="完成 Q9受控源与外加电源求电阻"></td><td><strong class="item-title"><span class="code">Q9</span>受控源与外加电源求电阻</strong><span class="detail">　受控电流源 $\beta\dot I_b$（流控）或 $g_m\dot U_{gs}$（压控）的电流由控制量决定。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q10" aria-label="完成 Q10理想变压器阻抗变换"></td><td><strong class="item-title"><span class="code">Q10</span>理想变压器阻抗变换</strong><span class="detail">　$\dfrac{U_1}{U_2}=\dfrac{N_1}{N_2}$，$\dfrac{I_1}{I_2}=\dfrac{N_2}{N_1}$，功率相等 $P_1=P_2$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q11" aria-label="完成 Q11对称电路半边等效思想"></td><td><strong class="item-title"><span class="code">Q11</span>对称电路半边等效思想</strong><span class="detail">　完全对称的电路：加反对称激励（差模）→ 对称轴处处电位为 0（虚地）；加对称激励（共模）→ 对称轴无电流穿过（开路），跨轴电阻可拆成两只 $2R$ 并联。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q12" aria-label="完成 Q12分贝（dB）换算"></td><td><strong class="item-title"><span class="code">Q12</span>分贝（dB）换算</strong><span class="detail">　电压增益/共模抑制比：$20\lg\vert A\vert $（dB）。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">同级变体 · 课本原形 ⇄ 考场变体</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:半导体材料与压降" aria-label="完成 半导体材料与压降"></td><td><strong class="item-title">半导体材料与压降</strong><span class="detail">　例 1.2.1：硅管 $U_D=0.7\,\mathrm V$，$I=(6-0.7)/10=0.53\,\mathrm{mA}$。 ⇄ 锗管 $I=(6-0.7)/10$ → &lt;mark&gt;$I=(6-0.2)/10=0.58\,\mathrm{mA}$&lt;/mark&gt;。 · LED（例 1.2.4） $IR=6-0.7$ → &lt;mark&gt;$IR=6-1.6=4.4\,\mathrm V$&lt;/mark&gt;。 · ★ 审题先圈材料；三极电位认管时差 $0.6\text{–}0.7\text{ V}$ 为硅、差 $0.2\text{–}0.3\text{ V}$ 为锗</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:二极管直流模型" aria-label="完成 二极管直流模型"></td><td><strong class="item-title">二极管直流模型</strong><span class="detail">　例 1.2.1 的恒压降模型：$I=(6-0.7)/10=0.53\,\mathrm{mA}$。 ⇄ 理想模型 $I=(6-0.7)/10$ → &lt;mark&gt;$I=(30-0)/10=3\,\mathrm{mA}$&lt;/mark&gt;。 · 折线模型 $I=(6-0.7)/(10+0)$ → &lt;mark&gt;$I=(1.5-0.55)/(10+0.2)\approx93\,\mu\mathrm A$&lt;/mark&gt;。 · ★ 电源量级定模型；限幅题换理想模型时钳位电平去掉 $0.7\text{ V}$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:稳压管接法与负载" aria-label="完成 稳压管接法与负载"></td><td><strong class="item-title">稳压管接法与负载</strong><span class="detail">　例 1.2.3：反接稳压时 $I_Z=(10-6)/R-6/600$，须满足 $5\,\mathrm{mA}\le I_Z\le25\,\mathrm{mA}$。 ⇄ 正接 $U_O=6\,\mathrm V,\ I_Z=(10-6)/R-6/600$ → &lt;mark&gt;$U_O=0.7\,\mathrm V,\ I_D=(10-0.7)/R-0.7/600&amp;gt;0$&lt;/mark&gt;。 · 开路 $I_Z=(10-6)/R-6/600$ → &lt;mark&gt;$I_Z=(10-6)/R-0\le25\,\mathrm{mA}$&lt;/mark&gt;。 · ★ 先断开判 $U_{oc}$ 与 $U_Z$，再验 $I_{Z\min}\le I_{DZ}\le I_{ZM}$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:三极管管型与极性" aria-label="完成 三极管管型与极性"></td><td><strong class="item-title">三极管管型与极性</strong><span class="detail">　习题 1.10 放大档：$I_B=(1-0.7)/5=0.06\,\mathrm{mA}$，$I_C=50I_B=3\,\mathrm{mA}$，$I_E=I_B+I_C=3.06\,\mathrm{mA}$，$U_C=12-3\times1=9\,\mathrm V&amp;gt;U_B$。 ⇄ PNP 对称接法，电流取幅值 $I_B=(1-0.7)/5,\ U_C=12-3\times1&amp;gt;U_B$ → &lt;mark&gt;$I_B=[0-(-1)-0.7]/5,\ U_C=-12+3\times1&amp;lt;U_B=-0.7\,\mathrm V$&lt;/mark&gt;。 · ★ 先认发射极箭头：PNP 改判 $u_{EB}, u_{EC}$ 且 $V_C&amp;lt;V_B&amp;lt;V_E$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:场效应管六大类" aria-label="完成 场效应管六大类"></td><td><strong class="item-title">场效应管六大类</strong><span class="detail">　自测六 $T_1$：N 增强 MOS 的 $U_{GS}=6&amp;gt;4$、$U_{DS}=8&amp;gt;6-4$，$i_D=I_{DO}(6/4-1)^2=I_{DO}/4$。 ⇄ 零栅偏，增强型换耗尽型或结型 $0&amp;lt;4\Rightarrow i_D=0$ → &lt;mark&gt;$i_D=I_{DSS}(1-0/U_{GS(\text{off})})^2=I_{DSS}\ \text{（恒流区）}$&lt;/mark&gt;。 · P 沟道对称接法 $6&amp;gt;4,\ 8\ge6-4$ → &lt;mark&gt;$-6&amp;lt;-4,\ -8\le-6-(-4)$&lt;/mark&gt;。 · ★ 箭头朝里 N 朝外 P；虚线增强、实线耗尽/结型；P 沟道全部电压电流反号</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:恒流区预夹断边界" aria-label="完成 恒流区预夹断边界"></td><td><strong class="item-title">恒流区预夹断边界</strong><span class="detail">　习题 1.14 的 8 V 档：N 增强 MOS 的 $u_{DS}=12-3.3\times1=8.7\,\mathrm V\ge8-5=3\,\mathrm V$。 ⇄ N-JFET 或 N 耗尽 $u_{DS}\ge u_{GS}-U_{GS(\text{th})}$ → &lt;mark&gt;$u_{DS}\ge u_{GS}-U_{GS(\text{off})},\quad 0-(-4)=4\,\mathrm V\ \text{（例 1.4.3）}$&lt;/mark&gt;。 · P 沟道 $u_{DS}\ge u_{GS}-U_{GS(\text{th})}$ → &lt;mark&gt;$u_{DS}\le u_{GS}-U_{GS(\text{th})},\quad -3\le-6-(-4)$&lt;/mark&gt;。 · ★ 算出 $u_{DS}$ 虽正但跌破预夹断界时，已进可变电阻区须改用图解法</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">本章术语</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:本征半导体" aria-label="完成 本征半导体"></td><td><strong class="item-title">本征半导体</strong><span class="detail">　未有意掺杂的半导体，热激发产生的自由电子与空穴浓度相等。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:多数载流子与少数载流子" aria-label="完成 多数载流子与少数载流子"></td><td><strong class="item-title">多数载流子与少数载流子</strong><span class="detail">　N 型中电子多、空穴少，P 型中空穴多、电子少。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:PN 结与耗尽层" aria-label="完成 PN 结与耗尽层"></td><td><strong class="item-title">PN 结与耗尽层</strong><span class="detail">　P 区和 N 区相接后，界面附近的可移动载流子减少，留下的固定离子形成内电场。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:正偏与反偏" aria-label="完成 正偏与反偏"></td><td><strong class="item-title">正偏与反偏</strong><span class="detail">　P 端电位高于 N 端为正偏，势垒降低；电位关系反过来为反偏，势垒升高。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:恒压降模型" aria-label="完成 恒压降模型"></td><td><strong class="item-title">恒压降模型</strong><span class="detail">　二极管导通时用固定的正向压降，截止时按开路处理，最后验算导通状态。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:稳压管" aria-label="完成 稳压管"></td><td><strong class="item-title">稳压管</strong><span class="detail">　反向击穿区内电流变化较大、端电压变化较小，工作电流须控制在允许范围内。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:二极管动态电阻" aria-label="完成 二极管动态电阻"></td><td><strong class="item-title">二极管动态电阻</strong><span class="detail">　在静态工作点附近，用 $du_D/di_D$ 衡量小电流变化引起的电压变化。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:BJT 正向放大区" aria-label="完成 BJT 正向放大区"></td><td><strong class="item-title">BJT 正向放大区</strong><span class="detail">　发射结正偏、集电结反偏，此时可用 $I_C\approx\beta I_B$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:BJT 截止与饱和" aria-label="完成 BJT 截止与饱和"></td><td><strong class="item-title">BJT 截止与饱和</strong><span class="detail">　截止时基极和集电极电流近似为零；饱和时两结正偏，集电极电流主要由外电路限制。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:共射电流放大系数" aria-label="完成 共射电流放大系数"></td><td><strong class="item-title">共射电流放大系数</strong><span class="detail">　表示基极电流对集电极电流的控制程度，直流比值 $I_C/I_B$ 与小信号比值 $\Delta i_C/\Delta i_B$ 应按题设区分。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:MOSFET 开启电压" aria-label="完成 MOSFET 开启电压"></td><td><strong class="item-title">MOSFET 开启电压</strong><span class="detail">　增强型 MOS 管开始形成导电沟道的栅源电压门槛 $U_{GS(\mathrm{th})}$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:FET 跨导" aria-label="完成 FET 跨导"></td><td><strong class="item-title">FET 跨导</strong><span class="detail">　静态工作点附近，栅源电压每变化 $1\,\mathrm{V}$，漏极电流按局部斜率变化多少安培。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第一部分 · 核心知识点</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">§1.1 半导体基础知识（印刷 P8–15）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.1" aria-label="完成 K1.1本征半导体与载流子"></td><td><strong class="item-title"><span class="code">K1.1</span>本征半导体与载流子</strong><span class="detail">　<code>[课本 P8–10]</code> 绝对零度且无光照时本征硅/锗不导电；受热激发（本征激发）成对产生<strong>自由电子</strong>和<strong>空穴</strong>，浓度相等 $n_i=p_i$，随温度近似按指数剧增；同时存在复合，达动态平衡。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.2" aria-label="完成 K1.2杂质半导体（N 型 / P 型）"></td><td><strong class="item-title"><span class="code">K1.2</span>杂质半导体（N 型 / P 型）</strong><span class="detail">　<code>[课件强调][课本 P10–11]</code> • <strong>N 型</strong>：本征硅掺<strong>五价元素（磷）</strong> → <strong>多子 = 自由电子</strong>，少子 = 空穴。 • <strong>P 型</strong>：本征硅掺<strong>三价元素（硼）</strong> → <strong>多子 = 空穴</strong>，少子 = 自由电子。 • 浓度规律：<strong>多子浓度 $\approx$ 掺杂浓度<strong>；</strong>少子浓度由温度决定</strong>（与多子浓度成反比，复合加剧）。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.3" aria-label="完成 K1.3PN 结的形成与单向导电"></td><td><strong class="item-title"><span class="code">K1.3</span>PN 结的形成与单向导电</strong><span class="detail">　<code>[课本 P11–13]</code> • <strong>形成</strong>：浓度差引发多子<strong>扩散</strong> → 交界处留下不能移动的离子形成<strong>空间电荷区（耗尽层）</strong>与<strong>内电场</strong>（N→P）→ 内电场推动少子<strong>漂移</strong> → 扩散 = 漂移达动态平衡（无外压时净电流 = 0）。 • <strong>正偏</strong>（P 接正、N 接负）：外电场削弱内电场 → 耗尽层<strong>变窄</strong> → 多子扩散占优 → <strong>导通</strong>（必串限流电阻）。 • <strong>反偏</strong>（P 接负、N 接正）：外电场加强内电场 → 耗尽层<strong>变宽</strong> → 仅极小少子漂移电流 $I_S$ → <strong>截止</strong>。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.4" aria-label="完成 K1.4PN 结电流方程、击穿与结电容"></td><td><strong class="item-title"><span class="code">K1.4</span>PN 结电流方程、击穿与结电容</strong><span class="detail">　<code>[课件强调][课本 P13–15]</code> • 电流方程：$i = I_S\left(e^{u/U_T} - 1\right)$，室温 $U_T \approx 26\text{ mV}$。 • <strong>击穿</strong>：反向电压过大电流剧增。① <strong>齐纳击穿</strong>（高掺杂、窄耗尽层、击穿电压 $&amp;lt;4\text{ V}$、负温度系数）；② <strong>雪崩击穿</strong>（低掺杂、宽耗尽层、击穿电压 $&amp;gt;6\text{ V}$、正温度系数）；<strong>电击穿可逆，热击穿不可逆</strong>。 • <strong>结电容</strong>：$C_j = C_b$（势垒电容，反偏显著）$+ C_d$（扩散电容，正偏显著）。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">§1.2 半导体二极管与稳压管（印刷 P15–23）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.5" aria-label="完成 K1.5伏安特性与主要参数"></td><td><strong class="item-title"><span class="code">K1.5</span>伏安特性与主要参数</strong><span class="detail">　<code>[课本 P16–17]</code> • <strong>硅管</strong>：开启电压 $U_{on}\approx 0.5\text{ V}$，导通电压 $U_D = 0.6\text{–}0.8\text{ V}$（常取 <strong>$0.7\text{ V}$<strong>）。 • </strong>锗管</strong>：$U_{on}\approx 0.1\text{ V}$，导通 $U_D = 0.1\text{–}0.3\text{ V}$（常取 <strong>$0.2\text{ V}$</strong>）。 • 参数：$I_F$（最大整流电流）、$U_R$（最高反向工作电压）、$I_R$（反向电流）、$f_M$（最高工作频率）。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.6" aria-label="完成 K1.6三种直流模型与选用规则"></td><td><strong class="item-title"><span class="code">K1.6</span>三种直流模型与选用规则</strong><span class="detail">　<code>[课件强调][例 1.2.1]</code> ① <strong>理想模型</strong>：导通压降 $0\text{ V}$（导线），反偏开路 → 电源 $\gg 0.7\text{ V}$（如 $30\text{ V}, 100\text{ V}$）； ② <strong>恒压降模型</strong>：导通换 $0.7\text{ V}$ 恒压源，反偏开路 → 电源为导通压降几倍（如 $5\text{–}10\text{ V}$）； ③ <strong>折线模型</strong>：导通换 $U_{on}$ 串 $r_D$ → 电源接近 $U_{on}$（如 $1\text{–}1.5\text{ V}$）。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.7" aria-label="完成 K1.7断开法判导通与多管优先"></td><td><strong class="item-title"><span class="code">K1.7</span>断开法判导通与多管优先</strong><span class="detail">　<code>[作业 1.3][课件强调][例 1.2.2]</code> ① <strong>断开法</strong>：把所有二极管视为开路，算各管阳极与阴极电位差 $U_A - U_K$； ② <strong>优先导通</strong>：多只二极管共节点时，对相同导通压降模型，<strong>开路时正向偏置最大的支路先满足导通条件</strong>并钳住节点电位； ③ <strong>复查其余管</strong>：用钳位后的节点电位复查其余管子，若 $U_A-U_K&amp;lt;U_{on}$，恒压降分段模型判为截止；只有 $U_A-U_K&amp;lt;0$ 才叫反偏，不能把小正偏也称为反偏。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.8" aria-label="完成 K1.8微变等效电路（交直流叠加）"></td><td><strong class="item-title"><span class="code">K1.8</span>微变等效电路（交直流叠加）</strong><span class="detail">　<code>[作业 1.4 = 课件例 3][课本 P19]</code> • 动态电阻：$r_d \approx \dfrac{U_T}{I_D} = \dfrac{26\text{ mV}}{I_D(\text{mA})}$。 • <strong>变形 3 步</strong>：① <strong>直流通路</strong>（电容开路、交流源置 0）算直流 $I_D$；② 算 $r_d = 26/I_D$；③ <strong>交流通路</strong>（电容短路、直流源接地、二极管换 $r_d$）算交流 $u_o, i_d$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.9" aria-label="完成 K1.9稳压管与稳压电路 4 步校验"></td><td><strong class="item-title"><span class="code">K1.9</span>稳压管与稳压电路 4 步校验</strong><span class="detail">　<code>[作业 1.6][例 1.2.3][课本 P20–21]</code> • 工作在<strong>反向击穿区</strong>，稳定电压 $U_Z$，动态电阻 $r_z = \Delta U_Z/\Delta I_Z$（越小越好），须满足 <strong>$I_{Z\min} \le I_{DZ} \le I_{ZM}$<strong>。 • </strong>4 步</strong>：① 断开 $D_Z$ 算开路电压 $U_{oc}$，若 $U_{oc} &amp;lt; U_Z$ 则未击穿直接分压；② 若 $U_{oc} &amp;gt; U_Z$ 换成恒压源 $U_Z$；③ 算 $I_R = (U_I-U_Z)/R$，$I_L = U_Z/R_L$，$I_{DZ} = I_R - I_L$；④ <strong>校验 $I_{Z\min}\le I_{DZ}\le I_{ZM}$</strong>！</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.10" aria-label="完成 K1.10其它类型二极管（了解）"></td><td><strong class="item-title"><span class="code">K1.10</span>其它类型二极管（了解）</strong><span class="detail">　<code>[课本 P21–23]</code> 发光二极管（LED，正偏发光，导通压降 $1.5\text{–}3\text{ V}$）、光电二极管（<strong>反偏</strong>工作，光电流与光照强度成正比）、变容二极管（反偏，结电容随反压增大而减小）、肖特基二极管（开关快、正向压降低）。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">§1.3 晶体三极管 BJT（印刷 P24–33）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.11" aria-label="完成 K1.11结构、管型与放大条件"></td><td><strong class="item-title"><span class="code">K1.11</span>结构、管型与放大条件</strong><span class="detail">　<code>[课本 P24–25]</code> • 结构：NPN（箭头朝外，e 流出电流）、PNP（箭头朝里，e 流入电流）。内部工艺：<strong>发射区高掺杂、基区很薄且低掺杂、集电结面积大</strong>。 • <strong>放大外部条件</strong>：<strong>发射结正偏，集电结反偏</strong>（NPN：$V_C &amp;gt; V_B &amp;gt; V_E$；PNP：$V_C &amp;lt; V_B &amp;lt; V_E$）。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.12" aria-label="完成 K1.12电流分配与放大系数"></td><td><strong class="item-title"><span class="code">K1.12</span>电流分配与放大系数</strong><span class="detail">　<code>[课本 P25–27]</code> • $I_E = I_B + I_C$； • $I_C = \bar\beta I_B + I_{CEO}$，其中穿透电流 $I_{CEO} = (1+\bar\beta)I_{CBO}$；忽略 $I_{CEO}$ 时 $I_C \approx \beta I_B$，$I_E \approx (1+\beta)I_B$； • 交流 $\beta = \dfrac{\Delta i_C}{\Delta i_B}$（微变量之比），$\alpha = \dfrac{\beta}{1+\beta} \approx 1$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.13" aria-label="完成 K1.13三极电位认管脚/材料/管型"></td><td><strong class="item-title"><span class="code">K1.13</span>三极电位认管脚/材料/管型</strong><span class="detail">　<code>[作业 1.9][课件例 1]</code> · 已知放大区三极电位，<strong>4 步秒杀</strong>： ① 排大小，<strong>居中电位 = 基极 b</strong>； ② 与 b 差 <strong>$0.6\text{–}0.7\text{ V}$ = 发射极 e（硅管）<strong>，差 </strong>$0.2\text{–}0.3\text{ V}$ = 发射极 e（锗管）<strong>； ③ 剩下一个 = </strong>集电极 c<strong>； ④ c 电位最高 = </strong>NPN<strong>，最低 = </strong>PNP</strong>。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.14" aria-label="完成 K1.14特性曲线与三工作区判据"></td><td><strong class="item-title"><span class="code">K1.14</span>特性曲线与三工作区判据</strong><span class="detail">　<code>[作业 1.10/1.12][例 1.3.1][课本 P27–31]</code> • <strong>以下电压判据针对NPN</strong>；PNP改用 $u_{EB},u_{EC}$。<strong>截止区</strong>：分段模型中 $u_{BE}\le U_{on}$（反偏、零偏或不足以明显导通的小正偏），$i_B=0, i_C\approx 0$； • <strong>放大区</strong>：$u_{BE} &amp;gt; U_{on}$ 且 $u_{CE}&amp;gt;u_{BE}$（发射结正偏、集电结反偏；等号为临界），$i_C = \beta i_B$； • <strong>饱和区</strong>：$u_{BE} &amp;gt; U_{on}$ 且 $u_{CE} &amp;lt; u_{BE}$（两结均正偏），$i_C &amp;lt; \beta i_B$，$u_{CE} \approx U_{CES}$（硅约 $0.3\text{ V}$）。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.15" aria-label="完成 K1.15极限参数与温度影响"></td><td><strong class="item-title"><span class="code">K1.15</span>极限参数与温度影响</strong><span class="detail">　<code>[课本 P28–32][例 1.3.2]</code> • 极限参数：$I_{CM}$、$U_{(BR)CEO}$（必须 $&amp;gt; V_{CC}$）、$P_{CM}=i_C u_{CE}$ → 围出<strong>安全工作区</strong>。 • <strong>温度升高 3 路效应</strong>：① 每升 $10^\circ\text{C}$，$I_{CBO}$ 约<strong>翻 1 倍</strong>（$I_{CEO}$ 剧增）；② 每升 $1^\circ\text{C}$，$\vert u_{BE}\vert $ 降 <strong>$2\text{–}2.5\text{ mV}$</strong>（输入特性左移）；③ 每升 $1^\circ\text{C}$，$\beta$ 增 $0.5\%\text{–}1\%$（输出特性上移、间隔拉大）。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">§1.4–1.5 场效应管 FET 与集成元件（印刷 P33–48）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.16" aria-label="完成 K1.16六种 FET 符号与恒流区极性"></td><td><strong class="item-title"><span class="code">K1.16</span>六种 FET 符号与恒流区极性</strong><span class="detail">　<code>[课件红框][课本图 1.4.13]</code> · 三大类 × N/P 沟道 = 6 种： • <strong>N 沟道增强型 MOS</strong>：三段虚线沟道、箭头朝里 → $u_{DS}&amp;gt;0,\ u_{GS}&amp;gt;U_{GS(\text{th})}&amp;gt;0$； • <strong>N 沟道耗尽型 MOS</strong>：实线沟道、栅极隔开、箭头朝里 → $u_{DS}&amp;gt;0,\ u_{GS}&amp;gt;U_{GS(\text{off})}$（可正/零/负）； • <strong>N 沟道结型 JFET</strong>：实线沟道、栅极连沟道、箭头朝里 → $u_{DS}&amp;gt;0,\ U_{GS(\text{off})}&amp;lt;u_{GS}\le 0$（必反偏！）； • <strong>P 沟道三类</strong>：箭头朝外，所有电压电流极性全反。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.17" aria-label="完成 K1.17转移特性与三大工作区"></td><td><strong class="item-title"><span class="code">K1.17</span>转移特性与三大工作区</strong><span class="detail">　<code>[课件强调][课本 P36–41]</code> • 三区对应 BJT：<strong>可变电阻区 ↔ 饱和</strong>、<strong>恒流区 ↔ 放大</strong>、<strong>夹断区 ↔ 截止</strong>。 • <strong>预夹断边界</strong>：$u_{GD} = U_{GS(\text{th})}$（增强型）或 $U_{GS(\text{off})}$（结/耗尽型），即 <strong>$u_{DS} = u_{GS} - U_{GS(\text{th})}$</strong>（或 $-U_{GS(\text{off})}$）。 • <strong>恒流区平方公式</strong>： · - 结/耗尽型：$i_D = I_{DSS}\left(1 - \dfrac{u_{GS}}{U_{GS(\text{off})}}\right)^2$ · - 增强型：$i_D = I_{DO}\left(\dfrac{u_{GS}}{U_{GS(\text{th})}} - 1\right)^2$（$I_{DO}$ 是 $u_{GS}=2U_{GS(\text{th})}$ 时的 $i_D$）。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.18" aria-label="完成 K1.18FET 主要参数与 BJT 对比"></td><td><strong class="item-title"><span class="code">K1.18</span>FET 主要参数与 BJT 对比</strong><span class="detail">　<code>[课件第 17 页][课本 P42–44]</code> • 参数：$U_{GS(\text{th})}, U_{GS(\text{off})}, I_{DSS}, R_{GS}$（$10^7\text{–}10^{15}\ \Omega$）、低频跨导 <strong>$g_m = \left.\dfrac{\Delta i_D}{\Delta u_{GS}}\right\vert _{u_{DS}=\text{const}}$</strong>（单位 $\text{mS}$）、$r_{ds}, P_{DM}$。 • $g_m \propto \sqrt{I_D}$：$I_D$ 增为 2 倍，$g_m$ 增为 $\sqrt{2}$ 倍。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.19" aria-label="完成 K1.19§1.5 集成电路中的元件（了解）"></td><td><strong class="item-title"><span class="code">K1.19</span>§1.5 集成电路中的元件（了解）</strong><span class="detail">　<code>[课本 P45–48]</code> 集成电路中难以制作大电阻（占面积大）、大电容和电感；但同一硅片上的晶体管参数<strong>一致性与温度跟踪性极好</strong> → 便于采用直接耦合、匹配差分管和晶体管电流源。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第二部分 · 题目追踪</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">教材例题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-1-例-1-2-1" aria-label="完成 【例 1.2.1】硅二极管三种直流模型计算"></td><td><strong class="item-title">【例 1.2.1】硅二极管三种直流模型计算</strong><span class="stem">　<code>[课本 P18][PPT 强调]</code> 硅二极管与 $R=10\text{ k}\Omega$ 串联接直流源 $V$，求 $V=30\text{ V}$、$6\text{ V}$、$1.5\text{ V}$ 时的电流 $I$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-2-例-1-2-2" aria-label="完成 【例 1.2.2】开关与双电源二极管导通判定"></td><td><strong class="item-title">【例 1.2.2】开关与双电源二极管导通判定</strong><span class="stem">　<code>[教材 P19，原 PDF42]</code> 原图 1.2.6 是一只硅二极管（$U_D=0.7\text{ V}$）、$V_1=6\text{ V}$、$V_2=12\text{ V}$ 和开关 $S$，求开关断开及闭合时输出 $U_O$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-3-例-1-2-3" aria-label="完成 【例 1.2.3】稳压管限流电阻 $R$ 范围设计"></td><td><strong class="item-title">【例 1.2.3】稳压管限流电阻 $R$ 范围设计</strong><span class="stem">　<code>[教材 P21，原 PDF44]</code> 原题 $U_I=10\text{ V},\ U_Z=6\text{ V},\ R_L=600\ \Omega,\ I_{Z\min}=5\text{ mA},\ I_{Z\max}=25\text{ mA}$，求限流电阻 $R$ 的允许范围。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-4-例-1-2-4" aria-label="完成 【例 1.2.4】LED 与并联开关限流电阻范围"></td><td><strong class="item-title">【例 1.2.4】LED 与并联开关限流电阻范围</strong><span class="stem">　<code>[教材 P23，原 PDF46]</code> 原图为 $6\text{ V}$ 电源、限流电阻 $R$、LED 与跨接 LED 的开关 $S$，LED 压降 $1.6\text{ V}$，允许电流 $5\text{–}20\text{ mA}$，分析开关状态并求 $R$ 范围。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-5-例-1-3-1" aria-label="完成 【例 1.3.1】四只 NPN 管电位判工作状态"></td><td><strong class="item-title">【例 1.3.1】四只 NPN 管电位判工作状态</strong><span class="stem">　<code>[课本 P31][课件强调]</code> 测得 4 只 NPN 管各极电位（$U_{on}=0.5\text{ V}$）：$T_1(U_B=0.7, U_E=0, U_C=5)$、$T_2(1, 0.3, 0.7)$、$T_3(-1, -1.7, 0)$、$T_4(0, 0, 15)$（单位 $\text{V}$），判断各管工作状态。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-6-例-1-3-2" aria-label="完成 【例 1.3.2】晶体管选型三铁律"></td><td><strong class="item-title">【例 1.3.2】晶体管选型三铁律</strong><span class="stem">　<code>[课本 P32]</code> 某电路电源 $V_{CC}=30\text{ V}$，在 $T_1(\beta=15)$、$T_2(I_{CBO}=0.1\ \mu\text{A}, U_{(BR)CEO}=50\text{ V}, \beta=100)$、$T_3(I_{CBO}=0.05\ \mu\text{A}, U_{(BR)CEO}=20\text{ V})$ 中选出合适管子。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-8-例-1-4-1-例-1-4-2" aria-label="完成 【例 1.4.1 &amp;amp; 例 1.4.2】FET 类型识别与工作区判定（课件版 + 课本版双版）"></td><td><strong class="item-title">【例 1.4.1 &amp; 例 1.4.2】FET 类型识别与工作区判定（课件版 + 课本版双版）</strong><span class="stem">　<code>[课件版 + 课本版]</code> ① <strong>例 1.4.1</strong>：由输出特性曲线判 FET 类型；② <strong>例 1.4.2</strong>：N 沟道增强型 MOS 管（$U_{GS(\text{th})}=4\text{ V}$），分别按<strong>课件版</strong>（$V_{DD}=18\text{ V}, R_d=8\text{ k}\Omega$）与<strong>课本版</strong>（$V_{DD}=15\text{ V}, R_d=5\text{ k}\Omega$）求不同 $u_I$ 时的工作区与输出 $u_O$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-9-例-1-4-3" aria-label="完成 【例 1.4.3】N-JFET 恒流源最大负载 $R_L$ 设计"></td><td><strong class="item-title">【例 1.4.3】N-JFET 恒流源最大负载 $R_L$ 设计</strong><span class="stem">　<code>[课本 P44]</code> N 沟道 JFET 作恒流源（g、s 短接，$U_{GS(\text{off})}=-4\text{ V}, I_{DSS}=4\text{ mA}$），求保证恒流的 $R_L$ 范围。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">自测题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-11-自测题一-1-6" aria-label="完成 【自测题一 (1)–(6)】半导体器件概念正误判断"></td><td><strong class="item-title">【自测题一 (1)–(6)】半导体器件概念正误判断</strong><span class="stem">　<code>[课本 P52]</code> 逐条判断以下 6 个说法的对错（√ / ×）并填出纠错关键词。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-12-自测题二-1-4-习题-1-1-1-4" aria-label="完成 【自测题二 (1)–(4) &amp;amp; 习题 1.1 (1)–(4)】第 1 章核心概念选择题"></td><td><strong class="item-title">【自测题二 (1)–(4) &amp; 习题 1.1 (1)–(4)】第 1 章核心概念选择题</strong><span class="stem">　<code>[课本 P52–53]</code> 涵盖自测题二 (1)–<b>(4)</b> 与习题 1.1 (1)–<b>(4)</b> 全部 8 道基础选择/填空题。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-13-自测题三" aria-label="完成 【自测题三】6 只二极管电路断开法求 $U_O$"></td><td><strong class="item-title">【自测题三】6 只二极管电路断开法求 $U_O$</strong><span class="stem">　<code>[课本 P52 图 T1.3]</code> 已知 6 个二极管电路（恒压降模型 $U_D=0.7\text{ V}$），用断开法求各电路输出电压 $U_{O1}\sim U_{O6}$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-14-自测题四" aria-label="完成 【自测题四】稳压管限流电阻与额定电流下界分析"></td><td><strong class="item-title">【自测题四】稳压管限流电阻与额定电流下界分析</strong><span class="stem">　<code>[教材 P52–53，原 PDF75–76 图 T1.4]</code> $U_I=10\text{ V},\ U_Z=6\text{ V},\ I_{Z\min}=5\text{ mA},\ R_L=5\text{ k}\Omega$，求：① $R=500\ \Omega$ 时的 $U_O$；② $R=5\text{ k}\Omega$ 时的 $U_O$；③ 负载电流范围 $5\sim 20\text{ mA}$ 时稳压管额定电流 $I_{Z\max}$ 下界。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-15-自测题五" aria-label="完成 【自测题五】BJT 输出电压与临界饱和 $R_b$ 计算"></td><td><strong class="item-title">【自测题五】BJT 输出电压与临界饱和 $R_b$ 计算</strong><span class="stem">　<code>[课本 P52–53 图 T1.5]</code> $V_{CC}=15\text{ V}, V_{BB}=2\text{ V}, R_c=5\text{ k}\Omega, \beta=100, U_{BE}=0.7\text{ V}$，求：<b>(1)</b> $R_b=50\text{ k}\Omega$ 时的 $u_O$；<b>(2)</b> 临界饱和时的 $R_b$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-16-自测题六" aria-label="完成 【自测题六】三只增强型 MOS 管（含 P 沟道）工作区判定"></td><td><strong class="item-title">【自测题六】三只增强型 MOS 管（含 P 沟道）工作区判定</strong><span class="stem">　<code>[课本 P53]</code> 已知 3 只增强 MOS 管阈值与三极电位：$T_1(U_{GS(\text{th})}=4, U_S=-5, U_G=1, U_D=3)$、$T_2(-4, 3, 3, 10)$、$T_3(-4, 6, 0, 5)$（单位 $\text{V}$），判断各管沟道类型与工作区。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课后习题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-17-习题-1-2-习题-1-3" aria-label="完成 【习题 1.2 &amp;amp; 习题 1.3】半波整流与双向限幅电路波形绘制"></td><td><strong class="item-title">【习题 1.2 &amp; 习题 1.3】半波整流与双向限幅电路波形绘制</strong><span class="stem">　<code>[教材 P53–54，原 PDF76–77][作业 1.3]</code> ① <strong>习题 1.2</strong>：$u_i=10\sin\omega t\text{ V}$，忽略二极管压降，画半波整流输出 $u_O$ 波形；② <strong>习题 1.3</strong>：$u_i=5\sin\omega t\text{ V}$，图 P1.3 两支路分别在 $+3\text{ V}$、$-3\text{ V}$ 加二极管限幅（$U_D=0.7\text{ V}$），求 $u_O$ 并画波形（见 <code>p1_2_3_wave.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-18-习题-1-4" aria-label="完成 【习题 1.4】二极管微变等效电路交直流叠加计算"></td><td><strong class="item-title">【习题 1.4】二极管微变等效电路交直流叠加计算</strong><span class="stem">　<code>[作业 = 课件例 3][图 P1.4]</code> $V=2\text{ V}, R=500\ \Omega, U_D=0.7\text{ V}, u_i=10\text{ mV}$（有效值）经电容 $C$ 接二极管 $D$ 两端，求交流电流有效值 $I_d$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-19-习题-1-5" aria-label="完成 【习题 1.5】两只稳压管串并联组合输出电压"></td><td><strong class="item-title">【习题 1.5】两只稳压管串并联组合输出电压</strong><span class="stem">　<code>[课本 P54]</code> 用 $6\text{ V}$ 和 $8\text{ V}$ 两只稳压管（正向压降均为 $0.7\text{ V}$）串联或并联，分别能得到哪几种稳定电压？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-20-习题-1-6" aria-label="完成 【习题 1.6】稳压管 4 步校验与负载开路烧管分析"></td><td><strong class="item-title">【习题 1.6】稳压管 4 步校验与负载开路烧管分析</strong><span class="stem">　<code>[作业][图 P1.6]</code> $U_Z=6\text{ V}, I_{Z\min}=5\text{ mA}, I_{ZM}=25\text{ mA}, R=1\text{ k}\Omega, R_L=500\ \Omega$，求：<b>(1)</b> $U_I=10\text{ V}, 15\text{ V}, 35\text{ V}$ 时的 $U_O$；<b>(2)</b> $U_I=35\text{ V}$ 且负载开路时会出现什么现象？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-21-习题-1-7" aria-label="完成 【习题 1.7】LED 串联开关限流电阻范围"></td><td><strong class="item-title">【习题 1.7】LED 串联开关限流电阻范围</strong><span class="stem">　<code>[课本 P54]</code> $V=5\text{ V},\ U_D=1.5\text{ V}$，LED 允许工作电流 $5\sim 15\text{ mA}$，开关串联在回路中，求限流电阻 $R$ 范围。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-22-习题-1-8" aria-label="完成 【习题 1.8】由三端电流方向与大小识别 BJT 管脚、管型与 $\beta$"></td><td><strong class="item-title">【习题 1.8】由三端电流方向与大小识别 BJT 管脚、管型与 $\beta$</strong><span class="stem">　<code>[课本 P54]</code> 圆圈内尚未画管子，已知三端电流大小与方向：(a) 左端流入 $10\ \mu\text{A}$、下端流入 $1\text{ mA}$、上端流出 $1.01\text{ mA}$；(b) 下端流入 $5.1\text{ mA}$、上端流出 $100\ \mu\text{A}$、左端流出 $5.0\text{ mA}$，识别 b/c/e、管型与 $\beta$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-23-习题-1-9" aria-label="完成 【习题 1.9】六只三极管三端电位认管脚、材料与管型"></td><td><strong class="item-title">【习题 1.9】六只三极管三端电位认管脚、材料与管型</strong><span class="stem">　<code>[作业][教材 P55，原 PDF78]</code> 给出图 P1.9 中 $T_1\sim T_6$ 六只放大区三极管各端直流电位，逐一识别 b/c/e、NPN/PNP 与硅/锗材料（原图见 <code>p1_9.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-24-习题-1-10" aria-label="完成 【习题 1.10】NPN 共射电路三档输入判工作区"></td><td><strong class="item-title">【习题 1.10】NPN 共射电路三档输入判工作区</strong><span class="stem">　<code>[作业][图 P1.10]</code> $V_{CC}=12\text{ V}, R_c=1\text{ k}\Omega, R_b=5\text{ k}\Omega, \beta=50, U_{BE}=0.7\text{ V}$，求 $V_{BB}=0\text{ V}, 1\text{ V}, 3\text{ V}$ 时的工作状态与 $u_O$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-25-习题-1-11" aria-label="完成 【习题 1.11】PNP 锗管与稳压管联合钳位电路"></td><td><strong class="item-title">【习题 1.11】PNP 锗管与稳压管联合钳位电路</strong><span class="stem">　<code>[课本 P55]</code> PNP 锗管，$\beta=50, \lvert U_{BE}\rvert=0.2\text{ V}, \lvert U_{CES}\rvert=0.1\text{ V}$，$R_b=10\text{ k}\Omega, R_c=1\text{ k}\Omega$，电源 $-12\text{ V}$，稳压管 $U_Z=5\text{ V}$，求 $u_i=0\text{ V}$ 与 $u_i=-5\text{ V}$ 时的 $u_O$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-26-习题-1-12" aria-label="完成 【习题 1.12】五图（含 PNP/NPN）能否放大判定"></td><td><strong class="item-title">【习题 1.12】五图（含 PNP/NPN）能否放大判定</strong><span class="stem">　<code>[作业][教材 P55–56，原 PDF78–79]</code> 判断图 P1.12(a)–(e) 所示各电路中的三极管是否有可能工作在放大状态（原图见 <code>p1_12_15.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-27-习题-1-13" aria-label="完成 【习题 1.13】N 沟道 FET 三端电位合法类型与端子排列"></td><td><strong class="item-title">【习题 1.13】N 沟道 FET 三端电位合法类型与端子排列</strong><span class="stem">　<code>[教材 P55，原 PDF78]</code> 某 N 沟道场效应管工作在恒流区，测得三端电位为 ① $4\text{ V}$、② $8\text{ V}$、③ $12\text{ V}$，写出全部合法的管型及 g/s/d 端子排列。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-28-习题-1-14" aria-label="完成 【习题 1.14】N 增强 MOS 读特性曲线与负载线判工作区"></td><td><strong class="item-title">【习题 1.14】N 增强 MOS 读特性曲线与负载线判工作区</strong><span class="stem">　<code>[作业][教材 P56，原 PDF79 图 P1.14]</code> N 沟道增强 MOS，$V_{DD}=12\text{ V}, R_d=3.3\text{ k}\Omega$，输出特性曲线由低至高对应 $u_{GS}=5,6,8,9,10,11,12\text{ V}$（读图 $U_{GS(\text{th})}\approx 5\text{ V}$），求 $u_i=4\text{ V}, 8\text{ V}, 12\text{ V}$ 时的工作区（原图见 <code>p1_12_15.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-29-习题-1-15" aria-label="完成 【习题 1.15】四种 FET 偏置电路能否工作在恒流区判定"></td><td><strong class="item-title">【习题 1.15】四种 FET 偏置电路能否工作在恒流区判定</strong><span class="stem">　<code>[作业][教材 P56，原 PDF79 图 P1.15]</code> 逐图判断 (a)–(d) 四种 FET 电路是否有可能工作在恒流区（原图见 <code>p1_12_15.svg</code>）。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课堂例题／思考题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-7-课件例-1-课件-BJT-例" aria-label="完成 【课件例 1 &amp;amp; 课件 BJT 例】电位认管与开关电路饱和临界验证"></td><td><strong class="item-title">【课件例 1 &amp; 课件 BJT 例】电位认管与开关电路饱和临界验证</strong><span class="stem">　<code>[课件强调]</code> ① 已知三极电位 (a) $6.7, 12, 6\text{ V}$、(b) $-12, -6, -6.3\text{ V}$，识别管型与材料；② 共射电路 $V_{CC}=12\text{ V}, R_c=3\text{ k}\Omega, R_b=10\text{ k}\Omega, \beta=80, U_{CES}=0.3\text{ V}$，求 $V_I=0\text{ V}, 1\text{ V}, 2\text{ V}$ 时的输出 $V_O$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-10-思考题-1-1-1-4-组" aria-label="完成 【思考题 1.1–1.4 组】半导体物理、二极管、BJT 与 FET 必考原理简答"></td><td><strong class="item-title">【思考题 1.1–1.4 组】半导体物理、二极管、BJT 与 FET 必考原理简答</strong><span class="stem">　<code>[课本 P15, P23–24, P33, P45]</code> 覆盖本章全部 15 道思考题（1.1.1–1.1.3、1.2.1–1.2.4、1.3.1–1.3.4、1.4.1–1.4.4），考场简答直接按加粗关键词踩分。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">变形／变式题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-31-强化-01" aria-label="完成 【强化 01】同号电位下的 PN 结偏置"></td><td><strong class="item-title">【强化 01】同号电位下的 PN 结偏置</strong><span class="stem">　某硅 PN 结的 P 侧电位为 $1.5\text{ V}$，N 侧电位为 $2.0\text{ V}$，反向电压低于击穿电压。填空：$U_{PN}=$______，PN 结处于______偏置，耗尽层比零偏时______。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-32-强化-02" aria-label="完成 【强化 02】负电位下的偏置与电场"></td><td><strong class="item-title">【强化 02】负电位下的偏置与电场</strong><span class="stem">　硅 PN 结的 P 侧为 $-1.4\text{ V}$，N 侧为 $-2.0\text{ V}$。相对零偏，选出唯一正确的描述。A. 正偏，外电场削弱内电场，耗尽层变窄。B. 正偏，外电场加强内电场，耗尽层变宽。C. 反偏，外电场加强内电场，耗尽层变宽。D. 零偏，耗尽层宽度不变。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-33-强化-03" aria-label="完成 【强化 03】从热平衡到反偏的电流来源"></td><td><strong class="item-title">【强化 03】从热平衡到反偏的电流来源</strong><span class="stem">　恒温、无光照的 PN 结先处于热平衡，再接入恒定反向电压，且远低于击穿电压。解释零偏时净电流为何为零，以及反偏稳态时耗尽层如何变化、反向电流主要由什么载流子以何种方式形成。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-34-强化-04" aria-label="完成 【强化 04】由第一档电流反推第二档"></td><td><strong class="item-title">【强化 04】由第一档电流反推第二档</strong><span class="stem">　直流源 $V$、未知电阻 $R$ 和正向接入的硅二极管串联。按恒压降模型取 $U_D=0.7\text{ V}$。当 $V=2.7\text{ V}$ 时测得 $I=1.0\text{ mA}$。先填 $R=$______，再选 $V=5.4\text{ V}$ 时的电流。A. $1.0\text{ mA}$。B. $2.0\text{ mA}$。C. $2.35\text{ mA}$。D. $2.70\text{ mA}$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-35-强化-05" aria-label="完成 【强化 05】由测量箭头辨认三极管"></td><td><strong class="item-title">【强化 05】由测量箭头辨认三极管</strong><span class="stem">　某 BJT 在正向放大区工作，忽略漏电。端子 A 流入 $4.08\text{ mA}$，端子 B 流出 $0.08\text{ mA}$，端子 C 流出 $4.00\text{ mA}$。填空：按 A、B、C 顺序，管脚依次为______，管型为______，直流电流放大系数为______。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-36-强化-06" aria-label="完成 【强化 06】源极抬高的 P 沟道 MOS 管"></td><td><strong class="item-title">【强化 06】源极抬高的 P 沟道 MOS 管</strong><span class="stem">　某 P 沟道增强型 MOS 管的源极、栅极、漏极对地电位依次为 $5\text{ V}$、$2\text{ V}$、$3\text{ V}$，阈值 $U_{GS(\text{th})}=-1.5\text{ V}$。忽略沟道长度调制和体效应，求工作区。A. 截止区。B. 可变电阻区。C. 恒流区。D. 恰在预夹断边界。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-37-强化-07" aria-label="完成 【强化 07】零栅偏能区分哪些场效应管"></td><td><strong class="item-title">【强化 07】零栅偏能区分哪些场效应管</strong><span class="stem">　同温下，三个完好的待测器件分别为 N 沟道增强型 MOS、N 沟道耗尽型 MOS 和 N 沟道 JFET。给各管施加适当的小正漏源电压，令 $U_{GS}=0$，忽略截止漏电。说明哪些有漏极电流。若某管在零栅偏时有电流，仅凭这一现象能否唯一判型？请从栅极结构说明理由。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-38-强化-08" aria-label="完成 【强化 08】拔掉 LED 后稳压管电流会怎样"></td><td><strong class="item-title">【强化 08】拔掉 LED 后稳压管电流会怎样</strong><span class="stem">　$12\text{ V}$ 电源经 $300\ \Omega$ 电阻接输出节点。稳压管阴极接输出、阳极接地，$U_Z=6\text{ V}$，允许稳压电流为 $5$ 至 $25\text{ mA}$。另一支路是从输出经 $400\ \Omega$ 电阻和正向 LED 接地，LED 按 $2\text{ V}$ 恒压降模型。说明接入 LED 时它是否导通，以及稳压管电流是否在允许范围内。断开整条 LED 支路后，说明稳压管电流变化方向及能否继续稳压。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-39-强化-09" aria-label="完成 【强化 09】从微变电流反推偏置电阻"></td><td><strong class="item-title">【强化 09】从微变电流反推偏置电阻</strong><span class="stem">　硅二极管阳极接节点 A、阴极接地，$2.7\text{ V}$ 直流电源经待定电阻 $R$ 接 A。零内阻正弦源经耦合电容接 A，对地有效值 $5.2\text{ mV}$。电容对直流开路、对信号交流短路。取直流管压降 $0.7\text{ V}$、$U_T=26\text{ mV}$。按小信号模型设计 $R$，使二极管交流电流有效值为 $0.20\text{ mA}$，并写出 $r_d$ 和静态 $I_D$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-40-强化-10" aria-label="完成 【强化 10】共射输出与临界饱和电阻"></td><td><strong class="item-title">【强化 10】共射输出与临界饱和电阻</strong><span class="stem">　NPN 管发射极接地，集电极经 $R_C=2.0\text{ k}\Omega$ 接 $V_{CC}=12\text{ V}$，基极经 $R_B$ 接 $V_{BB}=2.2\text{ V}$。取 $\beta=80$ 和 $U_{BE}=0.7\text{ V}$，忽略漏电，临界饱和按集电结零偏判定。求 $R_B=60\text{ k}\Omega$ 时的工作区与集电极电压 $U_O$，再求临界饱和时的 $R_B$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-41-强化-11" aria-label="完成 【强化 11】串联二极管改变共射开关阈值"></td><td><strong class="item-title">【强化 11】串联二极管改变共射开关阈值</strong><span class="stem">　NPN 管发射极接地，集电极经 $R_C=2.0\text{ k}\Omega$ 接 $8.5\text{ V}$，输出取集电极。驱动电源 $U_i=2.9\text{ V}$ 依次经 $R_B=30\text{ k}\Omega$、正向串联硅二极管接基极，二极管阴极接基极。取 $U_D=U_{BE}=0.7\text{ V}$、$\beta=60$，饱和时用 $U_{CES}=0.2\text{ V}$，忽略漏电。分别判断二极管保留和被导线短接时的 BJT 工作区，求两档的 $I_B$、$I_C$、$U_O$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-42-作图变式-1" aria-label="完成 【作图变式 1】普通二极管换稳压管后的双向限幅"></td><td><strong class="item-title">【作图变式 1】普通二极管换稳压管后的双向限幅</strong><span class="stem">　理想信号源 $u_i=8\sin\theta\,\mathrm{V}$ 经 $1.00\,\mathrm{k\Omega}$ 电阻接到输出节点 $o$。节点对地并接二极管，阴极接 $o$，阳极接地，空载。母题使用正向压降 $0.70\,\mathrm{V}$、忽略反向击穿的普通管。现只换成 $U_Z=4.70\,\mathrm{V}$、正向压降仍为 $0.70\,\mathrm{V}$ 的理想分段稳压管。画变式的 $u_o\text{-}u_i$ 传输曲线及一周期输出波形。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">仿真题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-30-仿真题-1-16-1-17" aria-label="完成 【仿真题 1.16 &amp;amp; 1.17】二极管微变与 BJT 三区过渡仿真判据"></td><td><strong class="item-title">【仿真题 1.16 &amp; 1.17】二极管微变与 BJT 三区过渡仿真判据</strong><span class="stem">　<code>[课本 P57]</code> ① <strong>1.16</strong>：改变图 P1.4 的 $R$，研究直流压降及交流电流变化；② <strong>1.17</strong>：改变图 P1.10 输入，观察 BJT 从截止—放大—饱和的过渡。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+</div>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const root = document.documentElement;
+const sheet = document.querySelector(".sheet");
+const boxes = [...document.querySelectorAll("[data-key]")];
+const storageKey = "course-print-checklist:" + sheet.dataset.chapter;
+const sizes = [...document.querySelectorAll("[data-size]")];
+let fontSize = 8.5;
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+const checked = new Set(Array.isArray(saved) ? saved : []);
+for (const box of boxes) box.checked = checked.has(box.dataset.key);
+
+function updateCount() {
+  const count = boxes.filter(box => box.checked).length;
+  byId("done").textContent = count || "___";
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(boxes.filter(box => box.checked).map(box => box.dataset.key)));
+  } catch {}
+  updateCount();
+}
+
+function fitDisplayMath() {
+  for (const display of sheet.querySelectorAll(".katex-display")) {
+    const math = display.querySelector(".katex-html");
+    if (!math || !display.clientWidth) continue;
+    math.style.zoom = "";
+    const width = math.getBoundingClientRect().width;
+    if (width > display.clientWidth) math.style.zoom = display.clientWidth / width;
+  }
+}
+
+function setFontSize(value) {
+  fontSize = Math.max(6, Math.min(16, value));
+  root.style.setProperty("--fs", fontSize.toFixed(1) + "pt");
+  byId("font-size").textContent = fontSize.toFixed(1) + "pt";
+  for (const button of sizes) button.setAttribute("aria-pressed", Number(button.dataset.size) === fontSize);
+  fitDisplayMath();
+}
+
+for (const button of sizes) button.onclick = () => setFontSize(Number(button.dataset.size));
+byId("smaller").onclick = () => setFontSize(fontSize - 0.5);
+byId("larger").onclick = () => setFontSize(fontSize + 0.5);
+byId("line-height").onchange = (e) => root.style.setProperty("--lh", e.target.value);
+byId("layout").onchange = (e) => {
+  sheet.classList.toggle("two-columns", e.target.value === "double");
+  fitDisplayMath();
+};
+for (const [id, className, inverse] of [
+  ["show-stems", "hide-stems", true], ["show-zero", "hide-page-zero", true],
+  ["show-notes", "show-notes", false],
+]) {
+  const control = byId(id);
+  const apply = () => {
+    sheet.classList.toggle(className, control.checked !== inverse);
+    fitDisplayMath();
+  };
+  control.addEventListener("change", apply);
+  apply();
+}
+for (const box of boxes) box.addEventListener("change", save);
+byId("clear").onclick = () => {
+  for (const box of boxes) box.checked = false;
+  save();
+};
+byId("print").onclick = () => window.print();
+window.addEventListener("resize", fitDisplayMath);
+window.addEventListener("beforeprint", fitDisplayMath);
+window.addEventListener("afterprint", fitDisplayMath);
+updateCount();
+setFontSize(fontSize);
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.querySelector(".content"), {
+      delimiters: [
+        {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}, {left: "\\[", right: "\\]", display: true},
+      ],
+      throwOnError: false,
+    });
+    fitDisplayMath();
+    if (document.fonts) document.fonts.ready.then(fitDisplayMath);
+  }
+});
+</script>
+
+</body></html>

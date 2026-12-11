@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模拟电子技术基础 · 第3章 集成运算放大电路 · 打卡表</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: A4 portrait; margin: 7mm 8mm; }
+:root { --fs: 8.5pt; --lh: 1.30; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; background: #fff; font: var(--fs)/var(--lh) "Microsoft YaHei", "PingFang SC", sans-serif; }
+.sheet { max-width: 194mm; margin: auto; }
+.toolbar { margin: 0 0 2mm; padding: 1.5mm 0; border-bottom: 0.5pt solid #888; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 2px 0; }
+.controls label { margin-right: 6px; }
+button, select { font: inherit; color: inherit; background: #fff; border: 0.5pt solid #888; border-radius: 2px; padding: 1px 5px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: #f2f2f2; font-weight: bold; border-color: #222; }
+.page-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5mm; padding-bottom: .8mm; font-variant-numeric: tabular-nums; break-after: avoid; }
+h1 { font-size: 1.17em; margin: 0; }
+h2 { font-size: 1.10em; margin: 1.5mm 0 .5mm; }
+h2, .sec-row { break-after: avoid; page-break-after: avoid; }
+.two-columns .content { column-count: 2; column-gap: 5mm; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0 0 .8mm; }
+td, th { border: 0.5pt solid #888; padding: .25mm .9mm; vertical-align: top; overflow-wrap: anywhere; }
+th { text-align: left; background: #f2f2f2; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+.tick-column { width: 5mm; }
+.tick { text-align: center; padding: .28mm 0; }
+.tick input { appearance: none; display: inline-block; position: relative; vertical-align: text-bottom; padding: 0; margin: 0; width: 10px; height: 10px; border: 1px solid #222; border-radius: 0; background: #fff; cursor: pointer; }
+.tick input:checked::after { content: ""; position: absolute; left: 2px; top: 0; width: 3px; height: 6px; border: solid #000; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); }
+.code { margin-right: .45em; white-space: nowrap; }
+code { font: inherit; }
+.note { display: none; width: 12%; }
+.show-notes .note { display: table-cell; }
+.show-notes .note-column { display: table-column-group; }
+.hide-stems .stem, .hide-page-zero #page-zero { display: none; }
+.katex { font-size: 1em; }
+.katex-display { margin: .12em 0; }
+.katex-display > .katex { max-width: 100%; }
+.katex-display .katex-html { display: inline-block; }
+@media screen {
+  .sheet { padding: 0 2mm 3mm; }
+  .controls { font-size: 9pt; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { max-width: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet" data-chapter="模拟电子技术基础 · 第3章 集成运算放大电路">
+
+<nav class="toolbar no-print" aria-label="打印设置">
+<div class="controls" role="group" aria-label="字号">
+<button type="button" data-size="7.5">7.5pt 超省纸</button>
+<button type="button" data-size="8.5">8.5pt 紧凑</button>
+<button type="button" data-size="9.5">9.5pt 标准</button>
+<button type="button" data-size="10.5">10.5pt 舒适</button>
+<button type="button" id="smaller" aria-label="减小字号">A−</button>
+<button type="button" id="larger" aria-label="增大字号">A+</button>
+<output id="font-size" aria-live="polite">8.5pt</output>
+</div>
+<div class="controls">
+<label>行距 <select id="line-height">
+<option value="1.20">极紧 (1.20)</option><option value="1.30" selected>紧凑 (1.30)</option>
+<option value="1.42">适中 (1.42)</option></select></label>
+<label>排版 <select id="layout">
+<option value="single">单栏</option><option value="double">双栏超省纸</option></select></label>
+<label><input type="checkbox" id="show-stems" checked> 显示完整题干</label>
+<label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
+<label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
+<button type="button" id="print">🖨️ 打印 / 存 PDF</button>
+<button type="button" id="clear">清空勾选</button>
+</div>
+</nav>
+
+<header class="page-header"><h1>模拟电子技术基础 · 第3章 集成运算放大电路</h1><span>共 79 项 ｜ 完成 <span id="done">___</span> / 79 ｜ 日期 ______</span></header>
+<div class="content">
+<section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q1" aria-label="完成 Q1电位、电压与参考地"></td><td><strong class="item-title"><span class="code">Q1</span>电位、电压与参考地</strong><span class="detail">　接地符号 $\perp$ 规定为 $0\text{ V}$；两点间电压 $U_{AB}=V_A-V_B$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q2" aria-label="完成 Q2欧姆定律、KCL、KVL 与分压"></td><td><strong class="item-title"><span class="code">Q2</span>欧姆定律、KCL、KVL 与分压</strong><span class="detail">　$U=IR$；节点 $\sum I_{\text{入}}=\sum I_{\text{出}}$；回路 $\sum U=0$；串联分压 $U_1=\dfrac{R_1}{R_1+R_2}U$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q3" aria-label="完成 Q3戴维宁等效电路"></td><td><strong class="item-title"><span class="code">Q3</span>戴维宁等效电路</strong><span class="detail">　任意含源线性二端网络 = 开路电压 $U_{oc}$ 串联等效内阻 $R_{eq}$（独立源置零：电压源短路、电流源开路）。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q4" aria-label="完成 Q4电容与电感的交直流特性"></td><td><strong class="item-title"><span class="code">Q4</span>电容与电感的交直流特性</strong><span class="detail">　容抗 $X_C=\dfrac{1}{2\pi f C}$；感抗 $X_L=2\pi f L$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q5" aria-label="完成 Q5交直流符号与大小写铁律"></td><td><strong class="item-title"><span class="code">Q5</span>交直流符号与大小写铁律</strong><span class="detail">　直流：<code>大写+大写下标</code>（$U_{CEQ}, I_{CQ}$）；纯交流：<code>小写+小写下标</code>（$u_{ce}, i_c$）；总瞬时：<code>小写+大写下标</code>（$u_{CE}=U_{CEQ}+u_{ce}$）；有效值：<code>大写+小写下标</code>（$U_o, I_b$）。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q6" aria-label="完成 Q6直线方程、斜率与负载线"></td><td><strong class="item-title"><span class="code">Q6</span>直线方程、斜率与负载线</strong><span class="detail">　$y = b - kx$：纵截距 $b$，横截距 $b/k$，斜率 $-k$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q7" aria-label="完成 Q7一元二次方程求根与舍根"></td><td><strong class="item-title"><span class="code">Q7</span>一元二次方程求根与舍根</strong><span class="detail">　$ax^2+bx+c=0 \Rightarrow x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q8" aria-label="完成 Q8指数函数与自然对数"></td><td><strong class="item-title"><span class="code">Q8</span>指数函数与自然对数</strong><span class="detail">　$y=e^x$ 增长极快；$x=\ln y$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q9" aria-label="完成 Q9受控源与外加电源求电阻"></td><td><strong class="item-title"><span class="code">Q9</span>受控源与外加电源求电阻</strong><span class="detail">　受控电流源 $\beta\dot I_b$（流控）或 $g_m\dot U_{gs}$（压控）的电流由控制量决定。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q10" aria-label="完成 Q10理想变压器阻抗变换"></td><td><strong class="item-title"><span class="code">Q10</span>理想变压器阻抗变换</strong><span class="detail">　$\dfrac{U_1}{U_2}=\dfrac{N_1}{N_2}$，$\dfrac{I_1}{I_2}=\dfrac{N_2}{N_1}$，功率相等 $P_1=P_2$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q11" aria-label="完成 Q11对称电路半边等效思想"></td><td><strong class="item-title"><span class="code">Q11</span>对称电路半边等效思想</strong><span class="detail">　完全对称的电路：加反对称激励（差模）→ 对称轴处处电位为 0（虚地）；加对称激励（共模）→ 对称轴无电流穿过（开路），公共尾电阻可等效为两个 $2R$ 并联。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q12" aria-label="完成 Q12分贝（dB）换算"></td><td><strong class="item-title"><span class="code">Q12</span>分贝（dB）换算</strong><span class="detail">　电压增益/共模抑制比：$20\lg\vert A\vert $（dB）。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">同级变体 · 课本原形 ⇄ 考场变体</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:多级耦合方式" aria-label="完成 多级耦合方式"></td><td><strong class="item-title">多级耦合方式</strong><span class="detail">　阻容耦合（例 3.1.1）。直流 $I_{C_{\mathrm{coup}}}=0$，中频 $X_{C_{\mathrm{coup}}}\approx0$，$A_u=A_{u1}A_{u2}\approx(-176.3)(+0.994)=-175$。 ⇄ 直接耦合（习题 3.2a/c）。$I_{C_{\mathrm{coup}}}=0$ → &lt;mark&gt;$U_{B2}=U_{C1}$&lt;/mark&gt; · 两级共射时 $A_{u2}=+\,0.994$ → &lt;mark&gt;$A_{u2}=-\beta_2R_3/r_2$&lt;/mark&gt;，总增益符号 $(-)(+)=-$ → &lt;mark&gt;$(-)(-)=+$&lt;/mark&gt; · ★ 先查后级静态电位，再将 $R_{i2}$ 并入第一级的集电极负载。</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:差分输出方式" aria-label="完成 差分输出方式"></td><td><strong class="item-title">差分输出方式</strong><span class="detail">　例 3.3.1 双端 $A_{ud}=-100(10\parallel 2.55)/3=-67.73$，$A_{uc}=0$，$K_{CMR}\to\infty$，$R_o=2R_c$。 ⇄ $R_L^{\prime}=R_c\parallel(R_L/2)$ → &lt;mark&gt;$R_L^{\prime}=R_c\parallel R_L$&lt;/mark&gt; · 左端取样 $A_{ud}=-100(10\parallel 2.55)/3$ → &lt;mark&gt;$A_{ud}=-100(10\parallel 5.1)/(2\times3)\approx-56.29$&lt;/mark&gt; · $A_{uc}=0,\ R_o=2R_c$ → &lt;mark&gt;$A_{uc}=-\beta R_L^{\prime}/[R_{\rm h}+2(1+\beta)R_e],\ R_o=R_c$&lt;/mark&gt; · ★ $R_{\rm h}=R_b+r_{be}+(1+\beta)R_W/2$。换取右侧时按 $u_{id}=u_{i1}-u_{i2}$，差模增益取正号。</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:差分尾源形式" aria-label="完成 差分尾源形式"></td><td><strong class="item-title">差分尾源形式</strong><span class="detail">　习题 3.5 长尾电阻 $I_E=(6-0.7)/(2\times5.1+0.05)\approx0.5171\text{ mA}$。匹配、高阻单端取样时 $A_{uc}=-\beta R_c/[R_{\rm h}+2(1+\beta)R_e]$。 ⇄ 固定静态电流后换恒流源。$2R_e$ → &lt;mark&gt;$2r_{\mathrm{tail}}$&lt;/mark&gt; · $A_{uc}=-\beta R_c/[R_{\rm h}+2(1+\beta)R_e]$ → &lt;mark&gt;$A_{uc}=-\beta R_c/[R_{\rm h}+2(1+\beta)r_{\mathrm{tail}}]\to0$&lt;/mark&gt; · $K_{CMR}=\vert A_{ud}/A_{uc}\vert$ → &lt;mark&gt;$K_{CMR}\to\infty\ (r_{\mathrm{tail}}\to\infty)$&lt;/mark&gt; · ★ 对称且静态点相同，$A_{ud}=-\beta R_c/(2R_{\rm h})$。</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:调零电位器 $R_W$" aria-label="完成 调零电位器 $R_W$"></td><td><strong class="item-title">调零电位器 $R_W$</strong><span class="detail">　居中时 $R_{W1}=R_{W2}=R_W/2$。PPT 例 3.4 单边基极折算 $(1+\beta)R_W/2=51\times 50\,\Omega=2.55\text{ k}\Omega$。 ⇄ 偏离中点（仿真题 3.21）。$R_{W1}=R_{W2}=R_W/2$ → &lt;mark&gt;$R_{W1}=R_W/2+\delta R,\ R_{W2}=R_W/2-\delta R$&lt;/mark&gt; · $R_{\rm h1}=R_{\rm h2}$ → &lt;mark&gt;$R_{\rm h1}-R_{\rm h2}=2(1+\beta)\delta R$&lt;/mark&gt; · ★ 两支路参数不等时，对两管及公共尾节点列 KCL。</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:集电极/漏极负载" aria-label="完成 集电极/漏极负载"></td><td><strong class="item-title">集电极/漏极负载</strong><span class="detail">　普通右侧单端电阻负载 $A_{ud1}=+g_m(R_c\parallel R_L)/2$（以 BJT 基极差模小信号为输入，$g_m=\beta/r_{be}$）。 ⇄ PNP 镜像作 NPN 差分对的有源负载（右侧输出）。$\Delta i_o=-\Delta i_{C2}$ → &lt;mark&gt;$\Delta i_o=\Delta i_{C4}-\Delta i_{C2}=2\Delta i_{C1}$&lt;/mark&gt; · $R_c\parallel R_L$ → &lt;mark&gt;$r_{ce2}\parallel r_{ce4}\parallel R_L$&lt;/mark&gt; · 作业 3.14 的 P 沟道输入、N 沟道镜像得 &lt;mark&gt;$A_{ud}=+g_m(r_{ds2}\parallel r_{ds4})$&lt;/mark&gt;。 · ★ 对同一输出等效电阻，镜像合并电流使增益幅值翻倍。</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:电流源派生结构" aria-label="完成 电流源派生结构"></td><td><strong class="item-title">电流源派生结构</strong><span class="detail">　基本镜像 $I_{\mathrm{REF}}=I_R=(V_{CC}-U_{BE})/R$，$I_C=I_R/(1+2/\beta)$。 ⇄ 加射随（自测四）$I_C=I_R/(1+2/\beta)$ → &lt;mark&gt;$I_C=I_R/[1+2/(\beta^2+\beta)]$&lt;/mark&gt; · 比例源$I_C\approx I_R$ → &lt;mark&gt;$I_C\approx I_R R_{e0}/R_{e1}$&lt;/mark&gt; · 微电流源$U_{BE0}-U_{BE1}\approx0$ → &lt;mark&gt;$U_{BE0}-U_{BE1}\approx I_CR_e=U_T\ln(I_R/I_C)$&lt;/mark&gt; · ★ 若横向 PNP 管 $\beta$ 很小，在参考节点保留基极电流。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">本章术语</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:直接耦合" aria-label="完成 直接耦合"></td><td><strong class="item-title">直接耦合</strong><span class="detail">　前级输出直接连到后级输入，直流和交流成分都能传到后级。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:零点漂移" aria-label="完成 零点漂移"></td><td><strong class="item-title">零点漂移</strong><span class="detail">　输入保持为零时，输出仍随温度、电源或器件参数变化而缓慢偏离原值。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:差模信号" aria-label="完成 差模信号"></td><td><strong class="item-title">差模信号</strong><span class="detail">　两输入之差 $u_{i1}-u_{i2}$，描述两端之间的电压差。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:共模信号" aria-label="完成 共模信号"></td><td><strong class="item-title">共模信号</strong><span class="detail">　两输入的平均值 $(u_{i1}+u_{i2})/2$，描述两端共同的电压变化。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:共模抑制比" aria-label="完成 共模抑制比"></td><td><strong class="item-title">共模抑制比</strong><span class="detail">　在同一输出取法下，差模增益与共模增益之比的绝对值，数值越大越能抑制共模信号。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:差模半电路" aria-label="完成 差模半电路"></td><td><strong class="item-title">差模半电路</strong><span class="detail">　对称差分对受纯差模激励时，两管共用的射极节点交流电位不变，可据此拆成两个半电路。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:尾电流源" aria-label="完成 尾电流源"></td><td><strong class="item-title">尾电流源</strong><span class="detail">　给差分对设定总静态电流，并以较高的小信号输出电阻限制共模电流变化。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:镜像电流源" aria-label="完成 镜像电流源"></td><td><strong class="item-title">镜像电流源</strong><span class="detail">　用匹配晶体管共享控制电压，使输出支路近似复制基准支路电流。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:有源负载" aria-label="完成 有源负载"></td><td><strong class="item-title">有源负载</strong><span class="detail">　用偏置晶体管或电流源作负载，提供较大的小信号电阻，从而提高电压增益。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:OCL 互补输出级" aria-label="完成 OCL 互补输出级"></td><td><strong class="item-title">OCL 互补输出级</strong><span class="detail">　上下两只互补管分别驱动正、负半周，输出与负载之间无需串联耦合电容。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:交越失真" aria-label="完成 交越失真"></td><td><strong class="item-title">交越失真</strong><span class="detail">　互补管在过零附近同时截止，使输出波形出现一段平坦死区。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:开环差模增益" aria-label="完成 开环差模增益"></td><td><strong class="item-title">开环差模增益</strong><span class="detail">　运放未接外部反馈，且输出处于线性区时，输出变化量与差分输入变化量之比。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第一部分 · 核心知识点</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">§3.1 多级放大电路的一般问题（印刷 P123–130）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.1" aria-label="完成 K3.1四种耦合方式对比"></td><td><strong class="item-title"><span class="code">K3.1</span>四种耦合方式对比</strong><span class="detail">　<code>[录音逐条提问][课本 P123–128]</code> • <strong>直接耦合</strong>：低频特性好（交直流都能放大）、<strong>便于集成</strong>；缺点是<strong>各级 Q 点不独立</strong>、存在<strong>零点漂移</strong>（温度变化为主因）。 • <strong>阻容耦合</strong>：各级 Q 点独立、分析方便；缺点是<strong>低频差（不能放大直流）、大电容无法集成</strong>。 • <strong>变压器耦合</strong>：Q 点独立、<strong>可实现阻抗变换</strong> $R_L'=(N_1/N_2)^2 R_L$；缺点是低频差、笨重、无法集成。 • <strong>光电耦合</strong>：抗干扰极强、输入输出电气隔离。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.2" aria-label="完成 K3.2多级放大动态分析与拆级铁律"></td><td><strong class="item-title"><span class="code">K3.2</span>多级放大动态分析与拆级铁律</strong><span class="detail">　<code>[录音 65:00–88:30 必考][例 3.1.1]</code> • 总增益：$\dot A_u = \dot A_{u1}\cdot \dot A_{u2}\cdots \dot A_{un}$。 • <strong>带载铁律</strong>：每一级 $\dot A_{uk}$ <strong>必须按带负载算</strong>，第 $k$ 级的负载 = 下一级的输入电阻 <strong>$R_{i(k+1)}$</strong>！ • 总输入电阻 $R_i = R_{i1}$；总输出电阻 $R_o = R_{on}$（算 $R_{on}$ 时把前级输出电阻 $R_{o(n-1)}$ 当作末级的信号源内阻 $R_s$！）。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.3" aria-label="完成 K3.3多级设计选型（录音 + 自测题一）"></td><td><strong class="item-title"><span class="code">K3.3</span>多级设计选型（录音 + 自测题一）</strong><span class="detail">　<code>[录音开篇重点][第 3 章自测题一]</code> · 常见约束选型规律： • $R_i = 1\text{–}2\text{ k}\Omega$ 且 $\vert A_u\vert &amp;gt;3000$ → <strong>共射 + 共射</strong>（不能用共基作第 2 级，因共基 $R_i$ 极小会显著降低第 1 级带载增益！）； • $R_i = 100\text{–}200\text{ k}\Omega$ 且 $\vert A_u\vert &amp;gt;100$ → <strong>共集 + 共射</strong>； • $R_i &amp;gt; 10\text{ M}\Omega$ 且 $\vert A_u\vert &amp;gt;300$ → <strong>共源 + 共射</strong>； • $R_i &amp;gt; 10\text{ M}\Omega$ 且 $R_o &amp;lt; 100\ \Omega$ → <strong>共源 + 共漏</strong>（或共源 + 共集）。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">§3.2 &amp; §3.3.1–3.3.2 零点漂移与差分放大电路（印刷 P130–144）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.4" aria-label="完成 K3.4零点漂移与抑制三法"></td><td><strong class="item-title"><span class="code">K3.4</span>零点漂移与抑制三法</strong><span class="detail">　<code>[录音重点][课本 P133]</code> • <strong>定义</strong>：输入为 0 时输出出现无规律缓慢漂移的现象；成因：电源波动、元件老化、<strong>温度变化（主因）</strong>。 • <strong>抑制三法</strong>：① 射极电阻 $R_e$ 直流负反馈（第 2 章）；② 二极管/热敏电阻温度补偿；③ <strong>利用电路完全对称性抵消漂移（差分放大电路，最有效！）</strong>。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.5" aria-label="完成 K3.5长尾式差分静态与 $R_e$ 双重作用"></td><td><strong class="item-title"><span class="code">K3.5</span>长尾式差分静态与 $R_e$ 双重作用</strong><span class="detail">　<code>[录音重点][课本 P135–138]</code> • <strong>静态</strong>（忽略 $I_B R_b$ 压降，基极近似 $0\text{ V}$，射极 $U_E \approx -0.7\text{ V}$）：$$I_{EQ1}=I_{EQ2}\approx\frac{V_{EE}-U_{BEQ}}{2R_e},\quad U_{CQ}=V_{CC}-I_{CQ}R_c,\quad U_{CEQ}\approx U_{CQ}+U_{BEQ}$$ • <strong>$R_e$ 对共模（同升同降）</strong>：流过 $2\Delta i_E$，单边等效电阻为 <strong>$2R_e$<strong> → 深度负反馈降低共模增益并抑制温漂！ • </strong>$R_e$ 对差模（一升一降）</strong>：$\Delta i_{E1}+\Delta i_{E2}=0$ → $R_e$ 上电流/电压变化为 0 → 公共发射极 E 为<strong>交流虚地</strong>，$R_e$ 对差模毫无影响！</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.6" aria-label="完成 K3.6四种差分接法全指标对比"></td><td><strong class="item-title"><span class="code">K3.6</span>四种差分接法全指标对比</strong><span class="detail">　<code>[录音重点][课本表 3.3.1]</code> · 记半边输入支路 $R_{\text{半}} = R_b + r_{be} + (1+\beta)\dfrac{R_W}{2}$： • <strong>双入双出 / 单入双出</strong>： · - $A_d = -\dfrac{\beta R_L'}{R_{\text{半}}}$（$R_L'=R_c/\!/(R_L/2)$），<strong>$A_c=0, K_{CMR}=\infty$</strong>，$R_o=2R_c$； • <strong>双入单出 / 单入单出</strong>（从 $T_1$ 出反相，从 $T_2$ 出同相）： · - <strong>同一等效集电极负载下，$A_d$ 的幅值减半</strong>：$A_d = -\dfrac{1}{2}\cdot\dfrac{\beta R_L'}{R_{\text{半}}}$（$R_L'=R_c/\!/R_L$）； · - <strong>$A_c \ne 0$</strong>：$A_c = -\dfrac{\beta R_L'}{R_{\text{半}}+(1+\beta)\cdot 2R_e} \approx -\dfrac{R_L'}{2R_e}$； · - <strong>$R_o = R_c$<strong>，静态输出 </strong>$U_{OQ}=U_{CQ1}\ne 0$<strong>； • </strong>差模输入电阻 $R_i$</strong>：对匹配对称电路的纯差模或高尾阻近似，输入电阻是差模半边的 2 倍；单端实际驱动且尾阻有限时还须合计共模输入电流，不能称“永远”：$R_i = 2R_{\text{半}} = 2(R_b+r_{be})+(1+\beta)R_W$！</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.7" aria-label="完成 K3.7恒流源差分与 MOS 差分"></td><td><strong class="item-title"><span class="code">K3.7</span>恒流源差分与 MOS 差分</strong><span class="detail">　<code>[录音重点][作业 3.6/3.7][PPT 例 3.4]</code> • <strong>恒流源代替 $R_e$</strong>：交流内阻 $r_{ce}\to\infty$（等效 $R_e\to\infty$），即使<strong>单端输出也能 $A_c=0, K_{CMR}\to\infty$</strong>；且直流只需 2–3 V 低压降，无需高压 $-V_{EE}$！静态每管 $I_{EQ} = I_{C3}/2$。 • <strong>MOS 差分对</strong>：双出空载 $A_d = -g_m R_d$（单出减半 $-\frac{1}{2}g_m R_d$），<strong>$R_i = \infty$</strong>；加恒流源后单出 $K_{CMR}\to\infty$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">§3.3.3 电流源电路与有源负载（印刷 P144–151）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.8" aria-label="完成 K3.8基本镜像电流源与改进型"></td><td><strong class="item-title"><span class="code">K3.8</span>基本镜像电流源与改进型</strong><span class="detail">　<code>[录音重点][课本 P144–148]</code> • <strong>基本镜像</strong>：$T_0$ 基极-集电极短接（集电结零偏，仍在<strong>放大区</strong>！防饱和），$I_R = \dfrac{V_{CC}-U_{BE}}{R}$，输出：$$I_{C1} = \frac{\beta}{\beta+2}I_R \approx I_R\quad(\beta\gg 2)$$• <strong>加射极输出器改进型</strong>（解决横向 PNP 管 $\beta$ 仅十几时的误差）：加 $T_2$ 射随驱动基极，得 $$I_{C1} = \frac{I_R}{1+\dfrac{2}{\beta^2+\beta}}$$（$\beta=10$ 时误差也仅约 $2\%$！$T_2$ 射极常加分流保护电阻）。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.9" aria-label="完成 K3.9比例、微电流源与多路电流源"></td><td><strong class="item-title"><span class="code">K3.9</span>比例、微电流源与多路电流源</strong><span class="detail">　<code>[录音重点][作业 3.12][课本 P145–149]</code> • <strong>比例电流源</strong>（两管射极分别串 $R_{e0}, R_{e1}$）：引入射极负反馈，稳流更强，$$I_{C1} \approx \frac{R_{e0}}{R_{e1}}I_R$$ • <strong>微电流源</strong>（$R_{e0}=0$，仅输出管串 $R_e$）：利用两管微小 $\Delta U_{BE}$ 产生微安级小电流（避免芯片上做兆欧电阻！）：$$I_{C1}R_e \approx U_T\ln\frac{I_R}{I_{C1}}$$ • <strong>多路电流源</strong>：同一基准电流源带多个并联比例支路，各路电流独立按电阻比分配。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.10" aria-label="完成 K3.10有源负载与镜像负载翻倍"></td><td><strong class="item-title"><span class="code">K3.10</span>有源负载与镜像负载翻倍</strong><span class="detail">　<code>[录音独有强调][作业 3.13/3.14][课本 P149–151]</code> • <strong>有源负载共射</strong>：用镜像电流源 $T_2$ 替代 $R_c$。直流设 Q 点（输入端<strong>必须含直流偏置分量</strong>以提供 $I_{BQ1}$！）；交流等效中<strong>$r_{ce}$（$1/h_{22}$）绝对不可忽略</strong>：$$A_u = -\frac{\beta(r_{ce1}/\!/r_{ce2}/\!/R_L)}{R_b+r_{be}}$$ • <strong>镜像电流源作差分有源负载（录音核心！）</strong>：静态 $I_{C4}=I_{C3}=I_{C1}=I_{C2}$；动态差模 $\Delta i_{C1}=-\Delta i_{C2}$，经镜像映射 $\Delta i_{C4}=\Delta i_{C1}$，流出到负载的信号电流 <strong>$\Delta i_O = \Delta i_{C4} - \Delta i_{C2} = 2\Delta i_{C1}$<strong> → </strong>在相同输出等效电阻下，单端增益幅值是只取单管信号电流时的两倍。</strong></span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">§3.3.4 互补输出级 + §3.2/3.4/3.5 集成运放结构、读图与性能指标（印刷 P151–164）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.11" aria-label="完成 K3.11OCL 互补输出级与交越失真消除"></td><td><strong class="item-title"><span class="code">K3.11</span>OCL 互补输出级与交越失真消除</strong><span class="detail">　<code>[录音重点][课本 P151–154]</code> • <strong>输出级 3 项要求</strong>：带载强（$R_o$ 小 → 用<strong>共集射随</strong>）、静态功耗小（静态电流 $\approx 0$）、输出幅值大（双电源下接近 $\pm V_{CC}$）。 • <strong>OCL 原理</strong>：NPN + PNP 对称、双电源对称、乙类时两基极相连输入，两射极相连输出；正半周 NPN 导通射随，负半周 PNP 导通射随。 • <strong>交越失真成因</strong>：开启电压 $U_{on}\approx 0.7\text{ V}$ 使过零附近两管均截止，输出死区为 0。 • <strong>消除方案（两基极间建约 $1.4\text{ V}$ 临界导通压差）<strong>： ① </strong>二极管偏置</strong>：串两只正向二极管提供固定压降（动态等效小电阻 $2r_d$）； ② <strong>$U_{BE}$ 倍增电路</strong>：$U_{CE}\approx \left(1+\dfrac{R_3}{R_4}\right)U_{BE}$（$R_1/R_2$ 粗调、$R_3/R_4$ 微调，可建 $2.1\text{ V}$ 供三结压降）。 • <strong>准互补输出级</strong>：异型管（NPN/PNP）难完全匹配，改用复合管使末级两功放管<strong>同为 NPN 型</strong>！</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.12" aria-label="完成 K3.12集成运放四部分架构与电压传输特性"></td><td><strong class="item-title"><span class="code">K3.12</span>集成运放四部分架构与电压传输特性</strong><span class="detail">　<code>[录音重点][课本 P131–132, P154–164]</code> • <strong>四个功能部分与分工</strong>： ① <strong>输入级</strong>：差分放大（抑制直接耦合温漂，要求高 $R_i$、高耐压、高 $K_{CMR}$）； ② <strong>中间级</strong>：共射或复合管共射 + <strong>有源负载</strong>（提供绝大部分电压增益）； ③ <strong>输出级</strong>：互补/准互补射随（低 $R_o$、大摆幅、带载强）； ④ <strong>偏置电路</strong>：基准电流源及其派生电流源（给各级设 Q 点）。 • <strong>电压传输特性</strong>：$u_O = f(u_P - u_N)$ 分<strong>线性区</strong>（斜率 $A_{od}$ 极大，输入范围仅微伏级，<strong>必须引入负反馈</strong>才能稳定在线性区！）和<strong>非线性/饱和区</strong>（无反馈或正反馈时输出钳位在 $\pm U_{OM}$，如电压比较器）。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.13" aria-label="完成 K3.13集成运放主要性能指标"></td><td><strong class="item-title"><span class="code">K3.13</span>集成运放主要性能指标</strong><span class="detail">　<code>[课本 P162–164]</code> 开环差模增益 $A_{od}$、差模输入电阻 $r_{id}$、共模抑制比 $K_{CMR}$、输入失调电压 $U_{IO}$ 与失调电流 $I_{IO}$（及其温漂）、最大共模输入电压 $U_{IC\max}$、最大输出电压 $U_{OPP}$、单位增益带宽 $f_T$、<strong>转换速率 $SR = \left.\dfrac{du_O}{dt}\right\vert _{\max}$</strong>（衡量大信号高频响应）。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第二部分 · 题目追踪</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">教材例题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-1-例-3-1-1" aria-label="完成 【例 3.1.1】两级阻容耦合（分压共射 + 共集）拆级计算"></td><td><strong class="item-title">【例 3.1.1】两级阻容耦合（分压共射 + 共集）拆级计算</strong><span class="stem">　<code>[课本 P129]</code> 两级阻容耦合放大电路（第 1 级分压共射 + 第 2 级共集），$R_1=15\text{ k}, R_2=R_3=5\text{ k}, R_4=2.3\text{ k}, R_5=100\text{ k}, R_6=R_L=5\text{ k}, V_{CC}=12\text{ V}, \beta=150, r_{be1}=4\text{ k}, r_{be2}=2.2\text{ k}$，求各级 Q 点及总 $A_u, R_i, R_o$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-2-例-3-3-1" aria-label="完成 【例 3.3.1】长尾式差分双出与直接耦合单出动态对比"></td><td><strong class="item-title">【例 3.3.1】长尾式差分双出与直接耦合单出动态对比</strong><span class="stem">　<code>[教材 P143–144]</code> 长尾式差分电路，$R_b=1\text{ k}\Omega, R_c=10\text{ k}\Omega, R_L=5.1\text{ k}\Omega, V_{CC}=12\text{ V}, V_{EE}=6\text{ V}, \beta=100, r_{be}=2\text{ k}\Omega, I_E=0.5\text{ mA}$，求：① $R_e$ 与静态 $U_C, U_{CE}$；② 双端输出 $A_d, R_i, R_o$；③ 改为直接耦合单端输出、测得 $u_O=3\text{ V}$ 时反求差模输入 $u_I$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-3-例-3-3-2" aria-label="完成 【例 3.3.2】F007 偏置电路（微电流源 + 低 $\beta$ 横向 PNP 镜像）"></td><td><strong class="item-title">【例 3.3.2】F007 偏置电路（微电流源 + 低 $\beta$ 横向 PNP 镜像）</strong><span class="stem">　<code>[教材 P148–149]</code> F007 集成运放偏置电路，双电源 $\pm 15\text{ V}$，$R_5=39\text{ k}\Omega, R_4=3\text{ k}\Omega$，横向 PNP 镜像对 $\beta=5$，求基准电流 $I_R$ 及各路偏置电流 $I_{C10}, I_{C11}, I_{C12}, I_{C13}$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">自测题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-5-自测题一-1-5" aria-label="完成 【自测题一 (1)–(5)】多级放大五种性能约束选型"></td><td><strong class="item-title">【自测题一 (1)–(5)】多级放大五种性能约束选型</strong><span class="stem">　<code>[课本 P177][录音讲]</code> 从 A 共射 / B 共集 / C 共基 / D 共源 / E 共漏 中选择两级组态，满足以下 5 项设计约束（含补全的第 <b>(5)</b> 问跨阻增益）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-6-自测题二-1-8" aria-label="完成 【自测题二 (1)–(8)】零点漂移、差分与集成运放八道选择题"></td><td><strong class="item-title">【自测题二 (1)–(8)】零点漂移、差分与集成运放八道选择题</strong><span class="stem">　<code>[课本 P177]</code> 完整涵盖自测题二 (1)–<b>(8)</b> 全部 8 道概念选择题。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-7-自测题三-PPT-例-1" aria-label="完成 【自测题三（PPT 例 1）】差分 + PNP 电平移动调零与有限 $\beta$ 一致计算"></td><td><strong class="item-title">【自测题三（PPT 例 1）】差分 + PNP 电平移动调零与有限 $\beta$ 一致计算</strong><span class="stem">　<code>[课本 P177–178][PPT p.31–32]</code> 差分对 $T_1, T_2$ + 稳压管恒流源 $T_3(U_Z=3.7\text{ V}, R_{e3}=10\text{ k}\Omega)$ + 第二级 PNP 管 $T_4(R_{e4}=500\ \Omega, R_{c4}=10\text{ k}\Omega)$，$V_{CC}=+12\text{ V}, V_{EE}=-6\text{ V}, \beta=200$，求静态尾流、调零方向、$R_{c2}$ 及加载后总增益（原图见 <code>t3_3.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-8-自测题四-自测题五" aria-label="完成 【自测题四 &amp;amp; 自测题五】改进型镜像电流源与运放三级读图拆解"></td><td><strong class="item-title">【自测题四 &amp; 自测题五】改进型镜像电流源与运放三级读图拆解</strong><span class="stem">　<code>[教材 P178，原 PDF201]</code> ① <strong>自测题四</strong>：图 T3.4 改进型镜像源，$V_{CC}=15\text{ V}, R=134\text{ k}\Omega, \beta=100$，求 $I_R$ 与 $I_{C2}$；② <strong>自测题五</strong>：说明图 T3.5 运放电路的放大级数、各级组态与各部件作用（原图见 <code>t3_4_5.svg</code>）。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课后习题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-9-习题-3-1" aria-label="完成 【习题 3.1】六种两级放大电路交流通路认组态"></td><td><strong class="item-title">【习题 3.1】六种两级放大电路交流通路认组态</strong><span class="stem">　<code>[教材 P179，原 PDF202 图 P3.1]</code> 逐图识别 (a)–(f) 六个两级放大电路的各级组态（原图见 <code>p3_1.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-10-习题-3-2" aria-label="完成 【习题 3.2】四种两级放大电路交流等效与符号推导"></td><td><strong class="item-title">【习题 3.2】四种两级放大电路交流等效与符号推导</strong><span class="stem">　<code>[教材 P180，原 PDF203 图 P3.2]</code> 画出 (a)–(d) 四个两级放大电路的交流等效电路，并写出 $A_u, R_i, R_o$ 符号表达式（原图见 <code>p3_2.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-11-习题-3-3-习题-3-4" aria-label="完成 【习题 3.3 &amp;amp; 习题 3.4】多级模块组合优选与共源-共集精确计算"></td><td><strong class="item-title">【习题 3.3 &amp; 习题 3.4】多级模块组合优选与共源-共集精确计算</strong><span class="stem">　<code>[作业原图 P178–179]</code> ① <strong>作业 3.3</strong>：模块 Ⅰ 共射、Ⅱ 共集，比较 (c) Ⅰ→Ⅱ、(d) Ⅱ→Ⅰ、(e) Ⅱ→Ⅰ→Ⅱ 的 $R_i, R_o, \vert A_{us}\vert$（原图见 <code>p3_3.svg</code>）；② <strong>作业 3.4</strong>：图 P3.1(e) 共源 + 共集，$R_1=10\text{ M}\Omega, R_2=2\text{ k}\Omega, R_4=5\text{ k}\Omega, g_m=15\text{ mS}, \beta=200, r_{be}=3\text{ k}\Omega$，求 $A_u, R_i, R_o$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-12-习题-3-5-习题-3-6" aria-label="完成 【习题 3.5 &amp;amp; 习题 3.6】带 $R_W$ 长尾差分与恒流源单出计算"></td><td><strong class="item-title">【习题 3.5 &amp; 习题 3.6】带 $R_W$ 长尾差分与恒流源单出计算</strong><span class="stem">　<code>[作业原图 P179, P181]</code> ① <strong>作业 3.5</strong>：滑片居中，$R_c=10\text{ k}\Omega, R_e=5.1\text{ k}\Omega, R_W=100\ \Omega, \beta=100, r_{bb'}=100\ \Omega, V_{EE}=6\text{ V}$，求 $I_E, r_{be}, A_d, R_i, R_o$；② <strong>作业 3.6</strong>：理想尾恒流源单端输出差分，$\beta=140, r_{be}=4\text{ k}\Omega, R_c=10\text{ k}\Omega, u_{I1}=20\text{ mV}, u_{I2}=10\text{ mV}$，求 $u_{Ic}, u_{Id}, A_d, \Delta u_O$（原图见 <code>p3_5_8.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-13-习题-3-7-习题-3-8" aria-label="完成 【习题 3.7 &amp;amp; 习题 3.8】MOS 差分对与三级差分-PNP共射-共集符号推导"></td><td><strong class="item-title">【习题 3.7 &amp; 习题 3.8】MOS 差分对与三级差分-PNP共射-共集符号推导</strong><span class="stem">　<code>[作业原图 P179, P181]</code> ① <strong>作业 3.7</strong>：双端输出 MOS 差分对，$g_m=10\text{ mS}, R_d=20\text{ k}\Omega$，求 $A_d$ 与 $R_i$；② <strong>作业 3.8</strong>：差分（$T_1, T_2$）—PNP 共射（$T_4$）—共集（$T_5$）三级电路，写出 $A_u, R_i, R_o$ 符号表达式（原图见 <code>p3_5_8.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-14-习题-3-9" aria-label="完成 【习题 3.9】互补输出级最大不失真有效值与 $R_3$ 故障分析"></td><td><strong class="item-title">【习题 3.9】互补输出级最大不失真有效值与 $R_3$ 故障分析</strong><span class="stem">　<code>[教材 P181，原 PDF204 图 P3.9]</code> 已知放大电路 $A_u=-100$、电源 $\pm 12\text{ V}$、输出管饱和压降大小 $1\text{ V}$，求 $U_{om}$、最大输入有效值 $U_{i\max}$、$U_i=10\text{ mV}$ 时输出，并分析 $R_3$ 开路/短路故障（原图见 <code>p3_9.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-15-习题-3-10-习题-3-11" aria-label="完成 【习题 3.10 &amp;amp; 习题 3.11】七类运放选型与参数表识别 A1–A4"></td><td><strong class="item-title">【习题 3.10 &amp; 习题 3.11】七类运放选型与参数表识别 A1–A4</strong><span class="stem">　<code>[教材 P182]</code> ① <strong>习题 3.10</strong>：从 ① 通用、② 高阻、③ 高速、④ 低功耗、⑤ 高压、⑥ 大功率、⑦ 高精度 中为 7 种场景选型；② <strong>习题 3.11</strong>：按参数表识别 A1–A4 四款运放类型。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-16-习题-3-12-习题-3-13" aria-label="完成 【习题 3.12 &amp;amp; 习题 3.13】匹配多路镜像电流源与 MOS 有源负载共源推导"></td><td><strong class="item-title">【习题 3.12 &amp; 习题 3.13】匹配多路镜像电流源与 MOS 有源负载共源推导</strong><span class="stem">　<code>[作业原图 P182，原 PDF205]</code> ① <strong>作业 3.12</strong>：单电源 $15\text{ V}, R=136\text{ k}\Omega$，各管 $U_{BE}=0.7\text{ V}$，求两路镜像输出电流 $I_{C1}, I_{C2}$；② <strong>作业 3.13</strong>：MOS 有源负载共源电路，推导电压放大倍数 $A_u$（原图见 <code>p3_12_13.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-17-习题-3-14-习题-3-15" aria-label="完成 【习题 3.14 &amp;amp; 习题 3.15】P 沟道 MOS 镜像负载差分与超 $\beta$ 输入级"></td><td><strong class="item-title">【习题 3.14 &amp; 习题 3.15】P 沟道 MOS 镜像负载差分与超 $\beta$ 输入级</strong><span class="stem">　<code>[作业原图 P182–183，原 PDF205–206]</code> ① <strong>作业 3.14</strong>：P 沟道 MOS 差分对 + N 沟道镜像有源负载，推导 $A_d$（含符号极性）；② <strong>习题 3.15</strong>：超 $\beta$ 管共集—共基输入级 (1)–<b>(4)</b> 题（原图见 <code>p3_14_15.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-18-习题-3-16" aria-label="完成 【习题 3.16】电流输入运放镜像与跨阻增益推导"></td><td><strong class="item-title">【习题 3.16】电流输入运放镜像与跨阻增益推导</strong><span class="stem">　<code>[教材 P183，原 PDF206 图 P3.16]</code> 电流输入运放电路，推导：<b>(1)</b> $i_{C2}$ 与 $i_{i2}$ 关系；<b>(2)</b> $T_3$ 基极电流 $i_{B3}$；<b>(3)</b> 跨阻增益 $A_{ui}=\Delta u_o/\Delta(i_{i1}-i_{i2})$（原图见 <code>p3_16.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-19-习题-3-17" aria-label="完成 【习题 3.17】两种互补输出级消交越失真与过流保护分析"></td><td><strong class="item-title">【习题 3.17】两种互补输出级消交越失真与过流保护分析</strong><span class="stem">　<code>[教材 P183–184，原 PDF206–207 图 P3.17]</code> 说明 (a)(b) 两种输出级电路如何消除交越失真并实现过流保护（原图见 <code>p3_17.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-20-习题-3-18" aria-label="完成 【习题 3.18】高精度放大电路瞬时极性判同/反相端与各级作用"></td><td><strong class="item-title">【习题 3.18】高精度放大电路瞬时极性判同/反相端与各级作用</strong><span class="stem">　<code>[教材 P184，原 PDF207 图 P3.18]</code> 判别 $u_{i1}, u_{i2}$ 哪个是同相端、哪个是反相端，并说明 $T_3/T_4$、$I_3$ 与 $D_2/D_3$ 的作用（原图见 <code>p3_18.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-21-习题-3-19" aria-label="完成 【习题 3.19】F747 内部电路基准电流与三级读图拆解"></td><td><strong class="item-title">【习题 3.19】F747 内部电路基准电流与三级读图拆解</strong><span class="stem">　<code>[教材 P184–185，原 PDF207–208 图 P3.19]</code> 读懂 F747 内部原理图：<b>(1)</b> 求基准电流 $I_R$ 并说明各偏置源；(2)<b>(3)</b> 划分三级放大架构并说明偏置倍增与保护电路（原图见 <code>p3_19.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-22-习题-3-20" aria-label="完成 【习题 3.20】5G28 混合型 BiFET 运放结构与频率补偿电容分析"></td><td><strong class="item-title">【习题 3.20】5G28 混合型 BiFET 运放结构与频率补偿电容分析</strong><span class="stem">　<code>[教材 P185，原 PDF208 图 P3.20]</code> 分析 5G28 运放的器件类型、放大级数，以及 $R_7, R_9$ 与中间级电容 $C$ 的作用（原图见 <code>p3_20.svg</code>）。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课堂例题／思考题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-4-PPT-例-3-4" aria-label="完成 【PPT 例 3.4】带 $R_W$ 与双端负载 $R_L$ 的恒流源差分电路"></td><td><strong class="item-title">【PPT 例 3.4】带 $R_W$ 与双端负载 $R_L$ 的恒流源差分电路</strong><span class="stem">　<code>[PPT p.33–34 独有]</code> 带 $R_W=100\ \Omega$（滑片居中）和双端负载 $R_L=10\text{ k}\Omega$ 的恒流源差分电路：$V_{CC}=V_{EE}=9\text{ V}, R_c=4.7\text{ k}\Omega, R_b=100\ \Omega, I=1.2\text{ mA}, \beta=50, r_{bb'}=300\ \Omega, \Delta u_I=0.02\text{ V}$，求静态 Q 点、$A_d$ 与 $\Delta u_O$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">变形／变式题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-24-变式-01" aria-label="完成 【变式 01】双端混合输入下的单端交流输出"></td><td><strong class="item-title">【变式 01】双端混合输入下的单端交流输出</strong><span class="stem">　按图辨认差分对支路，本题从左集电极取单端输出。已知小信号差模增益 $A_d=-40$，共模增益 $A_c=-0.2$。同一时刻的输入增量为 $u_1=7\text{ mV}$、$u_2=3\text{ mV}$。填差模输入 ______、共模输入 ______、输出增量 ______。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-25-变式-02" aria-label="完成 【变式 02】尾阻提高后的单端增益"></td><td><strong class="item-title">【变式 02】尾阻提高后的单端增益</strong><span class="stem">　匹配的长尾差分对从左集电极单端取样，测量仪交流输入电阻视为无限大。把尾电阻换成交流输出电阻更大的恒流源，并调到原来的静态尾电流。忽略晶体管的输出电阻，$\vert A_d\vert$ 和 $\vert A_c\vert$ 怎样变化？A．均增大；B．差模不变、共模减小；C．差模减小、共模不变；D．均不变。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-26-变式-03" aria-label="完成 【变式 03】两管同量温漂为何还有残差"></td><td><strong class="item-title">【变式 03】两管同量温漂为何还有残差</strong><span class="stem">　长尾差分对的两只集电极电阻分别为 $R_{C1}=5.1\text{ k}\Omega$、$R_{C2}=4.9\text{ k}\Omega$，双端开路取样定义 $u_o=u_{C1}-u_{C2}$。输入保持为零，升温后实测两管集电极电流均增加 $20\ \mu\text{A}$，电源电压保持恒定。解释双端输出为何仍漂移，指出极性并给出漂移量。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-27-变式-04" aria-label="完成 【变式 04】集电极侧电位器的居中差模增益"></td><td><strong class="item-title">【变式 04】集电极侧电位器的居中差模增益</strong><span class="stem">　用图中的匹配长尾差分对作结构参考。每侧集电极经本侧 $R_C=4\text{ k}\Omega$ 和电位器的一段串联到正电源；总阻值 $R_W=2\text{ k}\Omega$，两个固定端分别接两侧 $R_C$，滑片接正电源并居中。两管 $\beta=60$、$r_{be}=2\text{ k}\Omega$，基极由理想差模源驱动，忽略晶体管输出电阻，双端空载。约定 $u_d=u_{B1}-u_{B2}$、$u_o=u_{C1}-u_{C2}$。先填每侧交流集电极负载 ______，再推导 $A_d$ 并求 $u_d=4\text{ mV}$ 时的输出增量。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-28-变式-05" aria-label="完成 【变式 05】OCL 最大正弦输出功率与效率"></td><td><strong class="item-title">【变式 05】OCL 最大正弦输出功率与效率</strong><span class="stem">　互补 OCL 输出级使用 $\pm15\text{ V}$ 电源，负载 $R_L=8\ \Omega$，上下输出管的饱和压降幅值均为 $1\text{ V}$。驱动幅度足够，忽略静态电流、驱动支路功耗和过零误差，按每管供电半个周期的模型计算。求最大不削顶正弦输出的峰值、负载平均功率和转换效率。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-29-变式-06" aria-label="完成 【变式 06】有限基极电流定尾电流，再算差分增益"></td><td><strong class="item-title">【变式 06】有限基极电流定尾电流，再算差分增益</strong><span class="stem">　基准电流 $I_R=1.10\text{ mA}$ 馈入一个由两只匹配 NPN 管组成的基本镜像，镜像管 $\beta_m=20$，输出管正常工作，其集电极作为差分对的尾电流下拉端。匹配差分管各有 $\beta_d=99$、$r_{be}=2.5\text{ k}\Omega$，基极由理想差模源驱动， $V_{CC}=9\text{ V}$，每侧 $R_C=5\text{ k}\Omega$。$R_L=10\text{ k}\Omega$ 仅在交流跨接两集电极。忽略晶体管输出电阻，求尾电流、每管 $I_{CQ}$、集电极静态电压及 $A_d=(u_{C1}-u_{C2})/(u_{B1}-u_{B2})$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-30-变式-07" aria-label="完成 【变式 07】共射增益级接射随级的端口核算"></td><td><strong class="item-title">【变式 07】共射增益级接射随级的端口核算</strong><span class="stem">　运放的中间增益级可等效成共射端口，空载电压增益为 $-80$、输出电阻为 $10\text{ k}\Omega$。输出级是输入电阻 $40\text{ k}\Omega$ 的缓冲级，在指定外负载下的带载电压增益为 $+0.90$。两组参数均为同一频率下的小信号值。选总增益并简述为什么输出级可增强带载能力。A．$-72$；B．$-64$；C．$-57.6$；D．$+57.6$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-31-变式-08" aria-label="完成 【变式 08】三路镜像的基准电流分配"></td><td><strong class="item-title">【变式 08】三路镜像的基准电流分配</strong><span class="stem">　参照基本镜像，将其中一个输出管扩展为三个并联基极、并联发射极但集电极各自独立的输出管。三路与二极管接法的基准管匹配，四只管均有 $\beta=8$，忽略厄利效应并保证各输出管正常工作。基准节点输入 $I_R=1.20\text{ mA}$。填每路输出电流 ______，三路输出电流之和 ______。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-32-变式-09" aria-label="完成 【变式 09】用两个取样点辨认交越死区"></td><td><strong class="item-title">【变式 09】用两个取样点辨认交越死区</strong><span class="stem">　无偏置的互补 OCL 射随级，两管基极连在一起，负载接地。两管开启电压幅值均为 $0.65\text{ V}$，采用恒压降模型，输出远离电源端。若基极电压依次为 $-0.45\text{ V}$ 与 $+1.20\text{ V}$，输出依次为何？A．$-0.45\text{ V}$ 与 $+1.20\text{ V}$；B．$0\text{ V}$ 与 $+0.55\text{ V}$；C．$0\text{ V}$ 与 $+1.85\text{ V}$；D．$-1.10\text{ V}$ 与 $+0.55\text{ V}$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-33-变式-10" aria-label="完成 【变式 10】有电压余量时仍会出现的大信号失真"></td><td><strong class="item-title">【变式 10】有电压余量时仍会出现的大信号失真</strong><span class="stem">　实验要求运放输出 $100\text{ kHz}$、峰值 $4.0\text{ V}$ 的正弦波。该负载下允许的输出摆幅为 $\pm10\text{ V}$，转换速率为 $2.0\text{ V}/\mu\text{s}$，假定小信号带宽足够。解释为什么仍可能失真，指出正弦波哪里最先受影响，并估算按转换速率允许的最高频率。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-34-作图变式-1" aria-label="完成 【作图变式 1】交换差模输入后画半电路与输出极性"></td><td><strong class="item-title">【作图变式 1】交换差模输入后画半电路与输出极性</strong><span class="stem">　匹配长尾差分对双端开路取样，$R_b=1\text{ k}\Omega$、$r_{be}=2\text{ k}\Omega$、$R_c=3\text{ k}\Omega$、$\beta=100$，定义 $u_o=u_{C1}-u_{C2}$。母题左右输入为 $+2,-2\text{ mV}$，变式交换两输入。画两个差模半电路，标注射极虚地、输入及集电极电压的极性，并求变式输出。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-35-作图变式-2" aria-label="完成 【作图变式 2】画两级放大器的级间有载端口"></td><td><strong class="item-title">【作图变式 2】画两级放大器的级间有载端口</strong><span class="stem">　把变式 07 的前级画成戴维宁端口，空载增益 $-80$，串联 $R_{o1}=10\text{ k}\Omega$。母题端口开路，变式接上 $R_{i2}=40\text{ k}\Omega$、带载增益 $+0.90$ 的缓冲级。画开路与接入后的端口图，标出 $u_{i2}$ 和最终输出极性。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-36-作图变式-3" aria-label="完成 【作图变式 3】互补射随输出级加偏置后的过零波形"></td><td><strong class="item-title">【作图变式 3】互补射随输出级加偏置后的过零波形</strong><span class="stem">　理想互补射随级用 $\pm5.0\,\mathrm{V}$ 供电，两发射极并接为输出，$100\,\Omega$ 负载接地。上下管导通压降均为 $0.70\,\mathrm{V}$。两基极电压为 $u_i\pm V_B/2$，$u_i=1.40\sin\theta\,\mathrm{V}$。只把母题 $V_B=0$ 改为 $1.40\,\mathrm{V}$。画两种情况下的传输特性及一周期输出波形。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">仿真题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-23-仿真题-3-21-3-22" aria-label="完成 【仿真题 3.21 &amp;amp; 3.22】差分失配分析与三级运放参数设计仿真判据"></td><td><strong class="item-title">【仿真题 3.21 &amp; 3.22】差分失配分析与三级运放参数设计仿真判据</strong><span class="stem">　<code>[教材 P185]</code> ① <strong>3.21</strong>：对图 P3.5 比较两 $R_c$ 相差 $5\%$、$R_W$ 偏离中点、两管 $\beta$ 不同对 $Q, U_{OQ}, A_c, A_d, K_{CMR}$ 的影响；② <strong>3.22</strong>：为图 P3.8 选参数使各管正常工作并测 $Q, A_u, R_i$。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+</div>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const root = document.documentElement;
+const sheet = document.querySelector(".sheet");
+const boxes = [...document.querySelectorAll("[data-key]")];
+const storageKey = "course-print-checklist:" + sheet.dataset.chapter;
+const sizes = [...document.querySelectorAll("[data-size]")];
+let fontSize = 8.5;
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+const checked = new Set(Array.isArray(saved) ? saved : []);
+for (const box of boxes) box.checked = checked.has(box.dataset.key);
+
+function updateCount() {
+  const count = boxes.filter(box => box.checked).length;
+  byId("done").textContent = count || "___";
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(boxes.filter(box => box.checked).map(box => box.dataset.key)));
+  } catch {}
+  updateCount();
+}
+
+function fitDisplayMath() {
+  for (const display of sheet.querySelectorAll(".katex-display")) {
+    const math = display.querySelector(".katex-html");
+    if (!math || !display.clientWidth) continue;
+    math.style.zoom = "";
+    const width = math.getBoundingClientRect().width;
+    if (width > display.clientWidth) math.style.zoom = display.clientWidth / width;
+  }
+}
+
+function setFontSize(value) {
+  fontSize = Math.max(6, Math.min(16, value));
+  root.style.setProperty("--fs", fontSize.toFixed(1) + "pt");
+  byId("font-size").textContent = fontSize.toFixed(1) + "pt";
+  for (const button of sizes) button.setAttribute("aria-pressed", Number(button.dataset.size) === fontSize);
+  fitDisplayMath();
+}
+
+for (const button of sizes) button.onclick = () => setFontSize(Number(button.dataset.size));
+byId("smaller").onclick = () => setFontSize(fontSize - 0.5);
+byId("larger").onclick = () => setFontSize(fontSize + 0.5);
+byId("line-height").onchange = (e) => root.style.setProperty("--lh", e.target.value);
+byId("layout").onchange = (e) => {
+  sheet.classList.toggle("two-columns", e.target.value === "double");
+  fitDisplayMath();
+};
+for (const [id, className, inverse] of [
+  ["show-stems", "hide-stems", true], ["show-zero", "hide-page-zero", true],
+  ["show-notes", "show-notes", false],
+]) {
+  const control = byId(id);
+  const apply = () => {
+    sheet.classList.toggle(className, control.checked !== inverse);
+    fitDisplayMath();
+  };
+  control.addEventListener("change", apply);
+  apply();
+}
+for (const box of boxes) box.addEventListener("change", save);
+byId("clear").onclick = () => {
+  for (const box of boxes) box.checked = false;
+  save();
+};
+byId("print").onclick = () => window.print();
+window.addEventListener("resize", fitDisplayMath);
+window.addEventListener("beforeprint", fitDisplayMath);
+window.addEventListener("afterprint", fitDisplayMath);
+updateCount();
+setFontSize(fontSize);
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.querySelector(".content"), {
+      delimiters: [
+        {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}, {left: "\\[", right: "\\]", display: true},
+      ],
+      throwOnError: false,
+    });
+    fitDisplayMath();
+    if (document.fonts) document.fonts.ready.then(fitDisplayMath);
+  }
+});
+</script>
+
+</body></html>

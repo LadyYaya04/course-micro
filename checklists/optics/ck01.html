@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>应用光学 · 第1章 几何光学基本原理 · 打卡表</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: A4 portrait; margin: 7mm 8mm; }
+:root { --fs: 8.5pt; --lh: 1.30; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; background: #fff; font: var(--fs)/var(--lh) "Microsoft YaHei", "PingFang SC", sans-serif; }
+.sheet { max-width: 194mm; margin: auto; }
+.toolbar { margin: 0 0 2mm; padding: 1.5mm 0; border-bottom: 0.5pt solid #888; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 2px 0; }
+.controls label { margin-right: 6px; }
+button, select { font: inherit; color: inherit; background: #fff; border: 0.5pt solid #888; border-radius: 2px; padding: 1px 5px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: #f2f2f2; font-weight: bold; border-color: #222; }
+.page-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5mm; padding-bottom: .8mm; font-variant-numeric: tabular-nums; break-after: avoid; }
+h1 { font-size: 1.17em; margin: 0; }
+h2 { font-size: 1.10em; margin: 1.5mm 0 .5mm; }
+h2, .sec-row { break-after: avoid; page-break-after: avoid; }
+.two-columns .content { column-count: 2; column-gap: 5mm; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0 0 .8mm; }
+td, th { border: 0.5pt solid #888; padding: .25mm .9mm; vertical-align: top; overflow-wrap: anywhere; }
+th { text-align: left; background: #f2f2f2; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+.tick-column { width: 5mm; }
+.tick { text-align: center; padding: .28mm 0; }
+.tick input { appearance: none; display: inline-block; position: relative; vertical-align: text-bottom; padding: 0; margin: 0; width: 10px; height: 10px; border: 1px solid #222; border-radius: 0; background: #fff; cursor: pointer; }
+.tick input:checked::after { content: ""; position: absolute; left: 2px; top: 0; width: 3px; height: 6px; border: solid #000; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); }
+.code { margin-right: .45em; white-space: nowrap; }
+code { font: inherit; }
+.note { display: none; width: 12%; }
+.show-notes .note { display: table-cell; }
+.show-notes .note-column { display: table-column-group; }
+.hide-stems .stem, .hide-page-zero #page-zero { display: none; }
+.katex { font-size: 1em; }
+.katex-display { margin: .12em 0; }
+.katex-display > .katex { max-width: 100%; }
+.katex-display .katex-html { display: inline-block; }
+@media screen {
+  .sheet { padding: 0 2mm 3mm; }
+  .controls { font-size: 9pt; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { max-width: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet" data-chapter="应用光学 · 第1章 几何光学基本原理">
+
+<nav class="toolbar no-print" aria-label="打印设置">
+<div class="controls" role="group" aria-label="字号">
+<button type="button" data-size="7.5">7.5pt 超省纸</button>
+<button type="button" data-size="8.5">8.5pt 紧凑</button>
+<button type="button" data-size="9.5">9.5pt 标准</button>
+<button type="button" data-size="10.5">10.5pt 舒适</button>
+<button type="button" id="smaller" aria-label="减小字号">A−</button>
+<button type="button" id="larger" aria-label="增大字号">A+</button>
+<output id="font-size" aria-live="polite">8.5pt</output>
+</div>
+<div class="controls">
+<label>行距 <select id="line-height">
+<option value="1.20">极紧 (1.20)</option><option value="1.30" selected>紧凑 (1.30)</option>
+<option value="1.42">适中 (1.42)</option></select></label>
+<label>排版 <select id="layout">
+<option value="single">单栏</option><option value="double">双栏超省纸</option></select></label>
+<label><input type="checkbox" id="show-stems" checked> 显示完整题干</label>
+<label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
+<label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
+<button type="button" id="print">🖨️ 打印 / 存 PDF</button>
+<button type="button" id="clear">清空勾选</button>
+</div>
+</nav>
+
+<header class="page-header"><h1>应用光学 · 第1章 几何光学基本原理</h1><span>共 79 项 ｜ 完成 <span id="done">___</span> / 79 ｜ 日期 ______</span></header>
+<div class="content">
+<section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q1" aria-label="完成 Q1斯涅尔定律与反三角值域"></td><td><strong class="item-title"><span class="code">Q1</span>斯涅尔定律与反三角值域</strong><span class="detail">　$n_1 \sin I_1 = n_2 \sin I_2$ · 临界角 $I_0 = \arcsin\left(\frac{n_2}{n_1}\right)$（条件 $n_1 &amp;gt; n_2$）</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q2" aria-label="完成 Q2几何光路追踪与偏角求和"></td><td><strong class="item-title"><span class="code">Q2</span>几何光路追踪与偏角求和</strong><span class="detail">　外角定理：三角形外角等于不相邻两内角之和。 · 三棱镜总偏向角 $\delta = (I_1 - I'_1) + (I'_2 - I_2) = I_1 + I'_2 - \alpha$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q3" aria-label="完成 Q3费马极值思想与多元微积分偏导"></td><td><strong class="item-title"><span class="code">Q3</span>费马极值思想与多元微积分偏导</strong><span class="detail">　变分/极值条件：光程 $L(x, y)$ 为平稳值，对任意空间扰动方向导数均为零： · $$\frac{\partial L}{\partial x} = 0, \quad \frac{\partial L}{\partial y} = 0$$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q4" aria-label="完成 Q4光程概念与波动极限几何化"></td><td><strong class="item-title"><span class="code">Q4</span>光程概念与波动极限几何化</strong><span class="detail">　光程定义：$L = n \cdot s = c \cdot t$。 · 几何光学适用极限：当光波长远小于孔径尺寸时（$\frac{\lambda}{D} \ll 1$），波动衍射效应可忽略，光线表现为几何直线。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q5" aria-label="完成 Q5视深虚像几何三角近似"></td><td><strong class="item-title"><span class="code">Q5</span>视深虚像几何三角近似</strong><span class="detail">　平面折射小孔径视深公式： · $$\tan I \approx \sin I \Rightarrow d' = \frac{d}{n}$$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q6" aria-label="完成 Q6共轴光学系统旋转对称性"></td><td><strong class="item-title"><span class="code">Q6</span>共轴光学系统旋转对称性</strong><span class="detail">　旋转轴对称性质：绕光轴旋转任意角度，光学系统的物理界面与折射率分布严格不变。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">同级变体 · 课本原形 ⇄ 考场变体</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;A. 斯涅尔折射形式&lt;/strong&gt;" aria-label="完成 A. 斯涅尔折射形式"></td><td><strong class="item-title"><strong>A. 斯涅尔折射形式</strong></strong><span class="detail">　$n\sin I = n'\sin I'$（课本 §1-3） ⇄ $n_1 \sin \theta_1 = n_2 \sin \theta_2$ 或 $1 \cdot \sin I = n \sin I'$（空气中） · ★ 认准介质 1 与介质 2 的折射率标注，光从空气入射时左边折射率直接代 1</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;B. 临界角与全反射&lt;/strong&gt;" aria-label="完成 B. 临界角与全反射"></td><td><strong class="item-title"><strong>B. 临界角与全反射</strong></strong><span class="detail">　水到空气 $I_0 = \arcsin(1/1.33) \approx 48.75^\circ$（课本 §1-5） ⇄ 玻璃到空气 $n=1.5163 \Rightarrow I_0 \approx 41.26^\circ$；光纤纤芯到包层 $n_1 &amp;gt; n_2$ · ★ 凡题干提及“全反射棱镜不镀膜”、“光纤导光”、“观察暗区边界”，直接用 $\sin I_0 = n_2/n_1$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;C. 三棱镜最小偏向角&lt;/strong&gt;" aria-label="完成 C. 三棱镜最小偏向角"></td><td><strong class="item-title"><strong>C. 三棱镜最小偏向角</strong></strong><span class="detail">　对称光路 $\delta_{\min} = 2I_1 - \alpha$（课本 §1-5） ⇄ 非对称光路 $\delta = I_1 + I'_2 - \alpha$；直角全反射棱镜偏向 $90^\circ$ 或 $180^\circ$ · ★ 审题看光路是否关于主截面对称，对称时直接套最小偏向角公式，非对称时逐面追踪斯涅尔定律</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;D. 视深视位置变形&lt;/strong&gt;" aria-label="完成 D. 视深视位置变形"></td><td><strong class="item-title"><strong>D. 视深视位置变形</strong></strong><span class="detail">　垂直看水池底单层介质 $d' = d/n$（课本习题 1-2） ⇄ 双层介质（水上浮一层油 $n_{\text{oil}}$）：$d' = \frac{d_1}{n_1} + \frac{d_2}{n_2}$ · ★ 先求每层的横向位移，再用近轴折射式换算到空气侧角度；各层有效厚度相加</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;E. 极值变分微积分&lt;/strong&gt;" aria-label="完成 E. 极值变分微积分"></td><td><strong class="item-title"><strong>E. 极值变分微积分</strong></strong><span class="detail">　二维折射费马证明 $\frac{dL}{dy}=0$（课本 §1-7） ⇄ 三维费马证明 $\frac{\partial L}{\partial x}=0$ 与 $\frac{\partial L}{\partial y}=0$；反射定律极值推导 · ☆ 认准坐标系建立：分界面为 $z=0$ 平面，令侧向偏导 $\partial L / \partial x = 0$ 证四线共面，沿界面纵向的偏导给出折射定律</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;F. 物像空间折射率定义&lt;/strong&gt;" aria-label="完成 F. 物像空间折射率定义"></td><td><strong class="item-title"><strong>F. 物像空间折射率定义</strong></strong><span class="detail">　实际入射光线所在空间为物方，出射所在为像方（课本 §1-8） ⇄ 虚物、虚像情境下的介质指定，透镜后表面形成的虚物 · ★ 无论物体虚实，物方折射率永远取实际入射光线所在介质，像方折射率取实际出射光线所在介质</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">本章术语</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:点光源 / 发光点" aria-label="完成 点光源 / 发光点"></td><td><strong class="item-title">点光源 / 发光点</strong><span class="detail">　大小与观察距离相比可忽略不计的辐射光源，几何上抽象为无体积的点。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:光线" aria-label="完成 光线"></td><td><strong class="item-title">光线</strong><span class="detail">　沿波面法线方向、代表光能流动轨迹并带箭头的几何线，忽略其横截面积。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:波面（波前）" aria-label="完成 波面（波前）"></td><td><strong class="item-title">波面（波前）</strong><span class="detail">　同一瞬间光波振动相位完全相同各点所构成的连续空间曲面（等相面）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:同心光束" aria-label="完成 同心光束"></td><td><strong class="item-title">同心光束</strong><span class="detail">　所有光线的反向或正向延长线严格交于唯一点的光束，对应严格的球面波。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:像散光束" aria-label="完成 像散光束"></td><td><strong class="item-title">像散光束</strong><span class="detail">　光线既不平行也不相交于唯一点、波面为非球面的发散或变形光束。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:斯涅尔定律" aria-label="完成 斯涅尔定律"></td><td><strong class="item-title">斯涅尔定律</strong><span class="detail">　折射光线位于入射面内，入射角与折射角正弦值之比与两介质折射率成反比（$n\sin I = n'\sin I'$）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:绝对折射率" aria-label="完成 绝对折射率"></td><td><strong class="item-title">绝对折射率</strong><span class="detail">　真空中的光速 $c$ 与光在该介质中的传播速度 $v$ 之比（$n = c/v \ge 1$）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:全反射临界角" aria-label="完成 全反射临界角"></td><td><strong class="item-title">全反射临界角</strong><span class="detail">　光从光密介质射向光疏介质时，使折射角达到 $90^\circ$ 的极限入射角（$I_0 = \arcsin(n_2/n_1)$）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:光程" aria-label="完成 光程"></td><td><strong class="item-title">光程</strong><span class="detail">　光在介质中传播的几何路程与该介质折射率的乘积（$L = ns$），代表等效真空传播路程。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:马吕斯定律" aria-label="完成 马吕斯定律"></td><td><strong class="item-title">马吕斯定律</strong><span class="detail">　垂直于初始波面的光束经任意次反射和折射后，出射光线仍与新波面正交，两波面间各光线光程相等。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:费马原理" aria-label="完成 费马原理"></td><td><strong class="item-title">费马原理</strong><span class="detail">　两固定点间光沿实际路径传播的光程是平稳值（极小值、极大值或常数）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:共轴球面系统" aria-label="完成 共轴球面系统"></td><td><strong class="item-title">共轴球面系统</strong><span class="detail">　由一系列表面为旋转球面、且曲率中心均落在唯一直线（光轴）上的光学零件组成的成像系统。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:实物点 / 虚物点" aria-label="完成 实物点 / 虚物点"></td><td><strong class="item-title">实物点 / 虚物点</strong><span class="detail">　实际入射光线的真实几何发散交点为实物点；入射光线会聚延长线在系统后方虚拟交汇的点为虚物点。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:实像点 / 虚像点" aria-label="完成 实像点 / 虚像点"></td><td><strong class="item-title">实像点 / 虚像点</strong><span class="detail">　实际出射光线在空间真实会聚相交的点为实像点（可被屏幕接收）；出射光线发散、由反向延长线在后方交汇的点为虚像点（只能被人眼观察）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:物像共轭" aria-label="完成 物像共轭"></td><td><strong class="item-title">物像共轭</strong><span class="detail">　由物点发出的同心光束经系统折射/反射后必然汇聚成对应的像点，物与像位置可逆互换的一一对应关系。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:理想像（完善像）" aria-label="完成 理想像（完善像）"></td><td><strong class="item-title">理想像（完善像）</strong><span class="detail">　严格保持“点成点、线成直线、平面成平面”，且垂轴平面内像与物几何完全相似的完美物理像。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:高斯光学" aria-label="完成 高斯光学"></td><td><strong class="item-title">高斯光学</strong><span class="detail">　限制在光线与光轴夹角极小的近轴区内、球面系统能够严格满足理想成像特性的几何光学理论。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第一部分 · 核心知识点</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 1：几何光学的基本概念与几何抽象模型（§1.1–§1.2）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.1" aria-label="完成 K1.1几何光学的适用边界[录音强调]"></td><td><strong class="item-title"><span class="code">K1.1</span>几何光学的适用边界<code>[录音强调]</code></strong><span class="detail">　几何光学物理前提： · $$\frac{\lambda}{D} \ll 1$$ · 当孔径尺寸 $D$ 远大于光波波长 $\lambda$ 时，衍射发散角 $\theta \approx \lambda/D \to 0$，波动效应可完全忽略，光线严格沿直线传播。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.2" aria-label="完成 K1.2发光点与点光源模型[PPT独有]"></td><td><strong class="item-title"><span class="code">K1.2</span>发光点与点光源模型<code>[PPT独有]</code></strong><span class="detail">　点光源定义：自身能辐射光波或被照明的发光体，其物理尺度与作用距离相比可完全忽略不计的几何抽象点。 · 宏观发光体可微元化为无数发光点的代数集合。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.3" aria-label="完成 K1.3光线概念与几何线抽象[教材重点]"></td><td><strong class="item-title"><span class="code">K1.3</span>光线概念与几何线抽象<code>[教材重点]</code></strong><span class="detail">　光线定义：沿光波波面法线方向、传输光能的带方向几何线。几何光线无横截面积、无质量、无体积，仅代表波面能量流动的法线方向矢量。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.4" aria-label="完成 K1.4波面与三类光束形态[PPT重点]"></td><td><strong class="item-title"><span class="code">K1.4</span>波面与三类光束形态<code>[PPT重点]</code></strong><span class="detail">　波面（等相面）与光束分类： · 1. <strong>同心光束</strong>：发自或会聚于单一点，波面为标准球面； · 2. <strong>平行光束</strong>：光线彼此平行，波面为无限大垂直平面； · 3. <strong>像散光束</strong>：光线既不平行也不汇聚于单点，波面为双曲面或复杂曲面。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 2：几何光学四大基本定律与折射率（§1.3–§1.4）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.5" aria-label="完成 K1.5直线传播与独立传播定律[教材公理]"></td><td><strong class="item-title"><span class="code">K1.5</span>直线传播与独立传播定律<code>[教材公理]</code></strong><span class="detail">　1. <strong>直线传播定律</strong>：在各向同性的均匀介质中，光线严格沿直线传播； · 2. <strong>独立传播定律</strong>：不同光源发出的各光束在空间相交时，互不干扰，离开相交区后各光束继续沿原方向独立传播。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.6" aria-label="完成 K1.6反射定律与角度符号规则[录音强调]"></td><td><strong class="item-title"><span class="code">K1.6</span>反射定律与角度符号规则<code>[录音强调]</code></strong><span class="detail">　反射定律公式： · $$I = -I''$$ · （1）反射光线位于入射光线和分界面法线所决定的入射面内（三线共面）； · （2）入射光线与反射光线分居法线两侧，两角绝对值相等、符号相反。 · 角度规定：以锐角量度，光线转向法线，<strong>顺时针为正，逆时针为负</strong>。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.7" aria-label="完成 K1.7折射定律（斯涅尔定律）与折射率[课本公理]"></td><td><strong class="item-title"><span class="code">K1.7</span>折射定律（斯涅尔定律）与折射率<code>[课本公理]</code></strong><span class="detail">　斯涅尔公式： · $$n\sin I = n'\sin I'$$ · 绝对折射率：$n = c/v$（$c$ 为真空光速，$v$ 为介质中光速，介质 $n &amp;gt; 1$）； · 相对折射率：$n_{1,2} = n_2 / n_1 = v_1 / v_2$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 3：光路可逆与全反射及其工程应用（§1.5）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.8" aria-label="完成 K1.8光路可逆原理[教材重点]"></td><td><strong class="item-title"><span class="code">K1.8</span>光路可逆原理<code>[教材重点]</code></strong><span class="detail">　光路可逆性：当光线传播方向沿原路径完全反转时，它必严格沿着原路径反向传回。 · 直线传播、反射定律（$-I'' = I$）与折射定律（$n'\sin I' = n\sin I$）在时间/方向反演下严格对称。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.9" aria-label="完成 K1.9全反射双重充要条件与临界角[录音必考]"></td><td><strong class="item-title"><span class="code">K1.9</span>全反射双重充要条件与临界角<code>[录音必考]</code></strong><span class="detail">　全反射产生双重充要条件： · 1. <strong>光线从光密介质射向光疏介质</strong>（$n_1 &amp;gt; n_2$）； · 2. <strong>入射角大于临界角 $I_m$（亦记 $I_0$，等号对应临界掠射）</strong>： · $$I&amp;gt;I_m,\qquad I_m=I_0=\arcsin\left(\frac{n_2}{n_1}\right)$$ · 当 $n_2=1$（空气）时，$I_0 = \arcsin(1/n)$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.10" aria-label="完成 K1.10全反射工程应用：棱镜与阿贝折射计[PPT重点]"></td><td><strong class="item-title"><span class="code">K1.10</span>全反射工程应用：棱镜与阿贝折射计<code>[PPT重点]</code></strong><span class="detail">　1. <strong>全反射棱镜</strong>：等腰直角棱镜（K9 玻璃 $n=1.5163 &amp;gt; 1.5$），临界角 $I_0 = \arcsin(1/1.5163) \approx 41.26^\circ$。光线直角面垂入射，斜面入射角 $45^\circ &amp;gt; 41.26^\circ$，发生 $100\%$ 全反射，光线偏折 $90^\circ$，无需镀银反射膜； · 2. <strong>阿贝折射计</strong>：利用已知折射率高折射棱镜（$n_A$）接触待测介质（$n_B$，$n_A &amp;gt; n_B$），掠射入射角 $90^\circ$ 出射极限角为临界角 $I_0$，测出明暗界线角度即得待测折射率： · $$n_B = n_A \sin I_0$$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 4：光程、马吕斯定律与费马极值原理（§1.6–§1.7）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.11" aria-label="完成 K1.11光程概念与物理本质[教材重点]"></td><td><strong class="item-title"><span class="code">K1.11</span>光程概念与物理本质<code>[教材重点]</code></strong><span class="detail">　光程定义公式： · $$L = n \cdot s = c \cdot t$$ · 连续非均匀介质沿曲线路径线积分： · $$L = \int_A^B n(s) \, ds$$ · 物理意义：光在折射率为 $n$ 的介质中传播几何距离 $s$ 所消耗的时间内，在真空中所能传播的等效几何路程。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.12" aria-label="完成 K1.12马吕斯定律与等相面不变性[PPT必考]"></td><td><strong class="item-title"><span class="code">K1.12</span>马吕斯定律与等相面不变性<code>[PPT必考]</code></strong><span class="detail">　马吕斯定律（Malus Law）： · 假定一束光线为某一曲面波面的法线汇，这束光线经过任意次反射、折射后，出射光束仍为另一波面的法线汇（即仍垂直于新的波前曲面），且<strong>位于这两个波面之间的所有光线，其光学路径（光程）严格相等</strong>。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.13" aria-label="完成 K1.13费马原理（平稳光程原理）[录音高频]"></td><td><strong class="item-title"><span class="code">K1.13</span>费马原理（平稳光程原理）<code>[录音高频]</code></strong><span class="detail">　费马原理（Fermat's Principle）： · 两固定点 $A$ 和 $B$ 之间光沿实际光线传播时，其光程为平稳值（极小值、极大值或恒定常数）： · $$\delta L = \delta \int_A^B n \, ds = 0$$ · 实际光线是一阶变分为零的平稳驻留路径。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.14" aria-label="完成 K1.14费马原理推导折射与反射定律[推导必考]"></td><td><strong class="item-title"><span class="code">K1.14</span>费马原理推导折射与反射定律<code>[推导必考]</code></strong><span class="detail">　建立笛卡尔坐标系，界面为 $z=0$。$A(0,0,a)$ 发出光线经界面 $Q(x,y,0)$ 折射至 $B(0,c,-b)$。 · 总光程：$$L = n\sqrt{x^2+y^2+a^2} + n'\sqrt{x^2+(c-y)^2+b^2}$$ · 令 $\frac{\partial L}{\partial x} = 0 \Rightarrow x=0$，证明<strong>入射线、折射线与法线三线共面</strong>； · 令 $\frac{\partial L}{\partial y} = 0 \Rightarrow n\frac{y}{\sqrt{y^2+a^2}} - n'\frac{c-y}{\sqrt{(c-y)^2+b^2}} = 0$ · 即 $$n\sin I - n'\sin I' = 0 \Rightarrow n\sin I = n'\sin I'$$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 5：光学系统分类、物与像的概念与共轭特性（§1.8）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.15" aria-label="完成 K1.15光学零件与光学系统分类[教材基础]"></td><td><strong class="item-title"><span class="code">K1.15</span>光学零件与光学系统分类<code>[教材基础]</code></strong><span class="detail">　1. <strong>基本零件</strong>：透镜（凸/凹）、反射镜（平面/曲面）、棱镜、平行平板； · 2. <strong>系统分类</strong>： · - 按面型分：<strong>球面光学系统</strong> 与 <strong>非球面光学系统</strong>； · - 按轴线分：<strong>共轴光学系统</strong>（各零件表面曲率中心共线于光轴）与 <strong>非共轴系统</strong>。 · 光轴：各球面曲率中心的连线（单球面镜为球心与顶点连线）。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.16" aria-label="完成 K1.16实物点与虚物点的本质辨析[录音必考]"></td><td><strong class="item-title"><span class="code">K1.16</span>实物点与虚物点的本质辨析<code>[录音必考]</code></strong><span class="detail">　1. <strong>实物点</strong>：实际入射光线的真实物理出发点，对应于<strong>发散同心光束</strong>； · 2. <strong>虚物点</strong>：实际入射光线本身并不相交，但其<strong>延长线在系统后方汇聚交汇的点</strong>，对应于<strong>会聚同心光束</strong>。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.17" aria-label="完成 K1.17实像点与虚像点的本质辨析[录音必考]"></td><td><strong class="item-title"><span class="code">K1.17</span>实像点与虚像点的本质辨析<code>[录音必考]</code></strong><span class="detail">　1. <strong>实像点</strong>：实际出射光线在空间真实物理交汇的点，对应于<strong>会聚同心光束</strong>，能用承影屏幕直接接收显示，也可用人眼观察； · 2. <strong>虚像点</strong>：实际出射光线呈发散状，由其<strong>反向延长线在系统前方逆向相交的点</strong>，对应于<strong>发散同心光束</strong>，<strong>不能用屏幕接收，但可直接被人眼晶状体二次成像观察</strong>。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.18" aria-label="完成 K1.18物方折射率与像方折射率的物理判定[PPT高频题]"></td><td><strong class="item-title"><span class="code">K1.18</span>物方折射率与像方折射率的物理判定<code>[PPT高频题]</code></strong><span class="detail">　判定铁律： · 1. <strong>物方折射率 $n$<strong>：是针对指定光学系统而言，</strong>实际入射光线所在空间介质的折射率<strong>，即</strong>实物空间的介质折射率<strong>；不是以物（虚物）所处位置介质计算； · 2. </strong>像方折射率 $n'$<strong>：是针对指定光学系统而言，</strong>实际出射光线所在空间介质的折射率<strong>，即</strong>实像空间的介质折射率</strong>；不是以像（虚像）所处位置介质计算。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.19" aria-label="完成 K1.19物像共轭特性与可逆对称性[课本基础]"></td><td><strong class="item-title"><span class="code">K1.19</span>物像共轭特性与可逆对称性<code>[课本基础]</code></strong><span class="detail">　共轭定义：物点发出的一切光线经过系统后均交于对应的像点，反之若由该像点发光，逆向光线必汇聚回物点。 · 这一对互为依存、光路可逆互换的点称为<strong>共轭点</strong>；同理有共轭线与共轭面。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 6：理想像与共轴理想光学系统的七大成像特性（§1.9）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.20" aria-label="完成 K1.20理想像（完善像）的严格定义[教材重点]"></td><td><strong class="item-title"><span class="code">K1.20</span>理想像（完善像）的严格定义<code>[教材重点]</code></strong><span class="detail">　理想像（完善像）的三大几何准则： · 1. <strong>点成点</strong>：物空间任意发光点发出的同心光束，经系统变换后在像空间仍严格为同心光束，交汇于唯一点像； · 2. <strong>线成直线</strong>：空间一条直线物体的像依然是一条严格的几何直线； · 3. <strong>平面成平面且相似</strong>：垂直于光轴的平面物体所成的像依然是一个垂直于光轴的平面，且<strong>像与物几何完全相似</strong>。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.21" aria-label="完成 K1.21理想光学系统的麦克斯韦假定[课本公理]"></td><td><strong class="item-title"><span class="code">K1.21</span>理想光学系统的麦克斯韦假定<code>[课本公理]</code></strong><span class="detail">　理想光学系统定义（麦克斯韦假定）：能够对空间任意点、任意大小物体严格成完善像的光学系统。 · 物理本质：空间同心光束经系统折射反射后，出射波面处处严格为球面波或平面波。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.22" aria-label="完成 K1.22共轴理想光学系统七大成像性质[录音必背]"></td><td><strong class="item-title"><span class="code">K1.22</span>共轴理想光学系统七大成像性质<code>[录音必背]</code></strong><span class="detail">　七大特殊成像性质（高斯成像公理）： · 1. <strong>轴上物点的像点必在光轴上</strong>（由轴对称性保证）； · 2. <strong>过光轴的子午面内的物点，其像点必在同一子午面内</strong>（入射面、折射面、反射面与法线四线共面）； · 3. <strong>过光轴的任意截面成像性质完全相同</strong>（轴对称性，一维子午分析代表全三维）； · 4. <strong>垂直于光轴的物平面，其像平面必然严格垂直于光轴</strong>（反证法证明）； · 5. <strong>垂直于光轴的物平面内，像与物完全几何相似</strong>（垂轴放大率 $\beta = y'/y$ 为恒定常数）； · 6. <strong>物平面沿轴移动时，像平面大小和位置相应连续改变，但在每一对共轭面内几何相似性恒成立</strong>； · 7. <strong>已知确定性公理</strong>：如果已知<strong>一对共轭面的位置和放大率，以及轴上两对共轭点的位置</strong>，则全空间其它一切物点的像点位置与大小均被唯一确定！</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第二部分 · 题目追踪</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课后习题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-1-习题-1-2" aria-label="完成 【习题 1-2】水池视深计算"></td><td><strong class="item-title">【习题 1-2】水池视深计算</strong><span class="stem">　人眼垂直看水池 $1\text{ m}$ 深处的物体，水的折射率为 $1.33$，试问该物体的像到水面的距离是多少？（出处：教材 P30 习题 2；配图：<code>fig_ch1_apparent_depth.svg</code>）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-3-习题-1-1" aria-label="完成 【习题 1-1】平行平板出射光线平行性证明"></td><td><strong class="item-title">【习题 1-1】平行平板出射光线平行性证明</strong><span class="stem">　证明光线通过两表面平行的玻璃板时，出射光线与入射光线永远平行。（出处：教材 P30 习题 1；配图：<code>fig_ch1_parallel_plate.svg</code>）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-4-习题-1-3" aria-label="完成 【习题 1-3】坦克装甲观察孔玻璃视场角分析"></td><td><strong class="item-title">【习题 1-3】坦克装甲观察孔玻璃视场角分析</strong><span class="stem">　为了从坦克内部观察外部目标，需要在坦克壁上开一个孔。假定坦克壁厚为 $200\text{ mm}$，孔宽为 $120\text{ mm}$，在孔内安装一块折射率 $n = 1.5163$ 的玻璃，厚度与装甲厚度相同，问在允许观察者眼睛左右移动的条件下，能看到外界多大的角度范围？（出处：教材 P30 习题 3；配图：<code>fig_ch1_tank_window.svg</code>）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-6-习题-1-4" aria-label="完成 【习题 1-4】等边三棱镜对称偏向角与折射率求解"></td><td><strong class="item-title">【习题 1-4】等边三棱镜对称偏向角与折射率求解</strong><span class="stem">　一个等边三棱镜，若入射光线和出射光线对棱镜对称，出射光线对入射光线的偏转角为 $40^\circ$，求该棱镜材料的折射率。（出处：教材 P30 习题 4；配图：<code>fig_ch1_prism_sym.svg</code>）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-12-习题-1-5" aria-label="完成 【习题 1-5】虚像的屏幕接收与人眼观察机制"></td><td><strong class="item-title">【习题 1-5】虚像的屏幕接收与人眼观察机制</strong><span class="stem">　物体通过透镜成一虚像，用屏幕是否可以接收到这个像？如果用人眼观察，是否可以看到这个像？请说明物理原因。（出处：教材 P30 习题 5；配图：<code>fig_ch1_virtual_observe.svg</code>）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-13-习题-1-6" aria-label="完成 【习题 1-6】共轴理想光学系统的特殊成像性质论述"></td><td><strong class="item-title">【习题 1-6】共轴理想光学系统的特殊成像性质论述</strong><span class="stem">　共轴理想光学系统具有哪些成像性质？请逐条详细列出，并说明垂直于光轴的物平面其像平面为何必然垂直于光轴。（出处：教材 P30 习题 6；PPT《20260908_第1章_1.8-1.9》P10–P15）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-14-习题-1-7" aria-label="完成 【习题 1-7】理想光学系统的定义及其基础性质"></td><td><strong class="item-title">【习题 1-7】理想光学系统的定义及其基础性质</strong><span class="stem">　什么叫理想光学系统？理想光学系统具有哪些性质？（出处：教材 P30 习题 7；教材 P18–P20）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-15-习题-1-8" aria-label="完成 【习题 1-8】理想像的定义与实际工程指导意义"></td><td><strong class="item-title">【习题 1-8】理想像的定义与实际工程指导意义</strong><span class="stem">　什么叫理想像？理想像有何实际意义？（出处：教材 P30 习题 8；教材 P18–P19）</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课堂例题／思考题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-8-PPT思考题-1-3" aria-label="完成 【PPT思考题 1-3】利用费马原理推导折射定律与三线共面"></td><td><strong class="item-title">【PPT思考题 1-3】利用费马原理推导折射定律与三线共面</strong><span class="stem">　$A$、$B$ 两点分别位于折射率为 $n$ 和 $n'$ 的两种均匀介质内，平滑分界面为 $P$。光线由 $A$ 点发出，经过平面 $P$ 折射传播到 $B$ 点。根据费马原理确定实际光线的传播路径，证明折射定律以及“入射光线、折射光线与界面法线共面”。（出处：PPT《20260902_第1章_1.3-1.7》P12–P14；教材 P11–P13）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-10-PPT思考题-1-2" aria-label="完成 【PPT思考题 1-2】全反射产生条件与阿贝折射计测量原理"></td><td><strong class="item-title">【PPT思考题 1-2】全反射产生条件与阿贝折射计测量原理</strong><span class="stem">　光线入射到两种不同均匀介质的分界面，发生全反射的条件是什么？简述阿贝折射计测定待测介质折射率的工作原理与计算公式。（出处：PPT《20260902_第1章_1.3-1.7》P16–P20）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-11-PPT思考题-1-1" aria-label="完成 【PPT思考题 1-1】几何光学基本定律的适用边界与现象解释"></td><td><strong class="item-title">【PPT思考题 1-1】几何光学基本定律的适用边界与现象解释</strong><span class="stem">　利用几何光学基本定律，可以解释以下哪些光学现象？哪些不能解释？请说明底层物理原因：A. 光路可逆；B. 光的干涉；C. 光的衍射；D. 全反射。（出处：PPT《20260902_第1章_1.3-1.7》P20）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-16-PPT思考题-1-4" aria-label="完成 【PPT思考题 1-4】折射光学系统物方与像方折射率判定"></td><td><strong class="item-title">【PPT思考题 1-4】折射光学系统物方与像方折射率判定</strong><span class="stem">　关于折射光学系统的物方折射率和像方折射率，下列说法正确的是：某物通过一透镜成像在该透镜内部，透镜材料为玻璃（$n_{\text{玻璃}} = 1.5$），透镜两边均为空气（$n_{\text{空气}} = 1$），试问该物经透镜所成的像其像空间介质折射率是 $n_{\text{玻璃}}$ 还是 $n_{\text{空气}}$？（出处：PPT《20260908_第1章_1.8-1.9》P36–P41）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-17-PPT思考题-1-5" aria-label="完成 【PPT思考题 1-5】物点、像点与共轭同心光束分类辨析"></td><td><strong class="item-title">【PPT思考题 1-5】物点、像点与共轭同心光束分类辨析</strong><span class="stem">　判断下列说法是否正确，并说明理由： <b>（1）</b>像有实像和虚像之分，但是物没有虚实之分； <b>（2）</b>实物位于实物空间，虚物位于虚物空间；实像位于实像空间，虚像位于虚像空间。（出处：PPT《20260908_第1章_1.8-1.9》P42）</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">变形／变式题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-2-变形-1-a" aria-label="完成 【变形 1-a】油水双层介质视深计算"></td><td><strong class="item-title">【变形 1-a】油水双层介质视深计算</strong><span class="stem">　水池水深 $d_2 = 0.8\text{ m}$（水折射率 $n_2 = 1.33$），水面上漂浮着一层厚度为 $d_1 = 0.2\text{ m}$ 的均匀透明油层（油折射率 $n_1 = 1.40$）。人眼在空气中垂直观察池底，求池底物体的视深度是多少？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-5-变形-1-b" aria-label="完成 【变形 1-b】空孔（未装玻璃）视场角对比与增益分析"></td><td><strong class="item-title">【变形 1-b】空孔（未装玻璃）视场角对比与增益分析</strong><span class="stem">　若坦克孔内未安装折射率 $n=1.5163$ 的玻璃板（即为空孔，内部为空气 $n=1$），其余壁厚 $200\text{ mm}$、孔宽 $120\text{ mm}$ 完全不变，求此时人眼能看到的外部视场角是多少？装入玻璃后视场角扩大了多少度？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-7-变形-1-c" aria-label="完成 【变形 1-c】等腰直角三棱镜全反射临界偏转"></td><td><strong class="item-title">【变形 1-c】等腰直角三棱镜全反射临界偏转</strong><span class="stem">　一束光线垂直入射到等腰直角三棱镜的一个直角边表面上，在斜边表面发生全反射，最后从另一个直角边垂直射出。求该三棱镜材料折射率 $n$ 必须满足的最小临界值是多少？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-9-变形-1-d" aria-label="完成 【变形 1-d】费马原理推导平面镜反射定律"></td><td><strong class="item-title">【变形 1-d】费马原理推导平面镜反射定律</strong><span class="stem">　点 $A(0,0,a)$ 与点 $B(0,c,b)$ 位于同一种折射率为 $n$ 的均匀介质内（分界面为 $z=0$ 反射面，$a&amp;gt;0, b&amp;gt;0$）。利用费马原理推导平面镜反射定律 $I = -I''$ 及三线共面。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-18-变式-7-1" aria-label="完成 【变式 7-1】最小偏向时的入射角与偏角"></td><td><strong class="item-title">【变式 7-1】最小偏向时的入射角与偏角</strong><span class="stem">　空气中的等边三棱镜折射率为 $\sqrt{3}$。一束单色光透过两个折射面，偏向角达到最小。第一面的入射角为 ______，最小偏向角为 ______。列式说明。所有光线角均相对相应界面法线量取。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-19-变式-7-2" aria-label="完成 【变式 7-2】由光速比选临界角"></td><td><strong class="item-title">【变式 7-2】由光速比选临界角</strong><span class="stem">　同一单色光在均匀介质 A、B 中的速度分别为 $1.80\times10^8\,\mathrm{m/s}$、$2.40\times10^8\,\mathrm{m/s}$。光从 A 射向 B，界面的临界角最接近哪项？ · A. $41.41^\circ$ B. $48.59^\circ$ C. $53.13^\circ$ D. 此方向无全反射临界角。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-20-变式-7-3" aria-label="完成 【变式 7-3】跨过临界角的三态填空"></td><td><strong class="item-title">【变式 7-3】跨过临界角的三态填空</strong><span class="stem">　单色光从折射率为 $\sqrt{2}$ 的玻璃射向空气。取空气折射率为 1，玻璃到空气的临界角为 ______。入射角分别为 $44^\circ$、$45^\circ$、$46^\circ$ 时，依次填入对应现象 ______、______、______。现象用语为“有进入空气的折射光”“临界掠射”“全反射”；反射光无需另填。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-21-变式-7-4" aria-label="完成 【变式 7-4】浸液为何消除全反射"></td><td><strong class="item-title">【变式 7-4】浸液为何消除全反射</strong><span class="stem">　折射率为 $1.50$ 的玻璃内部有一束光，以 $50^\circ$ 入射到同一块平面玻璃外壁。玻璃外侧先是空气（折射率 1），随后换成折射率为 $1.33$ 的透明液体，入射角始终维持 $50^\circ$。外侧介质改变前后，光能否折射进入外侧？用临界角的变化解释。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-22-变式-7-5" aria-label="完成 【变式 7-5】由分层视深反推液体折射率"></td><td><strong class="item-title">【变式 7-5】由分层视深反推液体折射率</strong><span class="stem">　水平玻璃盖板厚 $6.00\,\mathrm{cm}$，折射率为 $1.50$。板下紧贴一层厚 $8.00\,\mathrm{cm}$ 的均匀透明液体，底部有刻点，所有界面互相平行。由盖板上方的空气沿法线近轴观察，从盖板上表面量到刻点虚像的视深为 $10.00\,\mathrm{cm}$。液体折射率为 ______。请从光线横向位移写出分层视深关系。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-23-变式-7-6" aria-label="完成 【变式 7-6】异介质平板的第二面能否透射"></td><td><strong class="item-title">【变式 7-6】异介质平板的第二面能否透射</strong><span class="stem">　一块折射率为 $1.50$ 的平行玻璃板，第一面外侧介质折射率为 $1.60$，第二面外侧介质折射率为 $1.20$。一束单色光从第一面外侧以 $50^\circ$ 入射。忽略板边缘效应，各角均从法线量起。选择首次到达两表面时的光路结果，并算出第二面外侧恰好出现掠射时的第一面入射角。 · A. 第一面已全反射；B. 两面均有折射且出射光与入射光平行；C. 有光进入板内，首次到达第二面时全反射；D. 有光进入板内，首次到达第二面时恰好临界掠射。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-24-变式-7-7" aria-label="完成 【变式 7-7】虚物、虚像与两侧介质联判"></td><td><strong class="item-title">【变式 7-7】虚物、虚像与两侧介质联判</strong><span class="stem">　只研究某玻璃元件，折射率 $1.52$。入射光在折射率 $1.33$ 的液体中会聚，其向前延长线交于元件后方。实际出射光在折射率 $1.00$ 的空气中发散，其反向延长线交于玻璃内。选出正确的一项。 · A. 实物、虚像，物方与像方折射率依次为 $1.33,1.52$；B. 虚物、实像，依次为 $1.52,1.00$；C. 虚物、虚像，依次为 $1.52,1.52$；D. 虚物、虚像，依次为 $1.33,1.00$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-25-变式-7-8" aria-label="完成 【变式 7-8】加透镜后屏上得到哪个像"></td><td><strong class="item-title">【变式 7-8】加透镜后屏上得到哪个像</strong><span class="stem">　元件 S 的出射光向右发散，反向延长线交于 $V$。在 S 右方放入透镜 T，已知 T 把这束光会聚于其右方的 $R$，屏放在 $R$ 处得到清晰光点。分别说明 $V$ 对 S 是什么像、对 T 是什么物，屏上接收的又是什么像。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-26-变式-7-9" aria-label="完成 【变式 7-9】平面镜反射点、光程与飞行时间"></td><td><strong class="item-title">【变式 7-9】平面镜反射点、光程与飞行时间</strong><span class="stem">　在二维截面内，理想平面镜为 $y=0$，上方充满折射率 $n=1.50$ 的均匀介质。光从 $A(0,3)$ 出发，经平面镜一次反射后到达 $B(12,6)$，坐标单位为米。求反射点、几何路程、光程和传播时间，取 $c=3.00\times10^8\,\mathrm{m/s}$。简述这条反射光路在本题中为何对应光程最小值。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-27-作图-1-1" aria-label="完成 【作图 1-1】平面镜转动后的反射光与交点"></td><td><strong class="item-title">【作图 1-1】平面镜转动后的反射光与交点</strong><span class="stem">　在直角坐标平面内，取向右为 $+x$、向上为 $+y$，方向角从 $+x$ 轴逆时针量起。理想平面镜 $M_0$ 初始沿 $x$ 轴，反射面朝上。一束固定光线从左上方射向 $O=(0,0)$，入射传播方向角为 $\theta_i=-60^\circ$。镜面绕过 $O$ 且垂直纸面的轴逆时针转 $\alpha=15^\circ$，成为 $M_1$。用同一张图画出镜面、法线、入射光和转动前后的反射光。求反射光的有向转角，以及两条反射光与水平接收线 $S:y=12\,\mathrm{cm}$ 的交点。坐标单位均为厘米。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-28-作图-1-2" aria-label="完成 【作图 1-2】直角棱镜中的临界掠射与反射偏转"></td><td><strong class="item-title">【作图 1-2】直角棱镜中的临界掠射与反射偏转</strong><span class="stem">　等腰直角棱镜主截面 $ABC$，$A=(0,0)$、$B=(12,0)$、$C=(0,12)$（单位 $\mathrm{mm}$），置于空气中（$n_0=1$），棱镜折射率 $n=\sqrt2$。单色光沿 $+x$ 方向到达 $AC$ 上 $P=(0,4)$。作出入射光、各界面法线、斜面 $BC$ 临界掠射方向与反射支路，求反射支路出射面与最终偏转角。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+</div>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const root = document.documentElement;
+const sheet = document.querySelector(".sheet");
+const boxes = [...document.querySelectorAll("[data-key]")];
+const storageKey = "course-print-checklist:" + sheet.dataset.chapter;
+const sizes = [...document.querySelectorAll("[data-size]")];
+let fontSize = 8.5;
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+const checked = new Set(Array.isArray(saved) ? saved : []);
+for (const box of boxes) box.checked = checked.has(box.dataset.key);
+
+function updateCount() {
+  const count = boxes.filter(box => box.checked).length;
+  byId("done").textContent = count || "___";
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(boxes.filter(box => box.checked).map(box => box.dataset.key)));
+  } catch {}
+  updateCount();
+}
+
+function fitDisplayMath() {
+  for (const display of sheet.querySelectorAll(".katex-display")) {
+    const math = display.querySelector(".katex-html");
+    if (!math || !display.clientWidth) continue;
+    math.style.zoom = "";
+    const width = math.getBoundingClientRect().width;
+    if (width > display.clientWidth) math.style.zoom = display.clientWidth / width;
+  }
+}
+
+function setFontSize(value) {
+  fontSize = Math.max(6, Math.min(16, value));
+  root.style.setProperty("--fs", fontSize.toFixed(1) + "pt");
+  byId("font-size").textContent = fontSize.toFixed(1) + "pt";
+  for (const button of sizes) button.setAttribute("aria-pressed", Number(button.dataset.size) === fontSize);
+  fitDisplayMath();
+}
+
+for (const button of sizes) button.onclick = () => setFontSize(Number(button.dataset.size));
+byId("smaller").onclick = () => setFontSize(fontSize - 0.5);
+byId("larger").onclick = () => setFontSize(fontSize + 0.5);
+byId("line-height").onchange = (e) => root.style.setProperty("--lh", e.target.value);
+byId("layout").onchange = (e) => {
+  sheet.classList.toggle("two-columns", e.target.value === "double");
+  fitDisplayMath();
+};
+for (const [id, className, inverse] of [
+  ["show-stems", "hide-stems", true], ["show-zero", "hide-page-zero", true],
+  ["show-notes", "show-notes", false],
+]) {
+  const control = byId(id);
+  const apply = () => {
+    sheet.classList.toggle(className, control.checked !== inverse);
+    fitDisplayMath();
+  };
+  control.addEventListener("change", apply);
+  apply();
+}
+for (const box of boxes) box.addEventListener("change", save);
+byId("clear").onclick = () => {
+  for (const box of boxes) box.checked = false;
+  save();
+};
+byId("print").onclick = () => window.print();
+window.addEventListener("resize", fitDisplayMath);
+window.addEventListener("beforeprint", fitDisplayMath);
+window.addEventListener("afterprint", fitDisplayMath);
+updateCount();
+setFontSize(fontSize);
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.querySelector(".content"), {
+      delimiters: [
+        {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}, {left: "\\[", right: "\\]", display: true},
+      ],
+      throwOnError: false,
+    });
+    fitDisplayMath();
+    if (document.fonts) document.fonts.ready.then(fitDisplayMath);
+  }
+});
+</script>
+
+</body></html>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模拟电子技术基础 · 第4章 放大电路的频率响应 · 打卡表</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: A4 portrait; margin: 7mm 8mm; }
+:root { --fs: 8.5pt; --lh: 1.30; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; background: #fff; font: var(--fs)/var(--lh) "Microsoft YaHei", "PingFang SC", sans-serif; }
+.sheet { max-width: 194mm; margin: auto; }
+.toolbar { margin: 0 0 2mm; padding: 1.5mm 0; border-bottom: 0.5pt solid #888; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 2px 0; }
+.controls label { margin-right: 6px; }
+button, select { font: inherit; color: inherit; background: #fff; border: 0.5pt solid #888; border-radius: 2px; padding: 1px 5px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: #f2f2f2; font-weight: bold; border-color: #222; }
+.page-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5mm; padding-bottom: .8mm; font-variant-numeric: tabular-nums; break-after: avoid; }
+h1 { font-size: 1.17em; margin: 0; }
+h2 { font-size: 1.10em; margin: 1.5mm 0 .5mm; }
+h2, .sec-row { break-after: avoid; page-break-after: avoid; }
+.two-columns .content { column-count: 2; column-gap: 5mm; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0 0 .8mm; }
+td, th { border: 0.5pt solid #888; padding: .25mm .9mm; vertical-align: top; overflow-wrap: anywhere; }
+th { text-align: left; background: #f2f2f2; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+.tick-column { width: 5mm; }
+.tick { text-align: center; padding: .28mm 0; }
+.tick input { appearance: none; display: inline-block; position: relative; vertical-align: text-bottom; padding: 0; margin: 0; width: 10px; height: 10px; border: 1px solid #222; border-radius: 0; background: #fff; cursor: pointer; }
+.tick input:checked::after { content: ""; position: absolute; left: 2px; top: 0; width: 3px; height: 6px; border: solid #000; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); }
+.code { margin-right: .45em; white-space: nowrap; }
+code { font: inherit; }
+.note { display: none; width: 12%; }
+.show-notes .note { display: table-cell; }
+.show-notes .note-column { display: table-column-group; }
+.hide-stems .stem, .hide-page-zero #page-zero { display: none; }
+.katex { font-size: 1em; }
+.katex-display { margin: .12em 0; }
+.katex-display > .katex { max-width: 100%; }
+.katex-display .katex-html { display: inline-block; }
+@media screen {
+  .sheet { padding: 0 2mm 3mm; }
+  .controls { font-size: 9pt; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { max-width: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet" data-chapter="模拟电子技术基础 · 第4章 放大电路的频率响应">
+
+<nav class="toolbar no-print" aria-label="打印设置">
+<div class="controls" role="group" aria-label="字号">
+<button type="button" data-size="7.5">7.5pt 超省纸</button>
+<button type="button" data-size="8.5">8.5pt 紧凑</button>
+<button type="button" data-size="9.5">9.5pt 标准</button>
+<button type="button" data-size="10.5">10.5pt 舒适</button>
+<button type="button" id="smaller" aria-label="减小字号">A−</button>
+<button type="button" id="larger" aria-label="增大字号">A+</button>
+<output id="font-size" aria-live="polite">8.5pt</output>
+</div>
+<div class="controls">
+<label>行距 <select id="line-height">
+<option value="1.20">极紧 (1.20)</option><option value="1.30" selected>紧凑 (1.30)</option>
+<option value="1.42">适中 (1.42)</option></select></label>
+<label>排版 <select id="layout">
+<option value="single">单栏</option><option value="double">双栏超省纸</option></select></label>
+<label><input type="checkbox" id="show-stems" checked> 显示完整题干</label>
+<label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
+<label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
+<button type="button" id="print">🖨️ 打印 / 存 PDF</button>
+<button type="button" id="clear">清空勾选</button>
+</div>
+</nav>
+
+<header class="page-header"><h1>模拟电子技术基础 · 第4章 放大电路的频率响应</h1><span>共 83 项 ｜ 完成 <span id="done">___</span> / 83 ｜ 日期 ______</span></header>
+<div class="content">
+<section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q1" aria-label="完成 Q1复阻抗与对数分贝运算"></td><td><strong class="item-title"><span class="code">Q1</span><strong>复阻抗与对数分贝运算</strong></strong><span class="detail">　电容复阻抗：$Z_C = \frac{1}{j\omega C} = -j\frac{1}{2\pi f C}$ · 分贝定义：$A_{u(\text{dB})} = 20\lg\vert\dot{A}_u\vert$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q2" aria-label="完成 Q2戴维南定理与回路时间常数"></td><td><strong class="item-title"><span class="code">Q2</span><strong>戴维南定理与回路时间常数</strong></strong><span class="detail">　回路时间常数：$\tau = R_{\text{eq}} C$ · 转折角频率：$\omega_0 = \frac{1}{\tau} = \frac{1}{R_{\text{eq}} C}$ · 截止频率：$f_0 = \frac{1}{2\pi R_{\text{eq}} C}$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q3" aria-label="完成 Q3阻容分压传递函数标准化"></td><td><strong class="item-title"><span class="code">Q3</span><strong>阻容分压传递函数标准化</strong></strong><span class="detail">　高通标准式：$\dot{T}(j\omega) = \frac{j\omega\tau}{1+j\omega\tau} = \frac{1}{1-j\frac{f_L}{f}}$ · 低通标准式：$\dot{T}(j\omega) = \frac{1}{1+j\omega\tau} = \frac{1}{1+j\frac{f}{f_H}}$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q4" aria-label="完成 Q4晶体管低频微变等效模型"></td><td><strong class="item-title"><span class="code">Q4</span><strong>晶体管低频微变等效模型</strong></strong><span class="detail">　基区体电阻：$r_{bb'}\approx 100\sim 200\,\Omega$ · $r_{be} = r_{bb\prime} + r_{b\prime e}$，其中 $r_{b\prime e}=(1+\beta)U_T/I_{EQ}$ · 跨导：$g_m = \frac{I_{CQ}}{U_T} \approx \frac{\beta}{r_{b'e}}$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q5" aria-label="完成 Q5密勒定理（Miller Theorem）"></td><td><strong class="item-title"><span class="code">Q5</span><strong>密勒定理（Miller Theorem）</strong></strong><span class="detail">　跨接阻抗 $Z$ 等效到输入端： · $Z_1 = \frac{Z}{1-\dot{K}}$ · 若为反相放大且 $\dot{K}=-A_{vm}$，跨接电容 $C$ 折合到输入端： · $C_{M1} = (1+A_{vm})C$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q6" aria-label="完成 Q6对数波特图几何折线化规则"></td><td><strong class="item-title"><span class="code">Q6</span><strong>对数波特图几何折线化规则</strong></strong><span class="detail">　横轴：对数十倍频程（$\lg f$） · 纵轴：$20\lg\vert\dot{A}_u\vert$（$\text{dB}$） · 单极点渐近斜率：$-20\text{ dB/dec}$ · 相频过渡段：$0.1f_0 \sim 10f_0$ 斜率 $-45^\circ/\text{dec}$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">同级变体 · 课本原形 ⇄ 考场变体</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;A. 频率与角频率单位&lt;/strong&gt;" aria-label="完成 A. 频率与角频率单位"></td><td><strong class="item-title"><strong>A. 频率与角频率单位</strong></strong><span class="detail">　频率 $f$（单位 $\text{Hz}$、$\text{kHz}$、$\text{MHz}$） ⇄ 角频率 $\omega$（单位 $\text{rad/s}$，$\omega = 2\pi f$） · ★ 审题第一步看清横坐标：若是 $\omega$，转折点为 $\frac{1}{\tau}$；若是 $f$，分母必须严格带上 $2\pi$（即 $f_0 = \frac{1}{2\pi\tau}$）。</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;B. 增益分贝互化&lt;/strong&gt;" aria-label="完成 B. 增益分贝互化"></td><td><strong class="item-title"><strong>B. 增益分贝互化</strong></strong><span class="detail">　线性倍数 $A_u$ 与对数分贝 $20\lg\vert A_u\vert$（$\text{dB}$） ⇄ 题目给 $40\text{ dB}$ 问真实放大倍数，或给出负分贝 $-20\text{ dB}$ · ★ 熟记常用对齐表：$0\text{ dB}\to 1$ 倍；$20\text{ dB}\to 10$ 倍；$40\text{ dB}\to 100$ 倍；$60\text{ dB}\to 1000$ 倍；$-3\text{ dB}\to 0.707$ 倍；$-20\text{ dB}\to 0.1$ 倍。</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;C. 晶体管高频截止参数&lt;/strong&gt;" aria-label="完成 C. 晶体管高频截止参数"></td><td><strong class="item-title"><strong>C. 晶体管高频截止参数</strong></strong><span class="detail">　共射截止频率 $f_\beta$ 与特征频率 $f_T$ ⇄ 共基截止频率 $f_\alpha$ 与极频转换关系 · ★ 遇到 $f_\alpha$ 立刻换算：$f_\alpha = (1+\beta)f_\beta \approx f_T$；管子电流放大倍数降至 1 时的频率为特征频率 $f_T \approx \beta_0 f_\beta$。</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;D. 传递函数标准形式&lt;/strong&gt;" aria-label="完成 D. 传递函数标准形式"></td><td><strong class="item-title"><strong>D. 传递函数标准形式</strong></strong><span class="detail">　标准复频域表达：$\frac{1}{1+s/\omega_H}$ 或 $\frac{s/\omega_L}{1+s/\omega_L}$ ⇄ 虚频域代换 $s = j\omega = j 2\pi f$，写成 $\frac{1}{1+j(f/f_H)}$ · ★ 无论题设给复频域 $s$ 还是代数式，统一令实部归一为 1，虚部系数即为截止频率的倒数。</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;E. 多级级联通频带收窄&lt;/strong&gt;" aria-label="完成 E. 多级级联通频带收窄"></td><td><strong class="item-title"><strong>E. 多级级联通频带收窄</strong></strong><span class="detail">　相同 $n$ 级放大器级联通频带收窄公式：$f'_H = f_H\sqrt{2^{1/n}-1}$ ⇄ 题目考“两级相同共射级联，总通频带变为多少” · ★ 记住关键收窄常数：两级相同级联为 $0.64 f_H$；三级相同级联为 $0.51 f_H$。通频带必定变窄，高频渐近斜率成倍变陡！</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">本章术语</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:频率响应" aria-label="完成 频率响应"></td><td><strong class="item-title">频率响应</strong><span class="detail">　放大电路对不同频率正弦输入信号的稳态响应特性，包括放大倍数幅值随频率变化的幅频特性和输出相位差随频率变化的相频特性。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:**通频带（$f_{\text{bw}}$）**" aria-label="完成 通频带（$f_{\text{bw}}$）"></td><td><strong class="item-title"><strong>通频带（$f_{\text{bw}}$）</strong></strong><span class="detail">　放大倍数的幅值相对中频最大值下降 $3\text{ dB}$（即降至 $0.707\vert A_{um}\vert$）所对应的上限截止频率 $f_H$ 与下限截止频率 $f_L$ 之间的频带宽度（$f_{\text{bw}} = f_H - f_L \approx f_H$）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:中频段" aria-label="完成 中频段"></td><td><strong class="item-title">中频段</strong><span class="detail">　放大电路中外接耦合电容与旁路电容容抗极小视为短路，管子内部结电容容抗极大视为开路，放大倍数与相位保持恒定不随频率变化的平坦区域。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:**下限截止频率（$f_L$）**" aria-label="完成 下限截止频率（$f_L$）"></td><td><strong class="item-title"><strong>下限截止频率（$f_L$）</strong></strong><span class="detail">　低频段由于外接耦合电容和旁路电容的容抗增大，使放大倍数幅值下降到中频放大倍数的 $0.707$ 倍（$-3\text{ dB}$）时所对应的信号频率。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:**上限截止频率（$f_H$）**" aria-label="完成 上限截止频率（$f_H$）"></td><td><strong class="item-title"><strong>上限截止频率（$f_H$）</strong></strong><span class="detail">　高频段由于半导体管极间结电容和分布杂散电容的分流影响，使放大倍数幅值下降到中频放大倍数的 $0.707$ 倍（$-3\text{ dB}$）时所对应的信号频率。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:波特图（Bode Plot）" aria-label="完成 波特图（Bode Plot）"></td><td><strong class="item-title">波特图（Bode Plot）</strong><span class="detail">　一种工程上广泛使用的频率响应对数坐标图，横坐标按对数标尺表示频率（$\lg f$），纵坐标线性标出以分贝（$\text{dB}$）表示的增益或相角。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:十倍频程（dec）" aria-label="完成 十倍频程（dec）"></td><td><strong class="item-title">十倍频程（dec）</strong><span class="detail">　频率变化 10 倍的区间范围（如 $100\text{ Hz} \sim 1000\text{ Hz}$ 为一个十倍频程），在对数横坐标轴上占据相等的物理长度。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:渐近线折线化" aria-label="完成 渐近线折线化"></td><td><strong class="item-title">渐近线折线化</strong><span class="detail">　用斜率为 $0\text{ dB/dec}$ 或 $\pm 20\text{ dB/dec}$ 的折线直线段来近似逼近真实的对数幅频曲线的工程简化画法。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:**晶体管混合 $\pi$ 模型**" aria-label="完成 晶体管混合 $\pi$ 模型"></td><td><strong class="item-title"><strong>晶体管混合 $\pi$ 模型</strong></strong><span class="detail">　将晶体管内部物理结构等效为内基极 $b'$、基区欧姆体电阻 $r_{bb'}$、发射结电阻电容（$r_{b'e}, C_\pi$）、集电结电阻电容（$r_{b'c}, C_\mu$）及受控电流源的高频小信号模型。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:**基区体电阻（$r_{bb&#x27;}$）**" aria-label="完成 基区体电阻（$r_{bb&#x27;}$）"></td><td><strong class="item-title"><strong>基区体电阻（$r_{bb'}$）</strong></strong><span class="detail">　晶体管外部基极引脚 $b$ 到内部物理活性基区 $b'$ 之间由于基区材料薄、电阻率高而呈现的欧姆接触体电阻（通常为 $100\sim 200\,\Omega$）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:**发射结电容（$C_\pi$ 或 $C_{b&#x27;e}$）**" aria-label="完成 发射结电容（$C_\pi$ 或 $C_{b&#x27;e}$）"></td><td><strong class="item-title"><strong>发射结电容（$C_\pi$ 或 $C_{b'e}$）</strong></strong><span class="detail">　晶体管发射结处于正偏时，由势垒电容和大量非平衡载流子注入积累形成的扩散电容共同构成的结电容（通常数十皮法）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:**集电结电容（$C_\mu$ 或 $C_{b&#x27;c}$）**" aria-label="完成 集电结电容（$C_\mu$ 或 $C_{b&#x27;c}$）"></td><td><strong class="item-title"><strong>集电结电容（$C_\mu$ 或 $C_{b'c}$）</strong></strong><span class="detail">　晶体管集电结处于反向偏置时，耗尽层空间电荷随电压变化吞吐形成的势垒电容（虽然仅几皮法，但跨接在输入输出间危害极大）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:**共射截止频率（$f_\beta$）**" aria-label="完成 共射截止频率（$f_\beta$）"></td><td><strong class="item-title"><strong>共射截止频率（$f_\beta$）</strong></strong><span class="detail">　晶体管共发射极电流放大系数 $\vert\dot{\beta}\vert$ 的幅值随频率升高而下降到低频直流值 $\beta_0$ 的 $0.707$ 倍（$-3\text{ dB}$）时对应的频率。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:**特征频率（$f_T$）**" aria-label="完成 特征频率（$f_T$）"></td><td><strong class="item-title"><strong>特征频率（$f_T$）</strong></strong><span class="detail">　晶体管共发射极电流放大系数的模值 $\vert\dot{\beta}\vert$ 下降到 1（即 $0\text{ dB}$）时的频率，表明共射短路电流增益的幅值为 1。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:**共基截止频率（$f_\alpha$）**" aria-label="完成 共基截止频率（$f_\alpha$）"></td><td><strong class="item-title"><strong>共基截止频率（$f_\alpha$）</strong></strong><span class="detail">　晶体管共基极电流放大系数 $\vert\dot{\alpha}\vert$ 的模值下降到低频值 $\alpha_0$ 的 $0.707$ 倍时的频率，远高于 $f_\beta$，量级接近 $f_T$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:密勒定理（Miller Effect）" aria-label="完成 密勒定理（Miller Effect）"></td><td><strong class="item-title">密勒定理（Miller Effect）</strong><span class="detail">　在具有反相电压放大的电路中，跨接在输入和输出节点之间的阻抗等效到输入回路时，等效电容会被放大 $(1+A_v)$ 倍的物理放大效应。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:增益带宽积（GBW）" aria-label="完成 增益带宽积（GBW）"></td><td><strong class="item-title">增益带宽积（GBW）</strong><span class="detail">　放大电路的中频电压增益与通频带的乘积，对于确定器件和结构的放大器通常近似为常数，揭示了“高增益与高带宽不可兼得”的权衡守恒法则。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:主导极点" aria-label="完成 主导极点"></td><td><strong class="item-title">主导极点</strong><span class="detail">　在具有多个极点的多回路系统中，频率最低（对于高频上限）或频率最高（对于低频下限）起决定性主导作用的转折极点。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:附加相移" aria-label="完成 附加相移"></td><td><strong class="item-title">附加相移</strong><span class="detail">　由于电路中的电容电抗元件引起的输出信号相位相对于中频固定相位所额外超前或滞后的电角度。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:直接耦合放大电路" aria-label="完成 直接耦合放大电路"></td><td><strong class="item-title">直接耦合放大电路</strong><span class="detail">　级与级之间无任何隔直电容、电感或变压器，直接通过导线或电阻相连的放大电路，其下限截止频率 $f_L = 0\text{ Hz}$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:阻容耦合放大电路" aria-label="完成 阻容耦合放大电路"></td><td><strong class="item-title">阻容耦合放大电路</strong><span class="detail">　级与级之间通过电容隔离直流并传递交流信号的放大电路，因存在电容隔直，其低频段必然存在大于零的下限截止频率 $f_L$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:超前相移" aria-label="完成 超前相移"></td><td><strong class="item-title">超前相移</strong><span class="detail">　输出信号波形在时域上领先于输入信号的相位变化，在波特相频图上表现为相角大于中频固有相位（如高通电路低频段）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:滞后相移" aria-label="完成 滞后相移"></td><td><strong class="item-title">滞后相移</strong><span class="detail">　输出信号波形在时域上落后于输入信号的相位变化，在波特相频图上表现为相角小于中频固有相位（如低通电路高频段）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:Cascode 共射-共基组合电路" aria-label="完成 Cascode 共射-共基组合电路"></td><td><strong class="item-title">Cascode 共射-共基组合电路</strong><span class="detail">　前级共射提供电流放大、后级共基提供电压放大的一种组合拓扑，由于共基极输入阻抗极低使第一级无电压增益，彻底消除了密勒倍增效应。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第一部分 · 核心知识点</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 1：频率响应基础与单极点 RC 网络波特图</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.1" aria-label="完成 K1.1频率响应本质与物理成因[教材重点]"></td><td><strong class="item-title"><span class="code">K1.1</span>频率响应本质与物理成因<code>[教材重点]</code></strong><span class="detail">　放大电路电压放大倍数是频率的复函数： · $\dot{A}_u(j\omega) = \vert\dot{A}_u(f)\vert e^{j\varphi(f)}$ · 中频段：电抗元件影响忽略，$\vert\dot{A}_u\vert$ 恒定且相位恒定。 · 通频带：$f_{\text{bw}} = f_H - f_L \approx f_H$（因 $f_H \gg f_L$）。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.2" aria-label="完成 K1.2RC 高通电路幅频与相频[公式基石]"></td><td><strong class="item-title"><span class="code">K1.2</span>RC 高通电路幅频与相频<code>[公式基石]</code></strong><span class="detail">　下限截止频率：$f_L = \frac{1}{2\pi RC}$ · 归一化传递函数： · $\dot{A}_u = \frac{1}{1 - j\frac{f_L}{f}}$ · 模值：$\vert\dot{A}_u\vert = \frac{1}{\sqrt{1 + (f_L/f)^2}}$ · 附加相移：$\varphi(f) = \arctan(f_L/f)$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.3" aria-label="完成 K1.3RC 低通电路幅频与相频[公式基石]"></td><td><strong class="item-title"><span class="code">K1.3</span>RC 低通电路幅频与相频<code>[公式基石]</code></strong><span class="detail">　上限截止频率：$f_H = \frac{1}{2\pi RC}$ · 归一化传递函数： · $\dot{A}_u = \frac{1}{1 + j\frac{f}{f_H}}$ · 模值：$\vert\dot{A}_u\vert = \frac{1}{\sqrt{1 + (f/f_H)^2}}$ · 附加相移：$\varphi(f) = -\arctan(f/f_H)$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.4" aria-label="完成 K1.4对数波特图折线化画法与读图铁律[微课核心]"></td><td><strong class="item-title"><span class="code">K1.4</span>对数波特图折线化画法与读图铁律<code>[微课核心]</code></strong><span class="detail">　幅频折线化规则： · 中频水平线：$0\text{ dB}$ · 高通低频段渐近线：斜率 $+20\text{ dB/dec}$ · 低通高频段渐近线：斜率 $-20\text{ dB/dec}$ · 截止频率交点修正：真实曲线在交点处比折线低 $3\text{ dB}$。 · 相频三段折线： · 低通在 $0.1f_H$ 为 $0^\circ$，$f_H$ 为 $-45^\circ$，$10f_H$ 为 $-90^\circ$（斜率 $-45^\circ/\text{dec}$）。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 2：晶体管高频混合 $\pi$ 模型与密勒效应</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.1" aria-label="完成 K2.1晶体管高频混合 $\pi$ 等效模型[器件模型]"></td><td><strong class="item-title"><span class="code">K2.1</span>晶体管高频混合 $\pi$ 等效模型<code>[器件模型]</code></strong><span class="detail">　晶体管内部实际结构等效： · $r_{bb'}$：基区体电阻（常取 $100\sim 200\,\Omega$） · $r_{b'e}$：发射结电阻 · $C_{b'e} (C_\pi)$：发射结电容（势垒电容+扩散电容，几十 $\text{pF}$） · $C_{b'c} (C_\mu)$：集电结电容（势垒电容，几 $\text{pF}$） · 受控电流源：$g_m \dot{U}_{b'e}$，其中 $g_m \approx \frac{I_{CQ}}{U_T}$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.2" aria-label="完成 K2.2电流放大系数 $\beta$ 的频率响应[考纲核心]"></td><td><strong class="item-title"><span class="code">K2.2</span>电流放大系数 $\beta$ 的频率响应<code>[考纲核心]</code></strong><span class="detail">　晶体管共射交流放大倍数随频率下降： · $\dot{\beta}(f) = \frac{\beta_0}{1 + j\frac{f}{f_\beta}}$ · 共射截止频率：$f_\beta = \frac{1}{2\pi r_{b'e}(C_\pi + C_\mu)}$ · 特征频率（增益降至 1）： · $f_T \approx \beta_0 f_\beta \approx \frac{g_m}{2\pi(C_\pi + C_\mu)}$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.3" aria-label="完成 K2.3密勒等效电容（输入端倍增效应）[重点原理]"></td><td><strong class="item-title"><span class="code">K2.3</span>密勒等效电容（输入端倍增效应）<code>[重点原理]</code></strong><span class="detail">　设反相中频电压放大倍数为： · $\dot{K} = \frac{\dot{U}_c}{\dot{U}_{b'e}} = -g_m R'_L$ · 跨接电容 $C_\mu$ 等效到输入端： · $C'_\mu = (1 - \dot{K})C_\mu = (1 + g_m R'_L)C_\mu$ · 总等效输入电容： · $C'_\pi = C_\pi + C'_\mu = C_\pi + (1 + g_m R'_L)C_\mu$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.4" aria-label="完成 K2.4增益带宽积守恒与密勒效应消除[大题必备]"></td><td><strong class="item-title"><span class="code">K2.4</span>增益带宽积守恒与密勒效应消除<code>[大题必备]</code></strong><span class="detail">　单管共射增益带宽积（GBW）： · $\vert A_{um}\vert \cdot f_H \approx \frac{g_m}{2\pi C'_\pi} \approx \text{const}$ · 消除密勒效应方案： · 采用<strong>共射-共基组合电路（Cascode）</strong>。 · 第一级共射接低阻抗共基输入级，使第一级电压增益 $\dot{K}_1 \approx -1$，密勒电容被彻底压制为 $2C_\mu$！</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 3：单管共射放大电路全频段频率响应</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.1" aria-label="完成 K3.1全频段分段分析思想与等效准则[解题思想]"></td><td><strong class="item-title"><span class="code">K3.1</span>全频段分段分析思想与等效准则<code>[解题思想]</code></strong><span class="detail">　① <strong>中频段</strong>：外接大电容 $C_1, C_2, C_e$ 视作交流短路；结电容 $C_\pi, C_\mu$ 视作开路。 ② <strong>低频段</strong>：结电容视作开路，计入 $C_1, C_2, C_e$ 容抗。 ③ <strong>高频段</strong>：外接大电容视作短路，计入结电容 $C'_\pi$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.2" aria-label="完成 K3.2单管共射中频电压放大倍数[基础计算]"></td><td><strong class="item-title"><span class="code">K3.2</span>单管共射中频电压放大倍数<code>[基础计算]</code></strong><span class="detail">　输入电阻：$R_i = R_b // r_{be}$，其中 $r_{be} = r_{bb'} + r_{b'e}$。 · 负载电阻：$R'_L = R_c // R_L$。 · 中频源电压放大倍数： · $A_{usm} = \frac{\dot{U}_o}{\dot{U}_s} = -\frac{R_i}{R_s + R_i} \cdot \frac{\beta R'_L}{r_{be}} = -\frac{R_b // r_{be}}{R_s + (R_b // r_{be})} \frac{\beta R'_L}{r_{be}}$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.3" aria-label="完成 K3.3低频截止频率 $f_L$ 决定机制[重点公式]"></td><td><strong class="item-title"><span class="code">K3.3</span>低频截止频率 $f_L$ 决定机制<code>[重点公式]</code></strong><span class="detail">　若仅由输入耦合电容 $C_1$ 决定： · $R_{\text{loop1}} = R_s + (R_b // r_{be})$ · $f_{L1} = \frac{1}{2\pi R_{\text{loop1}} C_1}$ · 若仅由输出耦合电容 $C_2$ 决定： · $R_{\text{loop2}} = R_c + R_L$ · $f_{L2} = \frac{1}{2\pi R_{\text{loop2}} C_2}$ · 总下限截止频率（主极点近似）： · $f_L \approx \max(f_{L1}, f_{L2}, f_{Le})$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.4" aria-label="完成 K3.4高频截止频率 $f_H$ 决定机制[大题核心]"></td><td><strong class="item-title"><span class="code">K3.4</span>高频截止频率 $f_H$ 决定机制<code>[大题核心]</code></strong><span class="detail">　站在等效电容 $C'_\pi$ 两端看进去的等效电阻： · $R'_{eq} = r_{b'e} // [r_{bb'} + (R_s // R_b)]$ · 上限截止频率： · $f_H = \frac{1}{2\pi R'_{eq} C'_\pi}$ · 其中 $C'_\pi = C_\pi + (1+g_m R'_L)C_\mu$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.5" aria-label="完成 K3.5全频段归一化放大倍数统一表达式[综合大题]"></td><td><strong class="item-title"><span class="code">K3.5</span>全频段归一化放大倍数统一表达式<code>[综合大题]</code></strong><span class="detail">　单管共射全频段统一表达式： · $\dot{A}_{us}(f) = A_{usm} \cdot \frac{1}{1 - j\frac{f_L}{f}} \cdot \frac{1}{1 + j\frac{f}{f_H}}$ · 全频段相频特性： · $\varphi(f) = -180^\circ + \arctan\left(\frac{f_L}{f}\right) - \arctan\left(\frac{f}{f_H}\right)$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 4：多级放大电路频率响应与波特图读图反推</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.1" aria-label="完成 K4.1多级级联的频响规律（带宽缩窄）[级联特性]"></td><td><strong class="item-title"><span class="code">K4.1</span>多级级联的频响规律（带宽缩窄）<code>[级联特性]</code></strong><span class="detail">　总增益与总相移： · $\vert\dot{A}_{us}\vert = \prod_{k=1}^n \vert\dot{A}_{uk}\vert$ · $20\lg\vert\dot{A}_{us}\vert = \sum_{k=1}^n 20\lg\vert\dot{A}_{uk}\vert$ · $\varphi_{\text{total}} = \sum_{k=1}^n \varphi_k$ · 若各级下、上限频率为 $f_{Lk}, f_{Hk}$，则整机： · $f_L &amp;gt; f_{Lk}$（下限频率升高） · $f_H &amp;lt; f_{Hk}$（上限频率降低） · 总通频带严重缩窄：$f_{\text{bw}} &amp;lt; f_{\text{bw}k}$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.2" aria-label="完成 K4.2多级截止频率估算公式[工程估算]"></td><td><strong class="item-title"><span class="code">K4.2</span>多级截止频率估算公式<code>[工程估算]</code></strong><span class="detail">　上限截止频率估算： · $\frac{1}{f_H} \approx 1.1 \sqrt{\sum_{k=1}^n \left(\frac{1}{f_{Hk}}\right)^2}$ · 下限截止频率估算： · $f_L \approx 1.1 \sqrt{\sum_{k=1}^n f_{Lk}^2}$ · 主导极点法则： · 若某级 $f_{H1} \ll f_{H2}, \dots$，则 $f_H \approx f_{H1}$； · 若某级 $f_{L1} \gg f_{L2}, \dots$，则 $f_L \approx f_{L1}$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.3" aria-label="完成 K4.3波特图逆向读图反推电路四大金牌法则[解题杀手锏]"></td><td><strong class="item-title"><span class="code">K4.3</span>波特图逆向读图反推电路四大金牌法则<code>[解题杀手锏]</code></strong><span class="detail">　<strong>法则 ① 读中频增益</strong>：看水平段纵坐标 $A_0(\text{dB})$，代入 $20\lg\vert A_m\vert = A_0 \Rightarrow \vert A_m\vert = 10^{A_0/20}$。 · <strong>法则 ② 读放大级数</strong>：看高频段最终衰减斜率。$-20\text{ dB/dec} \to$ 单级；$-40\text{ dB/dec} \to$ 两级；$-60\text{ dB/dec} \to$ 三级。 · <strong>法则 ③ 读耦合方式</strong>：低频段平直到 $0\text{ Hz} \to$ 直接耦合；低频段有上扬斜线衰减 $\to$ 阻容耦合。 · <strong>法则 ④ 读截止频率</strong>：水平线与倾斜渐近线的拐点交点横坐标，直接读出 $f_L$ 与 $f_H$。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第二部分 · 题目追踪</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">教材例题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-5-例-4-4-1" aria-label="完成 【例 4.4.1】单管共射放大电路全频段响应与波特图（教材 P199–200 图 4.4.1(a)）"></td><td><strong class="item-title">【例 4.4.1】单管共射放大电路全频段响应与波特图（教材 P199–200 图 4.4.1(a)）</strong><span class="stem">　在图 4.4.1(a) 所示直接耦合输入、阻容耦合输出的单管共射放大电路中，已知 $V_{CC} = 15\text{ V}$，$R_s = 1\,\text{k}\Omega$，$R_b = 20\,\text{k}\Omega$，$R_c = R_L = 5\,\text{k}\Omega$，$C = 5\,\mu\text{F}$；晶体管的 $U_{BEQ} = 0.7\text{ V}$，$r_{bb'} = 100\,\Omega$，$\beta = 100$，$f_\beta = 0.5\text{ MHz}$，$C_{ob} = 5\text{ pF}$。试估算电路的截止频率 $f_H$ 和 $f_L$，并画出 $\dot{A}_{us}$ 的波特图。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-7-例-4-5-2" aria-label="完成 【例 4.5.2】$Q$ 点稳定电路三电容（$C_1, C_2, C_e$）低频主导极点证明（教材 P206–207 图 4.5.3）"></td><td><strong class="item-title">【例 4.5.2】$Q$ 点稳定电路三电容（$C_1, C_2, C_e$）低频主导极点证明（教材 P206–207 图 4.5.3）</strong><span class="stem">　在图 2.4.2(b) 所示分压式静态工作点稳定电路中，已知 $C_1 = C_2 = C_e$，其余参数选择合适，电路在中频段工作正常。试问：电路的下限频率决定于哪个电容？为什么？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-11-例-4-5-1" aria-label="完成 【例 4.5.1】三级共射放大电路波特图逆向求解（教材 P205–206 图 4.5.2）"></td><td><strong class="item-title">【例 4.5.1】三级共射放大电路波特图逆向求解（教材 P205–206 图 4.5.2）</strong><span class="stem">　已知某电路的各级均为共射放大电路，其对数幅频特性如图 4.5.2 所示（中频平台 $80\text{ dB}$；低频拐点 $10\text{ Hz}$，斜率 $+20\text{ dB/dec}$；高频拐点 $2 \times 10^5\text{ Hz}$，斜率 $-60\text{ dB/dec}$）。试求解下限频率 $f_L$、上限频率 $f_H$ 和电压放大倍数 $\dot{A}_u$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">自测题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-1-自测一" aria-label="完成 【自测一】频率响应测试条件、衰减根源与相位关系（教材 P214–215）"></td><td><strong class="item-title">【自测一】频率响应测试条件、衰减根源与相位关系（教材 P214–215）</strong><span class="stem">　选择正确答案填入空内： <b>(1)</b> 测试放大电路输出电压幅值与相位的变化，可以得到它的频率响应，条件是 ______。 · A. 输入电压幅值不变，改变频率 B. 输入电压频率不变，改变幅值 C. 输入电压的幅值与频率同时变化 <b>(2)</b> 放大电路在高频信号作用时放大倍数数值下降的原因是 ______，而低频信号作用时放大倍数数值下降的原因是 ______。 · A. 耦合电容和旁路电容的存在 B. 半导体管极间电容和分布电容的存在 C. 半导体管的非线性特性 D. 放大电路的静态工作点不合适 <b>(3)</b> 当信号频率等于放大电路的 $f_L$ 或 $f_H$ 时，放大倍数的值约下降到中频时的 ______（A. 0.5 / B. 0.7 / C. 0.9），即增益约下降 ______（A. $3\text{ dB}$ / B. $4\text{ dB}$ / C. $5\text{ dB}$）。 <b>(4)</b> 对于单管共射放大电路，当 $f = f_L$ 时，$\dot{U}_o$ 与 $\dot{U}_i$ 相位关系是 ______（A. $+45^\circ$ / B. $-90^\circ$ / C. $-135^\circ$）；当 $f = f_H$ 时，$\dot{U}_o$ 与 $\dot{U}_i$ 的相位关系是 ______（A. $-45^\circ$ / B. $-135^\circ$ / C. $-225^\circ$）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-6-自测二" aria-label="完成 【自测二】固定偏置单管共射电路全频段响应求解（教材 P215 图 T4.2）"></td><td><strong class="item-title">【自测二】固定偏置单管共射电路全频段响应求解（教材 P215 图 T4.2）</strong><span class="stem">　电路如图 T4.2 所示（固定偏置共射放大电路，输入含耦合电容 $C = 5\,\mu\text{F}$，输出空载）。已知 $V_{CC} = +12\text{ V}$，$R_s = 1\,\text{k}\Omega$，$R_b = 500\,\text{k}\Omega$，$R_c = 5\,\text{k}\Omega$；晶体管的 $C_\mu = 4\text{ pF}$，$f_T = 50\text{ MHz}$，$r_{bb'} = 100\,\Omega$，$\beta_0 = 80$。试求解：<b>(1)</b> 中频电压放大倍数 $\dot{A}_{usm}$；<b>(2)</b> $C'_\pi$；<b>(3)</b> $f_H$ 和 $f_L$；<b>(4)</b> 画出波特图。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-12-自测三" aria-label="完成 【自测三】两级阻容耦合放大电路波特图读图填空（教材 P215–216 图 T4.3）"></td><td><strong class="item-title">【自测三】两级阻容耦合放大电路波特图读图填空（教材 P215–216 图 T4.3）</strong><span class="stem">　已知某放大电路的波特图如图 T4.3 所示（中频平台 $60\text{ dB}$；低频拐点 $10\text{ Hz}$，斜率 $+20\text{ dB/dec}$；高频第一拐点 $10^4\text{ Hz}$，斜率 $-20\text{ dB/dec}$；第二拐点 $10^5\text{ Hz}$，斜率变为 $-40\text{ dB/dec}$）。填空： <b>(1)</b> 电路的中频电压增益 $20\lg\vert\dot{A}_{um}\vert =$ ______ $\text{dB}$，$\vert\dot{A}_{um}\vert =$ ______； <b>(2)</b> 电路的下限频率 $f_L \approx$ ______ $\text{Hz}$，上限频率 $f_H \approx$ ______ $\text{kHz}$； <b>(3)</b> 电路的电压放大倍数的表达式 $\dot{A}_u =$ ______。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课后习题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-2-习题-4-1" aria-label="完成 【习题 4.1】单管共射电路截止频率表达式与参数微扰趋势（教材 P216 图 P4.1）"></td><td><strong class="item-title">【习题 4.1】单管共射电路截止频率表达式与参数微扰趋势（教材 P216 图 P4.1）</strong><span class="stem">　在图 P4.1 所示阻容耦合共射放大电路（含输入电容 $C_1$、输出电容 $C_2$、信号源内阻 $R_s$、基极电阻 $R_b$、集电极电阻 $R_c$、可切换负载 $R_L$）中，已知晶体管的 $r_{bb'}, C_\mu, C_\pi, R_i \approx r_{be}$。填空（除表达式外，填 ①增大、②基本不变、③减小）： <b>(1)</b> 在空载情况下，下限频率的表达式 $f_L =$ ______。当 $R_b$ 减小时，$f_L$ 将 ______；当带上负载电阻后，$f_L$ 将 ______。 <b>(2)</b> 在空载情况下，若 $b'-e$ 间等效电容为 $C'_\pi$，则上限频率的表达式 $f_H =$ ______；当 $R_s$ 为零时，$f_H$ 将 ______；当 $R_b$ 减小时，$g_m$ 将 ______，$C'_\pi$ 将 ______，$f_H$ 将 ______。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-3-习题-4-7" aria-label="完成 【习题 4.7】四组共射放大电路高低频性能横向对比（教材 P217–218 图 P4.7）"></td><td><strong class="item-title">【习题 4.7】四组共射放大电路高低频性能横向对比（教材 P217–218 图 P4.7）</strong><span class="stem">　电路如图 P4.7 所示（四个共射电路：$I_{EQ}$、$\beta$、$r_{bb'}$、$C_\mu$ 及所有电容容量均相等）： · - (a) 阻容耦合带 $R_e=2\,\text{k}\Omega$ 及射极旁路电容 $C_e$（$R_s=1\,\text{k}\Omega, R_b=100\,\text{k}\Omega, R_c=R_L=5\,\text{k}\Omega$）； · - (b) 无 $R_e$ 的双电容阻容耦合（$C_1, C_2$，$R_s=1\,\text{k}\Omega, R_b=620\,\text{k}\Omega, R_c=R_L=5\,\text{k}\Omega$）； · - (c) 输入直接耦合串联 $R_{b1}=7\,\text{k}\Omega$、仅输出耦合电容 $C$（$R_s=1\,\text{k}\Omega, R_b=100\,\text{k}\Omega, R_c=R_L=5\,\text{k}\Omega$）； · - (d) 仅输入耦合电容 $C$、输出直接耦合空载（$R_s=1\,\text{k}\Omega, R_b=620\,\text{k}\Omega, R_c=2.5\,\text{k}\Omega$）。 · 填空：<b>(1)</b> 低频特性最差（$f_L$ 最高）的是 ______；<b>(2)</b> 低频特性最好（$f_L$ 最低）的是 ______；<b>(3)</b> 高频特性最差（$f_H$ 最低）的是 ______。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-4-习题-4-9" aria-label="完成 【习题 4.9】射极旁路电容 $C_e$ 突然开路的连锁影响（教材 P218 图 P4.7(a)）"></td><td><strong class="item-title">【习题 4.9】射极旁路电容 $C_e$ 突然开路的连锁影响（教材 P218 图 P4.7(a)）</strong><span class="stem">　在图 P4.7(a) 所示电路中，若射极旁路电容 $C_e$ 突然开路，则中频电压放大倍数 $\dot{A}_{usm}$、上限频率 $f_H$ 和下限频率 $f_L$ 各产生什么变化（增大、减小、还是基本不变）？为什么？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-8-习题-4-8" aria-label="完成 【习题 4.8】等时间常数双电容配比与下限频率计算（教材 P217 图 P4.7(b)）"></td><td><strong class="item-title">【习题 4.8】等时间常数双电容配比与下限频率计算（教材 P217 图 P4.7(b)）</strong><span class="stem">　在图 P4.7(b) 所示电路（$R_s = 1\,\text{k}\Omega, R_b = 620\,\text{k}\Omega, R_c = 5\,\text{k}\Omega, R_L = 5\,\text{k}\Omega$）中，若要求 $C_1$ 与 $C_2$ 所在回路的时间常数相等，且已知 $r_{be} = 1\,\text{k}\Omega$，则 $C_1 : C_2 = ?$ 若 $C_1$ 与 $C_2$ 所在回路的时间常数均为 $25\text{ ms}$，则 $C_1, C_2$ 各为多少？下限频率 $f_L \approx ?$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-9-习题-4-10" aria-label="完成 【习题 4.10】场效应管共源放大电路全频段响应（教材 P218 图 P4.10）"></td><td><strong class="item-title">【习题 4.10】场效应管共源放大电路全频段响应（教材 P218 图 P4.10）</strong><span class="stem">　电路如图 P4.10 所示（自给偏压共源放大电路：$R_s = 2\,\text{k}\Omega, R_g = 1\,\text{M}\Omega, R_d = 10\,\text{k}\Omega, R_L = 3.3\,\text{k}\Omega$，源极电阻 $R_{s0} = 1\,\text{k}\Omega$，$C_1 = C_2 = C_s = 10\,\mu\text{F}$）。已知 $C_{gs} = C_{gd} = 5\text{ pF}$，$g_m = 5\text{ mS}$。试求 $f_H, f_L$ 各约为多少，并写出 $\dot{A}_{us}$ 的表达式。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-10-习题-4-11" aria-label="完成 【习题 4.11】无信号源内阻共源放大电路波特图求解（教材 P218 图 4.4.7(a)）"></td><td><strong class="item-title">【习题 4.11】无信号源内阻共源放大电路波特图求解（教材 P218 图 4.4.7(a)）</strong><span class="stem">　在图 4.4.7(a) 所示单管共源放大电路中，已知栅极串联电阻 $R_g = 2\,\text{M}\Omega$，$R_d = R_L = 10\,\text{k}\Omega$，输出耦合电容 $C = 10\,\mu\text{F}$；场效应管的 $C_{gs} = C_{gd} = 4\text{ pF}$，$g_m = 10\text{ mS}$。试画出电路的波特图，并标出有关数据。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-13-习题-4-2" aria-label="完成 【习题 4.2】由含相频特性的波特图反写 $\dot{A}_u$（教材 P216 图 P4.2）"></td><td><strong class="item-title">【习题 4.2】由含相频特性的波特图反写 $\dot{A}_u$（教材 P216 图 P4.2）</strong><span class="stem">　已知某电路的波特图如图 P4.2 所示（幅频：中频平台 $30\text{ dB}$，低频拐点 $10\text{ Hz}$、高频拐点 $10^5\text{ Hz}$，两侧斜率均为 $\pm 20\text{ dB/dec}$；相频：中频为 $-180^\circ$，低频 $10\text{ Hz}$ 为 $-135^\circ$，高频 $10^5\text{ Hz}$ 为 $-225^\circ$）。试写出 $\dot{A}_u$ 的表达式。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-14-习题-4-3" aria-label="完成 【习题 4.3】低频双拐点单管共射波特图反写 $\dot{A}_{us}$（教材 P216–217 图 P4.3）"></td><td><strong class="item-title">【习题 4.3】低频双拐点单管共射波特图反写 $\dot{A}_{us}$（教材 P216–217 图 P4.3）</strong><span class="stem">　已知某共射放大电路的波特图如图 P4.3 所示（中频平台 $40\text{ dB}$；低频在 $10\text{ Hz}$ 处以 $+20\text{ dB/dec}$ 下降，在 $1\text{ Hz}$ 处变为 $+40\text{ dB/dec}$；高频在 $2.5 \times 10^5\text{ Hz}$ 处以 $-20\text{ dB/dec}$ 下降）。试写出 $\dot{A}_{us}$ 的表达式。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-15-习题-4-4" aria-label="完成 【习题 4.4】直接耦合三级放大电路幅频图分析（教材 P217 图 P4.4）"></td><td><strong class="item-title">【习题 4.4】直接耦合三级放大电路幅频图分析（教材 P217 图 P4.4）</strong><span class="stem">　已知某电路的幅频特性如图 P4.4 所示（从 $0\text{ Hz}$ 到 $10^4\text{ Hz}$ 保持 $60\text{ dB}$ 水平直线；从 $10^4\text{ Hz}$ 到 $10^5\text{ Hz}$ 增益从 $60\text{ dB}$ 直线跌落至 $0\text{ dB}$）。试问：<b>(1)</b> 该电路的耦合方式；<b>(2)</b> 该电路由几级放大电路组成；<b>(3)</b> 当 $f = 10^4\text{ Hz}$ 时附加相移为多少？当 $f = 10^5\text{ Hz}$ 时附加相移又为多少？<b>(4)</b> 该电路的上限频率 $f_H$ 约为多少？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-16-习题-4-5" aria-label="完成 【习题 4.5】由单级传递函数求 $A_{um}, f_L, f_H$ 并画波特图（教材 P217）"></td><td><strong class="item-title">【习题 4.5】由单级传递函数求 $A_{um}, f_L, f_H$ 并画波特图（教材 P217）</strong><span class="stem">　已知某电路电压放大倍数 $\dot{A}_u = \dfrac{-10 jf}{\left(1 + j\frac{f}{10}\right)\left(1 + j\frac{f}{10^5}\right)}$。试求解 $\dot{A}_{um}, f_L, f_H$，并画出波特图。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-17-习题-4-6" aria-label="完成 【习题 4.6】由两级传递函数求 $A_{um}, f_L, f_H$ 并画波特图（教材 P217）"></td><td><strong class="item-title">【习题 4.6】由两级传递函数求 $A_{um}, f_L, f_H$ 并画波特图（教材 P217）</strong><span class="stem">　已知两级共射放大电路的电压放大倍数 $\dot{A}_u = \dfrac{200 jf}{\left(1 + j\frac{f}{10}\right)\left(1 + j\frac{f}{10^4}\right)\left(1 + j\frac{f}{10^5}\right)}$。试求解 $\dot{A}_{um}, f_L, f_H$，并画出波特图。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-18-习题-4-12" aria-label="完成 【习题 4.12】两级串联传递函数合成与上下限频率计算（教材 P218–219）"></td><td><strong class="item-title">【习题 4.12】两级串联传递函数合成与上下限频率计算（教材 P218–219）</strong><span class="stem">　已知一个两级放大电路各级电压放大倍数分别为： · $$\dot{A}_{u1} = \frac{-25 jf}{\left(1 + j\frac{f}{4}\right)\left(1 + j\frac{f}{10^5}\right)}, \quad \dot{A}_{u2} = \frac{-2 jf}{\left(1 + j\frac{f}{50}\right)\left(1 + j\frac{f}{10^5}\right)}$$ <b>(1)</b> 写出该放大电路的电压放大倍数的表达式；<b>(2)</b> 求出该电路的 $f_L$ 和 $f_H$ 各约为多少；<b>(3)</b> 画出该电路的波特图。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-19-习题-4-13" aria-label="完成 【习题 4.13】两级阻容耦合实际电路高低频瓶颈定性分析（教材 P219 图 P4.13）"></td><td><strong class="item-title">【习题 4.13】两级阻容耦合实际电路高低频瓶颈定性分析（教材 P219 图 P4.13）</strong><span class="stem">　电路如图 P4.13 所示（两级共射放大电路：第一级固定偏置 $R_s=1\,\text{k}\Omega, C_1=10\,\mu\text{F}, R_1=600\,\text{k}\Omega, R_2=3\,\text{k}\Omega$；级间耦合电容 $C_2=10\,\mu\text{F}$；第二级分压稳 $Q$ 共射 $R_3=15\,\text{k}\Omega, R_4=5\,\text{k}\Omega, R_5=5\,\text{k}\Omega, R_6=2.3\,\text{k}\Omega$，射极旁路电容 $C_e=10\,\mu\text{F}$）。试定性分析：<b>(1)</b> 哪一个电容决定电路的下限频率？<b>(2)</b> 若 $T_1$ 和 $T_2$ 静态时发射极电流相等，且 $r_{bb'}$ 和 $C'_\pi$ 相等，则哪一级的上限频率低？</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">变形／变式题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-20-强化-01" aria-label="完成 【强化 01】由中频实测值填截止处输出"></td><td><strong class="item-title">【强化 01】由中频实测值填截止处输出</strong><span class="stem">　一阶低通放大电路处于线性区，固定输入电压有效值为 $4.00\text{ mV}$，实测中频输出有效值为 $80.0\text{ mV}$。当频率恰为上限截止频率 $f_H$ 时，填出输出有效值 ______、相对于中频的增益变化 ______（分贝）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-21-强化-02" aria-label="完成 【强化 02】用有符号局部增益填密勒电容"></td><td><strong class="item-title">【强化 02】用有符号局部增益填密勒电容</strong><span class="stem">　在图示共射高频模型中，给定内基极到集电极的中频电压增益 $A_v=-9$，$C_\pi=24\text{ pF}$，$C_\mu=3\text{ pF}$。采用密勒近似，填出 $C_\mu$ 折算到输入端的等效电容 ______，再填出总输入电容 ______。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-22-强化-03" aria-label="完成 【强化 03】由两处高频斜率转折反写函数"></td><td><strong class="item-title">【强化 03】由两处高频斜率转折反写函数</strong><span class="stem">　已知两个共射级级联，中频平台为 $40\text{ dB}$。幅频渐近线在 $20\text{ Hz}$ 以下斜率为 $+20\text{ dB/dec}$，在 $20\text{ kHz}$ 以上变为 $-20\text{ dB/dec}$，在 $100\text{ kHz}$ 以上变为 $-40\text{ dB/dec}$。采用一个低频高通因子与两个高频低通因子的模型，求高频截止时可忽略低频因子的幅值偏差。填空：耦合类型 ______、有符号中频增益 ______、低频截止频率近似值 ______、整机上限频率近似值 ______、传递函数 ______。图用于参照读图方法，数值以题干为准。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-23-强化-04" aria-label="完成 【强化 04】识别下限处的幅值与相位"></td><td><strong class="item-title">【强化 04】识别下限处的幅值与相位</strong><span class="stem">　理想一阶 RC 高通放大电路的中频相位为 $0^\circ$。在下限截止频率 $f_L$ 处，下列哪一组“相对中频的增益变化、附加相位”正确？ · A. $0\text{ dB}$、$+45^\circ$ B. $-3.01\text{ dB}$、$-45^\circ$ C. $-3.01\text{ dB}$、$+45^\circ$ D. $-6.02\text{ dB}$、$+45^\circ$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-24-强化-05" aria-label="完成 【强化 05】由密勒效应估算指定频点输出"></td><td><strong class="item-title">【强化 05】由密勒效应估算指定频点输出</strong><span class="stem">　某共射放大电路的内基极至集电极中频电压增益为 $-49$，$C_\pi=20\text{ pF}$，$C_\mu=2\text{ pF}$，输入电容看到的等效电阻为 $2.00\text{ k}\Omega$。忽略输出极点和低频衰减。保持输入有效值不变，中频输出有效值为 $2.00\text{ V}$。当频率调至 $500\text{ kHz}$，输出有效值最接近哪项？ · A. $0.80\text{ V}$ B. $1.41\text{ V}$ C. $1.60\text{ V}$ D. $2.00\text{ V}$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-25-强化-06" aria-label="完成 【强化 06】三级重合拐点的真实衰减"></td><td><strong class="item-title">【强化 06】三级重合拐点的真实衰减</strong><span class="stem">　三级放大器级联，各级在接入后实际高频响应都可用单极点模型，各极点均为 $100\text{ kHz}$，低频影响可忽略。在 $100\text{ kHz}$ 处，整机相对中频的幅值变化最接近多少？ · A. $0\text{ dB}$ B. $-3.01\text{ dB}$ C. $-6.02\text{ dB}$ D. $-9.03\text{ dB}$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-26-强化-07" aria-label="完成 【强化 07】从半功率说明电压下降多少"></td><td><strong class="item-title">【强化 07】从半功率说明电压下降多少</strong><span class="stem">　某放大器固定输入有效值，输出端接同一个纯电阻负载。有同学说“截止处输出功率减半，所以输出电压有效值减半”。指出具体错在何处，并给出正确的幅值比和分贝变化。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-27-强化-08" aria-label="完成 【强化 08】换负载后解释带宽与增益趋势"></td><td><strong class="item-title">【强化 08】换负载后解释带宽与增益趋势</strong><span class="stem">　某共射级更换交流负载后，内基极至集电极的中频增益由 $-39$ 变为 $-19$。给定 $C_\pi=20\text{ pF}$、$C_\mu=2\text{ pF}$，两个电容与 $R'_{eq}$ 都保持不变。高频由输入侧单极点主导。解释局部中频增益幅值与 $f_H$ 各怎样变化，并给出新旧 $f_H$ 的比值。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-28-强化-09" aria-label="完成 【强化 09】区分耦合电容和高频极点的作用"></td><td><strong class="item-title">【强化 09】区分耦合电容和高频极点的作用</strong><span class="stem">　某阻容耦合共射级的负载经一个外接电容接到集电极，输入直接耦合，射极接交流地，忽略布线杂散电容。用具体电容名称填空：引起低频端增益下降的元件是 ______，引起高频端增益下降的元件是 ______。 · 该电路可用一个低频高通因子和一个高频低通因子描述，原低频拐点为 $10\text{ Hz}$，高频拐点为 $100\text{ kHz}$。保持中频增益、外接电容所见电阻和高频模型参数不变，将外接电容加倍。解释两个拐点如何移动，并比较两种电路在 $10\text{ Hz}$ 的归一化幅值。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-29-强化-10" aria-label="完成 【强化 10】由两级传递函数正向画波特图"></td><td><strong class="item-title">【强化 10】由两级传递函数正向画波特图</strong><span class="stem">　两个共射级级联，传递函数为 $A_u(j2\pi f)=\dfrac{2.4jf}{(1+jf/25)(1+jf/25000)(1+jf/250000)}$，$f$ 以赫兹计。求有符号中频增益、中频增益的分贝值和上下限频率，并画出幅频、相频渐近线。计算下限时可忽略两高频极点，计算上限时可忽略低频极点，但保留两个高频极点。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-30-强化-11" aria-label="完成 【强化 11】由带宽指标反推允许的输入电阻"></td><td><strong class="item-title">【强化 11】由带宽指标反推允许的输入电阻</strong><span class="stem">　某共射级内基极至集电极的中频电压增益为 $-29$，$C_\pi=20\text{ pF}$、$C_\mu=2\text{ pF}$。采用密勒等效与输入单极点近似，忽略其他高频极点。要求 $f_H\ge 2.00\text{ MHz}$，求输入等效电容所见电阻 $R'_{eq}$ 的最大值，并判断 $R'_{eq}=1.00\text{ k}\Omega$ 的方案是否达标。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-31-强化-12" aria-label="完成 【强化 12】精算不等极点的整机上限"></td><td><strong class="item-title">【强化 12】精算不等极点的整机上限</strong><span class="stem">　两级共射放大电路接入后，各级的有符号中频增益分别为 $-10$ 和 $-20$，高频均可视为一阶低通，极点分别为 $10\text{ kHz}$ 和 $20\text{ kHz}$。忽略低频衰减。求总中频增益及其分贝值，用半功率判据求整机 $f_H$，并计算在 $10\text{ kHz}$ 处整机相对中频的衰减。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-32-作图变式-4" aria-label="完成 【作图变式 4】高频电容增大十倍后的幅频波特图"></td><td><strong class="item-title">【作图变式 4】高频电容增大十倍后的幅频波特图</strong><span class="stem">　放大器由理想缓冲隔开的一级 RC 高通、一级 RC 低通与增益 $100$ 的增益级组成。高通 $R_L=10.0\,\mathrm{k\Omega}, C_L=500/\pi\,\mathrm{nF}$；低通 $R_H=10.0\,\mathrm{k\Omega}$，母题 $C_H=0.5/\pi\,\mathrm{nF}$。现只把 $C_H$ 换成 $5/\pi\,\mathrm{nF}$。在同一对数频率轴上画变式幅频渐近线，并标两拐点与几何中心处的实际响应点（母题变化段用虚线）。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+</div>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const root = document.documentElement;
+const sheet = document.querySelector(".sheet");
+const boxes = [...document.querySelectorAll("[data-key]")];
+const storageKey = "course-print-checklist:" + sheet.dataset.chapter;
+const sizes = [...document.querySelectorAll("[data-size]")];
+let fontSize = 8.5;
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+const checked = new Set(Array.isArray(saved) ? saved : []);
+for (const box of boxes) box.checked = checked.has(box.dataset.key);
+
+function updateCount() {
+  const count = boxes.filter(box => box.checked).length;
+  byId("done").textContent = count || "___";
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(boxes.filter(box => box.checked).map(box => box.dataset.key)));
+  } catch {}
+  updateCount();
+}
+
+function fitDisplayMath() {
+  for (const display of sheet.querySelectorAll(".katex-display")) {
+    const math = display.querySelector(".katex-html");
+    if (!math || !display.clientWidth) continue;
+    math.style.zoom = "";
+    const width = math.getBoundingClientRect().width;
+    if (width > display.clientWidth) math.style.zoom = display.clientWidth / width;
+  }
+}
+
+function setFontSize(value) {
+  fontSize = Math.max(6, Math.min(16, value));
+  root.style.setProperty("--fs", fontSize.toFixed(1) + "pt");
+  byId("font-size").textContent = fontSize.toFixed(1) + "pt";
+  for (const button of sizes) button.setAttribute("aria-pressed", Number(button.dataset.size) === fontSize);
+  fitDisplayMath();
+}
+
+for (const button of sizes) button.onclick = () => setFontSize(Number(button.dataset.size));
+byId("smaller").onclick = () => setFontSize(fontSize - 0.5);
+byId("larger").onclick = () => setFontSize(fontSize + 0.5);
+byId("line-height").onchange = (e) => root.style.setProperty("--lh", e.target.value);
+byId("layout").onchange = (e) => {
+  sheet.classList.toggle("two-columns", e.target.value === "double");
+  fitDisplayMath();
+};
+for (const [id, className, inverse] of [
+  ["show-stems", "hide-stems", true], ["show-zero", "hide-page-zero", true],
+  ["show-notes", "show-notes", false],
+]) {
+  const control = byId(id);
+  const apply = () => {
+    sheet.classList.toggle(className, control.checked !== inverse);
+    fitDisplayMath();
+  };
+  control.addEventListener("change", apply);
+  apply();
+}
+for (const box of boxes) box.addEventListener("change", save);
+byId("clear").onclick = () => {
+  for (const box of boxes) box.checked = false;
+  save();
+};
+byId("print").onclick = () => window.print();
+window.addEventListener("resize", fitDisplayMath);
+window.addEventListener("beforeprint", fitDisplayMath);
+window.addEventListener("afterprint", fitDisplayMath);
+updateCount();
+setFontSize(fontSize);
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.querySelector(".content"), {
+      delimiters: [
+        {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}, {left: "\\[", right: "\\]", display: true},
+      ],
+      throwOnError: false,
+    });
+    fitDisplayMath();
+    if (document.fonts) document.fonts.ready.then(fitDisplayMath);
+  }
+});
+</script>
+
+</body></html>

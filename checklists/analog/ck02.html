@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模拟电子技术基础 · 第2章 基本放大电路 · 打卡表</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: A4 portrait; margin: 7mm 8mm; }
+:root { --fs: 8.5pt; --lh: 1.30; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; background: #fff; font: var(--fs)/var(--lh) "Microsoft YaHei", "PingFang SC", sans-serif; }
+.sheet { max-width: 194mm; margin: auto; }
+.toolbar { margin: 0 0 2mm; padding: 1.5mm 0; border-bottom: 0.5pt solid #888; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 2px 0; }
+.controls label { margin-right: 6px; }
+button, select { font: inherit; color: inherit; background: #fff; border: 0.5pt solid #888; border-radius: 2px; padding: 1px 5px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: #f2f2f2; font-weight: bold; border-color: #222; }
+.page-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5mm; padding-bottom: .8mm; font-variant-numeric: tabular-nums; break-after: avoid; }
+h1 { font-size: 1.17em; margin: 0; }
+h2 { font-size: 1.10em; margin: 1.5mm 0 .5mm; }
+h2, .sec-row { break-after: avoid; page-break-after: avoid; }
+.two-columns .content { column-count: 2; column-gap: 5mm; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0 0 .8mm; }
+td, th { border: 0.5pt solid #888; padding: .25mm .9mm; vertical-align: top; overflow-wrap: anywhere; }
+th { text-align: left; background: #f2f2f2; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+.tick-column { width: 5mm; }
+.tick { text-align: center; padding: .28mm 0; }
+.tick input { appearance: none; display: inline-block; position: relative; vertical-align: text-bottom; padding: 0; margin: 0; width: 10px; height: 10px; border: 1px solid #222; border-radius: 0; background: #fff; cursor: pointer; }
+.tick input:checked::after { content: ""; position: absolute; left: 2px; top: 0; width: 3px; height: 6px; border: solid #000; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); }
+.code { margin-right: .45em; white-space: nowrap; }
+code { font: inherit; }
+.note { display: none; width: 12%; }
+.show-notes .note { display: table-cell; }
+.show-notes .note-column { display: table-column-group; }
+.hide-stems .stem, .hide-page-zero #page-zero { display: none; }
+.katex { font-size: 1em; }
+.katex-display { margin: .12em 0; }
+.katex-display > .katex { max-width: 100%; }
+.katex-display .katex-html { display: inline-block; }
+@media screen {
+  .sheet { padding: 0 2mm 3mm; }
+  .controls { font-size: 9pt; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { max-width: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet" data-chapter="模拟电子技术基础 · 第2章 基本放大电路">
+
+<nav class="toolbar no-print" aria-label="打印设置">
+<div class="controls" role="group" aria-label="字号">
+<button type="button" data-size="7.5">7.5pt 超省纸</button>
+<button type="button" data-size="8.5">8.5pt 紧凑</button>
+<button type="button" data-size="9.5">9.5pt 标准</button>
+<button type="button" data-size="10.5">10.5pt 舒适</button>
+<button type="button" id="smaller" aria-label="减小字号">A−</button>
+<button type="button" id="larger" aria-label="增大字号">A+</button>
+<output id="font-size" aria-live="polite">8.5pt</output>
+</div>
+<div class="controls">
+<label>行距 <select id="line-height">
+<option value="1.20">极紧 (1.20)</option><option value="1.30" selected>紧凑 (1.30)</option>
+<option value="1.42">适中 (1.42)</option></select></label>
+<label>排版 <select id="layout">
+<option value="single">单栏</option><option value="double">双栏超省纸</option></select></label>
+<label><input type="checkbox" id="show-stems" checked> 显示完整题干</label>
+<label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
+<label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
+<button type="button" id="print">🖨️ 打印 / 存 PDF</button>
+<button type="button" id="clear">清空勾选</button>
+</div>
+</nav>
+
+<header class="page-header"><h1>模拟电子技术基础 · 第2章 基本放大电路</h1><span>共 81 项 ｜ 完成 <span id="done">___</span> / 81 ｜ 日期 ______</span></header>
+<div class="content">
+<section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q1" aria-label="完成 Q1电位、电压与参考地"></td><td><strong class="item-title"><span class="code">Q1</span>电位、电压与参考地</strong><span class="detail">　接地符号 $\perp$ 规定为 $0\text{ V}$；两点间电压 $U_{AB}=V_A-V_B$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q2" aria-label="完成 Q2欧姆定律、KCL、KVL 与分压"></td><td><strong class="item-title"><span class="code">Q2</span>欧姆定律、KCL、KVL 与分压</strong><span class="detail">　$U=IR$；节点 $\sum I_{\text{入}}=\sum I_{\text{出}}$；回路 $\sum U=0$；串联分压 $U_1=\dfrac{R_1}{R_1+R_2}U$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q3" aria-label="完成 Q3戴维宁等效电路"></td><td><strong class="item-title"><span class="code">Q3</span>戴维宁等效电路</strong><span class="detail">　任意含源线性二端网络 = 开路电压 $U_{oc}$ 串联等效内阻 $R_{eq}$（独立源置零：电压源短路、电流源开路）。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q4" aria-label="完成 Q4电容与电感的交直流特性"></td><td><strong class="item-title"><span class="code">Q4</span>电容与电感的交直流特性</strong><span class="detail">　容抗 $X_C=\dfrac{1}{2\pi f C}$；感抗 $X_L=2\pi f L$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q5" aria-label="完成 Q5交直流符号与大小写铁律"></td><td><strong class="item-title"><span class="code">Q5</span>交直流符号与大小写铁律</strong><span class="detail">　直流：<code>大写+大写下标</code>（$U_{CEQ}, I_{CQ}$）；纯交流：<code>小写+小写下标</code>（$u_{ce}, i_c$）；总瞬时：<code>小写+大写下标</code>（$u_{CE}=U_{CEQ}+u_{ce}$）；有效值：<code>大写+小写下标</code>（$U_o, I_b$）。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q6" aria-label="完成 Q6直线方程、斜率与负载线"></td><td><strong class="item-title"><span class="code">Q6</span>直线方程、斜率与负载线</strong><span class="detail">　$y = b - kx$：纵截距 $b$，横截距 $b/k$，斜率 $-k$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q7" aria-label="完成 Q7一元二次方程求根与舍根"></td><td><strong class="item-title"><span class="code">Q7</span>一元二次方程求根与舍根</strong><span class="detail">　$ax^2+bx+c=0 \Rightarrow x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q8" aria-label="完成 Q8指数函数与自然对数"></td><td><strong class="item-title"><span class="code">Q8</span>指数函数与自然对数</strong><span class="detail">　$y=e^x$ 增长极快；$x=\ln y$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q9" aria-label="完成 Q9受控源与外加电源求电阻"></td><td><strong class="item-title"><span class="code">Q9</span>受控源与外加电源求电阻</strong><span class="detail">　受控电流源 $\beta\dot I_b$（流控）或 $g_m\dot U_{gs}$（压控）的电流由控制量决定。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q10" aria-label="完成 Q10理想变压器阻抗变换"></td><td><strong class="item-title"><span class="code">Q10</span>理想变压器阻抗变换</strong><span class="detail">　$\dfrac{U_1}{U_2}=\dfrac{N_1}{N_2}$，$\dfrac{I_1}{I_2}=\dfrac{N_2}{N_1}$，功率相等 $P_1=P_2$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q11" aria-label="完成 Q11对称电路半边等效思想"></td><td><strong class="item-title"><span class="code">Q11</span>对称电路半边等效思想</strong><span class="detail">　完全对称的电路：加反对称激励（差模）→ 对称轴处处电位为 0（虚地）；加对称激励（共模）→ 对称轴无电流穿过（开路），公共电阻可用两只 $2R$ 并联表示。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q12" aria-label="完成 Q12分贝（dB）换算"></td><td><strong class="item-title"><span class="code">Q12</span>分贝（dB）换算</strong><span class="detail">　电压增益/共模抑制比：$20\lg\vert A\vert $（dB）。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">同级变体 · 课本原形 ⇄ 考场变体</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:耦合方式与负载" aria-label="完成 耦合方式与负载"></td><td><strong class="item-title">耦合方式与负载</strong><span class="detail">　例 2.3.3（阻容耦合）：$I_{BQ}=(V_{CC}-U_{BEQ})/R_b,\ I_{CQ}=\beta I_{BQ},\ U_{CEQ}=V_{CC}-I_{CQ}R_c$；$I_{EQ}=(1+\beta)I_{BQ},\ r_{be}=r_{bb'}+(1+\beta)U_T/I_{EQ}$。$R_L'=R_c\parallel R_L,\ A_u=-\beta R_L'/r_{be},\ R_i=R_b\parallel r_{be},\ R_o=R_c$。 ⇄ 习题 2.4、2.7（直接耦合）：输入直连且 $R_b$ 接电源时，$I_{BQ}=(V_{CC}-U_{BEQ})/R_b$ → &lt;mark&gt;$I_{BQ}=(V_{CC}-U_{BEQ})/R_b-U_{BEQ}/R_s$&lt;/mark&gt;，重算 $I_{CQ},r_{be}$；输出直连时 $U_{CEQ}=V_{CC}-I_{CQ}R_c$ → &lt;mark&gt;$U_{CEQ}=V_{CC}R_L/(R_c+R_L)-I_{CQ}(R_c\parallel R_L)$&lt;/mark&gt;。 · 习题 2.2(d)（理想变压器替代集电极电阻耦合）：$U_{CEQ}=V_{CC}-I_{CQ}R_c$ → &lt;mark&gt;$U_{CEQ}\simeq V_{CC}$&lt;/mark&gt;；$R_L'=R_c\parallel R_L$ → &lt;mark&gt;$R_L'=(N_1/N_2)^2R_L$&lt;/mark&gt;，$A_u=-\beta R_L'/r_{be}$。 · 直流先辨认耦合电容是否切断负载支路；直接耦合输出端先列 KCL 或求开路电压与等效内阻。</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:射极旁路电容 $C_e$" aria-label="完成 射极旁路电容 $C_e$"></td><td><strong class="item-title">射极旁路电容 $C_e$</strong><span class="detail">　例 2.4.1：$V_B^*=V_{CC}R_{b1}/(R_{b1}+R_{b2}),\ R_b=R_{b1}\parallel R_{b2},\ I_{BQ}=(V_B^*-U_{BEQ})/[R_b+(1+\beta)R_e],\ I_{CQ}=\beta I_{BQ},\ I_{EQ}=(1+\beta)I_{BQ},\ U_{CEQ}=V_{CC}-I_{CQ}R_c-I_{EQ}R_e$。$r_{be}=r_{bb'}+(1+\beta)U_T/I_{EQ}$；中频 $C_e$ 全旁路，$A_u=-\beta(R_c\parallel R_L)/r_{be},\ R_i=R_b\parallel r_{be},\ R_o=R_c$。 ⇄ $C_e$ 短路等效 → &lt;mark&gt;$C_e$ 开路&lt;/mark&gt;：$A_u=-\beta(R_c\parallel R_L)/r_{be}$ → &lt;mark&gt;$A_u=-\beta(R_c\parallel R_L)/[r_{be}+(1+\beta)R_e]$&lt;/mark&gt;；$R_i=R_b\parallel r_{be}$ → &lt;mark&gt;$R_i=R_b\parallel[r_{be}+(1+\beta)R_e]$&lt;/mark&gt;。 · 部分旁路：直流 $R_e$ → &lt;mark&gt;$R_{e1}+R_{e2}$&lt;/mark&gt;；交流折算项 $(1+\beta)R_e$ → &lt;mark&gt;$(1+\beta)R_{e1}$（$C_e$ 跨接 $R_{e2}$）&lt;/mark&gt;，代入同一 $A_u,R_i$ 式。 · 直流沿射极回路串联相加，交流只保留未旁路段。</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:分压偏置下标" aria-label="完成 分压偏置下标"></td><td><strong class="item-title">分压偏置下标</strong><span class="detail">　课本 $R_{b1}$ 在下：$V_B^*=V_{CC}R_{b1}/(R_{b1}+R_{b2}),\ R_b=R_{b1}\parallel R_{b2}$；$I_{BQ}=(V_B^*-U_{BEQ})/[R_b+(1+\beta)R_e],\ I_{CQ}=\beta I_{BQ},\ U_{CEQ}=V_{CC}-I_{CQ}R_c-(1+\beta)I_{BQ}R_e$。全旁路时 $r_{be}=r_{bb'}+U_T/I_{BQ},\ A_u=-\beta(R_c\parallel R_L)/r_{be},\ R_i=R_b\parallel r_{be},\ R_o=R_c$。 ⇄ PPT 的 $R_{b1}$ 在上：$V_B^*=V_{CC}R_{b1}/(R_{b1}+R_{b2})$ → &lt;mark&gt;$V_B^*=V_{CC}R_{b2}/(R_{b1}+R_{b2})$&lt;/mark&gt;；将新的 $V_B^*$ 代入 $I_{BQ}$，再算 $I_{CQ},U_{CEQ},r_{be}$。 · 从基极沿分压支路找到接地的电阻，用它作分子。</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:管型与失真方向" aria-label="完成 管型与失真方向"></td><td><strong class="item-title">管型与失真方向</strong><span class="detail">　NPN（电压、电流沿同一套带符号参考方向）：$I_{BQ}=(V_{CC}-U_{BEQ})/R_b,\ I_{CQ}=\beta I_{BQ},\ U_{CEQ}=V_{CC}-I_{CQ}R_c$；$r_{be}=r_{bb'}+U_T/\vert I_{BQ}\vert,\ A_u=-\beta(R_c\parallel R_L)/r_{be},\ R_i=R_b\parallel r_{be},\ R_o=R_c$。$u_{CE}=U_{CEQ}-(i_C-I_{CQ})(R_c\parallel R_L)$。 ⇄ PNP 镜像接法：$V_{CC},U_{BEQ},I_{BQ},I_{CQ},U_{CEQ}$ → &lt;mark&gt;$-V_{CC},-U_{BEQ},-I_{BQ},-I_{CQ},-U_{CEQ}$&lt;/mark&gt;；$u_{o,\mathrm{cut}}=+I_{CQ}R_L',\ u_{o,\mathrm{sat}}=-(U_{CEQ}-U_{CES})$ → &lt;mark&gt;$u_{o,\mathrm{cut}}=-\vert I_{CQ}\vert R_L',\ u_{o,\mathrm{sat}}=+\vert U_{CEQ}-U_{CES}\vert$&lt;/mark&gt;（右式为 PNP 带符号量）。 · 共射 $A_u$ 仍为负。按电容两端直流电位比较确定正极。</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:三种基本组态" aria-label="完成 三种基本组态"></td><td><strong class="item-title">三种基本组态</strong><span class="detail">　以分压偏置、阻容耦合、$R_e$ 全旁路共射为母题：$V_B^*=V_{CC}R_{\mathrm{下}}/(R_{\mathrm{上}}+R_{\mathrm{下}}),\ R_B=R_{\mathrm{上}}\parallel R_{\mathrm{下}},\ I_{BQ}=(V_B^*-U_{BEQ})/[R_B+(1+\beta)R_e],\ I_{CQ}=\beta I_{BQ},\ U_{CEQ}=V_{CC}-I_{CQ}R_c-(1+\beta)I_{BQ}R_e$；$r_{be}=r_{bb'}+U_T/I_{BQ},\ A_u=-\beta(R_c\parallel R_L)/r_{be},\ R_i=R_B\parallel r_{be},\ R_o=R_c$。 ⇄ 共集（集电极接 $V_{CC}$）：$U_{CEQ}=V_{CC}-I_{CQ}R_c-I_{EQ}R_e$ → &lt;mark&gt;$U_{CEQ}=V_{CC}-I_{EQ}R_e$&lt;/mark&gt;；$A_u=-\beta(R_c\parallel R_L)/r_{be}$ → &lt;mark&gt;$A_u=+(1+\beta)(R_e\parallel R_L)/[r_{be}+(1+\beta)(R_e\parallel R_L)]$&lt;/mark&gt;；$R_i=R_B\parallel r_{be}$ → &lt;mark&gt;$R_i=R_B\parallel[r_{be}+(1+\beta)(R_e\parallel R_L)]$&lt;/mark&gt;；$R_o=R_c$ → &lt;mark&gt;$R_o=R_e\parallel[(r_{be}+R_B\parallel R_s)/(1+\beta)]$&lt;/mark&gt;。 · 共基（$C_b$ 短路、信号接 e）：$A_u=-\beta(R_c\parallel R_L)/r_{be}$ → &lt;mark&gt;$A_u=+\beta(R_c\parallel R_L)/r_{be}$&lt;/mark&gt;；$R_i=R_B\parallel r_{be}$ → &lt;mark&gt;$R_i=R_e\parallel[r_{be}/(1+\beta)]$&lt;/mark&gt;，$R_o=R_c$。 · 先判公共交流端。测 $R_o$ 时移除负载并保留电压源置零后的 $R_s$。</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:FET 偏置与三组态" aria-label="完成 FET 偏置与三组态"></td><td><strong class="item-title">FET 偏置与三组态</strong><span class="detail">　JFET 自给偏压、共源（习题 2.15）：$I_G=0,\ U_{GSQ}=-I_{DQ}R_s,\ I_{DQ}=I_{DSS}(1-U_{GSQ}/U_{\rm off})^2,\ U_{DSQ}=V_{DD}-I_{DQ}(R_d+R_s)$；$g_m=-2I_{DSS}(1-U_{GSQ}/U_{\rm off})/U_{\rm off}$。有 $C_s$ 时 $A_u=-g_m(R_d\parallel R_L),\ R_i=R_g,\ R_o=R_d$。 ⇄ 增强 MOS 分压（习题 2.14c）：$U_{GSQ}=-I_{DQ}R_s$ → &lt;mark&gt;$U_{GSQ}=V_{DD}R_{\mathrm{下}}/(R_{\mathrm{上}}+R_{\mathrm{下}})-I_{DQ}R_s$&lt;/mark&gt;；$I_{DQ}=I_{DSS}(1-U_{GSQ}/U_{\rm off})^2$ → &lt;mark&gt;$I_{DQ}=K(U_{GSQ}-U_{\rm th})^2,\ g_m=2K(U_{GSQ}-U_{\rm th})$&lt;/mark&gt;；$R_i=R_g$ → &lt;mark&gt;$R_i=R_{g3}+R_{\mathrm{上}}\parallel R_{\mathrm{下}}$&lt;/mark&gt;。 · 共漏：$U_{DSQ}=V_{DD}-I_{DQ}(R_d+R_s)$ → &lt;mark&gt;$U_{DSQ}=V_{DD}-I_{DQ}R_s$&lt;/mark&gt;；$A_u=-g_m(R_d\parallel R_L)$ → &lt;mark&gt;$A_u=+g_m(R_s\parallel R_L)/[1+g_m(R_s\parallel R_L)]$&lt;/mark&gt;；$R_o=R_d$ → &lt;mark&gt;$R_o=R_s\parallel(1/g_m)$&lt;/mark&gt;。 · 共栅：$A_u=-g_m(R_d\parallel R_L)$ → &lt;mark&gt;$A_u=+g_m(R_d\parallel R_L)$&lt;/mark&gt;；$R_i=R_g$ → &lt;mark&gt;$R_i=R_s\parallel(1/g_m)$&lt;/mark&gt;，$R_o=R_d$。 · 按器件类型舍根并校验恒流区。共漏从 s 取输出；共栅把 g 交流接地，从 s 输入。三组态均忽略 $r_{ds}$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">本章术语</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:静态工作点" aria-label="完成 静态工作点"></td><td><strong class="item-title">静态工作点</strong><span class="detail">　输入交流信号为零时，管子的直流电流和电压所确定的工作状态 $Q$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:直流通路" aria-label="完成 直流通路"></td><td><strong class="item-title">直流通路</strong><span class="detail">　只保留直流偏置作用，电容按开路处理，用来求 $Q$ 点。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:交流通路" aria-label="完成 交流通路"></td><td><strong class="item-title">交流通路</strong><span class="detail">　在所分析的频段保留交流变化，理想直流电压源作交流地，中频大电容近似短路。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:直流负载线" aria-label="完成 直流负载线"></td><td><strong class="item-title">直流负载线</strong><span class="detail">　直流电源与外部电阻允许的 $i_C,u_{CE}$ 组合，与对应输出特性的交点是 $Q$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:交流负载线" aria-label="完成 交流负载线"></td><td><strong class="item-title">交流负载线</strong><span class="detail">　有交流信号时动态工作点沿其移动的直线，经过 $Q$，斜率由交流回路决定。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:截止与饱和失真" aria-label="完成 截止与饱和失真"></td><td><strong class="item-title">截止与饱和失真</strong><span class="detail">　对 NPN 共射的集电极输出，集电极电流减至零时削顶，集电极电压降至饱和边界时削底。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:最大不失真输出幅值" aria-label="完成 最大不失真输出幅值"></td><td><strong class="item-title">最大不失真输出幅值</strong><span class="detail">　从 $Q$ 到截止和饱和两侧的输出电压余量取较小值。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:微变等效电路" aria-label="完成 微变等效电路"></td><td><strong class="item-title">微变等效电路</strong><span class="detail">　把器件在 $Q$ 点附近线性化，用电阻和受控源计算小信号。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:电压放大倍数" aria-label="完成 电压放大倍数"></td><td><strong class="item-title">电压放大倍数</strong><span class="detail">　输出小信号电压与电路输入端小信号电压之比，中频实数增益的负号表示反相。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:输入电阻与输出电阻" aria-label="完成 输入电阻与输出电阻"></td><td><strong class="item-title">输入电阻与输出电阻</strong><span class="detail">　$R_i$ 从输入端看入；求 $R_o$ 时移去负载、置零独立信号源，从输出端加测试源求电压电流比。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:射极旁路电容" aria-label="完成 射极旁路电容"></td><td><strong class="item-title">射极旁路电容</strong><span class="detail">　中频为射极交流电流提供低阻通路，直流开路，静态偏置仍由原电路决定。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:共射、共集与共基" aria-label="完成 共射、共集与共基"></td><td><strong class="item-title">共射、共集与共基</strong><span class="detail">　以输入和输出共用的交流端命名；共射通常反相，共集同相跟随，共基同相且输入电阻较低。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第一部分 · 核心知识点</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">§2.1–2.2 放大的概念、性能指标与基本共射电路（印刷 P58–67）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.1" aria-label="完成 K2.1放大本质与 7 大性能指标"></td><td><strong class="item-title"><span class="code">K2.1</span>放大本质与 7 大性能指标</strong><span class="detail">　<code>[课本 P58–62]</code> • <strong>本质</strong>：能量的控制与转换（输出能量来自<strong>直流电源</strong>，晶体管用输入变化控制输出电流，并从直流电源取得输出所需能量）；前提是<strong>不失真</strong>。 • <strong>增益</strong>：$\dot A_u=\dot U_o/\dot U_i$、$\dot A_{us}=\dfrac{R_i}{R_s+R_i}\dot A_u$。 • <strong>输入电阻</strong>：$R_i=\dot U_i/\dot I_i$（越大越好，少向信号源取电流）。 • <strong>输出电阻</strong>：$R_o=\left(\dfrac{U_o'}{U_o}-1\right)R_L$（实测法，$U_o'$ 为空载电压；越小带载能力越强）。 • <strong>通频带</strong>：$f_{bw}=f_H-f_L$（增益降至 $0.707\vert A_{um}\vert $ 即 $-3\text{ dB}$ 处）；失真系数 $D$、最大不失真输出 $U_{om}$、功率 $P_{om}$ 与效率 $\eta$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.2" aria-label="完成 K2.2基本共射元件作用与 Q 点必要性"></td><td><strong class="item-title"><span class="code">K2.2</span>基本共射元件作用与 Q 点必要性</strong><span class="detail">　<code>[课本 P63–65]</code> • $V_{BB}, R_b$：使发射结正偏并决定 $I_{BQ}$； • $V_{CC}$：使集电结反偏并提供能量； • $R_c$：把集电极电流变化 $\Delta i_C$ 转换成电压变化 $\Delta u_{CE}$； • <strong>设置 Q 点必要性</strong>：叠加合适直流偏置，使整个信号周期内晶体管始终工作在放大区，不产生截止/饱和失真。 • <strong>相位</strong>：共射电路输入与输出<strong>反相</strong>（无论 NPN 还是 PNP！）。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.3" aria-label="完成 K2.3放大电路组成原则与四步改错"></td><td><strong class="item-title"><span class="code">K2.3</span>放大电路组成原则与四步改错</strong><span class="detail">　<code>[作业 2.1][课本 P65–67][例 2.2.1]</code> • 四原则：直流电源极性与管型匹配；发射结正偏、集电结反偏；输入信号能有效加到 b-e 间；输出信号能有效取出。 • <strong>直接耦合 vs 阻容耦合</strong>：阻容用大电容 $C_1, C_2$ 隔直通交（电解电容“+”极接高直流电位端！PNP 负电源时极性反接）。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">§2.3 放大电路的分析方法（印刷 P68–83）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.4" aria-label="完成 K2.4直流通路与交流通路变形规则"></td><td><strong class="item-title"><span class="code">K2.4</span>直流通路与交流通路变形规则</strong><span class="detail">　<code>[录音强调][PPT 红字][课本 P68–70]</code> • <strong>直流通路</strong>：电容<strong>开路</strong>、电感/变压器绕组<strong>短路</strong>、信号源<strong>短路（保留 $R_s$）<strong>。 • </strong>交流通路<strong>：大电容</strong>短路<strong>、理想直流电源</strong>短路（接地）<strong>。 • </strong>直接耦合 vs 阻容耦合</strong>：直接耦合中 $R_s, R_L$ <strong>进入直流通路，影响 Q 点</strong>（作业 2.4、2.7 必用戴维宁重算）；阻容耦合中 Q 点与 $R_s, R_L$ 无关！</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.5" aria-label="完成 K2.5图解法、失真与交流负载线"></td><td><strong class="item-title"><span class="code">K2.5</span>图解法、失真与交流负载线</strong><span class="detail">　<code>[录音强调][作业 2.4/2.10][课本 P70–75]</code> • 两条直流线：输入 $u_{BE}=V_{BB}-i_B R_b$；输出直流负载线 $u_{CE}=V_{CC}-i_C R_c$。 • <strong>交流负载线</strong>：必过 <strong>Q 点</strong>，斜率 <strong>$-1/R_L'$</strong>（$R_L'=R_c/\!/R_L$，比直流负载线更陡）。 • <strong>失真判定（NPN 共射）</strong>：Q 过高 → <strong>饱和失真（输出削底）</strong>；Q 过低 → <strong>截止失真（输出削顶）</strong>。 • <strong>最大不失真输出有效值</strong>：$$U_{om}=\frac{\min(U_{CEQ}-U_{CES},\; I_{CQ}R_L')}{\sqrt{2}}$$（空载时 $I_{CQ}R_L'$ 换为 $V_{CC}-U_{CEQ}$）。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.6" aria-label="完成 K2.6h 参数简化模型与动态计算"></td><td><strong class="item-title"><span class="code">K2.6</span>h 参数简化模型与动态计算</strong><span class="detail">　<code>[录音强调][PPT 红框][课本 P75–83]</code> • 简化模型：b-e 间换 <strong>$r_{be}$<strong>，c-e 间换受控电流源 </strong>$\beta\dot I_b$<strong>。 • </strong>$r_{be}$ 必背公式</strong>（$r_{bb'}$ 不给取 $200\ \Omega$）：$$r_{be} \approx r_{bb'} + (1+\beta)\frac{26\text{ mV}}{I_{EQ}(\text{mA})}$$ • 基本共射指标：$\dot A_u = -\dfrac{\beta R_L'}{r_{be}}$，$R_i = R_b/\!/r_{be}$，$R_o = R_c$。 • <strong>求 $R_o$ 四步（PPT 第 13 页）</strong>：① 断 $R_L$；② 令 $\dot U_s=0$（留 $R_s$）；③ 外加 $\dot U_o$；④ 求 $\dot I_o$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">§2.4 静态工作点的稳定（印刷 P83–89）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.7" aria-label="完成 K2.7分压偏置稳 Q 点原理与静态估算"></td><td><strong class="item-title"><span class="code">K2.7</span>分压偏置稳 Q 点原理与静态估算</strong><span class="detail">　<code>[课件强调][例 2.4.1][课本 P84–87]</code> • <strong>稳 Q 原理两句话</strong>：① $I_1 \gg I_{BQ}$ 使基极电位 $U_{BQ}$ 基本固定；② $R_e$ 产生直流负反馈：$T\uparrow \to I_C\uparrow \to I_E\uparrow \to U_E\uparrow \to U_{BE}=U_B-U_E\downarrow \to I_B\downarrow \to I_C\downarrow$。 • <strong>估算条件</strong>：$R_{b1}/\!/R_{b2} \ll (1+\beta)R_e$（通常差 10 倍以上；不满足时用分压开路电压 $V_B^*$，列戴维宁回路 $I_{BQ}=\dfrac{V_B^*-U_{BEQ}}{R_b+(1+\beta)R_e}$）。 • <strong>估算 4 步（先 $I_E$ 后 $I_B$）</strong>：$U_{BQ}=\dfrac{R_{\text{下}}}{R_{\text{上}}+R_{\text{下}}}V_{CC} \to I_{EQ}=\dfrac{U_{BQ}-U_{BEQ}}{R_e} \to I_{BQ}=\dfrac{I_{EQ}}{1+\beta} \to U_{CEQ}\approx V_{CC}-I_{EQ}(R_c+R_e)$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.8" aria-label="完成 K2.8有 $C_e$、无 $C_e$、部分旁路变形"></td><td><strong class="item-title"><span class="code">K2.8</span>有 $C_e$、无 $C_e$、部分旁路变形</strong><span class="detail">　<code>[课件强调][例 2.4.1(2)][习题 2.11]</code> • <strong>有 $C_e$（全旁路）</strong>：$R_e$ 被短路，$A_u=-\dfrac{\beta R_L'}{r_{be}}$，$R_i=R_{b1}/\!/R_{b2}/\!/r_{be}$。 • <strong>无 $C_e$（或 $C_e$ 开路）</strong>：整个 $R_e$ 留进交流通路，经 $(1+\beta)$ 折算：$$A_u = -\frac{\beta R_L'}{r_{be}+(1+\beta)R_e} \approx -\frac{R_L'}{R_e},\quad R_i=R_{b1}/\!/R_{b2}/\!/[r_{be}+(1+\beta)R_e]$$ • <strong>部分旁路</strong>（$R_e=R_{e1}+R_{e2}$，$C_e$ 只并 $R_{e2}$）：直流用 $R_{e1}+R_{e2}$，交流公式里只放没被旁路的 $R_{e1}$！</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.9" aria-label="完成 K2.9温度补偿措施（二极管/热敏电阻）"></td><td><strong class="item-title"><span class="code">K2.9</span>温度补偿措施（二极管/热敏电阻）</strong><span class="detail">　<code>[课件强调][思考题 2.4.2][课本 P88–89]</code> • 二极管反向/正向特性补偿（图 2.4.6）； • <strong>热敏电阻替换</strong>：替换<strong>下偏置电阻（接地）</strong>用<strong>负温度系数</strong>；替换<strong>上偏置电阻（接 $V_{CC}$）<strong>用</strong>正温度系数</strong>。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">§2.5 晶体管三种基本接法（印刷 P89–94）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.10" aria-label="完成 K2.10认接法三步与电阻折算 $(1+\beta)$"></td><td><strong class="item-title"><span class="code">K2.10</span>认接法三步与电阻折算 $(1+\beta)$</strong><span class="detail">　<code>[录音强调][课本 P89–93]</code> • <strong>认接法</strong>：交流通路中看信号进出脚——<strong>b 进 c 出 = 共射</strong>、<strong>b 进 e 出 = 共集</strong>、<strong>e 进 c 出 = 共基</strong>。 • <strong>电阻折算</strong>：从基极看发射极电阻 <strong>$\times (1+\beta)$<strong>；从发射极看基极回路电阻 </strong>$\div (1+\beta)$</strong>。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.11" aria-label="完成 K2.11共集电路（射极输出器）"></td><td><strong class="item-title"><span class="code">K2.11</span>共集电路（射极输出器）</strong><span class="detail">　<code>[PPT 第 4–8 页红字][例 2.5.1][习题 2.12]</code> • $\dot A_u = \dfrac{(1+\beta)R_L'}{r_{be}+(1+\beta)R_L'} \approx 1$（同相，$R_L'=R_e/\!/R_L$）； • <strong>PPT 红字（$R_i$ 与 $R_L$ 有关！）</strong>：$R_i = R_b /\!/ [r_{be} + (1+\beta)(R_e/\!/R_L)]$（很大）； • <strong>PPT 红字（$R_o$ 与 $R_s$ 有关！）</strong>：$R_o = R_e /\!/ \dfrac{r_{be} + R_b/\!/R_s}{1+\beta}$（极小）。 • <strong>四条应用（PPT 第 8 页原文）</strong>：① 作多级输入级（高 $R_i$）；② 作末级输出级（低 $R_o$）；③ 作中间缓冲/隔离级；④ 有电流放大可作功率放大级。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.12" aria-label="完成 K2.12共基电路与单电源横摆变形"></td><td><strong class="item-title"><span class="code">K2.12</span>共基电路与单电源横摆变形</strong><span class="detail">　<code>[录音强调][PPT 第 10/13 页][例 2.5.2]</code> • 静态（双电源最外圈 KVL）：$U_{CEQ}\approx V_{CC}-I_{EQ}R_c+U_{BEQ}$；单电源阻容耦合共基静态与分压偏置完全相同。 • 动态（将基极 b 作为交流公共端）：$$\dot A_u = +\frac{\beta R_L'}{r_{be}} \text{（同相）},\quad R_i = R_e /\!/ \frac{r_{be}}{1+\beta},\quad R_o = R_c$$ · （若是双电源基本共基，信号源串在 $R_e$ 上，则 $R_i = R_e + \dfrac{r_{be}}{1+\beta}$，$\dot A_u = \dfrac{\beta R_c}{r_{be}+(1+\beta)R_e}$）。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">§2.6 场效应管放大电路与 §2.7 派生电路（印刷 P94–106）</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.13" aria-label="完成 K2.13FET 静态偏置与二次方程舍根"></td><td><strong class="item-title"><span class="code">K2.13</span>FET 静态偏置与二次方程舍根</strong><span class="detail">　<code>[录音强调][PPT 第 7 页例题][课本 P94–96]</code> • $I_G=0 \Rightarrow R_g$ 上无压降。 • <strong>自给偏压</strong>：$U_{GSQ} = -I_{DQ}R_s$ → 联立 $I_D=I_{DSS}(1-U_{GS}/U_{GS(\text{off})})^2$ 解一元二次方程并<strong>舍根</strong>（取 $U_{GS(\text{off})}&amp;lt;U_{GSQ}&amp;lt;0$）！<strong>此处的零栅压自给偏压不能使 N 沟道增强型 MOS 导通。</strong> • <strong>分压式偏置</strong>（6 种管通用）：$U_{GQ}=\dfrac{R_{g1}}{R_{g1}+R_{g2}}V_{DD}$，$U_{GSQ}=U_{GQ}-I_{DQ}R_s$；串兆欧级 <strong>$R_{g3}$</strong> 以提高输入电阻（对静态无影响）。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.14" aria-label="完成 K2.14FET 小信号模型、$g_m$ 与共源/共漏"></td><td><strong class="item-title"><span class="code">K2.14</span>FET 小信号模型、$g_m$ 与共源/共漏</strong><span class="detail">　<code>[PPT 第 12–16 页][例 2.6.1/2.6.2]</code> • 小信号模型：g-s 间<strong>开路</strong>，d-s 间为受控电流源 <strong>$g_m\dot U_{gs}$</strong>（一般忽略 $r_{ds}$）。 • <strong>$g_m$ 两必背公式</strong>： · - 增强型：$g_m = \dfrac{2}{U_{GS(\text{th})}}\sqrt{I_{DO}I_{DQ}}$； · - 结/耗尽型：$g_m = -\dfrac{2I_{DSS}}{U_{GS(\text{off})}}\left(1-\dfrac{U_{GSQ}}{U_{GS(\text{off})}}\right)$。 • <strong>共源（类比共射）</strong>：有 $C_s$ 时 $\dot A_u = -g_m R_L'$；<strong>无 $C_s$ 时 $\dot A_u = -\dfrac{g_m R_L'}{1+g_m R_s}$</strong>；分压偏置 $R_i = R_{g3}+R_{g1}/\!/R_{g2}$；$R_o = R_d$。 • <strong>共漏（类比共集）</strong>：$\dot A_u = \dfrac{g_m R_L'}{1+g_m R_L'} \approx 1$（同相），$R_o = R_s /\!/ \dfrac{1}{g_m}$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.15" aria-label="完成 K2.15§2.7 复合管与共射-共基 / 共集-共基"></td><td><strong class="item-title"><span class="code">K2.15</span>§2.7 复合管与共射-共基 / 共集-共基</strong><span class="detail">　<code>[录音强调][PPT 讨论一][习题 2.18][课本 P100–106]</code> • <strong>复合管铁律</strong>：① 前管输出电流（c 或 e）必须能顺着作为后管输入电流（b）；② <strong>等效管型 = 第 1 管类型</strong>（$i_B$ 方向定管型）；③ <strong>$\beta \approx \beta_1\beta_2$<strong>；④ </strong>FET 只能放第 1 管位置</strong>（放后面 $I_G=0$ 电流流不进去！）。 • <strong>复合管共射</strong>：$r_{be} \approx r_{be1}+(1+\beta_1)r_{be2}$，$R_i$ 显著增大、对信号源驱动电流要求变低，$\vert A_u\vert $ 与单管相近。 • <strong>共射-共基（Cascode）</strong>：第一级共射提供高增益，第二级共基输入电阻小使第一级密勒效应大幅减弱 → <strong>展宽高频频带</strong>！ • <strong>共集-共基</strong>：输入电阻大、频带宽。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第二部分 · 题目追踪</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">教材例题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-1-例-2-2-1" aria-label="完成 【例 2.2.1】PNP 阻容耦合共射电路与极性反转"></td><td><strong class="item-title">【例 2.2.1】PNP 阻容耦合共射电路与极性反转</strong><span class="stem">　<code>[课本 P66]</code> 用 PNP 管组成阻容耦合共射放大电路，说明电源、电解电容极性与输入输出相位关系。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-2-例-2-3-1-PPT-讨论" aria-label="完成 【例 2.3.1 &amp;amp; PPT 讨论】Q 点移动反推参数变化与 $V_{CC}$ 选择"></td><td><strong class="item-title">【例 2.3.1 &amp; PPT 讨论】Q 点移动反推参数变化与 $V_{CC}$ 选择</strong><span class="stem">　<code>[课本 P74][PPT 讨论]</code> 已知输出特性曲线上静态工作点依次移动 $Q_1\to Q_2\to Q_3\to Q_4$，反推对应改变的电路参数，比较各点失真与动态范围，并给出电源 $V_{CC}$ 选择条件（PPT 第 3 问）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-5-例-2-3-2-例-2-3-3" aria-label="完成 【例 2.3.2 &amp;amp; 例 2.3.3】基本共射与阻容共射全指标对比计算"></td><td><strong class="item-title">【例 2.3.2 &amp; 例 2.3.3】基本共射与阻容共射全指标对比计算</strong><span class="stem">　<code>[课本 P81–82]</code> ① <strong>例 2.3.2</strong>（基本共射）：$V_{BB}=1\text{ V}, R_b=24\text{ k}\Omega, V_{CC}=12\text{ V}, R_c=5.1\text{ k}\Omega, \beta=100, r_{bb'}=100\ \Omega$；② <strong>例 2.3.3</strong>（阻容共射）：$V_{CC}=12\text{ V}, R_b=510\text{ k}\Omega, R_c=R_L=3\text{ k}\Omega, \beta=80, r_{bb'}=150\ \Omega, R_s=2\text{ k}\Omega$，求静态与动态指标并分析 $C_2$ 短路后果。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-7-例-2-5-1-2-5-2-PPT-讨论一-二-思考题" aria-label="完成 【例 2.5.1 / 2.5.2 &amp;amp; PPT 讨论一/二/思考题】共集、共基、单电源共基横摆与二极管调 $A_u$"></td><td><strong class="item-title">【例 2.5.1 / 2.5.2 &amp; PPT 讨论一/二/思考题】共集、共基、单电源共基横摆与二极管调 $A_u$</strong><span class="stem">　<code>[课本 P91–93][PPT 独有]</code> 收录基本共集（例 2.5.1）、基本共基（例 2.5.2）、PPT 讨论一（单入双出）、PPT 思考题（单电源共基）及 PPT 讨论二（带二极管共射）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-8-例-2-6-1-2-6-2-PPT-5-道-FET-题" aria-label="完成 【例 2.6.1 / 2.6.2 &amp;amp; PPT 5 道 FET 题】共源、共漏与 JFET 自给偏压二次方程舍根"></td><td><strong class="item-title">【例 2.6.1 / 2.6.2 &amp; PPT 5 道 FET 题】共源、共漏与 JFET 自给偏压二次方程舍根</strong><span class="stem">　<code>[课本 P98–100][PPT 独有]</code> 收录基本共源（例 2.6.1）、基本共漏（例 2.6.2）、PPT 第 7 页 JFET 自给偏压、PPT 第 12–16 页分压共源/共漏全部核心推导。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">自测题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-9-自测题一-1-7-自测题二-a-i" aria-label="完成 【自测题一 (1)–(7) &amp;amp; 自测题二 (a)–(i)】放大概念正误判断与九图能否放大排查"></td><td><strong class="item-title">【自测题一 (1)–(7) &amp; 自测题二 (a)–(i)】放大概念正误判断与九图能否放大排查</strong><span class="stem">　<code>[课本 P114–115]</code> ① 自测题一：判断 7 条关于放大本质、能量来源与失真的说法；② 自测题二：逐图判断 (a)–(i) 九个电路能否正常放大正弦波。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-10-自测题三-自测题四" aria-label="完成 【自测题三 &amp;amp; 自测题四】阻容共射参数反推与失真调节"></td><td><strong class="item-title">【自测题三 &amp; 自测题四】阻容共射参数反推与失真调节</strong><span class="stem">　<code>[课本 P114–115]</code> ① <strong>自测题三</strong>：$V_{CC}=12\text{ V}, \beta=100, U_{BEQ}=0.7\text{ V}$，求 $I_{BQ}=20\ \mu\text{A}$ 时的 $R_b$、$U_{CEQ}=6\text{ V}$ 时的 $R_c$ 及空载/带载输出；② <strong>自测题四</strong>：$V_{CC}=12\text{ V}, R_c=R_L=3\text{ k}\Omega, U_{CEQ}=6\text{ V}$ 四道选择题。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-11-自测题五-A-E-自测题六" aria-label="完成 【自测题五 (A–E) &amp;amp; 自测题六】五种基本组态性能对比与 FET 补全电路"></td><td><strong class="item-title">【自测题五 (A–E) &amp; 自测题六】五种基本组态性能对比与 FET 补全电路</strong><span class="stem">　<code>[课本 P115–116]</code> ① <strong>自测题五</strong>：从 A 共射 / B 共集 / C 共基 / D 共源 / E 共漏中按 6 项指标选型；② <strong>自测题六</strong>：未画完电路（$U_{GQ}=0$、下端接地、上端经 $R$ 接 $+V_{CC}$），接入两种 FET 使能正常放大。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课后习题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-12-习题-2-1" aria-label="完成 【习题 2.1】四图保留共射接法四步改错"></td><td><strong class="item-title">【习题 2.1】四图保留共射接法四步改错</strong><span class="stem">　<code>[作业][教材 P116，原 PDF139 图 P2.1]</code> 逐图改正 (a)–(d) 四个电路，要求保留共射接法使之能正常放大正弦交流信号（原图见 <code>p2_1.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-13-习题-2-2-习题-2-3" aria-label="完成 【习题 2.2 &amp;amp; 习题 2.3】四电路直/交流通路绘制与符号推导"></td><td><strong class="item-title">【习题 2.2 &amp; 习题 2.3】四电路直/交流通路绘制与符号推导</strong><span class="stem">　<code>[作业][教材 P116–117，原 PDF139–140 图 P2.2]</code> 画出图 P2.2(a)–(d) 的直流通路与交流通路，并对 2.3(a)(b) 写出 $Q, A_u, R_i, R_o$ 表达式（原图见 <code>p2_1_3.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-14-习题-2-4" aria-label="完成 【习题 2.4】直接耦合共射空载与带载图解对比"></td><td><strong class="item-title">【习题 2.4】直接耦合共射空载与带载图解对比</strong><span class="stem">　<code>[作业·PPT 讲过]</code> 直接耦合基本共射 $V_{CC}=12\text{ V}, R_c=3\text{ k}\Omega, R_b=15\text{ k}\Omega, V_{BB}=1\text{ V}, R_L=3\text{ k}\Omega$，用图解法求 $R_L=\infty$ 和 $R_L=3\text{ k}\Omega$ 时的 Q 点与 $U_{om}$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-15-习题-2-5" aria-label="完成 【习题 2.5】阻容共射 12 项性能指标正误判别"></td><td><strong class="item-title">【习题 2.5】阻容共射 12 项性能指标正误判别</strong><span class="stem">　<code>[教材 P117–118 图 P2.5]</code> 阻容共射 $\beta=80, r_{be}=1\text{ k}\Omega, R_b=510\text{ k}\Omega, R_c=R_L=5\text{ k}\Omega, R_s=2\text{ k}\Omega, U_s=60\text{ mV}$，判断 (1)–<b>(12)</b> 项公式与数值对错。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-16-习题-2-6" aria-label="完成 【习题 2.6】共射放大电路 5 种开路/短路故障测 $U_C$ 分析"></td><td><strong class="item-title">【习题 2.6】共射放大电路 5 种开路/短路故障测 $U_C$ 分析</strong><span class="stem">　<code>[作业][教材 P118 图 P2.6]</code> $V_{CC}=15\text{ V}, R_{b1}=4.3\text{ k}\Omega$（接输入端）, $R_{b2}=82\text{ k}\Omega$（接电源）, $R_c=5.1\text{ k}\Omega, \beta=120, U_{CES}=0.5\text{ V}$，测直流集电极电位 $U_C$（测量时输入直流为 $0$），分析正常及 5 种故障下的 $U_C$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-17-习题-2-7-习题-2-8" aria-label="完成 【习题 2.7 &amp;amp; 习题 2.8】直接耦合戴维宁全指标与 PNP 变图破局"></td><td><strong class="item-title">【习题 2.7 &amp; 习题 2.8】直接耦合戴维宁全指标与 PNP 变图破局</strong><span class="stem">　<code>[作业][教材 P118]</code> ① <strong>习题 2.7</strong>：直接耦合 $V_{CC}=15\text{ V}, R_b=56\text{ k}\Omega, R_c=5\text{ k}\Omega, R_s=3\text{ k}\Omega, \beta=80$，比较 $R_L=\infty$ 与 $R_L=3\text{ k}\Omega$ 的 Q 点与动态指标；② <strong>习题 2.8</strong>：将共射电路换为 PNP 管，分析交直流与失真变化。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-18-习题-2-9-习题-2-10" aria-label="完成 【习题 2.9 &amp;amp; 习题 2.10】反推 $R_b/R_c$ 最小值与最大不失真最优 Q 点"></td><td><strong class="item-title">【习题 2.9 &amp; 习题 2.10】反推 $R_b/R_c$ 最小值与最大不失真最优 Q 点</strong><span class="stem">　<code>[作业][教材 P119，原 PDF142]</code> ① <strong>习题 2.9</strong>：<b>(1)</b> $V_{CC}=12\text{ V}, R_c=3\text{ k}\Omega, \beta=100$，求 $U_{CEQ}=6\text{ V}$ 时的 $R_b$；<b>(2)</b> $\beta=100, r_{be}=1\text{ k}\Omega, R_L=5\text{ k}\Omega$，要求 $U_i=1\text{ mV}$ 时 $U_o&amp;gt;220\text{ mV}$，求 $R_c$ 最小值；② <strong>习题 2.10</strong>：$V_{CC}=12\text{ V}, R_c=R_L=3\text{ k}\Omega, U_{CES}=0.6\text{ V}, \beta=100$，求 $I_{CQ}=2\text{ mA}$ 时的 $U_{om}$ 及最大不失真输出时的最优 $R_b$（原图见 <code>p2_9_13.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-20-习题-2-12" aria-label="完成 【习题 2.12】阻容耦合共集空载/带载 $R_i$ 与含源阻 $R_o$ 计算"></td><td><strong class="item-title">【习题 2.12】阻容耦合共集空载/带载 $R_i$ 与含源阻 $R_o$ 计算</strong><span class="stem">　<code>[作业][教材 P119 图 P2.12]</code> 阻容耦合共集电路，$V_{CC}=15\text{ V}, R_b=200\text{ k}\Omega, R_e=3\text{ k}\Omega, R_s=2\text{ k}\Omega, \beta=80, r_{be}=1\text{ k}\Omega$，求 Q 点、空载与带 $R_L=3\text{ k}\Omega$ 时的 $A_u, R_i$ 及 $R_o$（原图见 <code>p2_9_13.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-21-习题-2-13" aria-label="完成 【习题 2.13】射极电阻旁路有效与 $C_3$ 开路对比"></td><td><strong class="item-title">【习题 2.13】射极电阻旁路有效与 $C_3$ 开路对比</strong><span class="stem">　<code>[教材 P119]</code> $V_{CC}=12\text{ V}, R_b=300\text{ k}\Omega, R_c=R_L=3\text{ k}\Omega, R_e=1\text{ k}\Omega, R_s=2\text{ k}\Omega, \beta=60, r_{bb'}=100\ \Omega, U_s=10\text{ mV}$，求 Q 点及 $C_3$ 正常与开路时的 $R_i, A_u, U_i, U_O$（原图见 <code>p2_9_13.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-22-习题-2-14-习题-2-15" aria-label="完成 【习题 2.14 &amp;amp; 习题 2.15】FET 共源改错与 JFET 自给偏压二次方程舍根"></td><td><strong class="item-title">【习题 2.14 &amp; 习题 2.15】FET 共源改错与 JFET 自给偏压二次方程舍根</strong><span class="stem">　<code>[作业][教材 P120，原 PDF143]</code> ① <strong>习题 2.14</strong>：改正 (a)–(c) 三个 FET 共源电路；② <strong>习题 2.15</strong>：图 P2.15，$V_{DD}=10\text{ V}, R_d=5\text{ k}\Omega, R_s=2\text{ k}\Omega, R_g=1\text{ M}\Omega, I_{DSS}=4\text{ mA}, U_{\text{off}}=-4\text{ V}$，求 Q 点、$g_m$ 与动态指标（原图见 <code>p2_14_15.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-23-习题-2-16-习题-2-17" aria-label="完成 【习题 2.16 &amp;amp; 习题 2.17】N 增强 MOS 计算、失真修正与增益提升"></td><td><strong class="item-title">【习题 2.16 &amp; 习题 2.17】N 增强 MOS 计算、失真修正与增益提升</strong><span class="stem">　<code>[作业][教材 P120–121，原 PDF143–144]</code> ① <strong>习题 2.16</strong>：$V_{DD}=15\text{ V}, R_d=10\text{ k}\Omega, V_{GG}=3\text{ V}$，转移特性 $U_{\text{th}}=2\text{ V}$、$U_{GS}=4\text{ V}$ 时 $I_D=4\text{ mA}$，求 Q 点、$g_m$ 与 $A_u$；② <strong>习题 2.17</strong>：分析 N 增强 MOS 共源电路底部/顶部失真调法与增大 $\vert A_u\vert$ 措施（原图见 <code>p2_16_17.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-24-习题-2-18" aria-label="完成 【习题 2.18】七种复合管接法逐图判定与等效端子"></td><td><strong class="item-title">【习题 2.18】七种复合管接法逐图判定与等效端子</strong><span class="stem">　<code>[课本 P122，原 PDF145·同 PPT 讨论一]</code> 逐图判断图 P2.18(a)–(g) 能否构成正常复合管，能的标出等效管型与 b/c/e 端子（原图见 <code>p2_18.svg</code>）。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课堂例题／思考题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-3-PPT-讨论-先饱和还是先截止" aria-label="完成 【PPT 讨论（先饱和还是先截止）】空载与带载动态范围翻转对比"></td><td><strong class="item-title">【PPT 讨论（先饱和还是先截止）】空载与带载动态范围翻转对比</strong><span class="stem">　<code>[PPT 第 15 页·课本无]</code> 阻容共射 $V_{CC}=12\text{ V}, R_c=R_L=3\text{ k}\Omega, I_{CQ}=2\text{ mA}, U_{CES}=0.7\text{ V}$，比较空载与带载时先发生哪种失真并求 $U_{om}$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-4-PPT-例题-课件第-17-页" aria-label="完成 【PPT 例题（课件第 17 页）】直接耦合共射图解法与戴维宁等效"></td><td><strong class="item-title">【PPT 例题（课件第 17 页）】直接耦合共射图解法与戴维宁等效</strong><span class="stem">　<code>[PPT 独有]</code> 直接耦合基本共射 $V_{CC}=16\text{ V}, R_c=R_L=3\text{ k}\Omega$（$R_L$ 直接接 c 极），$R_b=10\text{ k}\Omega, V_{BB}=1\text{ V}, \beta=80, r_{bb'}=200\ \Omega$，给输入特性曲线，说明为何用图解法求 $I_{BQ}, U_{BEQ}$ 并给出 $U_{CEQ}$ 求法。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">变形／变式题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-6-例-2-4-1-课件例-2" aria-label="完成 【例 2.4.1 &amp;amp; 课件例 2】分压偏置稳 Q 点、去 $C_e$ 与部分旁路变形"></td><td><strong class="item-title">【例 2.4.1 &amp; 课件例 2】分压偏置稳 Q 点、去 $C_e$ 与部分旁路变形</strong><span class="stem">　<code>[课本 P87–88][课件强调]</code> ① <strong>例 2.4.1</strong>：$V_{CC}=12\text{ V}, R_{b1}=5\text{ k}\Omega$（下）, $R_{b2}=15\text{ k}\Omega$（上）, $R_e=2.3\text{ k}\Omega, R_c=R_L=5.1\text{ k}\Omega, \beta=50, r_{be}=1.5\text{ k}\Omega$，求 Q 点、有/无 $C_e$ 动态指标及 $R_{b1}$ 开路故障；② <strong>课件例 2（部分旁路）</strong>：$V_{CC}=12\text{ V}, R_{\text{上}}=60\text{ k}, R_{\text{下}}=20\text{ k}, R_{e1}=0.3\text{ k}$（未旁路）, $R_{e2}=2.7\text{ k}$（被旁路）, $R_c=R_L=6\text{ k}, \beta=50, U_{BE}=0.6\text{ V}$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-19-习题-2-11" aria-label="完成 【习题 2.11】分压偏置部分旁路、$\beta$ 翻倍与 $C_e$ 开路变形"></td><td><strong class="item-title">【习题 2.11】分压偏置部分旁路、$\beta$ 翻倍与 $C_e$ 开路变形</strong><span class="stem">　<code>[作业][教材 P119 图 P2.11]</code> $V_{CC}=12\text{ V}$，上 $R_{b2}=25\text{ k}\Omega$、下 $R_{b1}=5\text{ k}\Omega$、$R_f=0.3\text{ k}\Omega$（未旁路）、$R_e=1\text{ k}\Omega$（被 $C_e$ 旁路）、$R_c=R_L=5\text{ k}\Omega$、$\beta=100, r_{bb'}=0.1\text{ k}\Omega$，求：<b>(1)</b> Q 点与动态指标；<b>(2)</b> $\beta$ 改为 $200$ 后的 Q 点；<b>(3)</b> $C_e$ 开路后的动态指标（原图见 <code>p2_9_13.svg</code>）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-26-强化-01" aria-label="完成 【强化 01】由两次测量反求偏置电阻和负载电阻"></td><td><strong class="item-title">【强化 01】由两次测量反求偏置电阻和负载电阻</strong><span class="stem">　NPN 管组成固定偏置阻容耦合共射电路，射极接地，基极通过 $R_b$ 接 $V_{CC}$，集电极通过 $R_c$ 接 $V_{CC}$，输出经耦合电容接 $R_L$。已知 $V_{CC}=15\text{ V}$，$R_c=4\text{ k}\Omega$，$\beta=80$，$U_{BEQ}=0.70\text{ V}$，$r_{be}=1.60\text{ k}\Omega$。实测 $U_{CEQ}=7.00\text{ V}$；中频不失真时，输入端与负载两端的电压有效值分别为 $2.00\text{ mV}$ 和 $240\text{ mV}$。忽略管子的输出电阻，求 $R_b$、$R_L$，并写出带符号的中频电压增益。 · 真题母题为[安徽师范大学 2018 年硕士研究生招生初试 902《模拟电子技术基础》第 3 题](https://yz.ahnu.edu.cn/__local/4/F4/DF/958155142EE87F8938C736CB964_D49391FA_98377.pdf?e=.pdf#page=1)。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-27-强化-02" aria-label="完成 【强化 02】高 Q 点先削哪一侧"></td><td><strong class="item-title">【强化 02】高 Q 点先削哪一侧</strong><span class="stem">　NPN 阻容耦合共射电路的射极接地，$V_{CC}=14.0\text{ V}$，$R_c=R_L=4.0\text{ k}\Omega$，$I_{CQ}=3.0\text{ mA}$，$U_{CES}=0.20\text{ V}$。中频正弦输入从零缓慢增大，按交流负载线判定首先出现的现象（单选）。 · A. 截止，输出顶部削平 B. 饱和，输出底部削平 C. 饱和，输出顶部削平 D. 两侧同时开始削平。 · 真题母题为[暨南大学 2025 年硕士研究生入学考试 823《电子技术基础（A）》第二大题第 2 小题](https://yz.jnu.edu.cn/_upload/article/files/df/c8/ce6e82794d15812f482df8904eb3/3b200ce6-ce23-4ab2-adff-9355e5dda229.pdf#page=1)。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-28-强化-03" aria-label="完成 【强化 03】把负载线余量填成有效值"></td><td><strong class="item-title">【强化 03】把负载线余量填成有效值</strong><span class="stem">　NPN 阻容耦合共射电路的射极接地，$V_{CC}=12\text{ V}$，$R_c=3.0\text{ k}\Omega$，$R_L=6.0\text{ k}\Omega$，$I_{CQ}=1.50\text{ mA}$，$U_{CES}=0.30\text{ V}$。中频正弦输入缓慢增大。填空：截止侧可用峰值为____，饱和侧可用峰值为____，最大不失真正弦输出有效值为____。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-29-强化-04" aria-label="完成 【强化 04】换负载后为何先截到另一端"></td><td><strong class="item-title">【强化 04】换负载后为何先截到另一端</strong><span class="stem">　某射极接地的 NPN 阻容耦合共射电路工作于放大区。空载时增大中频正弦输入，输出底部先削平；经原耦合电容接入较小的 $R_L$ 后，输出反而顶部先削平。说明 Q 点、交流负载线斜率和两侧摆幅分别怎样变化，并写出发生这种翻转的条件。忽略管子输出电阻。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-30-强化-05" aria-label="完成 【强化 05】按目标增益反配射极电阻"></td><td><strong class="item-title">【强化 05】按目标增益反配射极电阻</strong><span class="stem">　某分压偏置 NPN 共射电路的射极电阻分为串联两段，总值 $1.20\text{ k}\Omega$。设计时保持总值不变，只有其中一段被理想中频旁路电容跨接。已知 $\beta=79$，$r_{be}=2.0\text{ k}\Omega$，$R_c=R_L=4.0\text{ k}\Omega$，输入电压从基极对地量取，忽略管子输出电阻。设计目标是中频端口增益 $A_u=-7.90$。填出未旁路段____、被旁路段____，列式解释调分段为何能维持原 Q 点。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-31-强化-06" aria-label="完成 【强化 06】输出耦合电容短路后的直流重算"></td><td><strong class="item-title">【强化 06】输出耦合电容短路后的直流重算</strong><span class="stem">　射极接地的 NPN 共射级由固定的基极偏置设定 $I_{CQ}=1.50\text{ mA}$。$V_{CC}=12.0\text{ V}$，$R_c=R_L=4.0\text{ k}\Omega$。原负载经输出耦合电容接入，现该电容被导线替代，输入端保持原接法。假定两种状态下晶体管都处于放大区，忽略厄利效应和管子输出电阻。选择故障后的集电极直流电位与中频交流负载组合，并解释其变化。 · A. $6.0\text{ V}$、$2.0\text{ k}\Omega$ B. $3.0\text{ V}$、$4.0\text{ k}\Omega$ C. $3.0\text{ V}$、$2.0\text{ k}\Omega$ D. $6.0\text{ V}$、$4.0\text{ k}\Omega$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-32-强化-07" aria-label="完成 【强化 07】射随器带载后输入电阻填空"></td><td><strong class="item-title">【强化 07】射随器带载后输入电阻填空</strong><span class="stem">　某阻容耦合共集放大器的集电极在中频视为交流地，基极偏置网络对交流地等效为 $R_B=100\text{ k}\Omega$，射极接 $R_e=4.0\text{ k}\Omega$，并由电容耦合至 $R_L=4.0\text{ k}\Omega$。已知 $\beta=99$，$r_{be}=2.0\text{ k}\Omega$，忽略管子输出电阻。填空：信号源从放大器输入端看见的 $R_i=$____，从基极端电压到负载端电压的 $A_u=$____。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-33-强化-08" aria-label="完成 【强化 08】JFET 舍根后再算无旁路共源增益"></td><td><strong class="item-title">【强化 08】JFET 舍根后再算无旁路共源增益</strong><span class="stem">　N 沟道 JFET 共源级采用自给偏压，栅极经大电阻接地，$R_S=1.0\text{ k}\Omega$ 且无旁路，$V_{DD}=15.0\text{ V}$，$R_D=3.0\text{ k}\Omega$，负载 $R_L=6.0\text{ k}\Omega$ 经电容接在漏极。已知 $I_{DSS}=8.0\text{ mA}$，$U_{GS(\mathrm{off})}=-4.0\text{ V}$。采用平方律，忽略漏源小信号输出电阻。求 $I_{DQ}$、$U_{GSQ}$、$U_{DSQ}$ 及栅极端至负载端的中频增益，简述舍根与确认恒流区的理由。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-34-强化-09" aria-label="完成 【强化 09】测射随器输出电阻时保留源内阻"></td><td><strong class="item-title">【强化 09】测射随器输出电阻时保留源内阻</strong><span class="stem">　某阻容耦合共集级的射极电阻 $R_e=3.0\text{ k}\Omega$，偏置网络对交流地的电阻 $R_B=30\text{ k}\Omega$，信号源内阻 $R_s=30\text{ k}\Omega$，$\beta=99$，$r_{be}=1.0\text{ k}\Omega$。中频下将负载断开并把理想信号源电压置零，用外加测试源测量输出电阻。忽略晶体管输出电阻，结果最接近哪一个（单选）？ · A. $9.97\ \Omega$ B. $152\ \Omega$ C. $160\ \Omega$ D. $3.00\text{ k}\Omega$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-35-强化-10" aria-label="完成 【强化 10】共源—共栅为何减轻密勒效应"></td><td><strong class="item-title">【强化 10】共源—共栅为何减轻密勒效应</strong><span class="stem">　比较两个使用同一下管的小信号电路。方案甲为源极交流接地的单级共源，漏极在中频看到 $5.0\text{ k}\Omega$；方案乙为共源—共栅叠接，下管漏极向上看到的共栅输入电阻为 $100\ \Omega$。下管 $g_m=2.0\text{ mS}$、$C_{gd}=2.0\text{ pF}$，忽略管子输出电阻和其他寄生电容。用下管的局部中频增益估算两方案由 $C_{gd}$ 折算至下管栅极的等效输入电容，并解释差异。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-36-作图变式-2" aria-label="完成 【作图变式 2】换负载后重画共射交流负载线"></td><td><strong class="item-title">【作图变式 2】换负载后重画共射交流负载线</strong><span class="stem">　NPN 发射极接地，集电极经 $R_C=2.00\,\mathrm{k\Omega}$ 接 $V_{CC}=12.0\,\mathrm{V}$，输出经耦合电容接 $R_L$ 到地。已知 $I_{BQ}=40.0\,\mu\mathrm{A}$、$\beta=100$、$U_{CES}=0.20\,\mathrm{V}$，中频耦合电容视为短路。把母题 $R_L=2.00\,\mathrm{k\Omega}$ 换为 $1.00\,\mathrm{k\Omega}$。在同一 $u_{CE}\text{-}i_C$ 坐标系画直流线、母题与变式交流线，标两侧边界并判断先削哪一侧。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">仿真题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-25-仿真题-2-19-2-20" aria-label="完成 【仿真题 2.19 &amp;amp; 2.20】BJT 与 MOS 放大电路参数扫描与失真调试判据"></td><td><strong class="item-title">【仿真题 2.19 &amp; 2.20】BJT 与 MOS 放大电路参数扫描与失真调试判据</strong><span class="stem">　<code>[课本 P122]</code> ① <strong>2.19</strong>：对图 P2.5 改变 $R_b, R_c, \beta$，研究 $Q, A_u, R_i, R_o, U_{om}$；② <strong>2.20</strong>：对图 P2.17 设计 Q 点、修正失真并提高增益。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+</div>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const root = document.documentElement;
+const sheet = document.querySelector(".sheet");
+const boxes = [...document.querySelectorAll("[data-key]")];
+const storageKey = "course-print-checklist:" + sheet.dataset.chapter;
+const sizes = [...document.querySelectorAll("[data-size]")];
+let fontSize = 8.5;
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+const checked = new Set(Array.isArray(saved) ? saved : []);
+for (const box of boxes) box.checked = checked.has(box.dataset.key);
+
+function updateCount() {
+  const count = boxes.filter(box => box.checked).length;
+  byId("done").textContent = count || "___";
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(boxes.filter(box => box.checked).map(box => box.dataset.key)));
+  } catch {}
+  updateCount();
+}
+
+function fitDisplayMath() {
+  for (const display of sheet.querySelectorAll(".katex-display")) {
+    const math = display.querySelector(".katex-html");
+    if (!math || !display.clientWidth) continue;
+    math.style.zoom = "";
+    const width = math.getBoundingClientRect().width;
+    if (width > display.clientWidth) math.style.zoom = display.clientWidth / width;
+  }
+}
+
+function setFontSize(value) {
+  fontSize = Math.max(6, Math.min(16, value));
+  root.style.setProperty("--fs", fontSize.toFixed(1) + "pt");
+  byId("font-size").textContent = fontSize.toFixed(1) + "pt";
+  for (const button of sizes) button.setAttribute("aria-pressed", Number(button.dataset.size) === fontSize);
+  fitDisplayMath();
+}
+
+for (const button of sizes) button.onclick = () => setFontSize(Number(button.dataset.size));
+byId("smaller").onclick = () => setFontSize(fontSize - 0.5);
+byId("larger").onclick = () => setFontSize(fontSize + 0.5);
+byId("line-height").onchange = (e) => root.style.setProperty("--lh", e.target.value);
+byId("layout").onchange = (e) => {
+  sheet.classList.toggle("two-columns", e.target.value === "double");
+  fitDisplayMath();
+};
+for (const [id, className, inverse] of [
+  ["show-stems", "hide-stems", true], ["show-zero", "hide-page-zero", true],
+  ["show-notes", "show-notes", false],
+]) {
+  const control = byId(id);
+  const apply = () => {
+    sheet.classList.toggle(className, control.checked !== inverse);
+    fitDisplayMath();
+  };
+  control.addEventListener("change", apply);
+  apply();
+}
+for (const box of boxes) box.addEventListener("change", save);
+byId("clear").onclick = () => {
+  for (const box of boxes) box.checked = false;
+  save();
+};
+byId("print").onclick = () => window.print();
+window.addEventListener("resize", fitDisplayMath);
+window.addEventListener("beforeprint", fitDisplayMath);
+window.addEventListener("afterprint", fitDisplayMath);
+updateCount();
+setFontSize(fontSize);
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.querySelector(".content"), {
+      delimiters: [
+        {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}, {left: "\\[", right: "\\]", display: true},
+      ],
+      throwOnError: false,
+    });
+    fitDisplayMath();
+    if (document.fonts) document.fonts.ready.then(fitDisplayMath);
+  }
+});
+</script>
+
+</body></html>
