@@ -9,15 +9,17 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans);padding:18px 14px 56px}
 .wrap{max-width:960px;margin:0 auto}
-.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--pri);background:var(--paper);border:1.5px solid var(--pri-bd);padding:6px 14px;border-radius:99px;font-size:13.5px;font-weight:700;margin-bottom:14px}
+.back-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--pri);background:var(--paper);border:1.5px solid var(--pri-bd);padding:6px 14px;border-radius:99px;font-size:13.5px;font-weight:700}
 .back:hover{background:var(--pri-bg)}
 .hero{background:var(--paper);border:1.5px solid var(--rule);border-radius:16px;padding:18px 20px;margin-bottom:16px;box-shadow:0 3px 12px rgba(15,23,42,.04)}
 .hero h1{margin:0 0 6px;font-size:21px;font-weight:800}
 .hero p{margin:0;font-size:13.5px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
-.card{display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-decoration:none;color:inherit;background:var(--paper);border:1.5px solid var(--rule);border-radius:14px;padding:15px 17px;transition:.16s;box-shadow:0 2px 8px rgba(15,23,42,.03)}
+.card{display:flex;flex-direction:column;justify-content:space-between;gap:8px;background:var(--paper);border:1.5px solid var(--rule);border-radius:14px;padding:15px 17px;transition:.16s;box-shadow:0 2px 8px rgba(15,23,42,.03)}
 .card:hover{border-color:var(--pri);transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,23,42,.08)}
+.card-main{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px}
 .c-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .c-title{font-size:15.5px;font-weight:800;color:var(--ink)}
 .bd{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
@@ -25,21 +27,27 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans);p
 .bd-lite{background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd}
 .c-sub{font-size:13px;color:var(--muted)}
 .c-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#64748b;padding-top:8px;border-top:1px dashed var(--rule)}
-.go{font-weight:800;color:var(--pri)}
+.c-acts{display:inline-flex;align-items:center;gap:8px}
+.ck-mini{text-decoration:none;font-size:12px;font-weight:700;color:#334155;background:#f8fafc;border:1px solid #cbd5e1;padding:2px 8px;border-radius:99px}
+.ck-mini:hover{border-color:var(--pri);color:var(--pri);background:var(--pri-bg)}
+.go{font-weight:800;color:var(--pri);text-decoration:none}
 .foot{margin-top:22px;text-align:center;font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="../index.html">← 返回全科总目录</a>
+  <div class="back-bar">
+    <a class="back" href="../index.html">← 返回全科总目录</a>
+    <a class="back" href="../checklists/index.html">☑️ 全部打卡表</a>
+  </div>
   <div class="hero">
     <h1>📚 电磁场 · 实战微课</h1>
     <p>共 1 章 · 音频已拆分为按需加载 MP3，手机/平板秒开</p>
   </div>
   <div class="grid">
-    <a class="card" href="ch01.html"><div class="c-top"><span class="c-title">电磁场与电磁波 · 第 1 章《矢量分析》实战讲义底稿</span><span class="bd bd-audio">🎧 在线有声 · 354段</span></div><div class="c-sub">实战微课章节网页</div><div class="c-meta"><span>⚡ 网页 720 KB</span><span>🕒 2026-12-11 17:10</span><span class="go">打开学习 →</span></div></a>
+    <div class="card"><a class="card-main" href="ch01.html"><div class="c-top"><span class="c-title">电磁场与电磁波 · 第 1 章《矢量分析》实战讲义底稿</span><span class="bd bd-audio">🎧 在线有声 · 354段</span></div><div class="c-sub">实战微课章节网页</div></a><div class="c-meta"><span>⚡ 网页 720 KB · 2026-12-11 17:10</span><span class="c-acts"><a class="ck-mini" href="../checklists/emfield/ck01.html">☑️ 打卡表</a><a class="go" href="ch01.html">打开学习 →</a></span></div></div>
   </div>
-  <div class="foot">自动同步于 2026-12-11 17:15 · 外置音频在线微课版</div>
+  <div class="foot">自动同步于 2026-12-11 17:49 · 外置音频在线微课版</div>
 </div>
 </body>
 </html>

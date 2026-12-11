@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>进度打卡表 · 总入口</title>
+<style>
+:root{--bg:#f6f5f0;--paper:#fff;--ink:#1e293b;--muted:#64748b;--rule:#e2e0d8;--pri:#1d4ed8;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);padding:18px 14px 56px;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:980px;margin:0 auto}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--pri);background:var(--paper);border:1.5px solid #bfdbfe;padding:6px 14px;border-radius:99px;font-size:13.5px;font-weight:700;margin-bottom:14px}
+.hero{background:var(--paper);border:1.5px solid var(--rule);border-radius:16px;padding:18px 20px;margin-bottom:16px;box-shadow:0 3px 12px rgba(15,23,42,.04)}
+.hero h1{margin:0 0 6px;font-size:21px;font-weight:800}
+.hero p{margin:0;font-size:13.5px;color:var(--muted)}
+.sec{margin-top:18px}
+.sec h2{margin:0 0 10px;font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.ck-card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--paper);border:1.5px solid var(--rule);border-radius:13px;padding:13px 15px;transition:.15s}
+.ck-card:hover{border-color:var(--pri);transform:translateY(-1px);box-shadow:0 6px 16px rgba(15,23,42,.07)}
+.ck-title{font-size:15px;font-weight:800}
+.ck-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);padding-top:6px;border-top:1px dashed var(--rule)}
+.ck-go{font-weight:800;white-space:nowrap}
+.foot{margin-top:24px;text-align:center;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 返回实战微课全科总目录</a>
+  <div class="hero">
+    <h1>☑️ 细颗粒进度打卡表 · 总入口</h1>
+    <p>共 4 科 · 9 份分章表 · 手机/平板可直接点击打勾自动本地保存，也支持调字号与双栏直接打印</p>
+  </div>
+  <section class="sec"><h2><span class="dot" style="background:#1d4ed8"></span>应用光学</h2><div class="grid"><a class="ck-card" href="optics/ck01.html"><div class="ck-title">第1章 几何光学基本原理</div><div class="ck-meta"><span>Q 6 · 变体 6 · K 22 · 题 28</span><span class="ck-go" style="color:#1d4ed8">打开打勾 / 打印 →</span></div></a><a class="ck-card" href="optics/ck02.html"><div class="ck-title">第2章 共轴球面系统的物像关系</div><div class="ck-meta"><span>Q 5 · 变体 5 · K 28 · 题 51</span><span class="ck-go" style="color:#1d4ed8">打开打勾 / 打印 →</span></div></a></div></section><section class="sec"><h2><span class="dot" style="background:#7c3aed"></span>数学物理方法</h2><div class="grid"><a class="ck-card" href="mathphys/ck01.html"><div class="ck-title">第7章 一维有限区间中的波动方程</div><div class="ck-meta"><span>Q 9 · 变体 12 · K 27 · 题 44</span><span class="ck-go" style="color:#7c3aed">打开打勾 / 打印 →</span></div></a><a class="ck-card" href="mathphys/ck02.html"><div class="ck-title">第8章 一维输运问题</div><div class="ck-meta"><span>Q 9 · 变体 10 · K 16 · 题 33</span><span class="ck-go" style="color:#7c3aed">打开打勾 / 打印 →</span></div></a></div></section><section class="sec"><h2><span class="dot" style="background:#0f766e"></span>模拟电子技术基础</h2><div class="grid"><a class="ck-card" href="analog/ck01.html"><div class="ck-title">第1章 常用半导体器件</div><div class="ck-meta"><span>Q 12 · 变体 6 · K 19 · 题 42</span><span class="ck-go" style="color:#0f766e">打开打勾 / 打印 →</span></div></a><a class="ck-card" href="analog/ck02.html"><div class="ck-title">第2章 基本放大电路</div><div class="ck-meta"><span>Q 12 · 变体 6 · K 15 · 题 36</span><span class="ck-go" style="color:#0f766e">打开打勾 / 打印 →</span></div></a><a class="ck-card" href="analog/ck03.html"><div class="ck-title">第3章 集成运算放大电路</div><div class="ck-meta"><span>Q 12 · 变体 6 · K 13 · 题 36</span><span class="ck-go" style="color:#0f766e">打开打勾 / 打印 →</span></div></a><a class="ck-card" href="analog/ck04.html"><div class="ck-title">第4章 放大电路的频率响应</div><div class="ck-meta"><span>Q 6 · 变体 5 · K 16 · 题 32</span><span class="ck-go" style="color:#0f766e">打开打勾 / 打印 →</span></div></a></div></section><section class="sec"><h2><span class="dot" style="background:#b45309"></span>电磁场</h2><div class="grid"><a class="ck-card" href="emfield/ck01.html"><div class="ck-title">第1章 矢量分析</div><div class="ck-meta"><span>Q 5 · 变体 4 · K 32 · 题 65</span><span class="ck-go" style="color:#b45309">打开打勾 / 打印 →</span></div></a></div></section>
+  <div class="foot">自动同步于 2026-12-11 17:49 · 与最新微课底稿实时一致</div>
+</div>
+</body>
+</html>
