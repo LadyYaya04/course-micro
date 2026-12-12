@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期末复习打卡表（12/12 — 1/15 · 自主排期版）</title>
+<style>
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #1f2328;
+  --muted: #59636e;
+  --border: #d0d7de;
+  --border-light: #eaeef2;
+  --accent: #0969da;
+  --new-bg: #ddf4ff;
+  --new-fg: #0550ae;
+  --r1-bg: #fff8c5;
+  --r1-fg: #7d4e00;
+  --r2-bg: #fbefff;
+  --r2-fg: #6639ba;
+  --r3-bg: #ffebe9;
+  --r3-fg: #a40e26;
+  --ok-bg: #dafbe1;
+  --ok-fg: #116329;
+  --defer-bg: #fff1e5;
+  --defer-fg: #bc4c00;
+  --warn-bg: #fef3c7;
+  --warn-fg: #92400e;
+  --red-bg: #ffcecb;
+  --red-fg: #82071e;
+  --today-col: #eef6ff;
+  --weekend-bg: #fafbfc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 100%; margin: 0 auto; }
+
+/* Header */
+.topbar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.topbar h1 { margin: 0; font-size: 20px; }
+.subline { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { background: #f3f4f6; text-decoration: none; }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn.primary:hover { background: #0860ca; }
+.btn.active { background: #0969da; color: #fff; border-color: #0969da; }
+
+/* Legend */
+.legend {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  font-size: 13px;
+}
+.pill {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 12px;
+}
+.pill.s-new { background: var(--new-bg); color: var(--new-fg); }
+.pill.s-1 { background: var(--r1-bg); color: var(--r1-fg); }
+.pill.s-2 { background: var(--r2-bg); color: var(--r2-fg); }
+.pill.s-3 { background: var(--r3-bg); color: var(--r3-fg); }
+.pill.st-ok { background: var(--ok-bg); color: var(--ok-fg); }
+.pill.st-defer { background: var(--defer-bg); color: var(--defer-fg); border: 1px solid #f5c29b; }
+.pill.st-warn { background: var(--warn-bg); color: var(--warn-fg); }
+.pill.st-red { background: var(--red-bg); color: var(--red-fg); }
+
+/* Daily Panel */
+.daily-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.daily-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.daily-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.daily-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  gap: 10px;
+}
+.daily-card {
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fbfcfd;
+}
+.daily-card h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.task-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.task-item {
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: #fff;
+  border: 1px solid var(--border-light);
+}
+.task-item.done { opacity: 0.62; text-decoration: line-through; }
+.task-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.task-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.mini-btn {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+.mini-btn:hover { background: #f3f4f6; }
+.mini-btn.st-ok { background: var(--ok-bg); color: var(--ok-fg); border-color: #82d699; }
+.mini-btn.st-defer { background: var(--defer-bg); color: var(--defer-fg); border-color: #f5c29b; }
+.mini-btn.st-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: #f3d27a; }
+.mini-btn.st-red { background: var(--red-bg); color: var(--red-fg); border-color: #f09590; }
+.empty-tip { color: var(--muted); font-size: 12px; margin: 2px 0 0; }
+
+/* Alert boxes */
+.alert-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.alert-box { flex: 1 1 260px; border-radius: 8px; padding: 8px 12px; font-size: 12.5px; }
+.alert-box.defer { background: var(--defer-bg); border: 1px solid #f5c29b; color: var(--defer-fg); }
+.alert-box.warn { background: var(--warn-bg); border: 1px solid #f3d27a; color: var(--warn-fg); }
+.alert-box.red { background: var(--red-bg); border: 1px solid #f09590; color: var(--red-fg); }
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.stats-text { font-size: 13px; color: var(--muted); }
+
+/* Table wrapper */
+.table-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: auto;
+  max-height: 70vh;
+}
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  min-width: 100%;
+  font-size: 12.5px;
+}
+th, td {
+  border-right: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  padding: 4px 5px;
+  text-align: center;
+  vertical-align: middle;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #f3f4f6;
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+}
+th.col-chap, td.col-chap {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #fff;
+  text-align: left;
+  min-width: 245px;
+  max-width: 280px;
+  border-right: 1px solid var(--border);
+}
+thead th.col-chap { z-index: 4; background: #f3f4f6; }
+th.col-start, td.col-start {
+  position: sticky;
+  left: 245px;
+  z-index: 2;
+  background: #fff;
+  width: 112px;
+  min-width: 112px;
+  border-right: 2px solid var(--border);
+}
+thead th.col-start { z-index: 4; background: #f3f4f6; }
+
+tr.subj-row td {
+  background: #eef2f6 !important;
+  font-weight: 700;
+  text-align: left;
+  padding: 6px 10px;
+  color: #1f2328;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+tr.subj-row td.col-chap { background: #eef2f6 !important; border-right: none; }
+
+.date-th {
+  min-width: 52px;
+  cursor: pointer;
+  user-select: none;
+  line-height: 1.25;
+}
+.date-th:hover { background: #e6edf5; }
+.date-th.weekend { background: #f8f9fb; color: #b45309; }
+.date-th.selected { background: #0969da !important; color: #fff !important; }
+.date-th .dow { display: block; font-size: 10.5px; font-weight: 400; opacity: 0.85; }
+
+.chap-title { font-weight: 600; color: var(--text); }
+.chap-meta { font-size: 11px; color: var(--muted); display: flex; gap: 6px; align-items: center; margin-top: 2px; flex-wrap: wrap; }
+.tag-ready { color: #116329; background: #dafbe1; padding: 0 4px; border-radius: 3px; }
+.tag-draft { color: #7d4e00; background: #fff8c5; padding: 0 4px; border-radius: 3px; }
+.tag-todo { color: #59636e; background: #eaeef2; padding: 0 4px; border-radius: 3px; }
+
+.start-wrap { display: flex; align-items: center; gap: 3px; justify-content: center; }
+input.start-input {
+  width: 96px;
+  font: inherit;
+  font-size: 11.5px;
+  padding: 2px 3px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+}
+
+td.day-cell {
+  cursor: pointer;
+  user-select: none;
+  min-width: 52px;
+  height: 38px;
+  padding: 2px;
+  transition: background 0.1s;
+}
+td.day-cell.weekend { background: var(--weekend-bg); }
+td.day-cell.selected-col { background: var(--today-col); }
+td.day-cell:hover { outline: 1.5px solid var(--accent); outline-offset: -1.5px; }
+
+.cell-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+}
+.cell-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 1;
+}
+.cell-badge.s-new { background: var(--new-bg); color: var(--new-fg); }
+.cell-badge.s-1 { background: var(--r1-bg); color: var(--r1-fg); }
+.cell-badge.s-2 { background: var(--r2-bg); color: var(--r2-fg); }
+.cell-badge.s-3 { background: var(--r3-bg); color: var(--r3-fg); }
+.cell-badge.st-ok { background: var(--ok-bg); color: var(--ok-fg); }
+.cell-badge.st-defer { background: var(--defer-bg); color: var(--defer-fg); border: 1px solid #f5c29b; }
+.cell-badge.st-warn { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid #f3d27a; }
+.cell-badge.st-red { background: var(--red-bg); color: var(--red-fg); border: 1px solid #f09590; }
+
+/* Popover Editor */
+.popover-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display: none;
+}
+.popover-backdrop.open { display: block; }
+.popover {
+  position: fixed;
+  z-index: 100;
+  width: 318px;
+  max-width: calc(100vw - 20px);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+  padding: 12px 14px;
+  display: none;
+}
+.popover.open { display: block; }
+.pop-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-light);
+}
+.pop-title { font-weight: 700; font-size: 13.5px; line-height: 1.35; }
+.pop-date { font-size: 12px; color: var(--accent); margin-top: 2px; }
+.pop-section-label { font-size: 12px; color: var(--muted); margin: 8px 0 6px; font-weight: 600; }
+.pop-entries { display: flex; flex-direction: column; gap: 6px; }
+.pop-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 7px;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  background: #fbfcfd;
+}
+.pop-entry-btns { display: flex; gap: 3px; flex-wrap: wrap; }
+.pop-st-btn {
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.pop-st-btn:hover { background: #f3f4f6; }
+.pop-st-btn.active-ok { background: var(--ok-bg); color: var(--ok-fg); border-color: #82d699; font-weight: 700; }
+.pop-st-btn.active-defer { background: var(--defer-bg); color: var(--defer-fg); border-color: #f5c29b; font-weight: 700; }
+.pop-st-btn.active-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: #f3d27a; font-weight: 700; }
+.pop-st-btn.active-red { background: var(--red-bg); color: var(--red-fg); border-color: #f09590; font-weight: 700; }
+.pop-add-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.pop-add-btn {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.pop-add-btn:hover { background: #f3f4f6; border-color: var(--accent); }
+
+/* Add custom row */
+.add-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+}
+.add-box select, .add-box input[type="text"], .add-box input[type="date"] {
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+}
+
+/* Print styles */
+@page { size: A4 landscape; margin: 8mm; }
+@media print {
+  body { background: #fff; padding: 0; font-size: 9pt; }
+  .nav-links, .daily-panel, .controls, .add-box, .no-print, .popover, .popover-backdrop { display: none !important; }
+  .topbar, .legend, .table-wrap { border: none; box-shadow: none; padding: 4px 0; margin-bottom: 6px; max-height: none; overflow: visible; }
+  table { width: 100%; font-size: 7.5pt; }
+  th, td { padding: 2px 2px; border: 0.5pt solid #888; }
+  th.col-chap, td.col-chap, th.col-start, td.col-start { position: static; }
+  th.col-start, td.col-start { display: none; }
+  td.day-cell { min-width: 18px; height: 18px; }
+  .cell-badge { min-width: auto; height: auto; padding: 1px 2px; font-size: 6.8pt; border: 0.4pt solid #aaa; }
+  .chap-meta { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <h1>📅 期末复习打卡表（2026/12/12 — 2027/1/15 · 自主排期版）</h1>
+      <div class="subline">已清空预设日期，完全由你自主安排：点任意日期格子可自由添加多种复习；或在「自动铺排」选一天，一键生成 新 / 1 / 2 / 3（进度自动保存在本机浏览器）</div>
+    </div>
+    <div class="nav-links">
+      <a class="btn" href="index.html">🎧 实战微课总目录</a>
+      <a class="btn" href="checklists/index.html">📄 分章明细打卡表</a>
+      <button class="btn" id="btn-export">💾 导出进度</button>
+      <button class="btn" id="btn-import">📂 导入进度</button>
+      <input type="file" id="import-file" accept=".json" style="display:none">
+      <button class="btn" id="btn-clear">🧹 清空全部排期</button>
+      <button class="btn primary" onclick="window.print()">🖨️ 打印 A4 横向表</button>
+    </div>
+  </div>
+
+  <div class="legend">
+    <strong>复习类型（同一天可叠加多种）：</strong>
+    <span><span class="pill s-new">新</span> 微课学新</span>
+    <span><span class="pill s-1">1</span> NotebookLM 闪卡</span>
+    <span><span class="pill s-2">2</span> 测试模式 / 微课变式</span>
+    <span><span class="pill s-3">3</span> 打乱混测</span>
+    <span style="margin-left:auto"><strong>完成状态：</strong>
+      <span class="pill st-ok">✓ 已完成</span>
+      <span class="pill st-defer">→ 部分后延</span>
+      <span class="pill st-warn">△ 卡壳待补</span>
+      <span class="pill st-red">🔴 没懂重学</span>
+    </span>
+  </div>
+
+  <div class="daily-panel">
+    <div class="daily-head">
+      <div class="daily-title">
+        <span>🎯 当日复习清单：</span>
+        <span id="selected-date-label" style="color:var(--accent)"></span>
+        <button class="mini-btn" id="btn-prev-day">◀ 前一天</button>
+        <button class="mini-btn" id="btn-today">回到今天</button>
+        <button class="mini-btn" id="btn-next-day">后一天 ▶</button>
+      </div>
+      <div class="stats-text" id="global-stats"></div>
+    </div>
+    <div class="daily-grid" id="daily-grid"></div>
+    <div class="alert-row" id="alert-row"></div>
+  </div>
+
+  <div class="controls">
+    <div class="filter-group" id="subject-filters"></div>
+    <div class="filter-group">
+      <button class="btn" id="btn-scroll-selected">定位到所选日期列</button>
+      <span class="stats-text">操作提示：点击任意日期格子即可添加/打卡/标记后延；选「自动铺排」日期可一键生成 +0/+1/+3/+7</span>
+    </div>
+  </div>
+
+  <div class="table-wrap" id="table-wrap">
+    <table id="schedule-table"></table>
+  </div>
+
+  <div class="add-box no-print">
+    <strong>➕ 追加自定义章节 / 拆分专题：</strong>
+    <select id="add-subj">
+      <option value="应用光学">应用光学</option>
+      <option value="数学物理方法">数学物理方法</option>
+      <option value="模拟电子技术基础">模拟电子技术基础</option>
+      <option value="电磁场">电磁场</option>
+      <option value="大学物理">大学物理</option>
+      <option value="线性代数">线性代数</option>
+    </select>
+    <input type="text" id="add-title" placeholder="例如：第5章 线代二次型 / 第7章 专题2" style="min-width:240px">
+    <button class="btn primary" id="btn-add-row">加入打卡表</button>
+  </div>
+</div>
+
+<!-- Cell Editor Popover -->
+<div class="popover-backdrop" id="pop-backdrop"></div>
+<div class="popover" id="cell-popover">
+  <div class="pop-head">
+    <div>
+      <div class="pop-title" id="pop-title"></div>
+      <div class="pop-date" id="pop-date"></div>
+    </div>
+    <button class="mini-btn" id="pop-close">关闭</button>
+  </div>
+  <div id="pop-entries-wrap"></div>
+  <div class="pop-section-label">添加到这一天（可多选，支持同一天多种复习）：</div>
+  <div class="pop-add-grid">
+    <button class="pop-add-btn" data-add-code="new"><span class="pill s-new">新</span> 微课学新</button>
+    <button class="pop-add-btn" data-add-code="1"><span class="pill s-1">1</span> 闪卡记题眼</button>
+    <button class="pop-add-btn" data-add-code="2"><span class="pill s-2">2</span> 测试/变式</button>
+    <button class="pop-add-btn" data-add-code="3"><span class="pill s-3">3</span> 打乱混测</button>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'course_study_wheel_20261212_20270115_v2';
+const START_DATE = '2026-12-12';
+const END_DATE = '2027-01-15';
+const OFFSETS = [
+  { offset: 0, code: 'new', label: '新', desc: '微课学新' },
+  { offset: 1, code: '1',   label: '1',  desc: 'NotebookLM 闪卡' },
+  { offset: 3, code: '2',   label: '2',  desc: '测试模式 / 微课变式' },
+  { offset: 7, code: '3',   label: '3',  desc: '打乱混测' }
+];
+const CODE_INFO = {
+  new: { label: '新', desc: '微课学新', pill: 's-new' },
+  '1': { label: '1',  desc: 'NotebookLM 闪卡', pill: 's-1' },
+  '2': { label: '2',  desc: '测试模式 / 微课变式', pill: 's-2' },
+  '3': { label: '3',  desc: '打乱混测', pill: 's-3' }
+};
+const DOW_NAMES = ['日', '一', '二', '三', '四', '五', '六'];
+
+// 所有预设时间已清空（start: ''），由用户自主安排
+const DEFAULT_ITEMS = [
+  // 应用光学 (5章)
+  { id: 'ao-1', subj: '应用光学', title: '第1章 几何光学基本原理', start: '', status: 'ready',
+    micro: 'optics/ch01.html',
+    check: 'checklists/optics/ck01.html' },
+  { id: 'ao-2', subj: '应用光学', title: '第2章 共轴球面系统的物像关系', start: '', status: 'ready',
+    micro: 'optics/ch02.html',
+    check: 'checklists/optics/ck02.html' },
+  { id: 'ao-3', subj: '应用光学', title: '第3章 眼睛和目视光学系统', start: '', status: 'ready',
+    micro: 'optics/ch03.html', check: '' },
+  { id: 'ao-4', subj: '应用光学', title: '第4章 平面镜棱镜系统', start: '', status: 'ready',
+    micro: 'optics/ch03.html', check: '' },
+  { id: 'ao-5', subj: '应用光学', title: '第5章 光学系统中成像光束的选择', start: '', status: 'ready',
+    micro: 'optics/ch03.html', check: '' },
+
+  // 数学物理方法 (11章)
+  { id: 'mp-1', subj: '数学物理方法', title: '第1章 复数与复变函数', start: '', status: 'draft', micro: '', check: '' },
+  { id: 'mp-2', subj: '数学物理方法', title: '第2章 复变函数微积分', start: '', status: 'draft', micro: '', check: '' },
+  { id: 'mp-3', subj: '数学物理方法', title: '第3章 复变函数的幂级数展开', start: '', status: 'draft', micro: '', check: '' },
+  { id: 'mp-4', subj: '数学物理方法', title: '第4章 留数及其应用', start: '', status: 'draft', micro: '', check: '' },
+  { id: 'mp-5', subj: '数学物理方法', title: '第5章 拉普拉斯变换及其应用', start: '', status: 'draft', micro: '', check: '' },
+  { id: 'mp-6', subj: '数学物理方法', title: '第6章 傅里叶级数和傅里叶积分变换', start: '', status: 'draft', micro: '', check: '' },
+  { id: 'mp-7', subj: '数学物理方法', title: '第7章 一维有限区间中的波动方程', start: '', status: 'ready',
+    micro: 'mathphys/ch07.html',
+    check: 'checklists/mathphys/ck01.html' },
+  { id: 'mp-8', subj: '数学物理方法', title: '第8章 一维输运问题', start: '', status: 'ready',
+    micro: 'mathphys/ch08.html',
+    check: 'checklists/mathphys/ck02.html' },
+  { id: 'mp-9', subj: '数学物理方法', title: '第9章 二阶线性常微分方程的级数解法', start: '', status: 'todo', micro: '', check: '' },
+  { id: 'mp-10', subj: '数学物理方法', title: '第10章 勒让德多项式', start: '', status: 'todo', micro: '', check: '' },
+  { id: 'mp-11', subj: '数学物理方法', title: '第11章 柱函数（贝塞尔函数）', start: '', status: 'todo', micro: '', check: '' },
+
+  // 模拟电子技术基础 (8章)
+  { id: 'ae-1', subj: '模拟电子技术基础', title: '第1章 常用半导体器件', start: '', status: 'ready',
+    micro: 'analog/ch01.html',
+    check: 'checklists/analog/ck01.html' },
+  { id: 'ae-2', subj: '模拟电子技术基础', title: '第2章 基本放大电路', start: '', status: 'ready',
+    micro: 'analog/ch02.html',
+    check: 'checklists/analog/ck02.html' },
+  { id: 'ae-3', subj: '模拟电子技术基础', title: '第3章 集成运算放大电路', start: '', status: 'ready',
+    micro: 'analog/ch03.html',
+    check: 'checklists/analog/ck03.html' },
+  { id: 'ae-4', subj: '模拟电子技术基础', title: '第4章 放大电路的频率响应', start: '', status: 'ready',
+    micro: 'analog/ch04.html',
+    check: 'checklists/analog/ck04.html' },
+  { id: 'ae-5', subj: '模拟电子技术基础', title: '第5章 放大电路中的反馈', start: '', status: 'todo', micro: '', check: '' },
+  { id: 'ae-6', subj: '模拟电子技术基础', title: '第6章 信号的运算和处理', start: '', status: 'todo', micro: '', check: '' },
+  { id: 'ae-7', subj: '模拟电子技术基础', title: '第7章 波形的发生和信号的转换', start: '', status: 'todo', micro: '', check: '' },
+  { id: 'ae-8', subj: '模拟电子技术基础', title: '第8章 功率放大电路', start: '', status: 'todo', micro: '', check: '' },
+
+  // 电磁场 (6章)
+  { id: 'em-1', subj: '电磁场', title: '第1章 矢量分析', start: '', status: 'ready',
+    micro: 'emfield/ch01.html',
+    check: 'checklists/emfield/ck01.html' },
+  { id: 'em-2', subj: '电磁场', title: '第2章 电磁场的基本规律', start: '', status: 'ready',
+    micro: 'emfield/ch02.html',
+    check: 'checklists/emfield/ck02.html' },
+  { id: 'em-3', subj: '电磁场', title: '第3章 静态电磁场及其边值问题的解', start: '', status: 'todo', micro: '', check: '' },
+  { id: 'em-4', subj: '电磁场', title: '第4章 时变电磁场', start: '', status: 'todo', micro: '', check: '' },
+  { id: 'em-5', subj: '电磁场', title: '第5章 均匀平面波在无界空间中的传播', start: '', status: 'todo', micro: '', check: '' },
+  { id: 'em-6', subj: '电磁场', title: '第6章 均匀平面波的反射与透射', start: '', status: 'todo', micro: '', check: '' },
+
+  // 大学物理 (6章)
+  { id: 'ph-11', subj: '大学物理', title: '第11章 真空中的静电场', start: '', status: 'ready',
+    micro: 'physics/ch11.html',
+    check: 'checklists/physics/ck01.html' },
+  { id: 'ph-12', subj: '大学物理', title: '第12章 静电场中的导体和电介质', start: '', status: 'ready',
+    micro: 'physics/ch12.html',
+    check: 'checklists/physics/ck02.html' },
+  { id: 'ph-13', subj: '大学物理', title: '第13章 稳恒电流的磁场', start: '', status: 'ready',
+    micro: 'physics/ch13.html',
+    check: 'checklists/physics/ck03.html' },
+  { id: 'ph-14', subj: '大学物理', title: '第14章 电磁感应与电磁场', start: '', status: 'todo', micro: '', check: '' },
+  { id: 'ph-15', subj: '大学物理', title: '第15章 狭义相对论基础', start: '', status: 'todo', micro: '', check: '' },
+  { id: 'ph-16', subj: '大学物理', title: '第16章 量子物理基础', start: '', status: 'todo', micro: '', check: '' }
+];
+
+function parseISO(s) {
+  const [y, m, d] = s.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+function fmtISO(dt) {
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, '0');
+  const d = String(dt.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+function addDays(iso, n) {
+  const dt = parseISO(iso);
+  dt.setDate(dt.getDate() + n);
+  return fmtISO(dt);
+}
+function buildDates() {
+  const list = [];
+  let cur = START_DATE;
+  while (cur <= END_DATE) {
+    const dt = parseISO(cur);
+    const dow = dt.getDay();
+    list.push({
+      iso: cur,
+      short: `${dt.getMonth() + 1}/${dt.getDate()}`,
+      dow: DOW_NAMES[dow],
+      isWeekend: dow === 0 || dow === 6
+    });
+    cur = addDays(cur, 1);
+  }
+  return list;
+}
+const DATES = buildDates();
+
+function getTodayClamped() {
+  const now = fmtISO(new Date());
+  if (now < START_DATE) return START_DATE;
+  if (now > END_DATE) return END_DATE;
+  return now;
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.items) && parsed.cells) return parsed;
+    }
+  } catch (e) {}
+  return {
+    items: JSON.parse(JSON.stringify(DEFAULT_ITEMS)),
+    cells: {} // key: `${itemId}|${iso}` => [{ code: 'new'|'1'|'2'|'3', st: ''|'ok'|'defer'|'warn'|'red' }]
+  };
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+let state = loadState();
+let selectedDate = getTodayClamped();
+let activeSubject = 'ALL';
+let editingCell = null; // { itemId, iso }
+
+function getEntries(itemId, iso) {
+  return state.cells[`${itemId}|${iso}`] || [];
+}
+function setEntries(itemId, iso, arr) {
+  const key = `${itemId}|${iso}`;
+  if (arr && arr.length) state.cells[key] = arr;
+  else delete state.cells[key];
+}
+
+function addEntry(itemId, iso, code) {
+  const arr = getEntries(itemId, iso).slice();
+  if (!arr.some(e => e.code === code)) {
+    arr.push({ code, st: '' });
+    const order = ['new', '1', '2', '3'];
+    arr.sort((a, b) => order.indexOf(a.code) - order.indexOf(b.code));
+    setEntries(itemId, iso, arr);
+  }
+}
+
+function setEntryStatus(itemId, iso, idx, st) {
+  const arr = getEntries(itemId, iso).slice();
+  if (!arr[idx]) return;
+  arr[idx] = { ...arr[idx], st };
+  setEntries(itemId, iso, arr);
+}
+
+function removeEntry(itemId, iso, idx) {
+  const arr = getEntries(itemId, iso).slice();
+  arr.splice(idx, 1);
+  setEntries(itemId, iso, arr);
+}
+
+function deferToNextDay(itemId, iso, idx) {
+  const arr = getEntries(itemId, iso).slice();
+  if (!arr[idx]) return;
+  const code = arr[idx].code;
+  arr[idx] = { ...arr[idx], st: 'defer' };
+  setEntries(itemId, iso, arr);
+  const nextIso = addDays(iso, 1);
+  if (nextIso <= END_DATE) {
+    addEntry(itemId, nextIso, code);
+  }
+}
+
+function applyAutoSchedule(item, newStart) {
+  // 清理旧自动排期中尚未打卡的空格（保留已打卡/后延的记录）
+  if (item.start) {
+    for (const o of OFFSETS) {
+      const oldIso = addDays(item.start, o.offset);
+      const arr = getEntries(item.id, oldIso).filter(e => !(e.code === o.code && e.st === ''));
+      setEntries(item.id, oldIso, arr);
+    }
+  }
+  item.start = newStart || '';
+  if (item.start) {
+    for (const o of OFFSETS) {
+      const targetIso = addDays(item.start, o.offset);
+      if (targetIso >= START_DATE && targetIso <= END_DATE) {
+        addEntry(item.id, targetIso, o.code);
+      }
+    }
+  }
+  saveState();
+  renderAll();
+}
+
+function badgeMeta(entry) {
+  const info = CODE_INFO[entry.code] || { label: entry.code, desc: '', pill: 's-new' };
+  if (entry.st === 'ok')    return { cls: 'st-ok',    text: `${info.label}✓`,  tip: `${info.desc} · 已完成` };
+  if (entry.st === 'defer') return { cls: 'st-defer', text: `${info.label}→`,  tip: `${info.desc} · 部分后延` };
+  if (entry.st === 'warn')  return { cls: 'st-warn',  text: `${info.label}△`,  tip: `${info.desc} · 卡壳待补` };
+  if (entry.st === 'red')   return { cls: 'st-red',   text: `${info.label}🔴`, tip: `${info.desc} · 没懂重学` };
+  return { cls: info.pill, text: info.label, tip: `${info.desc}（点击打卡或后延）` };
+}
+
+function getSubjects() {
+  const seen = [];
+  for (const it of state.items) {
+    if (!seen.includes(it.subj)) seen.push(it.subj);
+  }
+  return seen;
+}
+
+function renderFilters() {
+  const box = document.getElementById('subject-filters');
+  const subjs = getSubjects();
+  let html = `<button class="btn ${activeSubject === 'ALL' ? 'active' : ''}" data-subj="ALL">全部 (${state.items.length}章)</button>`;
+  for (const s of subjs) {
+    const cnt = state.items.filter(x => x.subj === s).length;
+    html += `<button class="btn ${activeSubject === s ? 'active' : ''}" data-subj="${s}">${s} (${cnt})</button>`;
+  }
+  box.innerHTML = html;
+  box.querySelectorAll('button').forEach(btn => {
+    btn.onclick = () => {
+      activeSubject = btn.dataset.subj;
+      renderAll();
+    };
+  });
+}
+
+function renderDailyPanel() {
+  const dObj = DATES.find(d => d.iso === selectedDate) || DATES[0];
+  document.getElementById('selected-date-label').textContent = `${dObj.iso}（周${dObj.dow}）`;
+
+  const buckets = { new: [], '1': [], '2': [], '3': [] };
+  const deferList = [];
+  const warnList = [];
+  const redList = [];
+  let totalScheduled = 0;
+  let totalOk = 0;
+
+  const itemMap = Object.fromEntries(state.items.map(it => [it.id, it]));
+  for (const [key, arr] of Object.entries(state.cells)) {
+    const [itemId, iso] = key.split('|');
+    const it = itemMap[itemId];
+    if (!it) continue;
+    arr.forEach((entry, idx) => {
+      totalScheduled++;
+      if (entry.st === 'ok') totalOk++;
+      if (entry.st === 'defer') deferList.push({ it, iso, entry });
+      if (entry.st === 'warn') warnList.push({ it, iso, entry });
+      if (entry.st === 'red') redList.push({ it, iso, entry });
+      if (iso === selectedDate && buckets[entry.code]) {
+        buckets[entry.code].push({ it, iso, entry, idx });
+      }
+    });
+  }
+
+  document.getElementById('global-stats').textContent = totalScheduled
+    ? `已安排 ${totalScheduled} 项 · 已完成 ${totalOk} 项（${Math.round(totalOk * 100 / totalScheduled)}%）`
+    : `暂未安排日期 — 点击下方任意格子，或选「自动铺排」开始安排`;
+
+  const titles = [
+    { code: 'new', title: '新 · 微课学新', pill: 's-new' },
+    { code: '1',   title: '1 · NotebookLM 闪卡', pill: 's-1' },
+    { code: '2',   title: '2 · 测试模式 / 微课变式', pill: 's-2' },
+    { code: '3',   title: '3 · 打乱混测', pill: 's-3' }
+  ];
+
+  const grid = document.getElementById('daily-grid');
+  grid.innerHTML = titles.map(t => {
+    const list = buckets[t.code];
+    const itemsHtml = list.length ? `<ul class="task-list">${list.map(x => {
+      const links = [
+        x.it.micro ? `<a class="mini-btn" href="${x.it.micro}" target="_blank">微课</a>` : '',
+        x.it.check ? `<a class="mini-btn" href="${x.it.check}" target="_blank">明细</a>` : ''
+      ].join('');
+      const okCls = x.entry.st === 'ok' ? 'st-ok' : '';
+      const defCls = x.entry.st === 'defer' ? 'st-defer' : '';
+      return `<li class="task-item ${x.entry.st === 'ok' ? 'done' : ''}">
+        <div class="task-left">
+          <span class="pill ${t.pill}">${x.it.subj.slice(0,2)}</span>
+          <span class="task-name" title="${x.it.subj} · ${x.it.title}">${x.it.title}</span>
+        </div>
+        <div class="task-actions">
+          ${links}
+          <button class="mini-btn ${okCls}" title="标记已完成" data-quick-ok="${x.it.id}|${x.iso}|${x.idx}">✓</button>
+          <button class="mini-btn ${defCls}" title="部分后延并顺延到明天" data-quick-defer="${x.it.id}|${x.iso}|${x.idx}">→</button>
+        </div>
+      </li>`;
+    }).join('')}</ul>` : `<div class="empty-tip">当天暂无安排</div>`;
+    return `<div class="daily-card"><h3><span>${t.title}</span><span class="pill ${t.pill}">${list.length}</span></h3>${itemsHtml}</div>`;
+  }).join('');
+
+  grid.querySelectorAll('[data-quick-ok]').forEach(btn => {
+    btn.onclick = () => {
+      const [id, iso, idxStr] = btn.dataset.quickOk.split('|');
+      const idx = Number(idxStr);
+      const cur = getEntries(id, iso)[idx];
+      if (!cur) return;
+      setEntryStatus(id, iso, idx, cur.st === 'ok' ? '' : 'ok');
+      saveState();
+      renderAll();
+    };
+  });
+  grid.querySelectorAll('[data-quick-defer]').forEach(btn => {
+    btn.onclick = () => {
+      const [id, iso, idxStr] = btn.dataset.quickDefer.split('|');
+      deferToNextDay(id, iso, Number(idxStr));
+      saveState();
+      renderAll();
+    };
+  });
+
+  const alertRow = document.getElementById('alert-row');
+  let alertsHtml = '';
+  if (deferList.length) {
+    alertsHtml += `<div class="alert-box defer"><strong>→ 部分后延记录（${deferList.length} 项）：</strong>${deferList.map(x => `${x.it.subj.slice(0,2)}·${x.it.title.split(' ')[0]}（${x.iso.slice(5)} ${CODE_INFO[x.entry.code].label}）`).join('、')}</div>`;
+  }
+  if (warnList.length) {
+    alertsHtml += `<div class="alert-box warn"><strong>△ 卡壳待补（${warnList.length} 项）：</strong>${warnList.map(x => `${x.it.subj.slice(0,2)}·${x.it.title.split(' ')[0]}（${x.iso.slice(5)} ${CODE_INFO[x.entry.code].label}）`).join('、')}</div>`;
+  }
+  if (redList.length) {
+    alertsHtml += `<div class="alert-box red"><strong>🔴 周末重学区（${redList.length} 项）：</strong>${redList.map(x => `${x.it.subj.slice(0,2)}·${x.it.title}（${x.iso.slice(5)}）`).join('、')}</div>`;
+  }
+  alertRow.innerHTML = alertsHtml;
+}
+
+function renderTable() {
+  const table = document.getElementById('schedule-table');
+  const filtered = activeSubject === 'ALL' ? state.items : state.items.filter(x => x.subj === activeSubject);
+
+  let thead = `<thead><tr>
+    <th class="col-chap">学科 / 章节（点击链接直达微课）</th>
+    <th class="col-start" title="可选：选定开新日期后自动按 +0/+1/+3/+7 铺排，留空则完全手工点击格子安排">自动铺排<br><span style="font-weight:400;font-size:10.5px;color:#59636e">（可选）</span></th>
+    ${DATES.map(d => `<th class="date-th ${d.isWeekend ? 'weekend' : ''} ${d.iso === selectedDate ? 'selected' : ''}" data-date="${d.iso}" title="点击查看 ${d.iso} 当日清单">${d.short}<span class="dow">${d.dow}</span></th>`).join('')}
+  </tr></thead>`;
+
+  let tbody = '<tbody>';
+  let lastSubj = '';
+  for (const it of filtered) {
+    if (it.subj !== lastSubj) {
+      lastSubj = it.subj;
+      tbody += `<tr class="subj-row"><td class="col-chap">${it.subj}</td><td class="col-start"></td><td colspan="${DATES.length}"></td></tr>`;
+    }
+    const statusBadge = it.status === 'ready'
+      ? `<span class="tag-ready">已有微课</span>`
+      : it.status === 'draft'
+      ? `<span class="tag-draft">已有底稿</span>`
+      : `<span class="tag-todo">待补微课</span>`;
+    const microLink = it.micro ? `<a href="${it.micro}" target="_blank">🎧 微课</a>` : '';
+    const checkLink = it.check ? `<a href="${it.check}" target="_blank">📄 明细表</a>` : '';
+    const delBtn = it.custom ? `<a href="javascript:void(0)" data-del="${it.id}" style="color:#a40e26">删除</a>` : '';
+
+    tbody += `<tr>
+      <td class="col-chap">
+        <div class="chap-title">${it.title}</div>
+        <div class="chap-meta">${statusBadge}${microLink}${checkLink}${delBtn}</div>
+      </td>
+      <td class="col-start">
+        <div class="start-wrap">
+          <input type="date" class="start-input" data-start-id="${it.id}" min="${START_DATE}" max="${END_DATE}" value="${it.start || ''}">
+        </div>
+      </td>
+      ${DATES.map(d => {
+        const arr = getEntries(it.id, d.iso);
+        const inner = arr.length
+          ? `<div class="cell-stack">${arr.map(e => {
+              const m = badgeMeta(e);
+              return `<span class="cell-badge ${m.cls}" title="${m.tip}">${m.text}</span>`;
+            }).join('')}</div>`
+          : '';
+        return `<td class="day-cell ${d.isWeekend ? 'weekend' : ''} ${d.iso === selectedDate ? 'selected-col' : ''}" data-cell="${it.id}|${d.iso}">${inner}</td>`;
+      }).join('')}
+    </tr>`;
+  }
+  tbody += '</tbody>';
+  table.innerHTML = thead + tbody;
+
+  table.querySelectorAll('th.date-th').forEach(th => {
+    th.onclick = () => {
+      selectedDate = th.dataset.date;
+      renderAll();
+    };
+  });
+  table.querySelectorAll('td.day-cell').forEach(td => {
+    td.onclick = (ev) => {
+      const [itemId, iso] = td.dataset.cell.split('|');
+      openPopover(itemId, iso, td.getBoundingClientRect());
+    };
+  });
+  table.querySelectorAll('input.start-input').forEach(inp => {
+    inp.onchange = () => {
+      const item = state.items.find(x => x.id === inp.dataset.startId);
+      if (item) applyAutoSchedule(item, inp.value);
+    };
+  });
+  table.querySelectorAll('[data-del]').forEach(a => {
+    a.onclick = () => {
+      if (confirm('删除这条自定义行？')) {
+        state.items = state.items.filter(x => x.id !== a.dataset.del);
+        saveState();
+        renderAll();
+      }
+    };
+  });
+}
+
+/* Popover logic */
+const popEl = document.getElementById('cell-popover');
+const popBackdrop = document.getElementById('pop-backdrop');
+
+function renderPopoverContent() {
+  if (!editingCell) return;
+  const { itemId, iso } = editingCell;
+  const item = state.items.find(x => x.id === itemId);
+  const dObj = DATES.find(d => d.iso === iso);
+  if (!item || !dObj) return;
+
+  document.getElementById('pop-title').textContent = `${item.subj} · ${item.title}`;
+  document.getElementById('pop-date').textContent = `${dObj.iso}（周${dObj.dow}）`;
+
+  const arr = getEntries(itemId, iso);
+  const wrap = document.getElementById('pop-entries-wrap');
+  if (!arr.length) {
+    wrap.innerHTML = `<div class="empty-tip" style="margin-bottom:6px">这一天还没有安排，点下面按钮添加（可添加多种）：</div>`;
+  } else {
+    wrap.innerHTML = `<div class="pop-section-label">这一天已安排（可分别打勾 / 标后延）：</div>
+      <div class="pop-entries">${arr.map((e, idx) => {
+        const info = CODE_INFO[e.code];
+        return `<div class="pop-entry">
+          <span><span class="pill ${info.pill}">${info.label}</span> ${info.desc.split(' ')[0]}</span>
+          <div class="pop-entry-btns">
+            <button class="pop-st-btn ${e.st === 'ok' ? 'active-ok' : ''}" data-act="st" data-idx="${idx}" data-val="ok" title="已完成">✓</button>
+            <button class="pop-st-btn ${e.st === 'defer' ? 'active-defer' : ''}" data-act="st" data-idx="${idx}" data-val="defer" title="仅标部分后延箭头">→</button>
+            <button class="pop-st-btn" data-act="deferNext" data-idx="${idx}" title="标 → 并顺延一份到明天">→+1天</button>
+            <button class="pop-st-btn ${e.st === 'warn' ? 'active-warn' : ''}" data-act="st" data-idx="${idx}" data-val="warn" title="卡壳待补">△</button>
+            <button class="pop-st-btn ${e.st === 'red' ? 'active-red' : ''}" data-act="st" data-idx="${idx}" data-val="red" title="没懂重学">🔴</button>
+            <button class="pop-st-btn" data-act="del" data-idx="${idx}" title="移除这一项" style="color:#a40e26">×</button>
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+  }
+
+  wrap.querySelectorAll('[data-act]').forEach(btn => {
+    btn.onclick = () => {
+      const idx = Number(btn.dataset.idx);
+      const act = btn.dataset.act;
+      if (act === 'st') {
+        const cur = getEntries(itemId, iso)[idx];
+        if (!cur) return;
+        const val = btn.dataset.val;
+        setEntryStatus(itemId, iso, idx, cur.st === val ? '' : val);
+      } else if (act === 'deferNext') {
+        deferToNextDay(itemId, iso, idx);
+      } else if (act === 'del') {
+        removeEntry(itemId, iso, idx);
+      }
+      saveState();
+      renderAll();
+      renderPopoverContent();
+    };
+  });
+}
+
+function openPopover(itemId, iso, rect) {
+  editingCell = { itemId, iso };
+  renderPopoverContent();
+  popBackdrop.classList.add('open');
+  popEl.classList.add('open');
+
+  // Position near clicked cell inside viewport
+  const popW = popEl.offsetWidth || 318;
+  const popH = popEl.offsetHeight || 240;
+  let left = rect.left;
+  let top = rect.bottom + 6;
+  if (left + popW > window.innerWidth - 12) left = window.innerWidth - popW - 12;
+  if (left < 12) left = 12;
+  if (top + popH > window.innerHeight - 12) top = rect.top - popH - 6;
+  if (top < 12) top = 12;
+  popEl.style.left = left + 'px';
+  popEl.style.top = top + 'px';
+}
+
+function closePopover() {
+  editingCell = null;
+  popBackdrop.classList.remove('open');
+  popEl.classList.remove('open');
+}
+
+popBackdrop.onclick = closePopover;
+document.getElementById('pop-close').onclick = closePopover;
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePopover(); });
+
+popEl.querySelectorAll('[data-add-code]').forEach(btn => {
+  btn.onclick = () => {
+    if (!editingCell) return;
+    addEntry(editingCell.itemId, editingCell.iso, btn.dataset.addCode);
+    saveState();
+    renderAll();
+    renderPopoverContent();
+  };
+});
+
+function scrollToSelected() {
+  const th = document.querySelector(`th.date-th[data-date="${selectedDate}"]`);
+  const wrap = document.getElementById('table-wrap');
+  if (th && wrap) {
+    wrap.scrollTo({ left: Math.max(0, th.offsetLeft - 380), behavior: 'smooth' });
+  }
+}
+
+function renderAll() {
+  renderFilters();
+  renderDailyPanel();
+  renderTable();
+}
+
+document.getElementById('btn-prev-day').onclick = () => {
+  const idx = DATES.findIndex(d => d.iso === selectedDate);
+  if (idx > 0) { selectedDate = DATES[idx - 1].iso; renderAll(); }
+};
+document.getElementById('btn-next-day').onclick = () => {
+  const idx = DATES.findIndex(d => d.iso === selectedDate);
+  if (idx < DATES.length - 1) { selectedDate = DATES[idx + 1].iso; renderAll(); }
+};
+document.getElementById('btn-today').onclick = () => {
+  selectedDate = getTodayClamped();
+  renderAll();
+  scrollToSelected();
+};
+document.getElementById('btn-scroll-selected').onclick = scrollToSelected;
+
+document.getElementById('btn-add-row').onclick = () => {
+  const subj = document.getElementById('add-subj').value;
+  const title = document.getElementById('add-title').value.trim();
+  if (!title) { alert('请填写章节或专题名称'); return; }
+  state.items.push({
+    id: 'custom-' + Date.now(),
+    subj, title, start: '', status: 'todo', micro: '', check: '', custom: true
+  });
+  document.getElementById('add-title').value = '';
+  saveState();
+  renderAll();
+};
+
+document.getElementById('btn-export').onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `期末复习打卡进度_${fmtISO(new Date())}.json`;
+  a.click();
+};
+document.getElementById('btn-import').onclick = () => document.getElementById('import-file').click();
+document.getElementById('import-file').onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (Array.isArray(parsed.items) && parsed.cells) {
+        state = parsed;
+        saveState();
+        renderAll();
+        alert('导入成功！');
+      } else {
+        alert('文件格式不对');
+      }
+    } catch (err) {
+      alert('读取失败：' + err.message);
+    }
+  };
+  reader.readAsText(file);
+};
+document.getElementById('btn-clear').onclick = () => {
+  if (confirm('确定清空全部已安排的日期和打卡记录吗？')) {
+    state = { items: JSON.parse(JSON.stringify(DEFAULT_ITEMS)), cells: {} };
+    saveState();
+    renderAll();
+  }
+};
+
+renderAll();
+setTimeout(scrollToSelected, 60);
+</script>
+</body>
+</html>
