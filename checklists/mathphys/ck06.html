@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学物理方法 · 第6章 傅里叶级数和傅里叶积分变换 · 打卡表</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: A4 portrait; margin: 7mm 8mm; }
+:root { --fs: 8.5pt; --lh: 1.30; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; background: #fff; font: var(--fs)/var(--lh) "Microsoft YaHei", "PingFang SC", sans-serif; }
+.sheet { max-width: 194mm; margin: auto; }
+.toolbar { margin: 0 0 2mm; padding: 1.5mm 0; border-bottom: 0.5pt solid #888; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 2px 0; }
+.controls label { margin-right: 6px; }
+button, select { font: inherit; color: inherit; background: #fff; border: 0.5pt solid #888; border-radius: 2px; padding: 1px 5px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: #f2f2f2; font-weight: bold; border-color: #222; }
+.page-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5mm; padding-bottom: .8mm; font-variant-numeric: tabular-nums; break-after: avoid; }
+h1 { font-size: 1.17em; margin: 0; }
+h2 { font-size: 1.10em; margin: 1.5mm 0 .5mm; }
+h2, .sec-row { break-after: avoid; page-break-after: avoid; }
+.two-columns .content { column-count: 2; column-gap: 5mm; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0 0 .8mm; }
+td, th { border: 0.5pt solid #888; padding: .25mm .9mm; vertical-align: top; overflow-wrap: anywhere; }
+th { text-align: left; background: #f2f2f2; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+.tick-column { width: 5mm; }
+.tick { text-align: center; padding: .28mm 0; }
+.tick input { appearance: none; display: inline-block; position: relative; vertical-align: text-bottom; padding: 0; margin: 0; width: 10px; height: 10px; border: 1px solid #222; border-radius: 0; background: #fff; cursor: pointer; }
+.tick input:checked::after { content: ""; position: absolute; left: 2px; top: 0; width: 3px; height: 6px; border: solid #000; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); }
+.code { margin-right: .45em; white-space: nowrap; }
+code { font: inherit; }
+mark { background: #ececec; color: inherit; padding: 0 1px; }
+.note { display: none; width: 12%; }
+.show-notes .note { display: table-cell; }
+.show-notes .note-column { display: table-column-group; }
+.hide-stems .stem, .hide-page-zero #page-zero, .hide-figs #figures-section { display: none; }
+.fig-refs { margin-left: .35em; white-space: nowrap; }
+.fig-ref { text-decoration: none; color: #1d4ed8; background: #eff6ff; border: 0.5pt solid #bfdbfe; border-radius: 2px; padding: 0 2.5px; margin-right: 2px; font-size: .88em; font-weight: 700; }
+.fig-ref:hover { background: #dbeafe; }
+#figures-section { margin-top: 2mm; }
+.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2.2mm; }
+.fig-card.fig-wide { grid-column: 1 / -1; }
+.force-fig-cols .fig-card.fig-wide { grid-column: auto; }
+@media screen and (max-width: 560px) { .fig-grid { grid-template-columns: 1fr; } }
+.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.4mm 1.8mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: 1mm; }
+.fig-head { display: flex; align-items: baseline; gap: 5px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .6mm; font-size: .95em; }
+.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 4px; border-radius: 2px; }
+.fig-title { font-weight: 700; }
+.fig-svg { width: 100%; overflow: hidden; }
+.fig-svg svg { width: 100%; height: auto; display: block; max-height: 145mm; }
+.fig-svg svg text, .fig-svg svg tspan { paint-order: stroke fill; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round; stroke-linecap: round; }
+.fig-formula { font-size: .85em; color: #111; border-top: 0.5pt dotted #ccc; padding-top: .5mm; }
+.fig-meta-refs { font-size: .82em; color: #333; background: #f7f7f7; padding: .4mm 1mm; border-top: 0.5pt solid #ddd; }
+.katex { font-size: 1em; }
+.katex-display { margin: .12em 0; }
+.katex-display > .katex { max-width: 100%; }
+.katex-display .katex-html { display: inline-block; }
+@media screen {
+  .sheet { padding: 0 2mm 3mm; }
+  .controls { font-size: 9pt; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { max-width: none; }
+  .fig-ref { color: #000; background: #f2f2f2; border-color: #666; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet" data-chapter="数学物理方法 · 第6章 傅里叶级数和傅里叶积分变换">
+
+<nav class="toolbar no-print" aria-label="打印设置">
+<div class="controls" style="margin-bottom:4px"><a href="../../index.html" style="text-decoration:none;color:#1d4ed8;font-weight:700;margin-right:10px">← 返回微课总目录</a><a href="../index.html" style="text-decoration:none;color:#334155;font-weight:700">☑️ 全部打卡表</a></div>
+<div class="controls" role="group" aria-label="字号">
+<button type="button" data-size="7.5">7.5pt 超省纸</button>
+<button type="button" data-size="8.5">8.5pt 紧凑</button>
+<button type="button" data-size="9.5">9.5pt 标准</button>
+<button type="button" data-size="10.5">10.5pt 舒适</button>
+<button type="button" id="smaller" aria-label="减小字号">A−</button>
+<button type="button" id="larger" aria-label="增大字号">A+</button>
+<output id="font-size" aria-live="polite">8.5pt</output>
+</div>
+<div class="controls">
+<label>行距 <select id="line-height">
+<option value="1.20">极紧 (1.20)</option><option value="1.30" selected>紧凑 (1.30)</option>
+<option value="1.42">适中 (1.42)</option></select></label>
+<label>排版 <select id="layout">
+<option value="single">单栏</option><option value="double">双栏超省纸</option></select></label>
+<label><input type="checkbox" id="show-stems" checked> 显示完整题干</label>
+<label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
+<label><input type="checkbox" id="show-figs" checked> 显示配图集</label>
+<label>配图 <select id="fig-cols">
+<option value="smart" selected>智能大图(推荐)</option><option value="1">全1列(超大)</option><option value="2">强制2列(省纸)</option></select></label>
+<label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
+<button type="button" id="print">🖨️ 打印 / 存 PDF</button>
+<button type="button" id="clear">清空勾选</button>
+</div>
+</nav>
+
+<header class="page-header"><h1>数学物理方法 · 第6章 傅里叶级数和傅里叶积分变换</h1><span>共 92 项 ｜ 配图 4 张 ｜ 完成 <span id="done">___</span> / 92 ｜ 日期 ______</span></header>
+<div class="content">
+<section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q1" aria-label="完成 Q1三角函数正交性与积化和差公式（高数积分基础）"></td><td><strong class="item-title"><span class="code">Q1</span>三角函数正交性与积化和差公式（高数积分基础）</strong><span class="detail">　• 积化和差： · $\sin A\cos B=\dfrac{1}{2}[\sin(A+B)+\sin(A-B)]$ · $\cos A\cos B=\dfrac{1}{2}[\cos(A+B)+\cos(A-B)]$ · $\sin A\sin B=\dfrac{1}{2}[\cos(A-B)-\cos(A+B)]$ • 对称区间正交性（$m,n\in\mathbb{Z}^+$）： · $\int_{-l}^l \cos\frac{m\pi x}{l}\cos\frac{n\pi x}{l}\mathrm dx = l\delta_{mn}$ · $\int_{-l}^l \sin\frac{m\pi x}{l}\sin\frac{n\pi x}{l}\mathrm dx = l\delta_{mn}$ · $\int_{-l}^l \cos\frac{m\pi x}{l}\sin\frac{n\pi x}{l}\mathrm dx = 0$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q2" aria-label="完成 Q2分部积分表格法（高数上核心）"></td><td><strong class="item-title"><span class="code">Q2</span>分部积分表格法（高数上核心）</strong><span class="detail">　• 分部积分通式：$\int u\,\mathrm dv = uv - \int v\,\mathrm du$ • 多项式乘三角/指数的表格法： · 左列对多项式 $P(x)$ 连续求导至 $0$； · 右列对 $\cos(\alpha x)$ / $\sin(\alpha x)$ / $e^{\alpha x}$ 连续积分； · 斜线相乘并按 $+,-,+,-$ 交替取符号相加。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q3" aria-label="完成 Q3奇偶函数在对称区间上的积分性质（高数上基础）"></td><td><strong class="item-title"><span class="code">Q3</span>奇偶函数在对称区间上的积分性质（高数上基础）</strong><span class="detail">　设 $g(x)$ 在 $[-l,l]$ 上连续或分段连续： • 若 $g(-x)=-g(x)$（奇函数）：$\int_{-l}^l g(x)\mathrm dx = 0$ • 若 $g(-x)=g(x)$（偶函数）：$\int_{-l}^l g(x)\mathrm dx = 2\int_0^l g(x)\mathrm dx$ • 乘积奇偶律：奇 $\times$ 偶 $=$ 奇；奇 $\times$ 奇 $=$ 偶；偶 $\times$ 偶 $=$ 偶。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q4" aria-label="完成 Q4第一类间断点与跳跃平均值（高数上极限）"></td><td><strong class="item-title"><span class="code">Q4</span>第一类间断点与跳跃平均值（高数上极限）</strong><span class="detail">　• 左右极限存在：$f(x_0+0)=\lim_{x\to x_0^+}f(x)$，$f(x_0-0)=\lim_{x\to x_0^-}f(x)$； • 若左右极限均有限但不相等，称 $x_0$ 为第一类跳跃间断点； • 级数与积分收敛值：$S(x_0)=\dfrac{1}{2}[f(x_0+0)+f(x_0-0)]$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q5" aria-label="完成 Q5欧拉公式与复指数三角互化（第一章核心）"></td><td><strong class="item-title"><span class="code">Q5</span>欧拉公式与复指数三角互化（第一章核心）</strong><span class="detail">　• $e^{\pm i\theta} = \cos\theta \pm i\sin\theta$ • $\cos\theta = \dfrac{e^{i\theta}+e^{-i\theta}}{2}$，$\sin\theta = \dfrac{e^{i\theta}-e^{-i\theta}}{2i}$ • 复数形式傅里叶系数：$c_n = \dfrac{1}{2}(a_n - ib_n)\ (n\ge 1)$，$c_0=a_0$，$c_{-n}=\bar{c}_n$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q6" aria-label="完成 Q6广义反常积分收敛与实轴振荡衰减（高数上积分）"></td><td><strong class="item-title"><span class="code">Q6</span>广义反常积分收敛与实轴振荡衰减（高数上积分）</strong><span class="detail">　• $\int_0^{+\infty} e^{-(\beta+i\omega)x}\mathrm dx = \left.\dfrac{e^{-(\beta+i\omega)x}}{-(\beta+i\omega)}\right\vert_0^{+\infty} = \dfrac{1}{\beta+i\omega}\ (\beta&gt;0)$ • $\int_{-\infty}^{+\infty}\dfrac{a}{x^2+a^2}\mathrm dx = \left.\arctan\frac{x}{a}\right\vert_{-\infty}^{+\infty} = \pi\ (a&gt;0)$ • 狄利克雷积分：$\int_{-\infty}^{+\infty}\dfrac{\sin kx}{x}\mathrm dx = \pi\,\text{sgn}(k)$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q7" aria-label="完成 Q7留数定理与约当引理闭合围线（第四章核心）"></td><td><strong class="item-title"><span class="code">Q7</span>留数定理与约当引理闭合围线（第四章核心）</strong><span class="detail">　对 $\int_{-\infty}^{+\infty} g(\omega)e^{i\omega x}\mathrm d\omega$（$\lim_{\omega\to\infty}g(\omega)=0$）： • 当 $x&gt;0$：向<strong>上半平面</strong>作大圆弧闭合（$\text{Im}\,\omega&gt;0 \implies \lvert e^{i\omega x}\rvert=e^{-vx}\to 0$），积分为 $2\pi i\sum_{\text{Im}\,\omega_k&gt;0}\text{Res}[g(\omega_k)e^{i\omega_k x}]$； • 当 $x&lt;0$：向<strong>下半平面</strong>作顺时针大圆弧闭合，积分为 $-2\pi i\sum_{\text{Im}\,\omega_k&lt;0}\text{Res}[g(\omega_k)e^{i\omega_k x}]$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q8" aria-label="完成 Q8第一类换元积分与区间上下限翻转（高数上换元）"></td><td><strong class="item-title"><span class="code">Q8</span>第一类换元积分与区间上下限翻转（高数上换元）</strong><span class="detail">　设单调可导替换 $u=\phi(x)$： · $\int_a^b f(\phi(x))\phi'(x)\mathrm dx = \int_{\phi(a)}^{\phi(b)} f(u)\mathrm du$ · 若 $\phi'(x) = a &lt; 0$（如 $u=ax,\ a&lt;0$）： · $\int_{-\infty}^{+\infty} g(ax)\mathrm dx = \int_{+\infty}^{-\infty} g(u)\dfrac{\mathrm du}{a} = -\dfrac{1}{a}\int_{-\infty}^{+\infty} g(u)\mathrm du = \dfrac{1}{\lvert a\rvert}\int_{-\infty}^{+\infty} g(u)\mathrm du$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q9" aria-label="完成 Q9傅里叶系数周期与角频率换算（录音强调）"></td><td><strong class="item-title"><span class="code">Q9</span>傅里叶系数周期与角频率换算（录音强调）</strong><span class="detail">　若周期为 $T = 2l$，则半周期 $l = \dfrac{T}{2}$，基频角频率 $\omega_1 = \dfrac{\pi}{l} = \dfrac{2\pi}{T}$： • 标准三角基：$\cos\dfrac{n\pi x}{l} = \cos\dfrac{2n\pi x}{T}$，$\sin\dfrac{n\pi x}{l} = \sin\dfrac{2n\pi x}{T}$； • 若周期 $T=\pi$（如习题 6-1(2)），则 $l=\dfrac{\pi}{2}$，基函数为 $\cos(2nx), \sin(2nx)$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">同级变体 · 课本原形 ⇄ 考场变体</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;A. 周期长度变形&lt;/strong&gt;" aria-label="完成 A. 周期长度变形"></td><td><strong class="item-title"><strong>A. 周期长度变形</strong></strong><span class="detail">　周期 $2l$ 或 $2\pi$（例 6.1、习题 6-1(1)） ⇄ ① 周期为 $\pi$（习题 6-1(2)）；② 周期为 $T=\frac{\pi}{\omega}$（习题 6-2）；③ 定义在 $[0,T]$ · ★ 先求最小正周期 $T$，令 $l=T/2$，所有公式里的 $\frac{n\pi x}{l}$ 自动变为 $\frac{2n\pi x}{T}$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;B. 间断点收敛取值&lt;/strong&gt;" aria-label="完成 B. 间断点收敛取值"></td><td><strong class="item-title"><strong>B. 间断点收敛取值</strong></strong><span class="detail">　阶跃点 $x=0$（例 6.4、习题 6-1(1)） ⇄ ① 周期端点 $x=\pm\pi$ 或 $x=\pm l$；② 分段函数跳变点 $x=\pm\frac{\pi}{2}$ · ★ 间断点处级数与逆变换必定收敛于 $\frac{1}{2}[f(x_0+0)+f(x_0-0)]$，切勿直接代入端点单侧定义值</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;C. 奇偶对称判定&lt;/strong&gt;" aria-label="完成 C. 奇偶对称判定"></td><td><strong class="item-title"><strong>C. 奇偶对称判定</strong></strong><span class="detail">　绝对值 $\lvert x\rvert$、奇函数 $x$（例 6.1、例 6.3） ⇄ ① 含直流偏置的偶函数 $H(x)$；② 绝对值整流 $\lvert\sin\omega t\rvert$；③ 分段偶函数（习题 6-1(4)） · ★ $H(x)=\frac{1}{2}+(H(x)-\frac{1}{2})$ 拆成常数与奇函数；偶函数直接令 $b_n=0$，积分化为 $2\int_0^l$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;D. 频率重合特例&lt;/strong&gt;" aria-label="完成 D. 频率重合特例"></td><td><strong class="item-title"><strong>D. 频率重合特例</strong></strong><span class="detail">　常规 $n\neq 1$ 积化和差（习题 6-1(4)） ⇄ ① 被积函数含 $\cos x\cos nx$；② 含 $\sin 2x\sin nx$；③ 参数 $\alpha$ 取整数 · ★ 遇到分母出现 $(n-m)$ 或 $(n^2-m^2)$ 时，必须把 $n=m$ 单独拎出来直接按 $\cos^2$ 积分</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;E. 级数反求常数和&lt;/strong&gt;" aria-label="完成 E. 级数反求常数和"></td><td><strong class="item-title"><strong>E. 级数反求常数和</strong></strong><span class="detail">　令 $x=l$ 求 $\sum \frac{1}{(2k+1)^2}$（例 6.2） ⇄ ① 令 $x=0$ 求交错级数 $\sum\frac{(-1)^{n-1}}{n^2}$（习题 6-3）；② 令 $x=\pi/2$ 求 $\sum\frac{(-1)^k}{2k+1}$ · ★ 选定使 $\cos(n\pi x/l)$ 化为 $1$ 或 $(-1)^n$ 的特殊点 $x_0$，确认该点连续后代入原函数值</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;F. 有限区间延拓&lt;/strong&gt;" aria-label="完成 F. 有限区间延拓"></td><td><strong class="item-title"><strong>F. 有限区间延拓</strong></strong><span class="detail">　奇延拓得正弦、偶延拓得余弦（例 6.3） ⇄ ① 只定义在 $(0,l)$ 的多项式 $l-x, x^2, x^3$（习题 6-4、6-5）；② 线性斜坡 $a(1-x/l)$ · ★ 题目指定奇延拓则直接令 $a_0=a_n=0$ 算 $b_n$；指定偶延拓则令 $b_n=0$ 算 $a_0, a_n$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;G. 傅里叶变换归一化&lt;/strong&gt;" aria-label="完成 G. 傅里叶变换归一化"></td><td><strong class="item-title"><strong>G. 傅里叶变换归一化</strong></strong><span class="detail">　教材对称因子 $\frac{1}{\sqrt{2\pi}}$（式 6.8–6.9） ⇄ ① 工科信号系统不对称因子（正变换 $1$，逆变换 $\frac{1}{2\pi}$）；② 角频率 $\omega$ 换为普通频率 $\nu$ · ★ 本课程统一严守林福民教材对称型 $\frac{1}{\sqrt{2\pi}}$；做卷积时注意教材式 (6.16) 左侧自带 $\frac{1}{\sqrt{2\pi}}$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;H. 局部分段傅氏变换&lt;/strong&gt;" aria-label="完成 H. 局部分段傅氏变换"></td><td><strong class="item-title"><strong>H. 局部分段傅氏变换</strong></strong><span class="detail">　单边指数 $e^{-\beta x}H(x)$（例 6.4） ⇄ ① 有限区间斜坡 $kx$（习题 6-6(1)）；② 有限区间正弦截断（习题 6-6(3)） · ★ 截断区外函数为 $0$，直接把积分限缩小到非零区间 $[0,T]$ 或 $[-\pi,\pi]$，用分部积分或欧拉公式计算</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;I. 留数法求逆变换&lt;/strong&gt;" aria-label="完成 I. 留数法求逆变换"></td><td><strong class="item-title"><strong>I. 留数法求逆变换</strong></strong><span class="detail">　上下半平面半圆围线（例 6.4、习题 6-7） ⇄ ① 分母含一阶极点 $\beta+i\omega$；② 含共轭虚极点 $\alpha^2+\omega^2$；③ 二阶极点 $(\omega^2+a^2)^2$ · ★ 依 $x&gt;0$（上闭）或 $x&lt;0$（下闭顺时针）选极点；$x=0$ 处单独考察奇偶性或取左右极限平均</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;J. 卷积求解积分方程&lt;/strong&gt;" aria-label="完成 J. 卷积求解积分方程"></td><td><strong class="item-title"><strong>J. 卷积求解积分方程</strong></strong><span class="detail">　核为 $\frac{1}{(x-t)^2+a^2}$（习题 6-9） ⇄ ① 核为 $e^{-a\lvert x-t\rvert}$；② 核为高斯函数 $e^{-a(x-t)^2}$；③ 卷积形式缺 $\frac{1}{\sqrt{2\pi}}$ 因子 · ★ 补齐或提取 $\sqrt{2\pi}$ 因子后套用卷积定理 (6.16)，代数求出 $\bar{y}(\omega)$ 再做逆变换</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:**K. $\delta$ 函数极限序列**" aria-label="完成 K. $\delta$ 函数极限序列"></td><td><strong class="item-title"><strong>K. $\delta$ 函数极限序列</strong></strong><span class="detail">　矩形脉冲、洛伦兹峰、$\frac{\sin kx}{\pi x}$（§6.3） ⇄ ① $\lim_{k\to\infty}\frac{1-\cos kx}{kx^2}$（习题 6-11）；② 高斯脉冲 $\lim_{\sigma\to 0}\frac{1}{\sqrt{2\pi}\sigma}e^{-x^2/(2\sigma^2)}$ · ★ 验证两条黄金准则：① $x\neq 0$ 趋于 $0$（$x=0$ 趋于 $+\infty$）；② 全轴积分 $\int_{-\infty}^{+\infty} f_k(x)\mathrm dx = C$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:**L. $\delta$ 函数复合宗量**" aria-label="完成 L. $\delta$ 函数复合宗量"></td><td><strong class="item-title"><strong>L. $\delta$ 函数复合宗量</strong></strong><span class="detail">　$\delta(ax)=\frac{\delta(x)}{\lvert a\rvert}$（习题 6-10） ⇄ ① $\delta(x^2-a^2)$（习题 6-12）；② 通用公式 $\delta(g(x))=\sum_k \frac{\delta(x-x_k)}{\lvert g'(x_k)\rvert}$ · ★ 找函数 $g(x)=0$ 的全部单根 $x_k$，在每个根的小单调区间内换元 $u=g(x)$ 并套筛选性质</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">本章术语</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:狄利克雷条件" aria-label="完成 狄利克雷条件"></td><td><strong class="item-title">狄利克雷条件</strong><span class="detail">　周期函数能展开成傅里叶级数的充分条件：一周期内只有有限个第一类间断点和有限个极值。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:第一类间断点" aria-label="完成 第一类间断点"></td><td><strong class="item-title">第一类间断点</strong><span class="detail">　函数在该点左右极限均存在且为有限值的间断点（包含跳跃间断点与可去间断点）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:基频与谐频" aria-label="完成 基频与谐频"></td><td><strong class="item-title">基频与谐频</strong><span class="detail">　最低的谐振频率 $\nu_0=\frac{1}{2l}$ 称为基频；其整数倍频率 $\nu_k=k\nu_0$ 称为高次谐频。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:周期性延拓" aria-label="完成 周期性延拓"></td><td><strong class="item-title">周期性延拓</strong><span class="detail">　将有限区间 $(0,l)$ 上的非周期函数按奇对称或偶对称复制到全实轴，构造出周期为 $2l$ 的周期函数。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:傅里叶正弦级数" aria-label="完成 傅里叶正弦级数"></td><td><strong class="item-title">傅里叶正弦级数</strong><span class="detail">　对 $(0,l)$ 上的函数作奇延拓后展开得到的纯正弦项级数（$a_0=a_n=0$）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:傅里叶余弦级数" aria-label="完成 傅里叶余弦级数"></td><td><strong class="item-title">傅里叶余弦级数</strong><span class="detail">　对 $(0,l)$ 上的函数作偶延拓后展开得到的纯余弦项级数（$b_n=0$）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:傅里叶积分变换" aria-label="完成 傅里叶积分变换"></td><td><strong class="item-title">傅里叶积分变换</strong><span class="detail">　将非周期函数视作周期 $2l\to\infty$ 的极限，用连续频率积分 $\bar{f}(\omega)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}f(\xi)e^{-i\omega\xi}\mathrm d\xi$ 提取频谱。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:傅里叶逆变换" aria-label="完成 傅里叶逆变换"></td><td><strong class="item-title">傅里叶逆变换</strong><span class="detail">　由频谱函数 $\bar{f}(\omega)$ 积分叠加重构原函数：$f(x)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\bar{f}(\omega)e^{i\omega x}\mathrm d\omega$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:傅里叶卷积定理" aria-label="完成 傅里叶卷积定理"></td><td><strong class="item-title">傅里叶卷积定理</strong><span class="detail">　两个函数在实空间的卷积 $\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}f_1(x-\xi)f_2(\xi)\mathrm d\xi$ 经傅里叶变换后化为频域乘积 $\bar{f}_1(\omega)\bar{f}_2(\omega)$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:**狄拉克 $\delta$ 函数**" aria-label="完成 狄拉克 $\delta$ 函数"></td><td><strong class="item-title"><strong>狄拉克 $\delta$ 函数</strong></strong><span class="detail">　除一点外处处为零、在零点无穷大且全轴积分面积严格等于 $1$ 的单位强度广义脉冲函数。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:**$\delta$ 函数筛选性质**" aria-label="完成 $\delta$ 函数筛选性质"></td><td><strong class="item-title"><strong>$\delta$ 函数筛选性质</strong></strong><span class="detail">　对任意连续测试函数 $f(x)$，有 $\int_a^b f(x)\delta(x-x_0)\mathrm dx = f(x_0)\ (a&lt;x_0&lt;b)$，直接提取 $x_0$ 点函数值。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:相似性质" aria-label="完成 相似性质"></td><td><strong class="item-title">相似性质</strong><span class="detail">　自变量尺度压缩 $a$ 倍 $f(at)$ 时，频谱幅度缩放 $\frac{1}{\lvert a\rvert}$ 且频率拉伸为 $\frac{\omega}{a}$（时窄频宽）。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第一部分 · 核心知识点</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 1：§6.1 傅里叶级数与周期延拓<span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a><a class="fig-ref" href="#fig-2">[图2]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.1" aria-label="完成 K1.1狄利克雷定理&amp;amp; 傅里叶系数公式[教材 P67·录音强调]"></td><td><strong class="item-title"><span class="code">K1.1</span>狄利克雷定理&amp; 傅里叶系数公式<code>[教材 P67·录音强调]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="detail">　设 $f(x)$ 周期为 $2l$ 且满足狄利克雷条件（一周期内仅有限个第一类间断点与极值），则： · $$f(x) \sim a_0 + \sum_{n=1}^{+\infty} a_n\cos\dfrac{n\pi x}{l} + \sum_{n=1}^{+\infty} b_n\sin\dfrac{n\pi x}{l}$$ · 在连续点收敛于 $f(x)$，在间断点收敛于 $\dfrac{1}{2}[f(x+0)+f(x-0)]$。 · $$a_0 = \dfrac{1}{2l}\int_{-l}^l f(x)\mathrm dx$$ · $$a_n = \dfrac{1}{l}\int_{-l}^l f(x)\cos\dfrac{n\pi x}{l}\mathrm dx$$ · $$b_n = \dfrac{1}{l}\int_{-l}^l f(x)\sin\dfrac{n\pi x}{l}\mathrm dx$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.2" aria-label="完成 K1.2傅里叶级数的复指数形式[教材 P68]"></td><td><strong class="item-title"><span class="code">K1.2</span>傅里叶级数的复指数形式<code>[教材 P68]</code></strong><span class="detail">　利用欧拉公式 $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}{2}$、$\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}$ 改写式 (6.1)： · $$f(x) \sim \sum_{n=-\infty}^{+\infty} c_n e^{i\frac{n\pi x}{l}}$$ · $$c_n = \dfrac{1}{2l}\int_{-l}^l f(x)e^{-i\frac{n\pi x}{l}}\mathrm dx \quad (n=0,\pm 1,\pm 2,\dots)$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.3" aria-label="完成 K1.3频谱分析：基频、谐频与衰减[教材例6.1·录音强调]"></td><td><strong class="item-title"><span class="code">K1.3</span>频谱分析：基频、谐频与衰减<code>[教材例6.1·录音强调]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="detail">　对周期为 $2l$ 的第 $k$ 阶谐波分量： • 周期：$T_n = \dfrac{2l}{n}$；频率：$\nu_n = \dfrac{n}{2l} = n\nu_0$ • 基频（最低非零谐振频率）：$\nu_0 = \dfrac{1}{2l}$ • 三角波（例 6.1）展开结果： · $$f(x) = \dfrac{H}{2} - \dfrac{4H}{\pi^2}\sum_{k=0}^{+\infty}\dfrac{1}{(2k+1)^2}\cos\dfrac{(2k+1)\pi x}{l}$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.4" aria-label="完成 K1.4利用傅里叶级数反求数值级数和[教材例6.2+习题6-3]"></td><td><strong class="item-title"><span class="code">K1.4</span>利用傅里叶级数反求数值级数和<code>[教材例6.2+习题6-3]</code></strong><span class="detail">　若函数 $f(x)$ 在 $x_0$ 处连续（或在已知跳跃点取平均值），将 $x=x_0$ 代入已展开的傅里叶级数等式： · $$f(x_0) = a_0 + \sum_{n=1}^{+\infty}\left(a_n\cos\dfrac{n\pi x_0}{l}+b_n\sin\dfrac{n\pi x_0}{l}\right)$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.5" aria-label="完成 K1.5有限区间 $(0,l)$ 的奇延拓与偶延拓[教材 P70–72·例6.3]"></td><td><strong class="item-title"><span class="code">K1.5</span>有限区间 $(0,l)$ 的奇延拓与偶延拓<code>[教材 P70–72·例6.3]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="detail">　定义在 $(0,l)$ 上的函数 $f(x)$ 须先延拓为周期 $2l$ 函数： • <strong>奇延拓</strong>（得正弦级数）：设 $f_1(x)=-f(-x)\ (x\in(-l,0))$，则 · $$a_0=0,\quad a_n=0,\quad b_n=\dfrac{2}{l}\int_0^l f(x)\sin\dfrac{n\pi x}{l}\mathrm dx$$ • <strong>偶延拓</strong>（得余弦级数）：设 $f_2(x)=f(-x)\ (x\in(-l,0))$，则 · $$b_n=0,\quad a_0=\dfrac{1}{l}\int_0^l f(x)\mathrm dx,\quad a_n=\dfrac{2}{l}\int_0^l f(x)\cos\dfrac{n\pi x}{l}\mathrm dx$$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 2：§6.2 傅里叶积分变换与核心性质<span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.1" aria-label="完成 K2.1从离散级数到傅里叶积分变换[教材 P72–73·式6.8–6.9]"></td><td><strong class="item-title"><span class="code">K2.1</span>从离散级数到傅里叶积分变换<code>[教材 P72–73·式6.8–6.9]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="detail">　令 $l\to+\infty$，离散角频率 $\omega_n=\frac{n\pi}{l}$ 间隔 $\Delta\omega=\frac{\pi}{l}\to 0$，级数求和过渡为连续积分： • <strong>傅里叶积分变换（正变换）</strong>： · $$\bar{f}(\omega) = F[f(x)] = \dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty} f(\xi)e^{-i\omega\xi}\mathrm d\xi$$ • <strong>傅里叶积分逆变换</strong>： · $$f(x) = F^{-1}[\bar{f}(\omega)] = \dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty} \bar{f}(\omega)e^{i\omega x}\mathrm d\omega$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.2" aria-label="完成 K2.2留数法计算傅里叶逆变换[教材例6.4+习题6-7]"></td><td><strong class="item-title"><span class="code">K2.2</span>留数法计算傅里叶逆变换<code>[教材例6.4+习题6-7]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="detail">　对含分式像函数 $\bar{f}(\omega)$ 计算逆变换 $f(x)=\dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\bar{f}(\omega)e^{i\omega x}\mathrm d\omega$： • $x&gt;0$：向<strong>上半平面</strong>作大圆弧闭合（$\text{Im}\,\omega&gt;0$），由约当引理大圆弧积分为 $0$： · $$f(x) = \dfrac{2\pi i}{\sqrt{2\pi}}\sum_{\text{Im}\,\omega_k&gt;0}\text{Res}[\bar{f}(\omega_k)e^{i\omega_k x}]$$ • $x&lt;0$：向<strong>下半平面</strong>作顺时针大圆弧闭合（$\text{Im}\,\omega&lt;0$）： · $$f(x) = -\dfrac{2\pi i}{\sqrt{2\pi}}\sum_{\text{Im}\,\omega_k&lt;0}\text{Res}[\bar{f}(\omega_k)e^{i\omega_k x}]$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.3" aria-label="完成 K2.3傅里叶变换五大基本运算性质[教材 P74·式6.10–6.15]"></td><td><strong class="item-title"><span class="code">K2.3</span>傅里叶变换五大基本运算性质<code>[教材 P74·式6.10–6.15]</code></strong><span class="detail">　设 $F[f(x)]=\bar{f}(\omega)$，且 $f(\pm\infty)=0$： • <strong>线性性</strong>：$F[\alpha f_1(x)+\beta f_2(x)] = \alpha\bar{f}_1(\omega)+\beta\bar{f}_2(\omega)$ • <strong>延迟定理</strong>：$F[f(x\pm x_0)] = \bar{f}(\omega)e^{\pm i\omega x_0}$ • <strong>位移定理</strong>：$F[e^{\pm i\omega_0 x}f(x)] = \bar{f}(\omega\mp\omega_0)$ • <strong>微分定理</strong>：$F[f'(x)] = i\omega\bar{f}(\omega)$，$F[f^{(n)}(x)]=(i\omega)^n\bar{f}(\omega)$ • <strong>积分定理</strong>：$F\left[\int_{-\infty}^x f(\xi)\mathrm d\xi\right] = \dfrac{1}{i\omega}\bar{f}(\omega)$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.4" aria-label="完成 K2.4傅里叶卷积定理&amp;amp; 相似性质[教材 P74–75+习题6-8]"></td><td><strong class="item-title"><span class="code">K2.4</span>傅里叶卷积定理&amp; 相似性质<code>[教材 P74–75+习题6-8]</code></strong><span class="detail">　• <strong>实域卷积 $\to$ 频域乘积</strong>（式 6.16）： · $$F\left[\dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}f_1(x-\xi)f_2(\xi)\mathrm d\xi\right] = \bar{f}_1(\omega)\cdot\bar{f}_2(\omega)$$ • <strong>实域乘积 $\to$ 频域卷积</strong>（式 6.17）： · $$F[f_1(x)\cdot f_2(x)] = \dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\bar{f}_1(\omega-\omega')\bar{f}_2(\omega')\mathrm d\omega'$$ • <strong>相似性质</strong>（习题 6-8）： · $$F[f(at)] = \dfrac{1}{\lvert a\rvert}\bar{f}\left(\dfrac{\omega}{a}\right)\quad (a\neq 0)$$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 3：§6.3 $\delta$ 函数及其傅里叶积分变换<span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.1" aria-label="完成 K3.1$\delta$ 函数的定义与三种典型极限模型[教材 P75–78·图6.4–6.6]"></td><td><strong class="item-title"><span class="code">K3.1</span>$\delta$ 函数的定义与三种典型极限模型<code>[教材 P75–78·图6.4–6.6]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="detail">　满足以下两条规则的广义函数称为 $\delta$ 函数（式 6.18–6.19）： ① $\delta(x-x_0) = \begin{cases}+\infty, &amp; x=x_0 \\ 0, &amp; x\neq x_0\end{cases}$；② $\displaystyle\int_{-\infty}^{+\infty}\delta(x-x_0)\mathrm dx = 1$。 · 三大典型极限序列（均满足窄而高且总面积恒为 $1$）： • 矩形脉冲：$\lim_{h\to 0^+}\dfrac{1}{h}[H(x-x_0)-H(x-x_0-h)]$ • 洛伦兹脉冲：$\lim_{a\to 0^+}\dfrac{1}{\pi}\dfrac{a}{x^2+a^2}$ • 振荡脉冲：$\lim_{k\to+\infty}\dfrac{\sin kx}{\pi x}$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.2" aria-label="完成 K3.2$\delta$ 函数的核心运算与筛选性质[教材 P77·式6.20–6.23]"></td><td><strong class="item-title"><span class="code">K3.2</span>$\delta$ 函数的核心运算与筛选性质<code>[教材 P77·式6.20–6.23]</code></strong><span class="detail">　设 $f(x)$ 在 $[a,b]$ 上连续，$a&lt;x_0&lt;b$： • <strong>偶函数性</strong>（式 6.20）：$\delta(-x)=\delta(x),\quad \delta'(-x)=-\delta'(x)$ • <strong>筛选性质</strong>（式 6.21）：$\displaystyle\int_a^b f(x)\delta(x-x_0)\mathrm dx = f(x_0)$ • <strong>乘积抽样</strong>（式 6.22）：$f(x)\delta(x-x_0) = f(x_0)\delta(x-x_0)$ • <strong>尺度缩放</strong>（式 6.23）：$\delta(ax) = \dfrac{\delta(x)}{\lvert a\rvert}\quad (a\neq 0)$ • <strong>复合零点推广</strong>（习题 6-12）：$\delta(x^2-a^2) = \dfrac{\delta(x+a)+\delta(x-a)}{2\lvert a\rvert}$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.3" aria-label="完成 K3.3$\delta$ 函数的傅里叶积分变换与逆表达[教材 P77–78·式6.24–6.26]"></td><td><strong class="item-title"><span class="code">K3.3</span>$\delta$ 函数的傅里叶积分变换与逆表达<code>[教材 P77–78·式6.24–6.26]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="detail">　• <strong>$\delta$ 函数的白噪声频谱</strong>（式 6.24）： · $$F[\delta(x)] = \dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\delta(x)e^{-i\omega x}\mathrm dx = \dfrac{1}{\sqrt{2\pi}}$$ • <strong>$\delta$ 函数的傅里叶积分表示</strong>（式 6.25–6.26）： · $$\delta(x) = \dfrac{1}{2\pi}\int_{-\infty}^{+\infty} e^{i\omega x}\mathrm d\omega = \lim_{k\to+\infty}\dfrac{\sin kx}{\pi x}$$</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第二部分 · 题目追踪</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">教材例题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-1-例-6-1" aria-label="完成 【例 6.1】三角波的傅里叶级数展开与频谱分析"></td><td><strong class="item-title">【例 6.1】三角波的傅里叶级数展开与频谱分析</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="stem">　试研究如图 6.1 所示周期三角波 $f(x)$ 的频谱。（出处：教材 P68–P69）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-2-例-6-2" aria-label="完成 【例 6.2】利用三角波傅里叶级数求奇倒数平方和"></td><td><strong class="item-title">【例 6.2】利用三角波傅里叶级数求奇倒数平方和</strong><span class="stem">　利用傅里叶级数展开法求出如下级数和：$\displaystyle\sum_{k=0}^{+\infty}\dfrac{1}{(2k+1)^2} = 1 + \dfrac{1}{3^2} + \dfrac{1}{5^2} + \dfrac{1}{7^2} + \cdots$。（出处：教材 P69–P70）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-10-例-6-3-i" aria-label="完成 【例 6.3(i)】函数 $f(x)=x\ (0&amp;lt;x&amp;lt;l)$ 的奇延拓展开"></td><td><strong class="item-title">【例 6.3(i)】函数 $f(x)=x\ (0&lt;x&lt;l)$ 的奇延拓展开</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="stem">　将函数 $f(x)=x,\ x\in(0,l)$ 进行奇延拓，然后再展开为傅里叶级数。（出处：教材 P70–P71）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-11-例-6-3-ii" aria-label="完成 【例 6.3(ii)】函数 $f(x)=x\ (0&amp;lt;x&amp;lt;l)$ 的偶延拓展开"></td><td><strong class="item-title">【例 6.3(ii)】函数 $f(x)=x\ (0&lt;x&lt;l)$ 的偶延拓展开</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="stem">　将函数 $f(x)=x,\ x\in(0,l)$ 进行偶延拓，然后再展开为傅里叶级数。（出处：教材 P70–P72）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-19-例-6-4" aria-label="完成 【例 6.4】单边指数衰减函数的傅里叶正逆变换与间断点检验"></td><td><strong class="item-title">【例 6.4】单边指数衰减函数的傅里叶正逆变换与间断点检验</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　试求如下指数衰减函数 $f(x)=\begin{cases}0,&amp;x&lt;0\\ e^{-\beta x},&amp;x\ge 0,\ \beta&gt;0\end{cases}$ 的傅里叶积分变换，并采用傅里叶积分逆变换公式检验结果。（出处：教材 P73–P74）</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课后习题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-3-习题-6-1-1" aria-label="完成 【习题 6-1(1)】展开周期 $2\pi$ 的阶跃函数 $H(x)$"></td><td><strong class="item-title">【习题 6-1(1)】展开周期 $2\pi$ 的阶跃函数 $H(x)$</strong><span class="stem">　试把下列周期函数展开为傅里叶级数：<b>(1)</b> $f(x)$ 的周期为 $2\pi$；在对称区间 $(-\pi,\pi)$ 中，$f(x)=H(x)$。（出处：教材 P78｜答案 P250）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-4-习题-6-1-2" aria-label="完成 【习题 6-1(2)】展开周期 $\pi$ 的函数 $f(x)=1-\sin\frac{x}{2}$"></td><td><strong class="item-title">【习题 6-1(2)】展开周期 $\pi$ 的函数 $f(x)=1-\sin\frac{x}{2}$</strong><span class="stem">　试把下列周期函数展开为傅里叶级数：<b>(2)</b> $f(x)$ 的周期为 $\pi$；在 $(0,\pi)$ 中，$f(x)=1-\sin\dfrac{x}{2}$。（出处：教材 P78｜答案 P250）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-5-习题-6-1-3" aria-label="完成 【习题 6-1(3)】展开周期 $2\pi$ 的非整数频率正弦函数 $\sin(\alpha x)$"></td><td><strong class="item-title">【习题 6-1(3)】展开周期 $2\pi$ 的非整数频率正弦函数 $\sin(\alpha x)$</strong><span class="stem">　试把下列周期函数展开为傅里叶级数：<b>(3)</b> $f(x)$ 的周期为 $2\pi$；在 $(-\pi,\pi)$ 中，$f(x)=\sin\alpha x$（$\alpha$ 为非整数）。（出处：教材 P78｜答案 P250）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-6-习题-6-1-4" aria-label="完成 【习题 6-1(4)】展开半波余弦脉冲函数"></td><td><strong class="item-title">【习题 6-1(4)】展开半波余弦脉冲函数</strong><span class="stem">　试把下列周期函数展开为傅里叶级数：<b>(4)</b> $f(x)$ 的周期为 $2\pi$；在 $[-\pi,\pi]$ 中，$f(x)=\begin{cases}\cos x, &amp; \lvert x\rvert&lt;\frac{\pi}{2} \\ 0, &amp; \frac{\pi}{2}\le \lvert x\rvert\le \pi\end{cases}$。（出处：教材 P78｜答案 P250）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-7-习题-6-2" aria-label="完成 【习题 6-2】全波整流电压 $E(t)=E_0\lvert\sin\omega t\rvert$ 的傅里叶级数"></td><td><strong class="item-title">【习题 6-2】全波整流电压 $E(t)=E_0\lvert\sin\omega t\rvert$ 的傅里叶级数</strong><span class="stem">　交流电压 $E_0\sin\omega t$ 经过全波整流后为 $E(t)=E_0\lvert\sin\omega t\rvert$，试把它展开为傅里叶级数。（出处：教材 P79｜答案 P250）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-8-习题-6-3" aria-label="完成 【习题 6-3】利用傅里叶级数证明交错平方倒数和为 $\frac{\pi^2}{12}$"></td><td><strong class="item-title">【习题 6-3】利用傅里叶级数证明交错平方倒数和为 $\frac{\pi^2}{12}$</strong><span class="stem">　利用函数傅里叶级数展开法，证明：$1 - \dfrac{1}{2^2} + \dfrac{1}{3^2} - \dfrac{1}{4^2} + \cdots = \dfrac{\pi^2}{12}$。（出处：教材 P79）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-12-习题-6-4-1" aria-label="完成 【习题 6-4(1)】有限区间 $f(x)=1$ 的奇延拓展开"></td><td><strong class="item-title">【习题 6-4(1)】有限区间 $f(x)=1$ 的奇延拓展开</strong><span class="stem">　下列函数均定义在有限区间 $(0,l)$ 中，试将它们进行奇延拓，然后展开为傅里叶级数：<b>(1)</b> $f(x)=1$。（出处：教材 P79｜答案 P250）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-13-习题-6-4-2" aria-label="完成 【习题 6-4(2)】有限区间 $f(x)=x$ 的奇延拓展开"></td><td><strong class="item-title">【习题 6-4(2)】有限区间 $f(x)=x$ 的奇延拓展开</strong><span class="stem">　下列函数均定义在有限区间 $(0,l)$ 中，试将它们进行奇延拓，然后展开为傅里叶级数：<b>(2)</b> $f(x)=x$。（出处：教材 P79｜答案 P250）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-14-习题-6-4-3" aria-label="完成 【习题 6-4(3)】有限区间 $f(x)=a\left(1-\frac{x}{l}\right)$ 的奇延拓展开"></td><td><strong class="item-title">【习题 6-4(3)】有限区间 $f(x)=a\left(1-\frac{x}{l}\right)$ 的奇延拓展开</strong><span class="stem">　下列函数均定义在有限区间 $(0,l)$ 中，试将它们进行奇延拓，然后展开为傅里叶级数：<b>(3)</b> $f(x)=a\left(1-\dfrac{x}{l}\right)$（$a$ 为常数）。（出处：教材 P79｜答案 P250）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-15-习题-6-5-1" aria-label="完成 【习题 6-5(1)】有限区间 $f(x)=l-x$ 的偶延拓展开"></td><td><strong class="item-title">【习题 6-5(1)】有限区间 $f(x)=l-x$ 的偶延拓展开</strong><span class="stem">　下列函数均定义在有限区间 $(0,l)$ 中，试将它们进行偶延拓，然后展开成傅里叶级数：<b>(1)</b> $f(x)=l-x$。（出处：教材 P79｜答案 P250）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-16-习题-6-5-2" aria-label="完成 【习题 6-5(2)】有限区间 $f(x)=x^2$ 的偶延拓展开"></td><td><strong class="item-title">【习题 6-5(2)】有限区间 $f(x)=x^2$ 的偶延拓展开</strong><span class="stem">　下列函数均定义在有限区间 $(0,l)$ 中，试将它们进行偶延拓，然后展开成傅里叶级数：<b>(2)</b> $f(x)=x^2$。（出处：教材 P79｜答案 P250）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-17-习题-6-5-3" aria-label="完成 【习题 6-5(3)】有限区间 $f(x)=x^3$ 的偶延拓展开"></td><td><strong class="item-title">【习题 6-5(3)】有限区间 $f(x)=x^3$ 的偶延拓展开</strong><span class="stem">　下列函数均定义在有限区间 $(0,l)$ 中，试将它们进行偶延拓，然后展开成傅里叶级数：<b>(3)</b> $f(x)=x^3$。（出处：教材 P79｜答案 P250）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-20-习题-6-6-1" aria-label="完成 【习题 6-6(1)】求有限斜坡截断函数的傅里叶积分变换"></td><td><strong class="item-title">【习题 6-6(1)】求有限斜坡截断函数的傅里叶积分变换</strong><span class="stem">　试求下列函数的傅里叶积分变换式：<b>(1)</b> $f(x)=\begin{cases}0,&amp;x&lt;0\\ kx,&amp;0\le x\le T\ (k\text{为常数})\\ 0,&amp;x&gt;T\end{cases}$。（出处：教材 P79｜答案 P250）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-21-习题-6-6-2" aria-label="完成 【习题 6-6(2)】求 $f(x)=\frac{\sin\beta x}{x}$ 的傅里叶积分变换"></td><td><strong class="item-title">【习题 6-6(2)】求 $f(x)=\frac{\sin\beta x}{x}$ 的傅里叶积分变换</strong><span class="stem">　试求下列函数的傅里叶积分变换式：<b>(2)</b> $f(x)=\dfrac{\sin\beta x}{x}$（$\beta$ 为常数）。（出处：教材 P79｜答案 P250）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-22-习题-6-6-3" aria-label="完成 【习题 6-6(3)】求有限截断正弦脉冲的傅里叶积分变换"></td><td><strong class="item-title">【习题 6-6(3)】求有限截断正弦脉冲的傅里叶积分变换</strong><span class="stem">　试求下列函数的傅里叶积分变换式：<b>(3)</b> $f(x)=\begin{cases}\sin x,&amp;\lvert x\rvert\le\pi\\ 0,&amp;\lvert x\rvert&gt;\pi\end{cases}$。（出处：教材 P79｜答案 P250）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-23-习题-6-7-1" aria-label="完成 【习题 6-7(1)】用留数法求 $\bar{f}(\omega)=\frac{1}{\beta+i\omega}$ 的原函数"></td><td><strong class="item-title">【习题 6-7(1)】用留数法求 $\bar{f}(\omega)=\frac{1}{\beta+i\omega}$ 的原函数</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　试求出下列傅里叶积分变换式的原函数：<b>(1)</b> $\bar{f}(\omega)=\dfrac{1}{\beta+i\omega}$（$\beta&gt;0$）。（出处：教材 P79｜答案 P251）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-24-习题-6-7-2" aria-label="完成 【习题 6-7(2)】用留数法求 $\bar{f}(\omega)=\frac{i\omega}{\alpha^2+\omega^2}$ 的原函数"></td><td><strong class="item-title">【习题 6-7(2)】用留数法求 $\bar{f}(\omega)=\frac{i\omega}{\alpha^2+\omega^2}$ 的原函数</strong><span class="stem">　试求出下列傅里叶积分变换式的原函数：<b>(2)</b> $\bar{f}(\omega)=\dfrac{i\omega}{\alpha^2+\omega^2}$（$\alpha&gt;0$）。（出处：教材 P79｜答案 P251）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-25-习题-6-7-3" aria-label="完成 【习题 6-7(3)】用留数法求 $\bar{f}(\omega)=\frac{i\omega}{(\beta+i\omega)(\alpha^2+\omega^2)}$ 的原函数"></td><td><strong class="item-title">【习题 6-7(3)】用留数法求 $\bar{f}(\omega)=\frac{i\omega}{(\beta+i\omega)(\alpha^2+\omega^2)}$ 的原函数</strong><span class="stem">　试求出下列傅里叶积分变换式的原函数：<b>(3)</b> $\bar{f}(\omega)=\dfrac{i\omega}{(\beta+i\omega)(\alpha^2+\omega^2)}$（$\alpha&gt;0,\ \beta&gt;0$）。（出处：教材 P79｜答案 P251）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-26-习题-6-8" aria-label="完成 【习题 6-8】证明傅里叶积分变换的相似性质"></td><td><strong class="item-title">【习题 6-8】证明傅里叶积分变换的相似性质</strong><span class="stem">　证明傅里叶积分变换的相似性质：若 $F[f(x)]=\bar{f}(\omega)$，则有 $F[f(at)]=\dfrac{1}{\lvert a\rvert}\bar{f}\left(\dfrac{\omega}{a}\right)$（$a$ 为非零常数）。（出处：教材 P79）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-27-习题-6-9" aria-label="完成 【习题 6-9】利用傅里叶卷积定理求解无限域积分方程"></td><td><strong class="item-title">【习题 6-9】利用傅里叶卷积定理求解无限域积分方程</strong><span class="stem">　试运用傅里叶积分变换求解如下积分方程：$\displaystyle\int_{-\infty}^{+\infty}\dfrac{y(t)\,\mathrm dt}{(x-t)^2+a^2} = \dfrac{1}{x^2+b^2}$（$0&lt;a&lt;b$）。（出处：教材 P80｜答案 P251）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-29-习题-6-10" aria-label="完成 【习题 6-10】证明 $\delta$ 函数尺度缩放性质 $\delta(ax)=\frac{\delta(x)}{\lvert a\rvert}$"></td><td><strong class="item-title">【习题 6-10】证明 $\delta$ 函数尺度缩放性质 $\delta(ax)=\frac{\delta(x)}{\lvert a\rvert}$</strong><span class="stem">　证明 $\delta$ 函数性质 $\delta(ax)=\dfrac{\delta(x)}{\lvert a\rvert}$（$a$ 为非零实数）。（出处：教材 P80）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-30-习题-6-11" aria-label="完成 【习题 6-11】把极限 $\lim_{k\to+\infty}\frac{1-\cos kx}{kx^2}$ 表示为 $\delta(x)$ 函数形式"></td><td><strong class="item-title">【习题 6-11】把极限 $\lim_{k\to+\infty}\frac{1-\cos kx}{kx^2}$ 表示为 $\delta(x)$ 函数形式</strong><span class="stem">　把极限 $\lim_{k\to+\infty}\dfrac{1-\cos kx}{kx^2}$ 表示为 $\delta(x)$ 函数形式。（出处：教材 P80｜答案 P251）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-31-习题-6-12" aria-label="完成 【习题 6-12】证明 $\delta(x^2-a^2)=\frac{\delta(x+a)+\delta(x-a)}{2\lvert a\rvert}$"></td><td><strong class="item-title">【习题 6-12】证明 $\delta(x^2-a^2)=\frac{\delta(x+a)+\delta(x-a)}{2\lvert a\rvert}$</strong><span class="stem">　试证明如下公式：$\delta(x^2-a^2) = \dfrac{\delta(x+a)+\delta(x-a)}{2\lvert a\rvert}$（$a$ 为非零实数）。（出处：教材 P80）</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">变形／变式题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-9-变形-6-1a" aria-label="完成 【变形 6-1a】偶对称窄矩形方波的傅里叶展开与频谱衰减"></td><td><strong class="item-title">【变形 6-1a】偶对称窄矩形方波的傅里叶展开与频谱衰减</strong><span class="stem">　设周期函数 $f(x)$ 的周期为 $2\pi$，在 $[-\pi,\pi]$ 中定义为 $f(x)=\begin{cases}A, &amp; \lvert x\rvert&lt;\frac{\pi}{4}\\ 0, &amp; \frac{\pi}{4}\le\lvert x\rvert\le\pi\end{cases}$。试求出其傅里叶级数展开式，并对比它与例 6.1 三角波高频振幅衰减阶数的差异。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-18-变形-6-2a" aria-label="完成 【变形 6-2a】指数函数 $f(x)=e^{-x}\ (0&amp;lt;x&amp;lt;l)$ 的奇延拓正弦展开"></td><td><strong class="item-title">【变形 6-2a】指数函数 $f(x)=e^{-x}\ (0&lt;x&lt;l)$ 的奇延拓正弦展开</strong><span class="stem">　将定义在有限区间 $(0,l)$ 上的指数函数 $f(x)=e^{-x}$ 进行奇延拓，然后展开为傅里叶正弦级数。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-28-变形-6-3a" aria-label="完成 【变形 6-3a】高斯脉冲函数 $f(x)=e^{-ax^2}\ (a&amp;gt;0)$ 的傅里叶积分变换"></td><td><strong class="item-title">【变形 6-3a】高斯脉冲函数 $f(x)=e^{-ax^2}\ (a&gt;0)$ 的傅里叶积分变换</strong><span class="stem">　试求高斯脉冲函数 $f(x)=e^{-ax^2}$（$a&gt;0$）的傅里叶积分变换式 $\bar{f}(\omega)$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-32-变形-6-4a" aria-label="完成 【变形 6-4a】$\delta$ 函数一阶导数 $\delta&#x27;(x-x_0)$ 的筛选与计算"></td><td><strong class="item-title">【变形 6-4a】$\delta$ 函数一阶导数 $\delta'(x-x_0)$ 的筛选与计算</strong><span class="stem">　试证明 $\delta$ 函数导数 $\delta'(x-x_0)$ 满足筛选性质 $\displaystyle\int_{-\infty}^{+\infty}\varphi(x)\delta'(x-x_0)\mathrm dx = -\varphi'(x_0)$，并据此计算 $\displaystyle\int_{-1}^2 (x^3+2x)\delta'(x-1)\mathrm dx$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-33-同点多题型-6-1" aria-label="完成 【同点多题型 6-1】周期分段函数间断点收敛值"></td><td><strong class="item-title">【同点多题型 6-1】周期分段函数间断点收敛值</strong><span class="stem">　设周期为 $2\pi$ 的函数 $f(x)$ 在 $(-\pi,\pi)$ 上定义为 $f(x)=\begin{cases}0,&amp;-\pi&lt;x&lt;0\\ 3,&amp;0&lt;x&lt;\pi\end{cases}$，则其傅里叶级数在 $x=0$ 与 $x=\pi$ 处的收敛值依次为 ______ 和 ______。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-34-真题克隆-6-1" aria-label="完成 【真题克隆 6-1】相似性质与负尺度缩放计算"></td><td><strong class="item-title">【真题克隆 6-1】相似性质与负尺度缩放计算</strong><span class="stem">　已知实函数 $f(x)$ 的傅里叶积分变换为 $F[f(x)]=\bar{f}(\omega)=\dfrac{1}{\sqrt{2\pi}(1+\omega^2)}$，则 $F[f(-3t+6)]=$ ______。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-35-跨点组合-6-1" aria-label="完成 【跨点组合 6-1】复合 $\delta$ 函数与测试多项式积分"></td><td><strong class="item-title">【跨点组合 6-1】复合 $\delta$ 函数与测试多项式积分</strong><span class="stem">　计算定积分 $\displaystyle\int_{-2}^2 (x^2+3x+1)\delta(2x-2)\,\mathrm dx =$ ______。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-36-同点多题型-6-2" aria-label="完成 【同点多题型 6-2】$\delta$ 函数极限序列辨析"></td><td><strong class="item-title">【同点多题型 6-2】$\delta$ 函数极限序列辨析</strong><span class="stem">　下列极限表达式中，<strong>不能</strong>表示单位强度脉冲函数 $\delta(x)$（系数严格为 $1$）的是（ ）。 · A. $\lim_{a\to 0^+}\dfrac{1}{\pi}\dfrac{a}{x^2+a^2}$ · B. $\lim_{k\to+\infty}\dfrac{\sin kx}{\pi x}$ · C. $\lim_{k\to+\infty}\dfrac{1-\cos kx}{kx^2}$ · D. $\lim_{\sigma\to 0^+}\dfrac{1}{\sqrt{2\pi}\sigma}e^{-\frac{x^2}{2\sigma^2}}$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-37-真题克隆-6-2" aria-label="完成 【真题克隆 6-2】傅里叶逆变换的约当引理闭合方向选择"></td><td><strong class="item-title">【真题克隆 6-2】傅里叶逆变换的约当引理闭合方向选择</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　用留数定理计算傅里叶逆变换 $f(x)=\dfrac{1}{\sqrt{2\pi}}\displaystyle\int_{-\infty}^{+\infty}\dfrac{e^{i\omega x}}{\omega^2+4\omega+5}\mathrm d\omega$ 时，当 $x&lt;0$ 应如何选取闭合围线及内部奇点？（ ） · A. 向上半平面闭合，包围 $\omega=-2+i$ · B. 向下半平面顺时针闭合，包围 $\omega=-2-i$ · C. 向上半平面闭合，包围 $\omega=-2\pm i$ · D. 向下半平面逆时针闭合，包围 $\omega=-2-i$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-38-跨点组合-6-2" aria-label="完成 【跨点组合 6-2】$\delta$ 函数平移与傅里叶频谱计算"></td><td><strong class="item-title">【跨点组合 6-2】$\delta$ 函数平移与傅里叶频谱计算</strong><span class="stem">　利用 $\delta$ 函数与傅里叶积分变换的延迟定理，计算函数 $f(x)=\delta(x-2)+3\delta(x+1)$ 的傅里叶积分变换式 $\bar{f}(\omega)$ 为（ ）。 · A. $\dfrac{1}{\sqrt{2\pi}}(e^{-2i\omega}+3e^{i\omega})$ · B. $\dfrac{1}{\sqrt{2\pi}}(e^{2i\omega}+3e^{-i\omega})$ · C. $\dfrac{1}{2\pi}(e^{-2i\omega}+3e^{i\omega})$ · D. $e^{-2i\omega}+3e^{i\omega}$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-39-同点多题型-6-3" aria-label="完成 【同点多题型 6-3】奇延拓与偶延拓的收敛阶数差异"></td><td><strong class="item-title">【同点多题型 6-3】奇延拓与偶延拓的收敛阶数差异</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="stem">　将定义在 $(0,l)$ 上的连续光滑函数 $f(x)=x+1$ 分别做奇延拓和偶延拓并展开为傅里叶级数，试简述两者傅里叶系数随 $n$ 增大时的衰减速度差异及其物理/几何原因。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-40-真题克隆-6-3" aria-label="完成 【真题克隆 6-3】全波整流信号频谱特征简答"></td><td><strong class="item-title">【真题克隆 6-3】全波整流信号频谱特征简答</strong><span class="stem">　结合教材习题 6-2 与录音重点，简述正弦交流电 $E_0\sin\omega t$ 经过全波整流变为 $E(t)=E_0\lvert\sin\omega t\rvert$ 后，其傅里叶频谱相对于原交流信号发生了哪三项本质变化？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-41-跨点组合-6-3" aria-label="完成 【跨点组合 6-3】微分定理与高频衰减率关联简答"></td><td><strong class="item-title">【跨点组合 6-3】微分定理与高频衰减率关联简答</strong><span class="stem">　已知某平滑信号 $f(x)$ 在 $x\to\pm\infty$ 时及其导数均衰减为零，试结合傅里叶微分定理 $F[f'(x)]=i\omega\bar{f}(\omega)$，简述时域脉冲的陡峭度与其频谱宽度及高频成分之间的因果关系。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-42-同点多题型-6-4" aria-label="完成 【同点多题型 6-4】用复指数形式计算方波傅里叶级数"></td><td><strong class="item-title">【同点多题型 6-4】用复指数形式计算方波傅里叶级数</strong><span class="stem">　试用傅里叶级数的复指数形式 $\displaystyle\sum_{n=-\infty}^{+\infty} c_n e^{i\frac{n\pi x}{l}}$ 展开习题 6-1(1) 中的阶跃函数 $f(x)=H(x)\ (x\in(-\pi,\pi))$，并验证它与实三角级数结果的一致性。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-43-真题克隆-6-4" aria-label="完成 【真题克隆 6-4】指数核卷积积分方程求解"></td><td><strong class="item-title">【真题克隆 6-4】指数核卷积积分方程求解</strong><span class="stem">　仿照习题 6-9，运用傅里叶积分变换求解如下积分方程：$\displaystyle\int_{-\infty}^{+\infty} y(t)e^{-a\lvert x-t\rvert}\mathrm dt = e^{-b\lvert x\rvert}$（$0&lt;a&lt;b$）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-44-跨点组合-6-4" aria-label="完成 【跨点组合 6-4】二阶极点像函数的留数法傅里叶逆变换"></td><td><strong class="item-title">【跨点组合 6-4】二阶极点像函数的留数法傅里叶逆变换</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　运用留数定理计算二阶极点像函数 $\bar{f}(\omega)=\dfrac{1}{(\omega^2+a^2)^2}$（$a&gt;0$）的原函数 $f(x)$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-45-同点多题型-6-5" aria-label="完成 【同点多题型 6-5】画出有限区间函数的奇延拓与偶延拓波形图"></td><td><strong class="item-title">【同点多题型 6-5】画出有限区间函数的奇延拓与偶延拓波形图</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="stem">　请在同一个直角坐标系（或上下两幅对照坐标系）中，画出定义在 $(0,l)$ 上的函数 $f(x)=l-x$ 在区间 $[-3l, 3l]$ 上的<strong>奇延拓</strong>周期函数 $F_1(x)$ 与<strong>偶延拓</strong>周期函数 $F_2(x)$ 的波形图，并标明所有特征坐标与间断点。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-46-独立变形-6-5" aria-label="完成 【独立变形 6-5】绘制周期三角波的离散频谱柱状图"></td><td><strong class="item-title">【独立变形 6-5】绘制周期三角波的离散频谱柱状图</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="stem">　已知例 6.1 中周期为 $2l$、峰高为 $H$ 的三角波展开为 $f(x)=\dfrac{H}{2}-\dfrac{4H}{\pi^2}\displaystyle\sum_{k=0}^{+\infty}\dfrac{1}{(2k+1)^2}\cos\dfrac{(2k+1)\pi x}{l}$。试在以频率 $\nu$ 为横轴、振幅 $\lvert a_n\rvert$ 为纵轴的坐标系中，画出前 5 阶谐频（含直流分量 $\nu=0$ 至 $5\nu_0$）的离散频谱柱状图。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-47-跨点组合-6-5" aria-label="完成 【跨点组合 6-5】绘制留数法傅里叶逆变换的复平面围线图"></td><td><strong class="item-title">【跨点组合 6-5】绘制留数法傅里叶逆变换的复平面围线图</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　针对习题 6-7(3) 中的傅里叶逆变换积分 $f(x)=\dfrac{1}{\sqrt{2\pi}}\displaystyle\int_{-\infty}^{+\infty}\dfrac{i\omega\,e^{i\omega x}}{(\beta+i\omega)(\alpha^2+\omega^2)}\mathrm d\omega$（设 $0&lt;\alpha&lt;\beta$），试在复 $\omega$ 平面上分别画出 $x&gt;0$ 与 $x&lt;0$ 两种情况下的积分闭合围线、箭头走向及所有极点的精确位置。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+</div>
+<section id="figures-section"><h2>附录 · 本章核心配图集（共 4 图 / 4 框，单框 ≤ 4 子图）</h2><div class="fig-grid">
+<figure class="fig-card fig-wide" id="fig-1"><div class="fig-head"><span class="fig-badge">图 1</span><span class="fig-title">周期函数傅里叶级数与频谱</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" class="micro-svg" data-svg-id="f1_fig_ch6_fourier_spectrum" data-fig-scope="f1"><title>周期函数傅里叶级数波形与系数公式</title>
+<style>[data-fig-scope="f1"] text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;fill:#1e293b}[data-fig-scope="f1"] .ttl{font-size:15px;font-weight:800;fill:#0f172a}[data-fig-scope="f1"] .sub{font-size:12px;font-weight:600;fill:#475569}[data-fig-scope="f1"] .lbl{font-size:13px;font-weight:700;fill:#1e293b}[data-fig-scope="f1"] .val{font-size:12px;font-weight:700;fill:#1d4ed8}[data-fig-scope="f1"] .red{font-size:12.5px;font-weight:800;fill:#dc2626}[data-fig-scope="f1"] .grn{font-size:12.5px;font-weight:800;fill:#15803d}[data-fig-scope="f1"] .org{font-size:12.5px;font-weight:800;fill:#c2410c}[data-fig-scope="f1"] .pur{font-size:12.5px;font-weight:800;fill:#6d28d9}[data-fig-scope="f1"] .wire{stroke:#1e293b;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f1"] .wire-dash{stroke:#64748b;stroke-width:1.6;fill:none;stroke-dasharray:5,4}[data-fig-scope="f1"] .wire-hi{stroke:#dc2626;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f1"] .wire-blue{stroke:#1d4ed8;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f1"] .wire-grn{stroke:#15803d;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f1"] .comp{stroke:#0f172a;stroke-width:2.1;fill:#ffffff;stroke-linejoin:round}[data-fig-scope="f1"] .loop-box{fill:rgba(254,240,138,.22);stroke:#ea580c;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f1"] .loop-blue{fill:rgba(219,234,254,.24);stroke:#2563eb;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f1"] .loop-grn{fill:rgba(220,252,231,.24);stroke:#16a34a;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f1"] .badge{fill:#eff6ff;stroke:#93c5fd;stroke-width:1.2;rx:6}[data-fig-scope="f1"] .badge-warn{fill:#fef2f2;stroke:#fca5a5;stroke-width:1.2;rx:6}[data-fig-scope="f1"] .badge-ok{fill:#f0fdf4;stroke:#86efac;stroke-width:1.2;rx:6}[data-fig-scope="f1"] .axis{stroke:#334155;stroke-width:1.7;fill:none}[data-fig-scope="f1"] .grid{stroke:#e2e8f0;stroke-width:1;fill:none}
+</style>
+<defs>
+  <marker id="f1_fig_ch6_fourier_spectrum_arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/>
+  </marker>
+  <marker id="f1_fig_ch6_fourier_spectrum_arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="f1_fig_ch6_fourier_spectrum_arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="f1_fig_ch6_fourier_spectrum_arr-grn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#15803d"/>
+  </marker>
+  <marker id="f1_fig_ch6_fourier_spectrum_arr-org" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#ea580c"/>
+  </marker>
+</defs>
+<rect width="820" height="340" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="820" height="50" fill="#f8fafc"/><line x1="0" y1="50" x2="820" y2="50" stroke="#cbd5e1" stroke-width="1.2"/><text x="16" y="23" class="ttl">周期函数傅里叶级数波形与系数公式</text><text x="16" y="42" class="sub">周期 2l 级数展开、狄利克雷间断点均值收敛与帕塞瓦尔能量恒等式</text><g data-part="triangle_spectrum" data-focus="triangle_spectrum">
+
+      <rect x="20" y="62" width="380" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="34" y="86" class="ttl" fill="#1e3a8a">(a) 周期三角波/方波与离散频谱（图 6.1）</text>
+      <line x1="45" y1="225" x2="375" y2="225" class="axis" marker-end="url(#f1_fig_ch6_fourier_spectrum_arr)"/>
+      <line x1="210" y1="275" x2="210" y2="105" class="axis" marker-end="url(#f1_fig_ch6_fourier_spectrum_arr)"/>
+      <polyline points="60,225 135,140 210,225 285,140 360,225" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>
+      <text x="210" y="246" text-anchor="middle" class="sub">0</text>
+      <text x="135" y="246" text-anchor="middle" class="sub">-l</text>
+      <text x="285" y="246" text-anchor="middle" class="sub">+l</text>
+      <text x="285" y="130" text-anchor="middle" class="val">周期 T = 2l</text>
+      <text x="34" y="308" class="grn">狄利克雷收敛：间断点收敛于左右极限均值 [f(x+)+f(x-)]/2</text>
+    
+</g><g data-part="coeff_formula" data-focus="coeff_formula">
+
+      <rect x="418" y="62" width="382" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="432" y="86" class="ttl" fill="#1e3a8a">(b) 周期 2l 傅里叶系数与复指数形式</text>
+      <rect x="440" y="106" width="338" height="196" class="badge"/>
+      <text x="454" y="134" class="val">a_n = (1/l) ∫[-l,l] f(x) cos(nπx/l) dx</text>
+      <text x="454" y="164" class="red">b_n = (1/l) ∫[-l,l] f(x) sin(nπx/l) dx</text>
+      <text x="454" y="196" class="grn">复指数式：f(x) = Σ[-∞,∞] c_n e^(inπx/l)</text>
+      <text x="454" y="224" class="grn">c_n = (1/2l) ∫[-l,l] f(x) e^(-inπx/l) dx</text>
+      <text x="454" y="258" class="org">帕塞瓦尔恒等式（能量守恒）：</text>
+      <text x="454" y="284" class="sub">(1/l)∫|f|²dx = a0²/2 + Σ(a_n² + b_n²)</text>
+    
+</g>
+</svg></div><div class="fig-meta-refs">知识点：K1.1, K1.3 ｜ 题目：例 6.1, 独立变形 6-5</div></figure>
+<figure class="fig-card fig-wide" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">半区间奇延拓与偶延拓对比</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" class="micro-svg" data-svg-id="f2_fig_ch6_odd_even_ext" data-fig-scope="f2"><title>半区间 [0, l] 奇延拓（正弦级数）与偶延拓（余弦级数）对比</title>
+<style>[data-fig-scope="f2"] text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;fill:#1e293b}[data-fig-scope="f2"] .ttl{font-size:15px;font-weight:800;fill:#0f172a}[data-fig-scope="f2"] .sub{font-size:12px;font-weight:600;fill:#475569}[data-fig-scope="f2"] .lbl{font-size:13px;font-weight:700;fill:#1e293b}[data-fig-scope="f2"] .val{font-size:12px;font-weight:700;fill:#1d4ed8}[data-fig-scope="f2"] .red{font-size:12.5px;font-weight:800;fill:#dc2626}[data-fig-scope="f2"] .grn{font-size:12.5px;font-weight:800;fill:#15803d}[data-fig-scope="f2"] .org{font-size:12.5px;font-weight:800;fill:#c2410c}[data-fig-scope="f2"] .pur{font-size:12.5px;font-weight:800;fill:#6d28d9}[data-fig-scope="f2"] .wire{stroke:#1e293b;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f2"] .wire-dash{stroke:#64748b;stroke-width:1.6;fill:none;stroke-dasharray:5,4}[data-fig-scope="f2"] .wire-hi{stroke:#dc2626;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f2"] .wire-blue{stroke:#1d4ed8;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f2"] .wire-grn{stroke:#15803d;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f2"] .comp{stroke:#0f172a;stroke-width:2.1;fill:#ffffff;stroke-linejoin:round}[data-fig-scope="f2"] .loop-box{fill:rgba(254,240,138,.22);stroke:#ea580c;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f2"] .loop-blue{fill:rgba(219,234,254,.24);stroke:#2563eb;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f2"] .loop-grn{fill:rgba(220,252,231,.24);stroke:#16a34a;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f2"] .badge{fill:#eff6ff;stroke:#93c5fd;stroke-width:1.2;rx:6}[data-fig-scope="f2"] .badge-warn{fill:#fef2f2;stroke:#fca5a5;stroke-width:1.2;rx:6}[data-fig-scope="f2"] .badge-ok{fill:#f0fdf4;stroke:#86efac;stroke-width:1.2;rx:6}[data-fig-scope="f2"] .axis{stroke:#334155;stroke-width:1.7;fill:none}[data-fig-scope="f2"] .grid{stroke:#e2e8f0;stroke-width:1;fill:none}
+</style>
+<defs>
+  <marker id="f2_fig_ch6_odd_even_ext_arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/>
+  </marker>
+  <marker id="f2_fig_ch6_odd_even_ext_arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="f2_fig_ch6_odd_even_ext_arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="f2_fig_ch6_odd_even_ext_arr-grn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#15803d"/>
+  </marker>
+  <marker id="f2_fig_ch6_odd_even_ext_arr-org" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#ea580c"/>
+  </marker>
+</defs>
+<rect width="820" height="340" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="820" height="50" fill="#f8fafc"/><line x1="0" y1="50" x2="820" y2="50" stroke="#cbd5e1" stroke-width="1.2"/><text x="16" y="23" class="ttl">半区间 [0, l] 奇延拓（正弦级数）与偶延拓（余弦级数）对比</text><text x="16" y="42" class="sub">看清端点与对称性：奇延拓对称原点只留 sin，偶延拓对称纵轴只留 cos</text><g data-part="extension_compare" data-focus="extension_compare">
+
+      <rect x="20" y="62" width="380" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="34" y="86" class="ttl" fill="#1e3a8a">(a) 奇延拓 → 纯正弦级数 (a_n ≡ 0)（图 6.2）</text>
+      <line x1="45" y1="205" x2="375" y2="205" class="axis" marker-end="url(#f2_fig_ch6_odd_even_ext_arr)"/>
+      <line x1="210" y1="290" x2="210" y2="105" class="axis" marker-end="url(#f2_fig_ch6_odd_even_ext_arr)"/>
+      <!-- [0,l]原函数(实线) -->
+      <line x1="210" y1="205" x2="310" y2="135" stroke="#1d4ed8" stroke-width="3.2"/>
+      <!-- [-l,0]奇延拓(虚线对称原点) -->
+      <line x1="210" y1="205" x2="110" y2="275" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6,3"/>
+      <text x="275" y="135" class="val">原定义 [0, l]</text>
+      <text x="80" y="265" class="red">奇延拓 [-l, 0]</text>
+      <text x="34" y="310" class="red">b_n = (2/l) ∫[0,l] f(x) sin(nπx/l) dx</text>
+
+      <rect x="418" y="62" width="382" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="432" y="86" class="ttl" fill="#1e3a8a">(b) 偶延拓 → 纯余弦级数 (b_n ≡ 0)（图 6.3）</text>
+      <line x1="445" y1="235" x2="775" y2="235" class="axis" marker-end="url(#f2_fig_ch6_odd_even_ext_arr)"/>
+      <line x1="610" y1="290" x2="610" y2="105" class="axis" marker-end="url(#f2_fig_ch6_odd_even_ext_arr)"/>
+      <!-- [0,l]原函数 -->
+      <line x1="610" y1="235" x2="710" y2="145" stroke="#1d4ed8" stroke-width="3.2"/>
+      <!-- [-l,0]偶延拓(对称y轴) -->
+      <line x1="610" y1="235" x2="510" y2="145" stroke="#15803d" stroke-width="2.6" stroke-dasharray="6,3"/>
+      <text x="675" y="142" class="val">原定义 [0, l]</text>
+      <text x="465" y="142" class="grn">偶延拓 [-l, 0]</text>
+      <text x="432" y="310" class="grn">a_n = (2/l) ∫[0,l] f(x) cos(nπx/l) dx (别忘 a0/2!)</text>
+    
+</g>
+</svg></div><div class="fig-meta-refs">知识点：K1.5 ｜ 题目：例 6.3(i), 例 6.3(ii), 同点多题型 6-3, 同点多题型 6-5</div></figure>
+<figure class="fig-card fig-wide" id="fig-3"><div class="fig-head"><span class="fig-badge">图 3</span><span class="fig-title">傅里叶变换连续频谱与闭合围线</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" class="micro-svg" data-svg-id="f3_fig_ch6_fourier_transform" data-fig-scope="f3"><title>傅里叶变换连续频谱与复平面约当闭合围线</title>
+<style>[data-fig-scope="f3"] text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;fill:#1e293b}[data-fig-scope="f3"] .ttl{font-size:15px;font-weight:800;fill:#0f172a}[data-fig-scope="f3"] .sub{font-size:12px;font-weight:600;fill:#475569}[data-fig-scope="f3"] .lbl{font-size:13px;font-weight:700;fill:#1e293b}[data-fig-scope="f3"] .val{font-size:12px;font-weight:700;fill:#1d4ed8}[data-fig-scope="f3"] .red{font-size:12.5px;font-weight:800;fill:#dc2626}[data-fig-scope="f3"] .grn{font-size:12.5px;font-weight:800;fill:#15803d}[data-fig-scope="f3"] .org{font-size:12.5px;font-weight:800;fill:#c2410c}[data-fig-scope="f3"] .pur{font-size:12.5px;font-weight:800;fill:#6d28d9}[data-fig-scope="f3"] .wire{stroke:#1e293b;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f3"] .wire-dash{stroke:#64748b;stroke-width:1.6;fill:none;stroke-dasharray:5,4}[data-fig-scope="f3"] .wire-hi{stroke:#dc2626;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f3"] .wire-blue{stroke:#1d4ed8;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f3"] .wire-grn{stroke:#15803d;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f3"] .comp{stroke:#0f172a;stroke-width:2.1;fill:#ffffff;stroke-linejoin:round}[data-fig-scope="f3"] .loop-box{fill:rgba(254,240,138,.22);stroke:#ea580c;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f3"] .loop-blue{fill:rgba(219,234,254,.24);stroke:#2563eb;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f3"] .loop-grn{fill:rgba(220,252,231,.24);stroke:#16a34a;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f3"] .badge{fill:#eff6ff;stroke:#93c5fd;stroke-width:1.2;rx:6}[data-fig-scope="f3"] .badge-warn{fill:#fef2f2;stroke:#fca5a5;stroke-width:1.2;rx:6}[data-fig-scope="f3"] .badge-ok{fill:#f0fdf4;stroke:#86efac;stroke-width:1.2;rx:6}[data-fig-scope="f3"] .axis{stroke:#334155;stroke-width:1.7;fill:none}[data-fig-scope="f3"] .grid{stroke:#e2e8f0;stroke-width:1;fill:none}
+</style>
+<defs>
+  <marker id="f3_fig_ch6_fourier_transform_arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/>
+  </marker>
+  <marker id="f3_fig_ch6_fourier_transform_arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="f3_fig_ch6_fourier_transform_arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="f3_fig_ch6_fourier_transform_arr-grn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#15803d"/>
+  </marker>
+  <marker id="f3_fig_ch6_fourier_transform_arr-org" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#ea580c"/>
+  </marker>
+</defs>
+<rect width="820" height="340" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="820" height="50" fill="#f8fafc"/><line x1="0" y1="50" x2="820" y2="50" stroke="#cbd5e1" stroke-width="1.2"/><text x="16" y="23" class="ttl">傅里叶变换连续频谱与复平面约当闭合围线</text><text x="16" y="42" class="sub">T→∞ 离散谱变连续谱 F(ω)；算反演用约当引理按 t 正负选上下半圆</text><g data-part="discrete_to_cont" data-focus="discrete_to_cont">
+
+      <rect x="20" y="62" width="380" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="34" y="86" class="ttl" fill="#1e3a8a">(a) 周期 T→∞：离散线谱变连续频谱 F(ω)</text>
+      <line x1="55" y1="245" x2="365" y2="245" class="axis" marker-end="url(#f3_fig_ch6_fourier_transform_arr)"/>
+      <line x1="210" y1="275" x2="210" y2="110" class="axis" marker-end="url(#f3_fig_ch6_fourier_transform_arr)"/>
+      <!-- 连续sinc包络 -->
+      <path d="M 75,245 Q 115,260 145,230 Q 178,125 210,125 Q 242,125 275,230 Q 305,260 345,245" fill="#dbeafe" fill-opacity=".45" stroke="#1d4ed8" stroke-width="2.6"/>
+      <text x="218" y="124" class="val">F(ω) = ∫[-∞,∞] f(t) e^(-iωt) dt</text>
+      <text x="34" y="294" class="grn">逆变换：f(t) = (1/2π) ∫[-∞,∞] F(ω) e^(iωt) dω</text>
+      <text x="34" y="314" class="sub">Δω = π/l → dω，求和 Σ 过渡为积分 ∫</text>
+    
+</g><g data-part="jordan_contour" data-focus="jordan_contour">
+
+      <rect x="418" y="62" width="382" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="432" y="86" class="ttl" fill="#1e3a8a">(b) 傅里叶积分的留数闭合围线选择</text>
+      <line x1="455" y1="195" x2="775" y2="195" class="axis" marker-end="url(#f3_fig_ch6_fourier_transform_arr)"/>
+      <path d="M 715,195 A 100,72 0 0 0 515,195" fill="#dcfce7" fill-opacity=".4" stroke="#15803d" stroke-width="2.4"/>
+      <path d="M 515,195 A 100,72 0 0 0 715,195" fill="#fee2e2" fill-opacity=".35" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3"/>
+      <text x="615" y="154" text-anchor="middle" class="grn">t &gt; 0 (e^(iωt))：闭上半圆</text>
+      <text x="615" y="242" text-anchor="middle" class="red">t &lt; 0 (e^(iωt))：闭下半圆(-2πi)</text>
+      <text x="432" y="308" class="org">注意正变换核 e^(-iωt) 与逆变换核 e^(+iωt) 的符号相反！</text>
+    
+</g>
+</svg></div><div class="fig-meta-refs">知识点：K2.1, K2.2 ｜ 题目：例 6.4, 习题 6-7(1), 真题克隆 6-2, 跨点组合 6-4, 跨点组合 6-5</div></figure>
+<figure class="fig-card fig-wide" id="fig-4"><div class="fig-head"><span class="fig-badge">图 4</span><span class="fig-title">δ函数脉冲序列与筛选频谱性质</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" class="micro-svg" data-svg-id="f4_fig_ch6_delta_sequences" data-fig-scope="f4"><title>δ 函数极限脉冲序列、筛选性质与白谱对偶</title>
+<style>[data-fig-scope="f4"] text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;fill:#1e293b}[data-fig-scope="f4"] .ttl{font-size:15px;font-weight:800;fill:#0f172a}[data-fig-scope="f4"] .sub{font-size:12px;font-weight:600;fill:#475569}[data-fig-scope="f4"] .lbl{font-size:13px;font-weight:700;fill:#1e293b}[data-fig-scope="f4"] .val{font-size:12px;font-weight:700;fill:#1d4ed8}[data-fig-scope="f4"] .red{font-size:12.5px;font-weight:800;fill:#dc2626}[data-fig-scope="f4"] .grn{font-size:12.5px;font-weight:800;fill:#15803d}[data-fig-scope="f4"] .org{font-size:12.5px;font-weight:800;fill:#c2410c}[data-fig-scope="f4"] .pur{font-size:12.5px;font-weight:800;fill:#6d28d9}[data-fig-scope="f4"] .wire{stroke:#1e293b;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f4"] .wire-dash{stroke:#64748b;stroke-width:1.6;fill:none;stroke-dasharray:5,4}[data-fig-scope="f4"] .wire-hi{stroke:#dc2626;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f4"] .wire-blue{stroke:#1d4ed8;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f4"] .wire-grn{stroke:#15803d;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f4"] .comp{stroke:#0f172a;stroke-width:2.1;fill:#ffffff;stroke-linejoin:round}[data-fig-scope="f4"] .loop-box{fill:rgba(254,240,138,.22);stroke:#ea580c;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f4"] .loop-blue{fill:rgba(219,234,254,.24);stroke:#2563eb;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f4"] .loop-grn{fill:rgba(220,252,231,.24);stroke:#16a34a;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f4"] .badge{fill:#eff6ff;stroke:#93c5fd;stroke-width:1.2;rx:6}[data-fig-scope="f4"] .badge-warn{fill:#fef2f2;stroke:#fca5a5;stroke-width:1.2;rx:6}[data-fig-scope="f4"] .badge-ok{fill:#f0fdf4;stroke:#86efac;stroke-width:1.2;rx:6}[data-fig-scope="f4"] .axis{stroke:#334155;stroke-width:1.7;fill:none}[data-fig-scope="f4"] .grid{stroke:#e2e8f0;stroke-width:1;fill:none}
+</style>
+<defs>
+  <marker id="f4_fig_ch6_delta_sequences_arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/>
+  </marker>
+  <marker id="f4_fig_ch6_delta_sequences_arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="f4_fig_ch6_delta_sequences_arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="f4_fig_ch6_delta_sequences_arr-grn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#15803d"/>
+  </marker>
+  <marker id="f4_fig_ch6_delta_sequences_arr-org" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#ea580c"/>
+  </marker>
+</defs>
+<rect width="820" height="340" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="820" height="50" fill="#f8fafc"/><line x1="0" y1="50" x2="820" y2="50" stroke="#cbd5e1" stroke-width="1.2"/><text x="16" y="23" class="ttl">δ 函数极限脉冲序列、筛选性质与白谱对偶</text><text x="16" y="42" class="sub">宽度趋零、高度趋无穷而面积恒为 1，筛选性 ∫f(t)δ(t-t0)dt=f(t0) 与 F[δ]=1</text><g data-part="three_pulses" data-focus="three_pulses">
+
+      <rect x="20" y="62" width="390" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="34" y="86" class="ttl" fill="#1e3a8a">(a) δ(t) 三类极限脉冲序列（面积恒为 1！）（图 6.4–6.6）</text>
+      <line x1="45" y1="255" x2="385" y2="255" class="axis" marker-end="url(#f4_fig_ch6_delta_sequences_arr)"/>
+      <line x1="215" y1="285" x2="215" y2="100" class="axis" marker-end="url(#f4_fig_ch6_delta_sequences_arr)"/>
+      <!-- 宽矩形(ε大) -->
+      <rect x="155" y="215" width="120" height="40" fill="#dbeafe" fill-opacity=".45" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="4,3"/>
+      <!-- 窄高矩形(ε小) -->
+      <rect x="195" y="135" width="40" height="120" fill="#fef3c7" fill-opacity=".55" stroke="#ea580c" stroke-width="2.2"/>
+      <!-- 尖刺箭头 δ(t) -->
+      <line x1="215" y1="255" x2="215" y2="108" stroke="#dc2626" stroke-width="3.4" marker-end="url(#f4_fig_ch6_delta_sequences_arr-red)"/>
+      <text x="228" y="122" class="red">δ(t) (宽→0, 高→∞)</text>
+      <text x="34" y="308" class="sub">矩形脉冲 / 高斯脉冲 / 洛伦兹脉冲：∫ δ(t)dt ≡ 1</text>
+    
+</g><g data-part="delta_spectrum" data-focus="delta_spectrum">
+
+      <rect x="426" y="62" width="374" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="440" y="86" class="ttl" fill="#1e3a8a">(b) δ 函数筛选性质与平直白谱</text>
+      <rect x="444" y="106" width="338" height="196" class="badge-ok"/>
+      <text x="458" y="134" class="red">① 筛选性：∫ f(t) δ(t - t0) dt = f(t0)</text>
+      <text x="458" y="164" class="val">② 缩放性：δ(at) = (1/|a|) δ(t)</text>
+      <text x="458" y="194" class="grn">③ 频谱平直：F[δ(t)] = 1（全频段等幅！）</text>
+      <text x="458" y="224" class="org">④ 对偶式：F[1] = 2π δ(ω)</text>
+      <text x="458" y="254" class="pur">⑤ F[e^(iω0 t)] = 2π δ(ω - ω0)</text>
+      <text x="458" y="284" class="sub">⑥ 阶跃导数：θ′(t) = δ(t)</text>
+    
+</g>
+</svg></div><div class="fig-meta-refs">知识点：K3.1, K3.3</div></figure>
+</div></section>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const root = document.documentElement;
+const sheet = document.querySelector(".sheet");
+const boxes = [...document.querySelectorAll("[data-key]")];
+const storageKey = "course-print-checklist:" + sheet.dataset.chapter;
+const sizes = [...document.querySelectorAll("[data-size]")];
+let fontSize = 8.5;
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+const checked = new Set(Array.isArray(saved) ? saved : []);
+for (const box of boxes) box.checked = checked.has(box.dataset.key);
+
+function updateCount() {
+  const count = boxes.filter(box => box.checked).length;
+  byId("done").textContent = count || "___";
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(boxes.filter(box => box.checked).map(box => box.dataset.key)));
+  } catch {}
+  updateCount();
+}
+
+function fitDisplayMath() {
+  for (const display of sheet.querySelectorAll(".katex-display")) {
+    const math = display.querySelector(".katex-html");
+    if (!math || !display.clientWidth) continue;
+    math.style.zoom = "";
+    const width = math.getBoundingClientRect().width;
+    if (width > display.clientWidth) math.style.zoom = display.clientWidth / width;
+  }
+}
+
+function setFontSize(value) {
+  fontSize = Math.max(6, Math.min(16, value));
+  root.style.setProperty("--fs", fontSize.toFixed(1) + "pt");
+  byId("font-size").textContent = fontSize.toFixed(1) + "pt";
+  for (const button of sizes) button.setAttribute("aria-pressed", Number(button.dataset.size) === fontSize);
+  fitDisplayMath();
+}
+
+for (const button of sizes) button.onclick = () => setFontSize(Number(button.dataset.size));
+byId("smaller").onclick = () => setFontSize(fontSize - 0.5);
+byId("larger").onclick = () => setFontSize(fontSize + 0.5);
+byId("line-height").onchange = (e) => root.style.setProperty("--lh", e.target.value);
+byId("layout").onchange = (e) => {
+  sheet.classList.toggle("two-columns", e.target.value === "double");
+  fitDisplayMath();
+};
+byId("fig-cols").onchange = (e) => {
+  const v = e.target.value;
+  if (v === "smart") {
+    root.style.setProperty("--fig-cols", "2");
+    sheet.classList.remove("force-fig-cols");
+  } else {
+    root.style.setProperty("--fig-cols", v);
+    sheet.classList.add("force-fig-cols");
+  }
+  fitDisplayMath();
+};
+for (const [id, className, inverse] of [
+  ["show-stems", "hide-stems", true], ["show-zero", "hide-page-zero", true],
+  ["show-figs", "hide-figs", true], ["show-notes", "show-notes", false],
+]) {
+  const control = byId(id);
+  const apply = () => {
+    sheet.classList.toggle(className, control.checked !== inverse);
+    fitDisplayMath();
+  };
+  control.addEventListener("change", apply);
+  apply();
+}
+for (const box of boxes) box.addEventListener("change", save);
+byId("clear").onclick = () => {
+  for (const box of boxes) box.checked = false;
+  save();
+};
+byId("print").onclick = () => window.print();
+window.addEventListener("resize", fitDisplayMath);
+window.addEventListener("beforeprint", fitDisplayMath);
+window.addEventListener("afterprint", fitDisplayMath);
+updateCount();
+setFontSize(fontSize);
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(sheet, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}, {left: "\\[", right: "\\]", display: true},
+      ],
+      throwOnError: false,
+    });
+    fitDisplayMath();
+    if (document.fonts) document.fonts.ready.then(fitDisplayMath);
+  }
+});
+</script>
+
+</body></html>

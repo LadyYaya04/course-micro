@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学物理方法 · 第5章 拉普拉斯变换及其应用 · 打卡表</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: A4 portrait; margin: 7mm 8mm; }
+:root { --fs: 8.5pt; --lh: 1.30; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; background: #fff; font: var(--fs)/var(--lh) "Microsoft YaHei", "PingFang SC", sans-serif; }
+.sheet { max-width: 194mm; margin: auto; }
+.toolbar { margin: 0 0 2mm; padding: 1.5mm 0; border-bottom: 0.5pt solid #888; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 2px 0; }
+.controls label { margin-right: 6px; }
+button, select { font: inherit; color: inherit; background: #fff; border: 0.5pt solid #888; border-radius: 2px; padding: 1px 5px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: #f2f2f2; font-weight: bold; border-color: #222; }
+.page-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5mm; padding-bottom: .8mm; font-variant-numeric: tabular-nums; break-after: avoid; }
+h1 { font-size: 1.17em; margin: 0; }
+h2 { font-size: 1.10em; margin: 1.5mm 0 .5mm; }
+h2, .sec-row { break-after: avoid; page-break-after: avoid; }
+.two-columns .content { column-count: 2; column-gap: 5mm; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0 0 .8mm; }
+td, th { border: 0.5pt solid #888; padding: .25mm .9mm; vertical-align: top; overflow-wrap: anywhere; }
+th { text-align: left; background: #f2f2f2; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+.tick-column { width: 5mm; }
+.tick { text-align: center; padding: .28mm 0; }
+.tick input { appearance: none; display: inline-block; position: relative; vertical-align: text-bottom; padding: 0; margin: 0; width: 10px; height: 10px; border: 1px solid #222; border-radius: 0; background: #fff; cursor: pointer; }
+.tick input:checked::after { content: ""; position: absolute; left: 2px; top: 0; width: 3px; height: 6px; border: solid #000; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); }
+.code { margin-right: .45em; white-space: nowrap; }
+code { font: inherit; }
+mark { background: #ececec; color: inherit; padding: 0 1px; }
+.note { display: none; width: 12%; }
+.show-notes .note { display: table-cell; }
+.show-notes .note-column { display: table-column-group; }
+.hide-stems .stem, .hide-page-zero #page-zero, .hide-figs #figures-section { display: none; }
+.fig-refs { margin-left: .35em; white-space: nowrap; }
+.fig-ref { text-decoration: none; color: #1d4ed8; background: #eff6ff; border: 0.5pt solid #bfdbfe; border-radius: 2px; padding: 0 2.5px; margin-right: 2px; font-size: .88em; font-weight: 700; }
+.fig-ref:hover { background: #dbeafe; }
+#figures-section { margin-top: 2mm; }
+.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2.2mm; }
+.fig-card.fig-wide { grid-column: 1 / -1; }
+.force-fig-cols .fig-card.fig-wide { grid-column: auto; }
+@media screen and (max-width: 560px) { .fig-grid { grid-template-columns: 1fr; } }
+.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.4mm 1.8mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: 1mm; }
+.fig-head { display: flex; align-items: baseline; gap: 5px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .6mm; font-size: .95em; }
+.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 4px; border-radius: 2px; }
+.fig-title { font-weight: 700; }
+.fig-svg { width: 100%; overflow: hidden; }
+.fig-svg svg { width: 100%; height: auto; display: block; max-height: 145mm; }
+.fig-svg svg text, .fig-svg svg tspan { paint-order: stroke fill; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round; stroke-linecap: round; }
+.fig-formula { font-size: .85em; color: #111; border-top: 0.5pt dotted #ccc; padding-top: .5mm; }
+.fig-meta-refs { font-size: .82em; color: #333; background: #f7f7f7; padding: .4mm 1mm; border-top: 0.5pt solid #ddd; }
+.katex { font-size: 1em; }
+.katex-display { margin: .12em 0; }
+.katex-display > .katex { max-width: 100%; }
+.katex-display .katex-html { display: inline-block; }
+@media screen {
+  .sheet { padding: 0 2mm 3mm; }
+  .controls { font-size: 9pt; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { max-width: none; }
+  .fig-ref { color: #000; background: #f2f2f2; border-color: #666; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet" data-chapter="数学物理方法 · 第5章 拉普拉斯变换及其应用">
+
+<nav class="toolbar no-print" aria-label="打印设置">
+<div class="controls" style="margin-bottom:4px"><a href="../../index.html" style="text-decoration:none;color:#1d4ed8;font-weight:700;margin-right:10px">← 返回微课总目录</a><a href="../index.html" style="text-decoration:none;color:#334155;font-weight:700">☑️ 全部打卡表</a></div>
+<div class="controls" role="group" aria-label="字号">
+<button type="button" data-size="7.5">7.5pt 超省纸</button>
+<button type="button" data-size="8.5">8.5pt 紧凑</button>
+<button type="button" data-size="9.5">9.5pt 标准</button>
+<button type="button" data-size="10.5">10.5pt 舒适</button>
+<button type="button" id="smaller" aria-label="减小字号">A−</button>
+<button type="button" id="larger" aria-label="增大字号">A+</button>
+<output id="font-size" aria-live="polite">8.5pt</output>
+</div>
+<div class="controls">
+<label>行距 <select id="line-height">
+<option value="1.20">极紧 (1.20)</option><option value="1.30" selected>紧凑 (1.30)</option>
+<option value="1.42">适中 (1.42)</option></select></label>
+<label>排版 <select id="layout">
+<option value="single">单栏</option><option value="double">双栏超省纸</option></select></label>
+<label><input type="checkbox" id="show-stems" checked> 显示完整题干</label>
+<label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
+<label><input type="checkbox" id="show-figs" checked> 显示配图集</label>
+<label>配图 <select id="fig-cols">
+<option value="smart" selected>智能大图(推荐)</option><option value="1">全1列(超大)</option><option value="2">强制2列(省纸)</option></select></label>
+<label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
+<button type="button" id="print">🖨️ 打印 / 存 PDF</button>
+<button type="button" id="clear">清空勾选</button>
+</div>
+</nav>
+
+<header class="page-header"><h1>数学物理方法 · 第5章 拉普拉斯变换及其应用</h1><span>共 87 项 ｜ 配图 4 张 ｜ 完成 <span id="done">___</span> / 87 ｜ 日期 ______</span></header>
+<div class="content">
+<section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q1" aria-label="完成 Q1反常积分收敛与指数衰减极限（高数上积分）"></td><td><strong class="item-title"><span class="code">Q1</span>反常积分收敛与指数衰减极限（高数上积分）</strong><span class="detail">　• 定义：$\int_0^{+\infty} g(t)\mathrm dt = \lim_{b\to+\infty}\int_0^b g(t)\mathrm dt$ • 指数核极限：当 $\text{Re } p &gt; s$ 时， · $$\lim_{t\to+\infty} e^{-(p-s)t} = \lim_{t\to+\infty} e^{-(\text{Re } p - s)t} e^{-i(\text{Im } p)t} = 0$$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q2" aria-label="完成 Q2分部积分法与递推降阶积分（高数上核心）"></td><td><strong class="item-title"><span class="code">Q2</span>分部积分法与递推降阶积分（高数上核心）</strong><span class="detail">　• 公式：$\int u\mathrm dv = uv - \int v\mathrm du$ • 常用定积分模板：$\int_0^{+\infty} t^n e^{-pt}\mathrm dt = \frac{n}{p}\int_0^{+\infty} t^{n-1} e^{-pt}\mathrm dt$ • 指数三角循环积分：连续两次分部积分后移项求解</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q3" aria-label="完成 Q3三角二倍角与双曲函数定义（初等+高数）"></td><td><strong class="item-title"><span class="code">Q3</span>三角二倍角与双曲函数定义（初等+高数）</strong><span class="detail">　• 二倍角：$\sin t\cos t = \frac{1}{2}\sin 2t$；$\sin^2 t = \frac{1-\cos 2t}{2}$ • 双曲定义：$\cosh\omega t = \frac{e^{\omega t}+e^{-\omega t}}{2}$，$\sinh\omega t = \frac{e^{\omega t}-e^{-\omega t}}{2}$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q4" aria-label="完成 Q4商的求导法则与复合链式求导（高数上微分）"></td><td><strong class="item-title"><span class="code">Q4</span>商的求导法则与复合链式求导（高数上微分）</strong><span class="detail">　• 商法则：$\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$ • 链式法则：$\frac{\mathrm d}{\mathrm dp}[f(g(p))] = f'(g(p))\cdot g'(p)$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q5" aria-label="完成 Q5有理分式配平方与待定系数裂项（高数上积分）"></td><td><strong class="item-title"><span class="code">Q5</span>有理分式配平方与待定系数裂项（高数上积分）</strong><span class="detail">　• 配方：$(p^2+2\lambda p+c) = (p+\lambda)^2 + (c-\lambda^2)$ • 分拆：$\frac{p+B}{(p+\lambda)^2+\omega^2} = \frac{p+\lambda}{(p+\lambda)^2+\omega^2} + \frac{B-\lambda}{\omega}\frac{\omega}{(p+\lambda)^2+\omega^2}$ • 部分分式：重因式 $(p+a)^2$ 须拆出 $\frac{A}{p+a} + \frac{B}{(p+a)^2}$；二次不可约因式分子设为 $Cp+D$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q6" aria-label="完成 Q6二重积分交换次序与变限积分求导（高数下重积分）"></td><td><strong class="item-title"><span class="code">Q6</span>二重积分交换次序与变限积分求导（高数下重积分）</strong><span class="detail">　• 三角域换序：$\int_0^{+\infty}\mathrm dt\int_0^t G(\tau,t)\mathrm d\tau = \int_0^{+\infty}\mathrm d\tau\int_\tau^{+\infty} G(\tau,t)\mathrm dt$ • 变限求导：$\frac{\mathrm d}{\mathrm dt}\int_0^t \psi(\tau)\mathrm d\tau = \psi(t)$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q7" aria-label="完成 Q7单位阶跃函数与分段函数表达（本章核心符号）"></td><td><strong class="item-title"><span class="code">Q7</span>单位阶跃函数与分段函数表达（本章核心符号）</strong><span class="detail">　• 海维赛德阶跃函数：$H(t) = \begin{cases}1, &amp; t\ge 0 \\ 0, &amp; t&lt;0\end{cases}$ • 延迟阶跃：$H(t-\tau) = \begin{cases}1, &amp; t\ge\tau \\ 0, &amp; t&lt;\tau\end{cases}$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q8" aria-label="完成 Q8留数计算法则与极点阶数判定（第四章前置）"></td><td><strong class="item-title"><span class="code">Q8</span>留数计算法则与极点阶数判定（第四章前置）</strong><span class="detail">　• 一阶极点 $p_k$：$\text{Res}[g(p)]_{p_k} = \lim_{p\to p_k}(p-p_k)g(p)$ • $m$ 阶极点 $p_k$：$\text{Res}[g(p)]_{p_k} = \frac{1}{(m-1)!}\lim_{p\to p_k}\frac{\mathrm d^{m-1}}{\mathrm dp^{m-1}}[(p-p_k)^m g(p)]$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q9" aria-label="完成 Q9线性代数消元与克拉默法则解方程（高数/线代基础）"></td><td><strong class="item-title"><span class="code">Q9</span>线性代数消元与克拉默法则解方程（高数/线代基础）</strong><span class="detail">　对二元一次代数方程组 $\begin{cases}a_{11}\bar{x}+a_{12}\bar{y}=b_1\\ a_{21}\bar{x}+a_{22}\bar{y}=b_2\end{cases}$： · $\bar{x} = \frac{b_1 a_{22}-b_2 a_{12}}{a_{11}a_{22}-a_{21}a_{12}}$，$\bar{y} = \frac{a_{11}b_2-a_{21}b_1}{a_{11}a_{22}-a_{21}a_{12}}$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">同级变体 · 课本原形 ⇄ 考场变体</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;A. 像函数符号与变量&lt;/strong&gt;" aria-label="完成 A. 像函数符号与变量"></td><td><strong class="item-title"><strong>A. 像函数符号与变量</strong></strong><span class="detail">　$\bar{\varphi}(p) = \mathscr L[\varphi(t)]$（§5.1） ⇄ ① $F(s) = \mathscr L[f(t)]$（工程/电路教材）；② $\tilde{f}(p)$ · ★ $p$ 与 $s$ 完全等价，均表示拉氏复频率变量；按题干给定字母作答</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;B. 幂次与伽马函数&lt;/strong&gt;" aria-label="完成 B. 幂次与伽马函数"></td><td><strong class="item-title"><strong>B. 幂次与伽马函数</strong></strong><span class="detail">　$\mathscr L[t^n] = \frac{n!}{p^{n+1}}$（例 5.2） ⇄ ① $\mathscr L[t^\nu] = \frac{\Gamma(\nu+1)}{p^{\nu+1}}\ (\nu&gt;-1)$；② $\mathscr L[t^{-1/2}] = \sqrt{\frac{\pi}{p}}$（附录 I） · ☆ 遇到非整数次幂（如 $\sqrt{t}$ 或 $t^{-1/2}$），把 $n!$ 替换为 $\Gamma(\nu+1)$，记住 $\Gamma(1/2)=\sqrt{\pi}$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;C. 三角与双曲变换&lt;/strong&gt;" aria-label="完成 C. 三角与双曲变换"></td><td><strong class="item-title"><strong>C. 三角与双曲变换</strong></strong><span class="detail">　$\sin\omega t, \cos\omega t$（例 5.5）；$\cosh\omega t$（习题 5-1(4)） ⇄ ① $\sinh\omega t \to \frac{\omega}{p^2-\omega^2}$；② $\sin(\omega t+\theta)$；③ $\sin^2\omega t$ · ★ 用和角或降幂公式拆开；牢记三角分母为 $p^2+\omega^2$，双曲分母为 $p^2-\omega^2$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;D. 像函数微分与积分&lt;/strong&gt;" aria-label="完成 D. 像函数微分与积分"></td><td><strong class="item-title"><strong>D. 像函数微分与积分</strong></strong><span class="detail">　$\mathscr L[(-1)^n t^n\varphi(t)] = \bar{\varphi}^{(n)}(p)$（性质 3） ⇄ ① $\mathscr L[t^2\cos at]$；② $\mathscr L\left[\frac{\sin at}{t}\right] = \int_p^{+\infty}\frac{a}{q^2+a^2}\mathrm dq = \arctan\frac{a}{p}$ · ★ 乘 $t^n$ 对像函数求 $n$ 阶导并乘 $(-1)^n$；除以 $t$ 对像函数从 $p$ 积到 $+\infty$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;E. 导数变换与非零初值&lt;/strong&gt;" aria-label="完成 E. 导数变换与非零初值"></td><td><strong class="item-title"><strong>E. 导数变换与非零初值</strong></strong><span class="detail">　$\mathscr L[\varphi'']=p^2\bar{\varphi}-p\varphi(0)-\varphi'(0)$（性质 1） ⇄ ① 三阶导数 $\mathscr L[\varphi''']=p^3\bar{\varphi}-p^2\varphi(0)-p\varphi'(0)-\varphi''(0)$；② 初值给定在 $t=0^+$ · ★ 严格按 $p$ 的降幂排列，每一项乘对应低阶初值，全部带负号</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;F. 延迟与分段开关&lt;/strong&gt;" aria-label="完成 F. 延迟与分段开关"></td><td><strong class="item-title"><strong>F. 延迟与分段开关</strong></strong><span class="detail">　$\mathscr L^{-1}[e^{-\tau p}\bar{\varphi}(p)] = \varphi(t-\tau)H(t-\tau)$（例 5.7） ⇄ ① 原函数求导前含分段函数 $f(t)=\begin{cases}t,&amp;0&lt;t&lt;1\\ 1,&amp;t&gt;1\end{cases}$；② 多段脉冲方波 · ★ 含 $e^{-\tau p}$ 先忽略它求 $\varphi(t)$，再整体把 $t$ 替换为 $t-\tau$ 并乘 $H(t-\tau)$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;G. 配方与一次分式裂项&lt;/strong&gt;" aria-label="完成 G. 配方与一次分式裂项"></td><td><strong class="item-title"><strong>G. 配方与一次分式裂项</strong></strong><span class="detail">　$\frac{p+8}{p^2+4p+5}$（习题 5-2(1)） ⇄ ① $\frac{2p+5}{p^2+2p+10}$；② $\frac{1}{(p+1)(p+2)(p+3)}$ · ★ 判别式 $\Delta &lt; 0$ 时必须配平方；$\Delta &gt; 0$ 时先因式分解再做部分分式拆分</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;H. 二阶极点与共振型&lt;/strong&gt;" aria-label="完成 H. 二阶极点与共振型"></td><td><strong class="item-title"><strong>H. 二阶极点与共振型</strong></strong><span class="detail">　$\frac{1}{(p^2+1)^2}$（例 5.8）、$\frac{p}{(p^2+a^2)^2}$（习题 5-2(2)） ⇄ ① $\frac{1}{(p+2)^2(p^2+\omega^2)}$（习题 5-3(1)）；② $\frac{p^2}{(p^2+a^2)^2}$ · ★ 二阶极点可用“像函数微分性质”“卷积定理”或“留数公式”三选一求解</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;I. 卷积方程识别&lt;/strong&gt;" aria-label="完成 I. 卷积方程识别"></td><td><strong class="item-title"><strong>I. 卷积方程识别</strong></strong><span class="detail">　$\int_0^t \sin(t-\tau)f(\tau)\mathrm d\tau$（例 5.10） ⇄ ① $\int_0^t e^{-(t-\tau)}f(\tau)\mathrm d\tau$；② $\int_0^t (t-\tau)f(\tau)\mathrm d\tau$（$t\leftrightarrow 1/p^2$） · ★ 只要看见积分限为 $0$ 到 $t$ 且被积函数为 $k(t-\tau)f(\tau)$，直接变为乘积 $\bar{k}(p)\bar{f}(p)$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;J. 微积分混合方程&lt;/strong&gt;" aria-label="完成 J. 微积分混合方程"></td><td><strong class="item-title"><strong>J. 微积分混合方程</strong></strong><span class="detail">　理想 $LC$ 回路 $L\frac{\mathrm di}{\mathrm dt}+\frac{1}{C}\int_0^t i(\tau)\mathrm d\tau = \mathscr E$（例 5.9） ⇄ ① $RLC$ 串联电路加电阻项 $Ri(t)$；② 机械弹簧-阻尼受迫振动方程 · ★ 导数项用性质 1，积分项用性质 2（除以 $p$），瞬间化为纯代数方程</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;K. 微分方程组&lt;/strong&gt;" aria-label="完成 K. 微分方程组"></td><td><strong class="item-title"><strong>K. 微分方程组</strong></strong><span class="detail">　一阶耦合常微分方程组（例 5.11、习题 5-4） ⇄ ① 含交叉一阶导数 $3x'+y'+2x=1$；② 非齐次右端为 $\sin\omega t$ 或 $e^t$ · ★ 两式同取拉氏变换并代入 $x(0), y(0)$，消元解出 $\bar{x}(p),\bar{y}(p)$ 后裂项反演</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;L. 偏微分方程降维&lt;/strong&gt;" aria-label="完成 L. 偏微分方程降维"></td><td><strong class="item-title"><strong>L. 偏微分方程降维</strong></strong><span class="detail">　在第 7、8 章用于解 $T_n(t)$ 或半无界问题（§7.4、§8.3） ⇄ ① 对含 $t$ 二阶 ODE 用拉氏求解；② 半无界扩散 $U''-\frac{p}{a^2}U=0$ · ☆ 将时间偏导 $\partial_t$ 化为代数因子 $p$，先解空间变量后再查表或留数反演</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">本章术语</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:拉普拉斯变换" aria-label="完成 拉普拉斯变换"></td><td><strong class="item-title">拉普拉斯变换</strong><span class="detail">　将时间域 $t\ge 0$ 上的原函数 $\varphi(t)$ 乘以衰减核 $e^{-pt}$ 积分，映射为复频率域 $p$ 上的像函数 $\bar{\varphi}(p)$ 的积分变换。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:原函数与像函数" aria-label="完成 原函数与像函数"></td><td><strong class="item-title">原函数与像函数</strong><span class="detail">　变换前定义在 $[0,+\infty)$ 的函数 $\varphi(t)$ 称为原函数；变换后关于复变量 $p$ 的函数 $\bar{\varphi}(p)$ 称为像函数。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:收敛半平面" aria-label="完成 收敛半平面"></td><td><strong class="item-title">收敛半平面</strong><span class="detail">　保证拉氏反常积分 $\int_0^{+\infty}\varphi(t)e^{-pt}\mathrm dt$ 绝对收敛的复平面区域 $\text{Re } p &gt; s_0$，其中 $s_0$ 为增长指数。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:**阶跃函数 $H(t)$**" aria-label="完成 阶跃函数 $H(t)$"></td><td><strong class="item-title"><strong>阶跃函数 $H(t)$</strong></strong><span class="detail">　在 $t&lt;0$ 时取值恒为 0、在 $t\ge 0$ 时取值恒为 1 的开关函数，用于严格截断负半轴。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:微分性质" aria-label="完成 微分性质"></td><td><strong class="item-title">微分性质</strong><span class="detail">　原函数求导在像空间等价于乘以 $p$ 并扣除各阶初始值：$\mathscr L[\varphi'(t)]=p\bar{\varphi}(p)-\varphi(0)$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:积分性质" aria-label="完成 积分性质"></td><td><strong class="item-title">积分性质</strong><span class="detail">　原函数从 $0$ 到 $t$ 定积分在像空间等价于除以 $p$：$\mathscr L\left[\int_0^t \psi(\tau)\mathrm d\tau\right]=\frac{1}{p}\bar{\psi}(p)$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:延迟定理" aria-label="完成 延迟定理"></td><td><strong class="item-title">延迟定理</strong><span class="detail">　像函数乘以指数因子 $e^{-\tau p}$ 对应原函数沿时间正轴右移 $\tau$ 且在 $t&lt;\tau$ 保持为 0。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:位移定理" aria-label="完成 位移定理"></td><td><strong class="item-title">位移定理</strong><span class="detail">　像函数自变量平移 $\bar{\varphi}(p+\lambda)$ 对应原函数乘以指数衰减因子 $e^{-\lambda t}$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:卷积" aria-label="完成 卷积"></td><td><strong class="item-title">卷积</strong><span class="detail">　两个函数在 $[0,t]$ 区间上的加权叠加积分 $\varphi_1 * \varphi_2 = \int_0^t \varphi_1(\tau)\varphi_2(t-\tau)\mathrm d\tau$，其像函数等于两像函数之积。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:黎曼-梅林公式" aria-label="完成 黎曼-梅林公式"></td><td><strong class="item-title">黎曼-梅林公式</strong><span class="detail">　在收敛半平面内沿平行虚轴的直线 $\text{Re } p = a$ 积分以从像函数反演求原函数的复积分公式。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:反演积分展开定理" aria-label="完成 反演积分展开定理"></td><td><strong class="item-title">反演积分展开定理</strong><span class="detail">　当 $\bar{\varphi}(p)$ 满足 $p\to\infty$ 趋于 0 且仅含有限个孤立奇点时，反演积分等于 $\bar{\varphi}(p)e^{pt}$ 在全部奇点处的留数之和。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第一部分 · 核心知识点</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 1：§5.1 拉普拉斯变换的定义与三大运算性质<span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.1" aria-label="完成 K1.1拉普拉斯变换定义&amp;amp; 收敛半平面条件[教材 P57]"></td><td><strong class="item-title"><span class="code">K1.1</span>拉普拉斯变换定义&amp; 收敛半平面条件<code>[教材 P57]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="detail">　设 $\varphi(t) = \begin{cases}\varphi(t), &amp; 0\le t&lt;+\infty \\ 0, &amp; t&lt;0\end{cases}$，则拉氏变换定义为： · $$\bar{\varphi}(p) = \mathscr L[\varphi(t)] = \int_0^{+\infty} \varphi(t)e^{-pt}\mathrm dt$$ · 记 $\varphi(t)=\mathscr L^{-1}[\bar{\varphi}(p)]$。通常要求 $\text{Re } p &gt; s_0$ 以保证积分收敛。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.2" aria-label="完成 K1.2五大基本初等函数拉氏变换表[教材 P57–58]"></td><td><strong class="item-title"><span class="code">K1.2</span>五大基本初等函数拉氏变换表<code>[教材 P57–58]</code></strong><span class="detail">　• $\mathscr L[1] = \dfrac{1}{p}\ (\text{Re } p &gt; 0)$ • $\mathscr L[t^n] = \dfrac{n!}{p^{n+1}}\ (\text{Re } p &gt; 0,\ n\in\mathbb N^+)$ • $\mathscr L[e^{st}] = \dfrac{1}{p-s}\ (\text{Re } p &gt; s)$ • $\mathscr L[t^n e^{st}] = \dfrac{n!}{(p-s)^{n+1}}\ (\text{Re } p &gt; s)$ • $\mathscr L[\sin\omega t] = \dfrac{\omega}{p^2+\omega^2},\quad \mathscr L[\cos\omega t] = \dfrac{p}{p^2+\omega^2}\ (\text{Re } p &gt; 0)$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.3" aria-label="完成 K1.3性质 1：原函数微分性质（消导数）[教材 P58–59·灵魂]"></td><td><strong class="item-title"><span class="code">K1.3</span>性质 1：原函数微分性质（消导数）<code>[教材 P58–59·灵魂]</code></strong><span class="detail">　若 $\mathscr L[\varphi(t)]=\bar{\varphi}(p)$ 且 $\varphi(t)$ 存在 $n$ 阶导数，则： · $$\mathscr L[\varphi'(t)] = p\bar{\varphi}(p) - \varphi(0)$$ · $$\mathscr L[\varphi''(t)] = p^2\bar{\varphi}(p) - p\varphi(0) - \varphi'(0)$$ · 一般地： · $$\mathscr L[\varphi^{(n)}(t)] = p^n\bar{\varphi}(p) - \sum_{k=0}^{n-1} p^{n-1-k}\varphi^{(k)}(0)$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.4" aria-label="完成 K1.4性质 2：原函数积分性质（消积分）[教材 P59]"></td><td><strong class="item-title"><span class="code">K1.4</span>性质 2：原函数积分性质（消积分）<code>[教材 P59]</code></strong><span class="detail">　若 $\mathscr L[\psi(t)] = \bar{\psi}(p)$，则变上限积分的拉氏变换为： · $$\mathscr L\left[\int_0^t \psi(\tau)\mathrm d\tau\right] = \dfrac{1}{p}\bar{\psi}(p)$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.5" aria-label="完成 K1.5性质 3：像函数微分性质（去 $t^n$）[教材 P59]"></td><td><strong class="item-title"><span class="code">K1.5</span>性质 3：像函数微分性质（去 $t^n$）<code>[教材 P59]</code></strong><span class="detail">　若 $\mathscr L[\varphi(t)] = \bar{\varphi}(p)$，则原函数乘以 $t^n$ 对应像函数求 $n$ 阶导数： · $$\mathscr L[(-1)^n t^n \varphi(t)] = \dfrac{\mathrm d^n \bar{\varphi}(p)}{\mathrm dp^n}$$ · 即 $\mathscr L[t\varphi(t)] = -\dfrac{\mathrm d\bar{\varphi}(p)}{\mathrm dp}$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 2：§5.2 拉普拉斯变换的反演（定理法与留数展开法）<span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a><a class="fig-ref" href="#fig-3">[图3]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.1" aria-label="完成 K2.1延迟定理与位移定理[教材 P60]"></td><td><strong class="item-title"><span class="code">K2.1</span>延迟定理与位移定理<code>[教材 P60]</code></strong><span class="detail">　若 $\mathscr L^{-1}[\bar{\varphi}(p)] = \varphi(t)$： • <strong>延迟定理</strong>： · $$\mathscr L^{-1}\left[e^{-\tau p}\bar{\varphi}(p)\right] = \begin{cases}\varphi(t-\tau), &amp; t\ge\tau \\ 0, &amp; t&lt;\tau\end{cases} = \varphi(t-\tau)H(t-\tau)$$ • <strong>位移定理</strong>： · $$\mathscr L^{-1}[\bar{\varphi}(p+\lambda)] = e^{-\lambda t}\varphi(t)$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.2" aria-label="完成 K2.2卷积定理与二重积分换序[教材 P60–61·核心]"></td><td><strong class="item-title"><span class="code">K2.2</span>卷积定理与二重积分换序<code>[教材 P60–61·核心]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="detail">　若 $\mathscr L^{-1}[\bar{\varphi}_1(p)]=\varphi_1(t)$，$\mathscr L^{-1}[\bar{\varphi}_2(p)]=\varphi_2(t)$，则： · $$\mathscr L^{-1}[\bar{\varphi}_1(p)\cdot\bar{\varphi}_2(p)] = \int_0^t \varphi_1(\tau)\varphi_2(t-\tau)\mathrm d\tau$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.3" aria-label="完成 K2.3黎曼-梅林反演公式&amp;amp; 反演积分展开定理[教材 P62–63·压轴]"></td><td><strong class="item-title"><span class="code">K2.3</span>黎曼-梅林反演公式&amp; 反演积分展开定理<code>[教材 P62–63·压轴]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="detail">　• <strong>黎曼-梅林公式</strong>：若 $\mathscr L[\varphi(t)]=\bar{\varphi}(p)\ (\text{Re } p&gt;s_0)$，在连续点处： · $$\varphi(t) = \dfrac{1}{2\pi i}\int_{a-i\infty}^{a+i\infty} \bar{\varphi}(p)e^{pt}\mathrm dp \quad (t&gt;0,\ a&gt;s_0)$$ • <strong>反演积分展开定理</strong>：若当 $p\to\infty$ 时 $\bar{\varphi}(p)\to 0$，且 $\bar{\varphi}(p)$ 仅含有限个孤立奇点 $p_1,\dots,p_n$（均在 $\text{Re } p &lt; a$ 内），则： · $$\varphi(t) = \sum_{k=1}^n \text{Res}f\left[\bar{\varphi}(p_k)e^{p_k t}\right] \quad (t&gt;0)$$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 3：§5.3 拉普拉斯变换解微分方程、积分方程与电路问题<span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.1" aria-label="完成 K3.1微分方程与微积分混合方程求解流程[教材 P63–64]"></td><td><strong class="item-title"><span class="code">K3.1</span>微分方程与微积分混合方程求解流程<code>[教材 P63–64]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="detail">　以例 5.9 理想 $LC$ 回路为例： ① 列方程：$L\dfrac{\mathrm di(t)}{\mathrm dt}+\dfrac{1}{C}\displaystyle\int_0^t i(\tau)\mathrm d\tau=\mathscr E,\ i(0)=0$； ② 两边拉氏变换：$L[p\bar{i}(p)-0]+\dfrac{1}{C}\dfrac{\bar{i}(p)}{p}=\dfrac{\mathscr E}{p}$； ③ 整理代数解：$\bar{i}(p)=\dfrac{\mathscr E}{\sqrt{L/C}}\cdot\dfrac{1/\sqrt{LC}}{p^2+1/(LC)}$； ④ 反演得特解：$i(t)=\dfrac{\mathscr E}{\sqrt{L/C}}\sin\dfrac{t}{\sqrt{LC}}$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.2" aria-label="完成 K3.2卷积型积分方程代数解法[教材 P64]"></td><td><strong class="item-title"><span class="code">K3.2</span>卷积型积分方程代数解法<code>[教材 P64]</code></strong><span class="detail">　若积分方程形如：$f(t) = g(t) + \displaystyle\int_0^t k(t-\tau)f(\tau)\mathrm d\tau$： ① 识别积分项为 $k(t)$ 与 $f(t)$ 的卷积； ② 两边取拉氏变换化为代数式：$\bar{f}(p) = \bar{g}(p) + \bar{k}(p)\bar{f}(p)$； ③ 移项解出：$\bar{f}(p) = \dfrac{\bar{g}(p)}{1-\bar{k}(p)}$，随后裂项反演。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.3" aria-label="完成 K3.3耦合常微分方程组求解四步法[教材 P64–65]"></td><td><strong class="item-title"><span class="code">K3.3</span>耦合常微分方程组求解四步法<code>[教材 P64–65]</code></strong><span class="detail">　① 对方程组中每个方程两边同步取拉氏变换，分别代入 $x(0), y(0)$； ② 合并同类项，整理为关于 $\bar{x}(p), \bar{y}(p)$ 的二元一次线性代数方程组； ③ 用加减消元法或克拉默法则解出 $\bar{x}(p), \bar{y}(p)$ 的有理分式； ④ 因式分解分母并裂项拆分为标准像函数，逐项反演得 $x(t), y(t)$。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第二部分 · 题目追踪</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">教材例题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-1-例-5-1" aria-label="完成 【例 5.1】求 $\varphi(t)=1$ 的拉氏变换"></td><td><strong class="item-title">【例 5.1】求 $\varphi(t)=1$ 的拉氏变换</strong><span class="stem">　求 $\varphi(t)=1$ 的拉氏变换。（出处：教材 P57）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-2-例-5-2" aria-label="完成 【例 5.2】求 $\varphi(t)=t^n$ 的拉氏变换式"></td><td><strong class="item-title">【例 5.2】求 $\varphi(t)=t^n$ 的拉氏变换式</strong><span class="stem">　求 $\varphi(t)=t^n$（$n$ 为正整数）的拉氏变换式。（出处：教材 P57）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-3-例-5-3" aria-label="完成 【例 5.3】求 $\varphi(t)=e^{st}$ 的拉氏变换式"></td><td><strong class="item-title">【例 5.3】求 $\varphi(t)=e^{st}$ 的拉氏变换式</strong><span class="stem">　求 $\varphi(t)=e^{st}$（$s$ 为实常数）的拉氏变换式。（出处：教材 P58）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-4-例-5-4" aria-label="完成 【例 5.4】求 $\varphi(t)=t^n e^{st}$ 的拉氏变换"></td><td><strong class="item-title">【例 5.4】求 $\varphi(t)=t^n e^{st}$ 的拉氏变换</strong><span class="stem">　求 $\varphi(t)=t^n e^{st}$（$n$ 为正整数，$s$ 为实常数）的拉氏变换。（出处：教材 P58）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-5-例-5-5" aria-label="完成 【例 5.5】求 $\varphi(t)=\sin\omega t$ 的拉氏变换式"></td><td><strong class="item-title">【例 5.5】求 $\varphi(t)=\sin\omega t$ 的拉氏变换式</strong><span class="stem">　求 $\varphi(t)=\sin\omega t$ 的拉氏变换式（并推导 $\mathscr L[\cos\omega t]$）。（出处：教材 P58）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-13-例-5-6" aria-label="完成 【例 5.6】求 $\frac{\omega}{(p+\lambda)^2+\omega^2}$ 和 $\frac{p+\lambda}{(p+\lambda)^2+\omega^2}$ 的原函数"></td><td><strong class="item-title">【例 5.6】求 $\frac{\omega}{(p+\lambda)^2+\omega^2}$ 和 $\frac{p+\lambda}{(p+\lambda)^2+\omega^2}$ 的原函数</strong><span class="stem">　求 $\dfrac{\omega}{(p+\lambda)^2+\omega^2}$ 和 $\dfrac{p+\lambda}{(p+\lambda)^2+\omega^2}$（$\lambda,\omega$ 为已知常数）的原函数。（出处：教材 P61）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-19-例-5-7" aria-label="完成 【例 5.7】求 $\frac{e^{-ap}}{p(p+b)}$ 的原函数"></td><td><strong class="item-title">【例 5.7】求 $\frac{e^{-ap}}{p(p+b)}$ 的原函数</strong><span class="stem">　求 $\dfrac{e^{-ap}}{p(p+b)}$（$a, b$ 为常实数，$a&gt;0$）的原函数。（出处：教材 P62）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-20-例-5-8" aria-label="完成 【例 5.8】求 $\frac{1}{(p^2+1)^2}$ 的原函数"></td><td><strong class="item-title">【例 5.8】求 $\frac{1}{(p^2+1)^2}$ 的原函数</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　求 $\dfrac{1}{(p^2+1)^2}$ 的原函数。（出处：教材 P62–63）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-22-例-5-9" aria-label="完成 【例 5.9】理想 $LC$ 振荡电路瞬时电流求解"></td><td><strong class="item-title">【例 5.9】理想 $LC$ 振荡电路瞬时电流求解</strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="stem">　图 5.2 是理想的 $LC$ 振荡电路，电源电动势为 $\mathscr E$，电感为 $L$，电容为 $C$。当开关 $K$ 合上后，回路中将产生瞬时振荡电流 $i(t)$，试求出其表达式。（出处：教材 P64 图 5.2）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-23-例-5-10" aria-label="完成 【例 5.10】求解卷积型积分方程 $f(t)=at+\int_0^t\sin(t-\tau)f(\tau)\mathrm d\tau$"></td><td><strong class="item-title">【例 5.10】求解卷积型积分方程 $f(t)=at+\int_0^t\sin(t-\tau)f(\tau)\mathrm d\tau$</strong><span class="stem">　求解积分方程 $f(t) = at + \displaystyle\int_0^t \sin(t-\tau)f(\tau)\mathrm d\tau$（$a$ 为常数）。（出处：教材 P64）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-24-例-5-11" aria-label="完成 【例 5.11】求解一阶非齐次微分方程组"></td><td><strong class="item-title">【例 5.11】求解一阶非齐次微分方程组</strong><span class="stem">　求解微分方程组 $\begin{cases}\dfrac{\mathrm dy}{\mathrm dt}+2y+2z=10e^{2t} \\ \dfrac{\mathrm dz}{\mathrm dt}-2y+z=7e^{2t}\end{cases}$，其中 $\begin{cases}y(0)=1 \\ z(0)=3\end{cases}$。（出处：教材 P64–65）</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课后习题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-6-习题-5-1-1" aria-label="完成 【习题 5-1(1)】求 $\varphi(t)=\sin t\cos t$ 的拉氏变换"></td><td><strong class="item-title">【习题 5-1(1)】求 $\varphi(t)=\sin t\cos t$ 的拉氏变换</strong><span class="stem">　求函数 $\varphi(t)=\sin t\cos t$ 的拉氏变换。（出处：教材 P65｜答案 P249）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-7-习题-5-1-2" aria-label="完成 【习题 5-1(2)】求 $\varphi(t)=e^{-2t}\sin 6t$ 的拉氏变换"></td><td><strong class="item-title">【习题 5-1(2)】求 $\varphi(t)=e^{-2t}\sin 6t$ 的拉氏变换</strong><span class="stem">　求函数 $\varphi(t)=e^{-2t}\sin 6t$ 的拉氏变换。（出处：教材 P65｜答案 P249）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-8-习题-5-1-3" aria-label="完成 【习题 5-1(3)】求 $\varphi(t)=t e^{-3t}\sin 2t$ 的拉氏变换"></td><td><strong class="item-title">【习题 5-1(3)】求 $\varphi(t)=t e^{-3t}\sin 2t$ 的拉氏变换</strong><span class="stem">　求函数 $\varphi(t)=t e^{-3t}\sin 2t$ 的拉氏变换。（出处：教材 P65｜答案 P249）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-9-习题-5-1-4" aria-label="完成 【习题 5-1(4)】求 $\varphi(t)=\cosh\omega t$ 的拉氏变换"></td><td><strong class="item-title">【习题 5-1(4)】求 $\varphi(t)=\cosh\omega t$ 的拉氏变换</strong><span class="stem">　求函数 $\varphi(t)=\cosh\omega t$（$\omega$ 为常数）的拉氏变换。（出处：教材 P65｜答案 P249）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-10-习题-5-1-5" aria-label="完成 【习题 5-1(5)】求 $\varphi(t)=t\cos at$ 的拉氏变换"></td><td><strong class="item-title">【习题 5-1(5)】求 $\varphi(t)=t\cos at$ 的拉氏变换</strong><span class="stem">　求函数 $\varphi(t)=t\cos at$（$a$ 为常数）的拉氏变换。（出处：教材 P65｜答案 P249）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-11-习题-5-1-6" aria-label="完成 【习题 5-1(6)】求 $\varphi(t)=t\cdot\int_0^t e^{-3t}\sin 2t\mathrm dt$ 的拉氏变换"></td><td><strong class="item-title">【习题 5-1(6)】求 $\varphi(t)=t\cdot\int_0^t e^{-3t}\sin 2t\mathrm dt$ 的拉氏变换</strong><span class="stem">　求函数 $\varphi(t)=t\cdot\displaystyle\int_0^t e^{-3\tau}\sin 2\tau\mathrm d\tau$ 的拉氏变换（原题内积分变量也写为 $t$）。（出处：教材 P65｜答案 P249）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-14-习题-5-2-1" aria-label="完成 【习题 5-2(1)】求 $\frac{p+8}{p^2+4p+5}$ 的原函数"></td><td><strong class="item-title">【习题 5-2(1)】求 $\frac{p+8}{p^2+4p+5}$ 的原函数</strong><span class="stem">　求拉氏变换式 $\dfrac{p+8}{p^2+4p+5}$ 的原函数。（出处：教材 P65｜答案 P249）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-15-习题-5-2-2" aria-label="完成 【习题 5-2(2)】求 $\frac{p}{(p^2+a^2)^2}$ 的原函数"></td><td><strong class="item-title">【习题 5-2(2)】求 $\frac{p}{(p^2+a^2)^2}$ 的原函数</strong><span class="stem">　求拉氏变换式 $\dfrac{p}{(p^2+a^2)^2}\ (a&gt;0)$ 的原函数。（出处：教材 P65｜答案 P249）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-16-习题-5-2-3" aria-label="完成 【习题 5-2(3)】求 $\frac{1+e^{-2p}}{p^2}$ 的原函数"></td><td><strong class="item-title">【习题 5-2(3)】求 $\frac{1+e^{-2p}}{p^2}$ 的原函数</strong><span class="stem">　求拉氏变换式 $\dfrac{1+e^{-2p}}{p^2}$ 的原函数。（出处：教材 P65｜答案 P249）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-17-习题-5-2-4" aria-label="完成 【习题 5-2(4)】求 $\frac{1}{(p+1)(p^2+1)}$ 的原函数"></td><td><strong class="item-title">【习题 5-2(4)】求 $\frac{1}{(p+1)(p^2+1)}$ 的原函数</strong><span class="stem">　求拉氏变换式 $\dfrac{1}{(p+1)(p^2+1)}$ 的原函数。（出处：教材 P65｜答案 P249）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-25-习题-5-3-1" aria-label="完成 【习题 5-3(1)】求解二阶常系数微分方程 $X&#x27;&#x27;+4X&#x27;+4X=\sin\omega t$"></td><td><strong class="item-title">【习题 5-3(1)】求解二阶常系数微分方程 $X''+4X'+4X=\sin\omega t$</strong><span class="stem">　求下列方程的解：$X''(t)+4X'(t)+4X(t)=\sin\omega t$（$\omega$ 为已知常数），$X(0)=0,\ X'(0)=0$。（出处：教材 P65｜答案 P249）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-26-习题-5-3-2" aria-label="完成 【习题 5-3(2)】求解积分方程 $a\sin\omega t=G(t)-\int_0^t\sin(t-\tau)G(\tau)\mathrm d\tau$"></td><td><strong class="item-title">【习题 5-3(2)】求解积分方程 $a\sin\omega t=G(t)-\int_0^t\sin(t-\tau)G(\tau)\mathrm d\tau$</strong><span class="stem">　求下列方程的解：$a\sin\omega t = G(t) - \displaystyle\int_0^t \sin(t-\tau)G(\tau)\mathrm d\tau$（$a$ 为常数）。（出处：教材 P66｜答案 P249）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-27-习题-5-4-1" aria-label="完成 【习题 5-4(1)】求解含交叉导数的零初值微分方程组"></td><td><strong class="item-title">【习题 5-4(1)】求解含交叉导数的零初值微分方程组</strong><span class="stem">　求下列微分方程组的解：$\begin{cases}3x'(t)+y'(t)+2x(t)=1 \\ x'(t)+4y'(t)+3y(t)=0\end{cases}$，且 $\begin{cases}x(0)=0 \\ y(0)=0\end{cases}$。（出处：教材 P66｜答案 P250）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-28-习题-5-4-2" aria-label="完成 【习题 5-4(2)】求解非零初值非齐次微分方程组"></td><td><strong class="item-title">【习题 5-4(2)】求解非零初值非齐次微分方程组</strong><span class="stem">　求下列微分方程组的解：$\begin{cases}x'(t)+x(t)-y(t)=e^t \\ y'(t)+3x(t)-2y(t)=2e^t\end{cases}$，且 $\begin{cases}x(0)=1 \\ y(0)=1\end{cases}$。（出处：教材 P66｜答案 P250）</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">变形／变式题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-12-变形-5-1a" aria-label="完成 【变形 5-1a】二阶像函数微分与指数平移组合"></td><td><strong class="item-title">【变形 5-1a】二阶像函数微分与指数平移组合</strong><span class="stem">　其余规则与【例 5.4】相同，求函数 $\varphi(t)=t^2 e^{-at}\ (a&gt;0)$ 通过性质 3 计算的拉氏变换，并验证与【例 5.4】公式完全一致。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-18-变形-5-2a" aria-label="完成 【变形 5-2a】分母配方后出现双曲核的反演"></td><td><strong class="item-title">【变形 5-2a】分母配方后出现双曲核的反演</strong><span class="stem">　其余条件同【习题 5-2(1)】，将像函数分母中的常数项 $+5$ 改为 $-3$，求 $\dfrac{p+3}{p^2+2p-3}$ 的原函数（分别用配方法与因式分解法求解并核对）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-21-变形-5-3a" aria-label="完成 【变形 5-3a】用反演积分展开定理计算高阶实极点 $\frac{1}{(p+1)^3}$"></td><td><strong class="item-title">【变形 5-3a】用反演积分展开定理计算高阶实极点 $\frac{1}{(p+1)^3}$</strong><span class="stem">　试用【例 5.8】的反演积分展开定理（留数法）求 $\bar{\varphi}(p) = \dfrac{1}{(p+1)^3}$ 的原函数，并与【例 5.4】公式核对。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-29-变形-5-4a" aria-label="完成 【变形 5-4a】$RLC$ 串联阻尼回路合闸电流响应"></td><td><strong class="item-title">【变形 5-4a】$RLC$ 串联阻尼回路合闸电流响应</strong><span class="stem">　其余条件与母题【例 5.9】完全相同，仅在回路中串联一个电阻 $R$（满足欠阻尼条件 $R &lt; 2\sqrt{L/C}$），求开关 $K$ 合上后的瞬时电流 $i(t)$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-30-填空-5-1" aria-label="完成 【填空 5-1】积分性质直接求像函数"></td><td><strong class="item-title">【填空 5-1】积分性质直接求像函数</strong><span class="stem">　已知 $\mathscr L[\sin at] = \dfrac{a}{p^2+a^2}\ (\text{Re } p&gt;0)$，则函数 $f(t)=\displaystyle\int_0^t \sin a\tau\mathrm d\tau$ 的拉普拉斯变换 $\bar{f}(p)=$ ________。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-31-填空-5-2" aria-label="完成 【填空 5-2】指数位移与时间延迟复合变换"></td><td><strong class="item-title">【填空 5-2】指数位移与时间延迟复合变换</strong><span class="stem">　函数 $\varphi(t) = e^{-2t}H(t-3)$（其中 $H(t)$ 为单位阶跃函数）的拉普拉斯变换 $\bar{\varphi}(p)=$ ________。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-32-填空-5-3" aria-label="完成 【填空 5-3】黎曼-梅林反演路径收敛域判定"></td><td><strong class="item-title">【填空 5-3】黎曼-梅林反演路径收敛域判定</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　已知像函数 $\bar{\varphi}(p) = \dfrac{p+1}{(p-3)(p^2+4p+13)}$，若利用黎曼-梅林公式 $\varphi(t)=\dfrac{1}{2\pi i}\displaystyle\int_{a-i\infty}^{a+i\infty}\bar{\varphi}(p)e^{pt}\mathrm dp$ 反演，则积分直线横坐标 $a$ 必须满足的不等式条件是 ________。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-33-选择-5-1" aria-label="完成 【选择 5-1】高阶导数拉氏变换初值符号辨析"></td><td><strong class="item-title">【选择 5-1】高阶导数拉氏变换初值符号辨析</strong><span class="stem">　设 $\mathscr L[y(t)] = \bar{y}(p)$，且已知 $y(0)=2,\ y'(0)=-1,\ y''(0)=4$，则 $\mathscr L[y'''(t)]$ 等于（ ）。 · A. $p^3\bar{y}(p) - 2p^2 + p - 4$ · B. $p^3\bar{y}(p) - 2p^2 - p - 4$ · C. $p^3\bar{y}(p) + 2p^2 - p + 4$ · D. $p^3\bar{y}(p) - 2p^2 + p + 4$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-34-选择-5-2" aria-label="完成 【选择 5-2】像函数极点位置与时域波形稳定性关联"></td><td><strong class="item-title">【选择 5-2】像函数极点位置与时域波形稳定性关联</strong><span class="stem">　已知某物理系统的响应像函数为 $\bar{x}(p) = \dfrac{p+3}{(p+1)^2+4}$，关于其时域响应 $x(t)\ (t\ge 0)$ 的描述，下列选项正确的是（ ）。 · A. $x(t)$ 随时间 $t$ 指数增长且振荡 · B. $x(t)$ 为等幅正弦振荡 · C. $x(t)$ 随时间衰减振荡，当 $t\to+\infty$ 时趋于 0 · D. $x(t)$ 单调衰减趋于 0，不发生振荡</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-35-选择-5-3" aria-label="完成 【选择 5-3】卷积积分方程像函数辨识"></td><td><strong class="item-title">【选择 5-3】卷积积分方程像函数辨识</strong><span class="stem">　已知未知函数 $f(t)$ 满足积分方程 $f(t) = e^{-t} + 2\displaystyle\int_0^t \cos[3(t-\tau)]f(\tau)\mathrm d\tau$，则 $f(t)$ 的拉氏像函数 $\bar{f}(p)$ 为（ ）。 · A. $\dfrac{p^2+9}{(p+1)(p^2-2p+9)}$ · B. $\dfrac{p^2+9}{(p+1)(p^2+2p+9)}$ · C. $\dfrac{p^2+9}{(p+1)(p^2-2p-9)}$ · D. $\dfrac{1}{(p+1)(p^2-2p+9)}$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-36-简答-5-1" aria-label="完成 【简答 5-1】为什么求解含初始条件的常微分方程或半无界热传导常选用拉氏变换而非傅里叶变换？"></td><td><strong class="item-title">【简答 5-1】为什么求解含初始条件的常微分方程或半无界热传导常选用拉氏变换而非傅里叶变换？</strong><span class="stem">　简述在求解物理初始值问题（$t\ge 0$）时，拉普拉斯变换相比傅里叶积分变换的两大核心优势。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-37-简答-5-2" aria-label="完成 【简答 5-2】对比拉氏变换中性质 1（时域微分）与性质 3（像函数微分）的对偶结构"></td><td><strong class="item-title">【简答 5-2】对比拉氏变换中性质 1（时域微分）与性质 3（像函数微分）的对偶结构</strong><span class="stem">　分别写出拉普拉斯变换的性质 1（一阶导数）与性质 3（一阶导数），并简述两者在数学运算与应用场景上的对偶关系。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-38-简答-5-3" aria-label="完成 【简答 5-3】延迟定理中截断因子 $H(t-\tau)$ 的物理意义与必要性"></td><td><strong class="item-title">【简答 5-3】延迟定理中截断因子 $H(t-\tau)$ 的物理意义与必要性</strong><span class="stem">　在延迟定理 $\mathscr L^{-1}[e^{-\tau p}\bar{\varphi}(p)] = \varphi(t-\tau)H(t-\tau)$（$\tau&gt;0$）中，为什么不能只写成 $\varphi(t-\tau)$ 而必须乘以阶跃函数 $H(t-\tau)$？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-39-大题-5-1" aria-label="完成 【大题 5-1】延迟因子与部分分式组合反演"></td><td><strong class="item-title">【大题 5-1】延迟因子与部分分式组合反演</strong><span class="stem">　试求拉氏像函数 $\bar{\varphi}(p) = \dfrac{1 - e^{-2p}}{p(p+1)^2}$ 的原函数 $\varphi(t)$（写出完整分段形式）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-40-大题-5-2" aria-label="完成 【大题 5-2】无阻尼共振二阶微分方程求解"></td><td><strong class="item-title">【大题 5-2】无阻尼共振二阶微分方程求解</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　用拉普拉斯变换求解无阻尼受迫振动共振问题：$\begin{cases}y''(t) + \omega^2 y(t) = A\sin\omega t \\ y(0) = 0,\ y'(0) = 0\end{cases}$（其中 $A, \omega &gt; 0$ 为常数）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-41-大题-5-3" aria-label="完成 【大题 5-3】跨章节综合：非零初速下有外力时间项常微分方程"></td><td><strong class="item-title">【大题 5-3】跨章节综合：非零初速下有外力时间项常微分方程</strong><span class="stem">　在求解一维波动方程时，第 $n$ 阶模态的时间项满足常微分方程：$\begin{cases}T_n''(t) + \omega_n^2 T_n(t) = A_n \sin\omega t \\ T_n(0) = a_n,\ T_n'(0) = b_n\end{cases}$（假设 $\omega \neq \omega_n$）。试用拉普拉斯变换一次性求出 $T_n(t)$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-42-作图-5-1" aria-label="完成 【作图 5-1】分段延迟函数时域波形绘制"></td><td><strong class="item-title">【作图 5-1】分段延迟函数时域波形绘制</strong><span class="stem">　已知像函数 $\bar{\varphi}(p) = \dfrac{1 - e^{-2p}}{p^2}$，试求其原函数 $\varphi(t)$ 并在 $[0, 5]$ 区间上绘制 $\varphi(t)$ 的精确波形图（标注关键拐点坐标）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-43-作图-5-2" aria-label="完成 【作图 5-2】黎曼-梅林反演围线与极点分布作图"></td><td><strong class="item-title">【作图 5-2】黎曼-梅林反演围线与极点分布作图</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　针对像函数 $\bar{\varphi}(p) = \dfrac{1}{(p+1)(p^2+4)}$，在复平面 $p$ 上画出利用反演积分展开定理求原函数的闭合积分围线，并标明全部奇点坐标与允许的竖线横坐标 $a$ 范围。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-44-作图-5-3" aria-label="完成 【作图 5-3】卷积定理二重积分换序区域作图"></td><td><strong class="item-title">【作图 5-3】卷积定理二重积分换序区域作图</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="stem">　根据教材图 5.1，画出证明卷积定理 $\int_0^{+\infty}\left[\int_0^t \varphi_1(\tau)\varphi_2(t-\tau)\mathrm d\tau\right]e^{-pt}\mathrm dt$ 交换积分次序时的积分区域，并在图上标出“先对 $t$ 积分，再对 $\tau$ 积分”的积分条带与边界方程。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+</div>
+<section id="figures-section"><h2>附录 · 本章核心配图集（共 4 图 / 4 框，单框 ≤ 4 子图）</h2><div class="fig-grid">
+<figure class="fig-card fig-wide" id="fig-1"><div class="fig-head"><span class="fig-badge">图 1</span><span class="fig-title">拉普拉斯变换时域与收敛半平面</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" class="micro-svg" data-svg-id="f1_fig_ch5_laplace_domain" data-fig-scope="f1"><title>拉普拉斯变换时域指数增长与复频域收敛半平面</title>
+<style>[data-fig-scope="f1"] text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;fill:#1e293b}[data-fig-scope="f1"] .ttl{font-size:15px;font-weight:800;fill:#0f172a}[data-fig-scope="f1"] .sub{font-size:12px;font-weight:600;fill:#475569}[data-fig-scope="f1"] .lbl{font-size:13px;font-weight:700;fill:#1e293b}[data-fig-scope="f1"] .val{font-size:12px;font-weight:700;fill:#1d4ed8}[data-fig-scope="f1"] .red{font-size:12.5px;font-weight:800;fill:#dc2626}[data-fig-scope="f1"] .grn{font-size:12.5px;font-weight:800;fill:#15803d}[data-fig-scope="f1"] .org{font-size:12.5px;font-weight:800;fill:#c2410c}[data-fig-scope="f1"] .pur{font-size:12.5px;font-weight:800;fill:#6d28d9}[data-fig-scope="f1"] .wire{stroke:#1e293b;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f1"] .wire-dash{stroke:#64748b;stroke-width:1.6;fill:none;stroke-dasharray:5,4}[data-fig-scope="f1"] .wire-hi{stroke:#dc2626;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f1"] .wire-blue{stroke:#1d4ed8;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f1"] .wire-grn{stroke:#15803d;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f1"] .comp{stroke:#0f172a;stroke-width:2.1;fill:#ffffff;stroke-linejoin:round}[data-fig-scope="f1"] .loop-box{fill:rgba(254,240,138,.22);stroke:#ea580c;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f1"] .loop-blue{fill:rgba(219,234,254,.24);stroke:#2563eb;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f1"] .loop-grn{fill:rgba(220,252,231,.24);stroke:#16a34a;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f1"] .badge{fill:#eff6ff;stroke:#93c5fd;stroke-width:1.2;rx:6}[data-fig-scope="f1"] .badge-warn{fill:#fef2f2;stroke:#fca5a5;stroke-width:1.2;rx:6}[data-fig-scope="f1"] .badge-ok{fill:#f0fdf4;stroke:#86efac;stroke-width:1.2;rx:6}[data-fig-scope="f1"] .axis{stroke:#334155;stroke-width:1.7;fill:none}[data-fig-scope="f1"] .grid{stroke:#e2e8f0;stroke-width:1;fill:none}
+</style>
+<defs>
+  <marker id="f1_fig_ch5_laplace_domain_arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/>
+  </marker>
+  <marker id="f1_fig_ch5_laplace_domain_arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="f1_fig_ch5_laplace_domain_arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="f1_fig_ch5_laplace_domain_arr-grn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#15803d"/>
+  </marker>
+  <marker id="f1_fig_ch5_laplace_domain_arr-org" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#ea580c"/>
+  </marker>
+</defs>
+<rect width="820" height="340" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="820" height="50" fill="#f8fafc"/><line x1="0" y1="50" x2="820" y2="50" stroke="#cbd5e1" stroke-width="1.2"/><text x="16" y="23" class="ttl">拉普拉斯变换时域指数增长与复频域收敛半平面</text><text x="16" y="42" class="sub">衰减核 e^(-pt) 压住增长阶 s0，在右半平面 Re(p)&gt;s0 内解析收敛</text><g data-part="transform_kernel" data-focus="transform_kernel">
+
+      <rect x="20" y="62" width="355" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="34" y="86" class="ttl" fill="#1e3a8a">时域 t ≥ 0：指数增长限制 |f(t)| ≤ M e^(s0 t)</text>
+      <line x1="55" y1="255" x2="345" y2="255" class="axis" marker-end="url(#f1_fig_ch5_laplace_domain_arr)"/>
+      <line x1="85" y1="285" x2="85" y2="105" class="axis" marker-end="url(#f1_fig_ch5_laplace_domain_arr)"/>
+      <path d="M 85,230 Q 175,215 245,170 T 325,112" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3"/>
+      <path d="M 85,245 C 125,180 165,260 215,205 C 255,165 290,220 330,175" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+      <text x="235" y="132" class="red">包络 M e^(s0 t)</text>
+      <text x="235" y="232" class="val">f(t) (t&lt;0 视为 0)</text>
+      <text x="34" y="308" class="sub">F(p) = ∫[0,∞) f(t) e^(-pt) dt</text>
+
+      <line x1="382" y1="190" x2="438" y2="190" stroke="#ea580c" stroke-width="3" marker-end="url(#f1_fig_ch5_laplace_domain_arr-org)"/>
+      <text x="410" y="176" text-anchor="middle" class="org">L[f]</text>
+
+      <rect x="446" y="62" width="354" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="460" y="86" class="ttl" fill="#1e3a8a">复频域 p 平面：收敛半平面 Re(p) &gt; s0</text>
+      <rect x="635" y="105" width="145" height="175" fill="#dcfce7" fill-opacity=".6"/>
+      <line x1="470" y1="195" x2="780" y2="195" class="axis" marker-end="url(#f1_fig_ch5_laplace_domain_arr)"/>
+      <line x1="575" y1="285" x2="575" y2="105" class="axis" marker-end="url(#f1_fig_ch5_laplace_domain_arr)"/>
+      <line x1="635" y1="105" x2="635" y2="285" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6,3"/>
+      <text x="642" y="126" class="red">收敛轴 σ = s0</text>
+      <text x="655" y="170" class="grn">绝对收敛且解析</text>
+      <text x="530" y="165" class="sub">× 奇点全在左侧</text>
+      <text x="460" y="308" class="grn">Re(p) &gt; s0 保证衰减因子 e^(-(σ-s0)t) → 0</text>
+    
+</g>
+</svg></div><div class="fig-meta-refs">知识点：K1.1</div></figure>
+<figure class="fig-card fig-wide" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">卷积定理二重积分三角域与换序</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" class="micro-svg" data-svg-id="f2_fig_ch5_convolution_order" data-fig-scope="f2"><title>卷积定理二重积分三角域与交换积分次序</title>
+<style>[data-fig-scope="f2"] text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;fill:#1e293b}[data-fig-scope="f2"] .ttl{font-size:15px;font-weight:800;fill:#0f172a}[data-fig-scope="f2"] .sub{font-size:12px;font-weight:600;fill:#475569}[data-fig-scope="f2"] .lbl{font-size:13px;font-weight:700;fill:#1e293b}[data-fig-scope="f2"] .val{font-size:12px;font-weight:700;fill:#1d4ed8}[data-fig-scope="f2"] .red{font-size:12.5px;font-weight:800;fill:#dc2626}[data-fig-scope="f2"] .grn{font-size:12.5px;font-weight:800;fill:#15803d}[data-fig-scope="f2"] .org{font-size:12.5px;font-weight:800;fill:#c2410c}[data-fig-scope="f2"] .pur{font-size:12.5px;font-weight:800;fill:#6d28d9}[data-fig-scope="f2"] .wire{stroke:#1e293b;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f2"] .wire-dash{stroke:#64748b;stroke-width:1.6;fill:none;stroke-dasharray:5,4}[data-fig-scope="f2"] .wire-hi{stroke:#dc2626;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f2"] .wire-blue{stroke:#1d4ed8;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f2"] .wire-grn{stroke:#15803d;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f2"] .comp{stroke:#0f172a;stroke-width:2.1;fill:#ffffff;stroke-linejoin:round}[data-fig-scope="f2"] .loop-box{fill:rgba(254,240,138,.22);stroke:#ea580c;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f2"] .loop-blue{fill:rgba(219,234,254,.24);stroke:#2563eb;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f2"] .loop-grn{fill:rgba(220,252,231,.24);stroke:#16a34a;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f2"] .badge{fill:#eff6ff;stroke:#93c5fd;stroke-width:1.2;rx:6}[data-fig-scope="f2"] .badge-warn{fill:#fef2f2;stroke:#fca5a5;stroke-width:1.2;rx:6}[data-fig-scope="f2"] .badge-ok{fill:#f0fdf4;stroke:#86efac;stroke-width:1.2;rx:6}[data-fig-scope="f2"] .axis{stroke:#334155;stroke-width:1.7;fill:none}[data-fig-scope="f2"] .grid{stroke:#e2e8f0;stroke-width:1;fill:none}
+</style>
+<defs>
+  <marker id="f2_fig_ch5_convolution_order_arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/>
+  </marker>
+  <marker id="f2_fig_ch5_convolution_order_arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="f2_fig_ch5_convolution_order_arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="f2_fig_ch5_convolution_order_arr-grn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#15803d"/>
+  </marker>
+  <marker id="f2_fig_ch5_convolution_order_arr-org" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#ea580c"/>
+  </marker>
+</defs>
+<rect width="820" height="340" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="820" height="50" fill="#f8fafc"/><line x1="0" y1="50" x2="820" y2="50" stroke="#cbd5e1" stroke-width="1.2"/><text x="16" y="23" class="ttl">卷积定理二重积分三角域与交换积分次序</text><text x="16" y="42" class="sub">将竖穿(0≤τ≤t)换为横穿(τ≤t&lt;∞)，令 u=t-τ 瞬间分离出 F(p)G(p)</text><g data-part="region_triangle" data-focus="region_triangle">
+
+      <rect x="20" y="62" width="380" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="34" y="86" class="ttl" fill="#1e3a8a">(a) 卷积二重积分三角域 0 ≤ τ ≤ t &lt; ∞（图 5.1）</text>
+      <line x1="75" y1="275" x2="355" y2="275" class="axis" marker-end="url(#f2_fig_ch5_convolution_order_arr)"/>
+      <line x1="75" y1="275" x2="75" y2="100" class="axis" marker-end="url(#f2_fig_ch5_convolution_order_arr)"/>
+      <text x="362" y="280" class="lbl">t</text><text x="82" y="110" class="lbl">τ</text>
+      <polygon points="75,275 315,275 315,115" fill="#dbeafe" fill-opacity=".55" stroke="#1d4ed8" stroke-width="2.2"/>
+      <line x1="75" y1="275" x2="315" y2="115" stroke="#dc2626" stroke-width="2.6"/>
+      <text x="200" y="160" class="red">直线 τ = t</text>
+      <line x1="215" y1="275" x2="215" y2="182" stroke="#15803d" stroke-width="2.4" marker-end="url(#f2_fig_ch5_convolution_order_arr-grn)"/>
+      <text x="224" y="232" class="grn">原序：先τ(0→t)后t</text>
+      <text x="34" y="310" class="sub">卷积：(f*g)(t) = ∫[0,t] f(τ) g(t-τ) dτ</text>
+    
+</g><g data-part="swap_limits" data-focus="swap_limits">
+
+      <rect x="418" y="62" width="382" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="432" y="86" class="ttl" fill="#1e3a8a">(b) 交换积分次序：先 t(τ→∞) 后 τ(0→∞)</text>
+      <line x1="465" y1="275" x2="745" y2="275" class="axis" marker-end="url(#f2_fig_ch5_convolution_order_arr)"/>
+      <line x1="465" y1="275" x2="465" y2="100" class="axis" marker-end="url(#f2_fig_ch5_convolution_order_arr)"/>
+      <polygon points="465,275 705,275 705,115" fill="#fef3c7" fill-opacity=".55" stroke="#ea580c" stroke-width="2.2"/>
+      <line x1="595" y1="188" x2="725" y2="188" stroke="#dc2626" stroke-width="2.6" marker-end="url(#f2_fig_ch5_convolution_order_arr-red)"/>
+      <text x="615" y="178" class="red">横穿：t 从 τ → ∞</text>
+      <text x="432" y="308" class="grn">令 u=t-τ 分离变量 ⇒ L[f*g] = F(p)·G(p)！</text>
+    
+</g>
+</svg></div><div class="fig-meta-refs">知识点：K2.2 ｜ 题目：作图 5-3</div></figure>
+<figure class="fig-card fig-wide" id="fig-3"><div class="fig-head"><span class="fig-badge">图 3</span><span class="fig-title">黎曼-梅林反演围线与留数求和</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" class="micro-svg" data-svg-id="f3_fig_ch5_bromwich_contour" data-fig-scope="f3"><title>拉普拉斯反演黎曼-梅林围线与留数求和公式</title>
+<style>[data-fig-scope="f3"] text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;fill:#1e293b}[data-fig-scope="f3"] .ttl{font-size:15px;font-weight:800;fill:#0f172a}[data-fig-scope="f3"] .sub{font-size:12px;font-weight:600;fill:#475569}[data-fig-scope="f3"] .lbl{font-size:13px;font-weight:700;fill:#1e293b}[data-fig-scope="f3"] .val{font-size:12px;font-weight:700;fill:#1d4ed8}[data-fig-scope="f3"] .red{font-size:12.5px;font-weight:800;fill:#dc2626}[data-fig-scope="f3"] .grn{font-size:12.5px;font-weight:800;fill:#15803d}[data-fig-scope="f3"] .org{font-size:12.5px;font-weight:800;fill:#c2410c}[data-fig-scope="f3"] .pur{font-size:12.5px;font-weight:800;fill:#6d28d9}[data-fig-scope="f3"] .wire{stroke:#1e293b;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f3"] .wire-dash{stroke:#64748b;stroke-width:1.6;fill:none;stroke-dasharray:5,4}[data-fig-scope="f3"] .wire-hi{stroke:#dc2626;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f3"] .wire-blue{stroke:#1d4ed8;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f3"] .wire-grn{stroke:#15803d;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f3"] .comp{stroke:#0f172a;stroke-width:2.1;fill:#ffffff;stroke-linejoin:round}[data-fig-scope="f3"] .loop-box{fill:rgba(254,240,138,.22);stroke:#ea580c;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f3"] .loop-blue{fill:rgba(219,234,254,.24);stroke:#2563eb;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f3"] .loop-grn{fill:rgba(220,252,231,.24);stroke:#16a34a;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f3"] .badge{fill:#eff6ff;stroke:#93c5fd;stroke-width:1.2;rx:6}[data-fig-scope="f3"] .badge-warn{fill:#fef2f2;stroke:#fca5a5;stroke-width:1.2;rx:6}[data-fig-scope="f3"] .badge-ok{fill:#f0fdf4;stroke:#86efac;stroke-width:1.2;rx:6}[data-fig-scope="f3"] .axis{stroke:#334155;stroke-width:1.7;fill:none}[data-fig-scope="f3"] .grid{stroke:#e2e8f0;stroke-width:1;fill:none}
+</style>
+<defs>
+  <marker id="f3_fig_ch5_bromwich_contour_arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/>
+  </marker>
+  <marker id="f3_fig_ch5_bromwich_contour_arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="f3_fig_ch5_bromwich_contour_arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="f3_fig_ch5_bromwich_contour_arr-grn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#15803d"/>
+  </marker>
+  <marker id="f3_fig_ch5_bromwich_contour_arr-org" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#ea580c"/>
+  </marker>
+</defs>
+<rect width="820" height="340" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="820" height="50" fill="#f8fafc"/><line x1="0" y1="50" x2="820" y2="50" stroke="#cbd5e1" stroke-width="1.2"/><text x="16" y="23" class="ttl">拉普拉斯反演黎曼-梅林围线与留数求和公式</text><text x="16" y="42" class="sub">沿 Re(p)=σ0 向左半平面闭合，反演即全部奇点处 F(p)e^(pt) 的留数之和</text><g data-part="closed_arc" data-focus="closed_arc">
+
+      <rect x="20" y="62" width="390" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="34" y="86" class="ttl" fill="#1e3a8a">(a) 黎曼-梅林反演围线（Bromwich 围道）</text>
+      <line x1="50" y1="195" x2="385" y2="195" class="axis" marker-end="url(#f3_fig_ch5_bromwich_contour_arr)"/>
+      <line x1="255" y1="295" x2="255" y2="98" class="axis" marker-end="url(#f3_fig_ch5_bromwich_contour_arr)"/>
+      <!-- 竖直积分线 Re(p)=σ0 + 左大半圆闭合 -->
+      <path d="M 305,275 L 305,115 A 90,80 0 1 0 305,275" fill="#dbeafe" fill-opacity=".42" stroke="#1d4ed8" stroke-width="2.6"/>
+      <line x1="305" y1="275" x2="305" y2="115" stroke="#dc2626" stroke-width="3.2" marker-end="url(#f3_fig_ch5_bromwich_contour_arr-red)"/>
+      <text x="314" y="138" class="red">σ0 - i∞ → σ0 + i∞</text>
+      <text x="115" y="140" class="val">左半圆 C_R (→0)</text>
+      <text x="34" y="310" class="sub">t &gt; 0 时 e^(pt) 在左半平面衰减，故向左闭合！</text>
+    
+</g><g data-part="poles_sum" data-focus="poles_sum">
+
+      <rect x="426" y="62" width="374" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="440" y="86" class="ttl" fill="#1e3a8a">(b) 留数法一步求拉氏反演 f(t)</text>
+      <rect x="444" y="110" width="338" height="190" class="badge-ok"/>
+      <text x="458" y="140" class="red">f(t) = (1/2πi) ∫[σ0-i∞, σ0+i∞] F(p) e^(pt) dp</text>
+      <text x="458" y="176" class="grn">     = Σ Res[ F(p) e^(pt), p_k ]  (t &gt; 0)</text>
+      <text x="458" y="212" class="val">• 囊括 F(p) 在直线 Re(p)=σ0 左侧的全部奇点</text>
+      <text x="458" y="242" class="org">• 常用有理函数也可用部分分式查表核对</text>
+      <text x="458" y="272" class="sub">• 两者结果必 100% 一致（考场双验算！）</text>
+    
+</g>
+</svg></div><div class="fig-meta-refs">知识点：K2.3 ｜ 题目：例 5.8, 填空 5-3, 大题 5-2, 作图 5-2</div></figure>
+<figure class="fig-card fig-wide" id="fig-4"><div class="fig-head"><span class="fig-badge">图 4</span><span class="fig-title">理想LC振荡回路与复频域方程映射</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" class="micro-svg" data-svg-id="f4_fig_ch5_lc_circuit" data-fig-scope="f4"><title>理想 LC 振荡回路与拉氏复频域代数方程映射</title>
+<style>[data-fig-scope="f4"] text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;fill:#1e293b}[data-fig-scope="f4"] .ttl{font-size:15px;font-weight:800;fill:#0f172a}[data-fig-scope="f4"] .sub{font-size:12px;font-weight:600;fill:#475569}[data-fig-scope="f4"] .lbl{font-size:13px;font-weight:700;fill:#1e293b}[data-fig-scope="f4"] .val{font-size:12px;font-weight:700;fill:#1d4ed8}[data-fig-scope="f4"] .red{font-size:12.5px;font-weight:800;fill:#dc2626}[data-fig-scope="f4"] .grn{font-size:12.5px;font-weight:800;fill:#15803d}[data-fig-scope="f4"] .org{font-size:12.5px;font-weight:800;fill:#c2410c}[data-fig-scope="f4"] .pur{font-size:12.5px;font-weight:800;fill:#6d28d9}[data-fig-scope="f4"] .wire{stroke:#1e293b;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f4"] .wire-dash{stroke:#64748b;stroke-width:1.6;fill:none;stroke-dasharray:5,4}[data-fig-scope="f4"] .wire-hi{stroke:#dc2626;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f4"] .wire-blue{stroke:#1d4ed8;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f4"] .wire-grn{stroke:#15803d;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f4"] .comp{stroke:#0f172a;stroke-width:2.1;fill:#ffffff;stroke-linejoin:round}[data-fig-scope="f4"] .loop-box{fill:rgba(254,240,138,.22);stroke:#ea580c;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f4"] .loop-blue{fill:rgba(219,234,254,.24);stroke:#2563eb;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f4"] .loop-grn{fill:rgba(220,252,231,.24);stroke:#16a34a;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f4"] .badge{fill:#eff6ff;stroke:#93c5fd;stroke-width:1.2;rx:6}[data-fig-scope="f4"] .badge-warn{fill:#fef2f2;stroke:#fca5a5;stroke-width:1.2;rx:6}[data-fig-scope="f4"] .badge-ok{fill:#f0fdf4;stroke:#86efac;stroke-width:1.2;rx:6}[data-fig-scope="f4"] .axis{stroke:#334155;stroke-width:1.7;fill:none}[data-fig-scope="f4"] .grid{stroke:#e2e8f0;stroke-width:1;fill:none}
+</style>
+<defs>
+  <marker id="f4_fig_ch5_lc_circuit_arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/>
+  </marker>
+  <marker id="f4_fig_ch5_lc_circuit_arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="f4_fig_ch5_lc_circuit_arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="f4_fig_ch5_lc_circuit_arr-grn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#15803d"/>
+  </marker>
+  <marker id="f4_fig_ch5_lc_circuit_arr-org" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#ea580c"/>
+  </marker>
+</defs>
+<rect width="820" height="340" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="820" height="50" fill="#f8fafc"/><line x1="0" y1="50" x2="820" y2="50" stroke="#cbd5e1" stroke-width="1.2"/><text x="16" y="23" class="ttl">理想 LC 振荡回路与拉氏复频域代数方程映射</text><text x="16" y="42" class="sub">拉普拉斯变换把微分变乘 p、积分变除 p，并自动嵌入初始条件 i(0)</text><g data-part="circuit_eq" data-focus="circuit_eq">
+
+      <rect x="20" y="62" width="380" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="34" y="86" class="ttl" fill="#1e3a8a">(a) 理想 LC 振荡回路（图 5.2 · 微积分方程）</text>
+      <!-- 闭合回路框 -->
+      <polyline points="90,235 90,130 330,130 330,235 90,235" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+      <!-- 左侧激励源 E(t) -->
+      <circle cx="90" cy="182" r="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>
+      <text x="90" y="187" text-anchor="middle" class="val">E(t)</text>
+      <!-- 上方电感 L -->
+      <rect x="165" y="120" width="80" height="20" fill="#ffffff" stroke="none"/>
+      <path d="M 165,130 Q 175,112 185,130 Q 195,112 205,130 Q 215,112 225,130 Q 235,112 245,130" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+      <text x="205" y="110" text-anchor="middle" class="red">电感 L</text>
+      <!-- 右侧电容 C -->
+      <rect x="316" y="172" width="28" height="16" fill="#ffffff" stroke="none"/>
+      <line x1="312" y1="175" x2="348" y2="175" stroke="#15803d" stroke-width="3"/>
+      <line x1="312" y1="185" x2="348" y2="185" stroke="#15803d" stroke-width="3"/>
+      <text x="356" y="186" class="grn">电容 C</text>
+      <!-- 电流 i(t) -->
+      <line x1="125" y1="130" x2="155" y2="130" stroke="#ea580c" stroke-width="2.4" marker-end="url(#f4_fig_ch5_lc_circuit_arr-org)"/>
+      <text x="140" y="152" text-anchor="middle" class="org">i(t)</text>
+      <text x="34" y="280" class="val">KVL：L di/dt + (1/C) ∫[0,t] i(τ)dτ = E(t)</text>
+      <text x="34" y="306" class="sub">初值：i(0)=i0，q(0)=q0</text>
+    
+</g><g data-part="s_domain_eq" data-focus="s_domain_eq">
+
+      <rect x="418" y="62" width="382" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="432" y="86" class="ttl" fill="#1e3a8a">(b) 拉氏变换把微积分方程变“纯代数”！</text>
+      <rect x="440" y="108" width="338" height="196" class="badge"/>
+      <text x="454" y="136" class="red">• 微分变乘 p：L[i′] = p I(p) - i(0)</text>
+      <text x="454" y="166" class="grn">• 积分变除 p：L[∫i] = I(p) / p</text>
+      <text x="454" y="198" class="val">代数方程：(pL + 1/(pC)) I(p) = E(p) + L i(0)</text>
+      <text x="454" y="232" class="org">⇒ I(p) = [p E(p) + p L i(0)] / [L(p² + ω0²)]</text>
+      <text x="454" y="264" class="sub">其中固有频率 ω0 = 1 / √(LC)</text>
+      <text x="454" y="290" class="grn">最后反演即得全响应 i(t)（自动带齐初值！）</text>
+    
+</g>
+</svg></div><div class="fig-meta-refs">知识点：K3.1 ｜ 题目：例 5.9</div></figure>
+</div></section>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const root = document.documentElement;
+const sheet = document.querySelector(".sheet");
+const boxes = [...document.querySelectorAll("[data-key]")];
+const storageKey = "course-print-checklist:" + sheet.dataset.chapter;
+const sizes = [...document.querySelectorAll("[data-size]")];
+let fontSize = 8.5;
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+const checked = new Set(Array.isArray(saved) ? saved : []);
+for (const box of boxes) box.checked = checked.has(box.dataset.key);
+
+function updateCount() {
+  const count = boxes.filter(box => box.checked).length;
+  byId("done").textContent = count || "___";
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(boxes.filter(box => box.checked).map(box => box.dataset.key)));
+  } catch {}
+  updateCount();
+}
+
+function fitDisplayMath() {
+  for (const display of sheet.querySelectorAll(".katex-display")) {
+    const math = display.querySelector(".katex-html");
+    if (!math || !display.clientWidth) continue;
+    math.style.zoom = "";
+    const width = math.getBoundingClientRect().width;
+    if (width > display.clientWidth) math.style.zoom = display.clientWidth / width;
+  }
+}
+
+function setFontSize(value) {
+  fontSize = Math.max(6, Math.min(16, value));
+  root.style.setProperty("--fs", fontSize.toFixed(1) + "pt");
+  byId("font-size").textContent = fontSize.toFixed(1) + "pt";
+  for (const button of sizes) button.setAttribute("aria-pressed", Number(button.dataset.size) === fontSize);
+  fitDisplayMath();
+}
+
+for (const button of sizes) button.onclick = () => setFontSize(Number(button.dataset.size));
+byId("smaller").onclick = () => setFontSize(fontSize - 0.5);
+byId("larger").onclick = () => setFontSize(fontSize + 0.5);
+byId("line-height").onchange = (e) => root.style.setProperty("--lh", e.target.value);
+byId("layout").onchange = (e) => {
+  sheet.classList.toggle("two-columns", e.target.value === "double");
+  fitDisplayMath();
+};
+byId("fig-cols").onchange = (e) => {
+  const v = e.target.value;
+  if (v === "smart") {
+    root.style.setProperty("--fig-cols", "2");
+    sheet.classList.remove("force-fig-cols");
+  } else {
+    root.style.setProperty("--fig-cols", v);
+    sheet.classList.add("force-fig-cols");
+  }
+  fitDisplayMath();
+};
+for (const [id, className, inverse] of [
+  ["show-stems", "hide-stems", true], ["show-zero", "hide-page-zero", true],
+  ["show-figs", "hide-figs", true], ["show-notes", "show-notes", false],
+]) {
+  const control = byId(id);
+  const apply = () => {
+    sheet.classList.toggle(className, control.checked !== inverse);
+    fitDisplayMath();
+  };
+  control.addEventListener("change", apply);
+  apply();
+}
+for (const box of boxes) box.addEventListener("change", save);
+byId("clear").onclick = () => {
+  for (const box of boxes) box.checked = false;
+  save();
+};
+byId("print").onclick = () => window.print();
+window.addEventListener("resize", fitDisplayMath);
+window.addEventListener("beforeprint", fitDisplayMath);
+window.addEventListener("afterprint", fitDisplayMath);
+updateCount();
+setFontSize(fontSize);
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(sheet, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}, {left: "\\[", right: "\\]", display: true},
+      ],
+      throwOnError: false,
+    });
+    fitDisplayMath();
+    if (document.fonts) document.fonts.ready.then(fitDisplayMath);
+  }
+});
+</script>
+
+</body></html>

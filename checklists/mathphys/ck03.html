@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学物理方法 · 第3章 复变函数的幂级数展开 · 打卡表</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: A4 portrait; margin: 7mm 8mm; }
+:root { --fs: 8.5pt; --lh: 1.30; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; background: #fff; font: var(--fs)/var(--lh) "Microsoft YaHei", "PingFang SC", sans-serif; }
+.sheet { max-width: 194mm; margin: auto; }
+.toolbar { margin: 0 0 2mm; padding: 1.5mm 0; border-bottom: 0.5pt solid #888; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 2px 0; }
+.controls label { margin-right: 6px; }
+button, select { font: inherit; color: inherit; background: #fff; border: 0.5pt solid #888; border-radius: 2px; padding: 1px 5px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: #f2f2f2; font-weight: bold; border-color: #222; }
+.page-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5mm; padding-bottom: .8mm; font-variant-numeric: tabular-nums; break-after: avoid; }
+h1 { font-size: 1.17em; margin: 0; }
+h2 { font-size: 1.10em; margin: 1.5mm 0 .5mm; }
+h2, .sec-row { break-after: avoid; page-break-after: avoid; }
+.two-columns .content { column-count: 2; column-gap: 5mm; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0 0 .8mm; }
+td, th { border: 0.5pt solid #888; padding: .25mm .9mm; vertical-align: top; overflow-wrap: anywhere; }
+th { text-align: left; background: #f2f2f2; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+.tick-column { width: 5mm; }
+.tick { text-align: center; padding: .28mm 0; }
+.tick input { appearance: none; display: inline-block; position: relative; vertical-align: text-bottom; padding: 0; margin: 0; width: 10px; height: 10px; border: 1px solid #222; border-radius: 0; background: #fff; cursor: pointer; }
+.tick input:checked::after { content: ""; position: absolute; left: 2px; top: 0; width: 3px; height: 6px; border: solid #000; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); }
+.code { margin-right: .45em; white-space: nowrap; }
+code { font: inherit; }
+mark { background: #ececec; color: inherit; padding: 0 1px; }
+.note { display: none; width: 12%; }
+.show-notes .note { display: table-cell; }
+.show-notes .note-column { display: table-column-group; }
+.hide-stems .stem, .hide-page-zero #page-zero, .hide-figs #figures-section { display: none; }
+.fig-refs { margin-left: .35em; white-space: nowrap; }
+.fig-ref { text-decoration: none; color: #1d4ed8; background: #eff6ff; border: 0.5pt solid #bfdbfe; border-radius: 2px; padding: 0 2.5px; margin-right: 2px; font-size: .88em; font-weight: 700; }
+.fig-ref:hover { background: #dbeafe; }
+#figures-section { margin-top: 2mm; }
+.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2.2mm; }
+.fig-card.fig-wide { grid-column: 1 / -1; }
+.force-fig-cols .fig-card.fig-wide { grid-column: auto; }
+@media screen and (max-width: 560px) { .fig-grid { grid-template-columns: 1fr; } }
+.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.4mm 1.8mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: 1mm; }
+.fig-head { display: flex; align-items: baseline; gap: 5px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .6mm; font-size: .95em; }
+.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 4px; border-radius: 2px; }
+.fig-title { font-weight: 700; }
+.fig-svg { width: 100%; overflow: hidden; }
+.fig-svg svg { width: 100%; height: auto; display: block; max-height: 145mm; }
+.fig-svg svg text, .fig-svg svg tspan { paint-order: stroke fill; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round; stroke-linecap: round; }
+.fig-formula { font-size: .85em; color: #111; border-top: 0.5pt dotted #ccc; padding-top: .5mm; }
+.fig-meta-refs { font-size: .82em; color: #333; background: #f7f7f7; padding: .4mm 1mm; border-top: 0.5pt solid #ddd; }
+.katex { font-size: 1em; }
+.katex-display { margin: .12em 0; }
+.katex-display > .katex { max-width: 100%; }
+.katex-display .katex-html { display: inline-block; }
+@media screen {
+  .sheet { padding: 0 2mm 3mm; }
+  .controls { font-size: 9pt; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { max-width: none; }
+  .fig-ref { color: #000; background: #f2f2f2; border-color: #666; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet" data-chapter="数学物理方法 · 第3章 复变函数的幂级数展开">
+
+<nav class="toolbar no-print" aria-label="打印设置">
+<div class="controls" style="margin-bottom:4px"><a href="../../index.html" style="text-decoration:none;color:#1d4ed8;font-weight:700;margin-right:10px">← 返回微课总目录</a><a href="../index.html" style="text-decoration:none;color:#334155;font-weight:700">☑️ 全部打卡表</a></div>
+<div class="controls" role="group" aria-label="字号">
+<button type="button" data-size="7.5">7.5pt 超省纸</button>
+<button type="button" data-size="8.5">8.5pt 紧凑</button>
+<button type="button" data-size="9.5">9.5pt 标准</button>
+<button type="button" data-size="10.5">10.5pt 舒适</button>
+<button type="button" id="smaller" aria-label="减小字号">A−</button>
+<button type="button" id="larger" aria-label="增大字号">A+</button>
+<output id="font-size" aria-live="polite">8.5pt</output>
+</div>
+<div class="controls">
+<label>行距 <select id="line-height">
+<option value="1.20">极紧 (1.20)</option><option value="1.30" selected>紧凑 (1.30)</option>
+<option value="1.42">适中 (1.42)</option></select></label>
+<label>排版 <select id="layout">
+<option value="single">单栏</option><option value="double">双栏超省纸</option></select></label>
+<label><input type="checkbox" id="show-stems" checked> 显示完整题干</label>
+<label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
+<label><input type="checkbox" id="show-figs" checked> 显示配图集</label>
+<label>配图 <select id="fig-cols">
+<option value="smart" selected>智能大图(推荐)</option><option value="1">全1列(超大)</option><option value="2">强制2列(省纸)</option></select></label>
+<label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
+<button type="button" id="print">🖨️ 打印 / 存 PDF</button>
+<button type="button" id="clear">清空勾选</button>
+</div>
+</nav>
+
+<header class="page-header"><h1>数学物理方法 · 第3章 复变函数的幂级数展开</h1><span>共 102 项 ｜ 配图 4 张 ｜ 完成 <span id="done">___</span> / 102 ｜ 日期 ______</span></header>
+<div class="content">
+<section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q1" aria-label="完成 Q1无穷级数收敛与柯西审敛原理（高数下基础）"></td><td><strong class="item-title"><span class="code">Q1</span>无穷级数收敛与柯西审敛原理（高数下基础）</strong><span class="detail">　• 部分和：$S_n=\sum_{k=1}^n u_k$，若 $\lim_{n\to\infty} S_n=S$ 存在则收敛； • 必要条件：级数收敛 $\implies \lim_{n\to\infty} u_n=0$； • 柯西审敛原理：$\forall\varepsilon&gt;0,\exists N$，当 $n&gt;N$ 时对任意正整数 $p$，恒有 $\left\lvert\sum_{k=n+1}^{n+p} u_k\right\rvert &lt; \varepsilon$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q2" aria-label="完成 Q2达朗贝尔比值法与柯西根值法（高数下审敛工具）"></td><td><strong class="item-title"><span class="code">Q2</span>达朗贝尔比值法与柯西根值法（高数下审敛工具）</strong><span class="detail">　• 比值法：$\rho=\lim_{n\to\infty}\left\lvert\dfrac{u_{n+1}}{u_n}\right\rvert$； • 根值法：$\rho=\lim_{n\to\infty}\sqrt[n]{\lvert u_n\rvert}$； • 判定规则：$\rho&lt;1$ 绝对收敛；$\rho&gt;1$ 发散；$\rho=1$ 失效需另行检验。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q3" aria-label="完成 Q3几何级数双向拆解（泰勒与洛朗核心）"></td><td><strong class="item-title"><span class="code">Q3</span>几何级数双向拆解（泰勒与洛朗核心）</strong><span class="detail">　• 内域正幂（$\lvert w\rvert &lt; 1$）： · $$\dfrac{1}{1-w}=\sum_{n=0}^\infty w^n=1+w+w^2+\cdots$$ • 外域负幂（$\lvert w\rvert &gt; 1$）： · $$\dfrac{1}{1-w}=-\dfrac{1}{w}\dfrac{1}{1-1/w}=-\sum_{n=1}^\infty \dfrac{1}{w^n}$$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q4" aria-label="完成 Q4五大基本麦克劳林展开式（高数移植）"></td><td><strong class="item-title"><span class="code">Q4</span>五大基本麦克劳林展开式（高数移植）</strong><span class="detail">　• $e^z=\sum_{n=0}^\infty \dfrac{z^n}{n!}\ (\lvert z\rvert&lt;\infty)$ • $\sin z=\sum_{n=0}^\infty (-1)^n\dfrac{z^{2n+1}}{(2n+1)!}\ (\lvert z\rvert&lt;\infty)$ • $\cos z=\sum_{n=0}^\infty (-1)^n\dfrac{z^{2n}}{(2n)!}\ (\lvert z\rvert&lt;\infty)$ • $\ln(1+z)=\sum_{n=1}^\infty (-1)^{n-1}\dfrac{z^n}{n}\ (\lvert z\rvert&lt;1)$ • $\arctan z=\sum_{n=0}^\infty (-1)^n\dfrac{z^{2n+1}}{2n+1}\ (\lvert z\rvert&lt;1)$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q5" aria-label="完成 Q5幂级数逐项求导与逐项积分法则"></td><td><strong class="item-title"><span class="code">Q5</span>幂级数逐项求导与逐项积分法则</strong><span class="detail">　• 逐项求导：$\left(\sum_{n=0}^\infty a_n z^n\right)'=\sum_{n=1}^\infty n a_n z^{n-1}$ • 逐项积分：$\int_0^z\left(\sum_{n=0}^\infty a_n \xi^n\right)\mathrm d\xi=\sum_{n=0}^\infty \dfrac{a_n}{n+1}z^{n+1}$ • 半径守恒：求导与积分后收敛半径 $R$ 严格不变。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q6" aria-label="完成 Q6有理分式部分分式裂项分解法（高数）"></td><td><strong class="item-title"><span class="code">Q6</span>有理分式部分分式裂项分解法（高数）</strong><span class="detail">　• 单因式裂项：$\dfrac{P(z)}{(z-a)(z-b)}=\dfrac{A}{z-a}+\dfrac{B}{z-b}$ • 遮蔽求系数：$A=\left.\dfrac{P(z)}{z-b}\right\vert_{z=a},\ B=\left.\dfrac{P(z)}{z-a}\right\vert_{z=b}$ • 重因式裂项：$\dfrac{1}{z^2(z-2)}=\dfrac{A}{z}+\dfrac{B}{z^2}+\dfrac{C}{z-2}$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q7" aria-label="完成 Q7孤立奇点极限判别法（本章核心）"></td><td><strong class="item-title"><span class="code">Q7</span>孤立奇点极限判别法（本章核心）</strong><span class="detail">　设 $z_0$ 为孤立奇点，考察 $L=\lim_{z\to z_0} f(z)$： ① $L=C$（有限复数）$\implies$ <strong>可去奇点</strong>； ② $L=\infty$ 且 $\lim_{z\to z_0}(z-z_0)^m f(z)=A\neq 0,\infty \implies$ <strong>$m$ 阶极点</strong>； ③ $L$ 不存在且不为 $\infty \implies$ <strong>本性奇点</strong>。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q8" aria-label="完成 Q8零点阶数与极点阶数对偶定理"></td><td><strong class="item-title"><span class="code">Q8</span>零点阶数与极点阶数对偶定理</strong><span class="detail">　• 若 $g(z_0)=g'(z_0)=\cdots=g^{(m-1)}(z_0)=0$ 且 $g^{(m)}(z_0)\neq 0$，则 $z_0$ 是 $g(z)$ 的 <strong>$m$ 阶零点</strong>； • 对偶定理：$z_0$ 是 $g(z)$ 的 $m$ 阶零点 $\iff z_0$ 是 $\dfrac{1}{g(z)}$ 的 <strong>$m$ 阶极点</strong>； • 分式抵消：分子 $q$ 阶零点、分母 $p$ 阶零点 $\implies$ 若 $p&gt;q$ 则为 $p-q$ 阶极点；若 $p\le q$ 则为可去奇点。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q9" aria-label="完成 Q9中心平移代换与环域归一化方法"></td><td><strong class="item-title"><span class="code">Q9</span>中心平移代换与环域归一化方法</strong><span class="detail">　• 中心平移：围绕 $z_0=a$ 展开时令 $t=z-a$； • 环域转化：$R_1 &lt; \lvert z-a\rvert &lt; R_2 \implies R_1 &lt; \lvert t\rvert &lt; R_2$； • 分式归一化：内圆 $\lvert t\rvert &lt; R$ 提常数使 $\frac{\lvert t\rvert}{R}&lt;1$；外圆 $\lvert t\rvert &gt; r$ 提 $t$ 使 $\frac{r}{\lvert t\rvert}&lt;1$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">同级变体 · 课本原形 ⇄ 考场变体</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;A. 缺项与复合幂级数&lt;/strong&gt;" aria-label="完成 A. 缺项与复合幂级数"></td><td><strong class="item-title"><strong>A. 缺项与复合幂级数</strong></strong><span class="detail">　$\sum (-1)^k 2^k z^{2k}$（例 3.1） ⇄ ① $\sum a_k(z-1)^{3k}$（习题 3-2）；② $\sum a_k z^{2k+1}$ · ★ 令 $t=(z-z_0)^m$，先求关于 $t$ 的半径 $R'$，再开 $m$ 次方得 $R=\sqrt[m]{R'}$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;B. 根值法系数变体&lt;/strong&gt;" aria-label="完成 B. 根值法系数变体"></td><td><strong class="item-title"><strong>B. 根值法系数变体</strong></strong><span class="detail">　$\sum k^k z^k$（例 3.3） ⇄ ① $\sum (\frac{z+i}{k})^k$（习题 3-4(2)）；② $\sum (1+\frac{1}{k})^{k^2} z^k$ · ★ 通项含 $k$ 次幂立刻用柯西根式法 $\lim 1/\sqrt[k]{\lvert a_k\rvert}$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;C. 求和函数导数变体&lt;/strong&gt;" aria-label="完成 C. 求和函数导数变体"></td><td><strong class="item-title"><strong>C. 求和函数导数变体</strong></strong><span class="detail">　$\sum k z^{k-1}=\frac{1}{(1-z)^2}$（例 3.4） ⇄ ① $\sum k^2 z^k$；② $\sum (2k+1)z^k$ · ★ 将多项式系数拆为 $k(k-1)+k$ 或利用 $z\frac{\mathrm d}{\mathrm dz}$ 算子递推</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;D. 求和函数积分变体&lt;/strong&gt;" aria-label="完成 D. 求和函数积分变体"></td><td><strong class="item-title"><strong>D. 求和函数积分变体</strong></strong><span class="detail">　$\sum \frac{z^k}{k}=-\ln(1-z)$（例 3.4） ⇄ ① $\sum \frac{z^{n+2}}{(n+1)(n+2)}$（习题 3-3）；② $\sum \frac{(-1)^n z^{2n+1}}{2n+1}$ · ★ 连续求导消去分母化为几何级数，再从 $0$ 逐次定积分还原</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;E. 分式泰勒凑中心&lt;/strong&gt;" aria-label="完成 E. 分式泰勒凑中心"></td><td><strong class="item-title"><strong>E. 分式泰勒凑中心</strong></strong><span class="detail">　$\frac{2z+3}{z+1}$ 展于 $z_0=1$（习题 3-5(1)） ⇄ ① $\frac{1}{z-a}$ 展于 $z_0=b$；② 分子多项式先除法提整式 · ★ 写 $z+1=(z-1)+2$，提取常数项 $2$ 凑成 $\frac{1}{1+w}$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;F. 乘积型泰勒级数&lt;/strong&gt;" aria-label="完成 F. 乘积型泰勒级数"></td><td><strong class="item-title"><strong>F. 乘积型泰勒级数</strong></strong><span class="detail">　$(1+z^2)\cos z$ 展于 $0$（习题 3-5(3)） ⇄ ① $(z-1)e^z$；② $z^2\sin z$；③ $(1-z)\ln(1+z)$ · ★ 分配律拆为两级数之和，指标平移对齐 $z^n$ 后合并通项系数</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;G. 三角乘方降幂展开&lt;/strong&gt;" aria-label="完成 G. 三角乘方降幂展开"></td><td><strong class="item-title"><strong>G. 三角乘方降幂展开</strong></strong><span class="detail">　$\sin^2 z$ 展于 $0$（习题 3-5(2)） ⇄ ① $\cos^2 z$；② $\sin z\cos z$；③ $\sin^3 z$ · ★ 严禁级数硬乘！先用倍角公式 $\sin^2 z=\frac{1-\cos 2z}{2}$ 降为一次</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;H. 高阶分母泰勒展开&lt;/strong&gt;" aria-label="完成 H. 高阶分母泰勒展开"></td><td><strong class="item-title"><strong>H. 高阶分母泰勒展开</strong></strong><span class="detail">　$\frac{1}{(1+z^2)^2}$ 展于 $0$（习题 3-5(4)） ⇄ ① $\frac{1}{(1-z)^3}$；② $\frac{z}{(1+z^2)^2}$ · ★ 将 $\frac{1}{1+z^2}$ 展开后两边逐项求导，再除以 $-2z$ 得通项</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;I. 洛朗多环域切分&lt;/strong&gt;" aria-label="完成 I. 洛朗多环域切分"></td><td><strong class="item-title"><strong>I. 洛朗多环域切分</strong></strong><span class="detail">　$2&lt;\lvert z\rvert&lt;3$ 与 $3&lt;\lvert z\rvert&lt;\infty$（例 3.8） ⇄ ① $0&lt;\lvert z-1\rvert&lt;2$；② $1&lt;\lvert z-1\rvert&lt;\infty$（习题 3-6） · ★ 以展开中心为圆心、各奇点距离为半径画同心圆，逐项按大小提公因式</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;J. 本性奇点洛朗展开&lt;/strong&gt;" aria-label="完成 J. 本性奇点洛朗展开"></td><td><strong class="item-title"><strong>J. 本性奇点洛朗展开</strong></strong><span class="detail">　$e^{1/z}$ 展于 $0$（例 3.9(3)） ⇄ ① $e^{\frac{2}{1-z}}$（习题 3-6(5)）；② $\cos\frac{1}{z}$；③ $z^2\sin\frac{1}{z}$ · ★ 令 $w=\frac{1}{z-z_0}$，直接套用 $e^w,\cos w,\sin w$ 的麦克劳林级数</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;K. 零极点阶数抵消&lt;/strong&gt;" aria-label="完成 K. 零极点阶数抵消"></td><td><strong class="item-title"><strong>K. 零极点阶数抵消</strong></strong><span class="detail">　$\frac{1-\cos z}{z^2}$、$\frac{z\sin z}{1-\cos z}$（习题 3-7） ⇄ ① $\frac{1}{e^z-1}-\frac{1}{z}$；② $\frac{\sin z-z}{z^3}$ · ★ 分子分母同时泰勒展开看最低次幂之差，抵消后无负幂则为可去奇点</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;L. 非孤立奇点判定&lt;/strong&gt;" aria-label="完成 L. 非孤立奇点判定"></td><td><strong class="item-title"><strong>L. 非孤立奇点判定</strong></strong><span class="detail">　$\tan\frac{1}{z-1}$（习题 3-7(5)） ⇄ ① $\frac{1}{\sin(1/z)}$；② $\csc\frac{1}{z}$ · ★ 极点序列 $z_n$ 存在极限聚点 $z_0$，则 $z_0$ 任一去心邻域均含极点，必为非孤立奇点</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">本章术语</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:复变函数项级数" aria-label="完成 复变函数项级数"></td><td><strong class="item-title">复变函数项级数</strong><span class="detail">　每一项均为复变函数的无穷和 $\sum_{k=1}^\infty f_k(z)$，部分和极限存在即定义和函数 $f(z)$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:幂级数" aria-label="完成 幂级数"></td><td><strong class="item-title">幂级数</strong><span class="detail">　形如 $\sum_{k=0}^\infty a_k(z-z_0)^k$ 的函数项级数，以 $z_0$ 为中心、$a_k$ 为复常数系数。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:阿贝尔定理" aria-label="完成 阿贝尔定理"></td><td><strong class="item-title">阿贝尔定理</strong><span class="detail">　幂级数在 $z_1$ 收敛则内圆 $\lvert z-z_0\rvert &lt; \lvert z_1-z_0\rvert$ 绝对收敛；在 $z_2$ 发散则外圆处处发散。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:**收敛半径 $R$**" aria-label="完成 收敛半径 $R$"></td><td><strong class="item-title"><strong>收敛半径 $R$</strong></strong><span class="detail">　划分幂级数绝对收敛圆盘 $\lvert z-z_0\rvert &lt; R$ 与外部发散区域的临界非负实数。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:收敛圆" aria-label="完成 收敛圆"></td><td><strong class="item-title">收敛圆</strong><span class="detail">　以展开中心为圆心、收敛半径为半径的开圆盘 $\lvert z-z_0\rvert &lt; R$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:泰勒级数" aria-label="完成 泰勒级数"></td><td><strong class="item-title">泰勒级数</strong><span class="detail">　解析函数在无奇点开圆盘内展开的纯非负整数幂级数，系数 $a_k=\frac{f^{(k)}(z_0)}{k!}$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:洛朗级数" aria-label="完成 洛朗级数"></td><td><strong class="item-title">洛朗级数</strong><span class="detail">　在解析圆环域 $R_1&lt;\lvert z-z_0\rvert &lt; R_2$ 内展开的双边级数 $\sum_{k=-\infty}^{+\infty} a_k(z-z_0)^k$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:解析部分（正规部分）" aria-label="完成 解析部分（正规部分）"></td><td><strong class="item-title">解析部分（正规部分）</strong><span class="detail">　洛朗级数中所有非负幂项之和 $\sum_{k=0}^{+\infty} a_k(z-z_0)^k$，在内圆盘 $\lvert z-z_0\rvert &lt; R_2$ 内解析。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:主要部分" aria-label="完成 主要部分"></td><td><strong class="item-title">主要部分</strong><span class="detail">　洛朗级数中所有负幂项之和 $\sum_{k=1}^{+\infty} a_{-k}(z-z_0)^{-k}$，完全刻画奇点的奇异性质。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:孤立奇点" aria-label="完成 孤立奇点"></td><td><strong class="item-title">孤立奇点</strong><span class="detail">　函数在 $z_0$ 不解析，但在某一去心邻域 $0&lt;\lvert z-z_0\rvert &lt; R$ 内处处解析的奇点。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:可去奇点" aria-label="完成 可去奇点"></td><td><strong class="item-title">可去奇点</strong><span class="detail">　洛朗展开主要部分为零（无负幂项）的孤立奇点，极限 $\lim_{z\to z_0} f(z)$ 存在且有限。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:**$m$ 阶极点**" aria-label="完成 $m$ 阶极点"></td><td><strong class="item-title"><strong>$m$ 阶极点</strong></strong><span class="detail">　洛朗展开主要部分含有限项且最低次为 $(z-z_0)^{-m}\ (a_{-m}\neq 0)$ 的孤立奇点。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:本性奇点" aria-label="完成 本性奇点"></td><td><strong class="item-title">本性奇点</strong><span class="detail">　洛朗展开主要部分含有无穷多个非零负幂项的孤立奇点，极限 $\lim_{z\to z_0} f(z)$ 不存在。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:非孤立奇点" aria-label="完成 非孤立奇点"></td><td><strong class="item-title">非孤立奇点</strong><span class="detail">　任意小去心邻域内均包含函数其他奇点的奇点（常见为极点序列的极限聚点）。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第一部分 · 核心知识点</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 1：§3.1 复变函数项级数与幂级数收敛性<span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.1" aria-label="完成 K1.1复变级数收敛与实虚部分离定理[教材 P35]"></td><td><strong class="item-title"><span class="code">K1.1</span>复变级数收敛与实虚部分离定理<code>[教材 P35]</code></strong><span class="detail">　• 部分和：$S_n(z)=\sum_{k=1}^n f_k(z)$，和函数 $f(z)=\lim_{n\to\infty} S_n(z)$； • 实虚部分离：设 $f_k=u_k+iv_k$，则 $\sum f_k(z)$ 收敛 $\iff \sum u_k(z)$ 与 $\sum v_k(z)$ 同时收敛； • 绝对收敛：$\sum \lvert f_k(z)\rvert$ 收敛 $\implies \sum f_k(z)$ 收敛。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.2" aria-label="完成 K1.2阿贝尔定理与内聚外散几何律[教材 P36·核心]"></td><td><strong class="item-title"><span class="code">K1.2</span>阿贝尔定理与内聚外散几何律<code>[教材 P36·核心]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="detail">　设幂级数 $\sum_{k=0}^\infty a_k(z-z_0)^k$： ① 若在 $z_1$ 收敛 $\implies$ 在 $\lvert z-z_0\rvert &lt; \lvert z_1-z_0\rvert$ 内<strong>处处绝对收敛</strong>； ② 若在 $z_2$ 发散 $\implies$ 在 $\lvert z-z_0\rvert &gt; \lvert z_2-z_0\rvert$ 内<strong>处处发散</strong>。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.3" aria-label="完成 K1.3收敛半径 $R$ 的比值与根式公式[教材 P36–37]"></td><td><strong class="item-title"><span class="code">K1.3</span>收敛半径 $R$ 的比值与根式公式<code>[教材 P36–37]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="detail">　对标准幂级数 $\sum_{k=0}^\infty a_k(z-z_0)^k$： • 达朗贝尔比值法： · $$R=\lim_{k\to\infty}\left\lvert\dfrac{a_k}{a_{k+1}}\right\rvert$$ • 柯西根式法： · $$R=\lim_{k\to\infty}\dfrac{1}{\sqrt[k]{\lvert a_k\rvert}}$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.4" aria-label="完成 K1.4收敛圆周边界与逐项微积分性质[教材 P36–38]"></td><td><strong class="item-title"><span class="code">K1.4</span>收敛圆周边界与逐项微积分性质<code>[教材 P36–38]</code></strong><span class="detail">　• 边界 $\lvert z-z_0\rvert=R$ 上敛散性需逐点检验； • 在收敛圆 $\lvert z-z_0\rvert &lt; R$ 内： ① 和函数 $f(z)$ 处处<strong>解析</strong>； ② 可逐项求导：$f'(z)=\sum_{k=1}^\infty k a_k(z-z_0)^{k-1}$，半径仍为 $R$； ③ 可沿圆内路径逐项积分，半径仍为 $R$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 2：§3.2 泰勒级数展开定理与间接展开法<span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.1" aria-label="完成 K2.1泰勒定理与柯西核正幂展开[教材 P38–39·灵魂]"></td><td><strong class="item-title"><span class="code">K2.1</span>泰勒定理与柯西核正幂展开<code>[教材 P38–39·灵魂]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="detail">　若 $f(z)$ 在 $U(z_0,R)$ 内<strong>处处解析</strong>，则可展开为： · $$f(z)=\sum_{k=0}^\infty a_k(z-z_0)^k,\quad \lvert z-z_0\rvert &lt; R$$ · $$a_k=\dfrac{f^{(k)}(z_0)}{k!}=\dfrac{1}{2\pi i}\oint_C\dfrac{f(\xi)}{(\xi-z_0)^{k+1}}\mathrm d\xi$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.2" aria-label="完成 K2.2展开唯一性与最近奇点定半径[教材 P40·铁律]"></td><td><strong class="item-title"><span class="code">K2.2</span>展开唯一性与最近奇点定半径<code>[教材 P40·铁律]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="detail">　• <strong>唯一性</strong>：解析函数在 $z_0$ 邻域的幂级数展开式唯一，必为泰勒级数； • <strong>收敛半径几何律</strong>： · $$R=\min_{j}\lvert z_0-z_{\text{奇},j}\rvert$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.3" aria-label="完成 K2.3间接展开四板斧：凑中心/降幂/合并/求导[教材 P40–41]"></td><td><strong class="item-title"><span class="code">K2.3</span>间接展开四板斧：凑中心/降幂/合并/求导<code>[教材 P40–41]</code></strong><span class="detail">　① <strong>凑中心</strong>：$z-a=(z-z_0)+(z_0-a)$，提常数化 $\frac{1}{1-w}$； ② <strong>三角降幂</strong>：$\sin^2 z=\dfrac{1-\cos 2z}{2}$； ③ <strong>乘积合并</strong>：$(1+z^2)\cos z=\cos z+z^2\cos z$ 后平移指标； ④ <strong>求导/积分</strong>：如 $(\arctan z)'=\frac{1}{1+z^2}=\sum (-1)^m z^{2m}$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 3：§3.3（上）洛朗级数展开与圆环域解析结构<span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.1" aria-label="完成 K3.1洛朗定理与双圆周围道分解[教材 P41–43·核心]"></td><td><strong class="item-title"><span class="code">K3.1</span>洛朗定理与双圆周围道分解<code>[教材 P41–43·核心]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="detail">　若 $f(z)$ 在圆环 $R_1&lt;\lvert z-z_0\rvert &lt; R_2$ 内解析，则可唯一展开为双边级数： · $$f(z)=\sum_{k=-\infty}^{+\infty} a_k(z-z_0)^k$$ · $$a_k=\dfrac{1}{2\pi i}\oint_C\dfrac{f(\xi)}{(\xi-z_0)^{k+1}}\mathrm d\xi\ (k=0,\pm 1,\pm 2,\dots)$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.2" aria-label="完成 K3.2多环域切分与间接洛朗展开四步法[教材 P43·高频]"></td><td><strong class="item-title"><span class="code">K3.2</span>多环域切分与间接洛朗展开四步法<code>[教材 P43·高频]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="detail">　设函数奇点到中心 $z_0$ 的距离从小到大为 $r_1 &lt; r_2 &lt; \cdots$： ① 确定给定环域处于哪两个奇点圆周之间； ② 若 $z_0\neq 0$，先作平移代换 $t=z-z_0$； ③ 将有理分式裂项为单因式或重因式之和； ④ 逐项比对环域大小：内圆 $\lvert t\rvert &lt; r_j$ 提 $r_j$ 出正幂，外圆 $\lvert t\rvert &gt; r_i$ 提 $t$ 出负幂。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.3" aria-label="完成 K3.3超越函数的洛朗直接代换法[教材 P43–44]"></td><td><strong class="item-title"><span class="code">K3.3</span>超越函数的洛朗直接代换法<code>[教材 P43–44]</code></strong><span class="detail">　对含 $\frac{1}{z-z_0}$ 的超越复合函数（如 $\frac{\cos z}{z^3}$、$e^{\frac{2}{1-z}}$）： · 直接将外层或分子函数按泰勒级数展开，再逐项乘除 $(z-z_0)^m$ 或直接代入自变量整体 $w=\frac{c}{z-z_0}$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 4：§3.3（下）奇点的系统分类与极限判定定理<span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.1" aria-label="完成 K4.1孤立奇点定义与三类核心分类[教材 P43–44·灵魂]"></td><td><strong class="item-title"><span class="code">K4.1</span>孤立奇点定义与三类核心分类<code>[教材 P43–44·灵魂]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="detail">　若 $z_0$ 为奇点且在 $0&lt;\lvert z-z_0\rvert&lt;R$ 内解析，则称 $z_0$ 为<strong>孤立奇点</strong>。按洛朗展开主要部分分为三类： ① <strong>可去奇点</strong>：主要部分为 $0$（无负幂项）； ② <strong>$m$ 阶极点</strong>：主要部分含有限项，最低次为 $a_{-m}(z-z_0)^{-m}\ (a_{-m}\neq 0)$； ③ <strong>本性奇点</strong>：主要部分含有<strong>无穷多个</strong>非零负幂项。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.2" aria-label="完成 K4.2极点阶数极限判定与零极点对偶律[教材 P44·必背]"></td><td><strong class="item-title"><span class="code">K4.2</span>极点阶数极限判定与零极点对偶律<code>[教材 P44·必背]</code></strong><span class="detail">　• <strong>$m$ 阶极点极限判别式（式 3.6）</strong>： · $$\lim_{z\to z_0}\left[(z-z_0)^m f(z)\right]=A\ (\text{非零有限常数})$$ • <strong>零极点对偶法</strong>：分母 $p$ 阶零点、分子 $q$ 阶零点： · 若 $p&gt;q \implies p-q$ 阶极点；若 $p\le q \implies$ 可去奇点。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.3" aria-label="完成 K4.3非孤立奇点与极点聚点判别法[教材 P46·难点]"></td><td><strong class="item-title"><span class="code">K4.3</span>非孤立奇点与极点聚点判别法<code>[教材 P46·难点]</code></strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="detail">　若对任意 $\delta&gt;0$，去心邻域 $0&lt;\lvert z-z_0\rvert&lt;\delta$ 内总存在 $f(z)$ 的其他奇点，则称 $z_0$ 为<strong>非孤立奇点</strong>。 · <strong>典型构造</strong>：极点序列 $\{z_n\}$ 满足 $\lim_{n\to\infty} z_n=z_0$，则 $z_0$ 必为极点聚点（非孤立奇点）。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第二部分 · 题目追踪</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">教材例题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-1-例-3-1" aria-label="完成 【例 3.1】求 $\sum_{k=0}^{+\infty} (-1)^k \cdot 2^k \cdot z^{2k}$ 的收敛半径 $R$"></td><td><strong class="item-title">【例 3.1】求 $\sum_{k=0}^{+\infty} (-1)^k \cdot 2^k \cdot z^{2k}$ 的收敛半径 $R$</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="stem">　求 $\sum_{k=0}^{+\infty} (-1)^k \cdot 2^k \cdot z^{2k}$ 的收敛半径 $R$。（出处：教材 P36）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-2-例-3-2" aria-label="完成 【例 3.2】求 $\sum_{k=0}^{+\infty} \frac{z^k}{k!}$ 的收敛半径 $R$"></td><td><strong class="item-title">【例 3.2】求 $\sum_{k=0}^{+\infty} \frac{z^k}{k!}$ 的收敛半径 $R$</strong><span class="stem">　求 $\sum_{k=0}^{+\infty} \frac{z^k}{k!}$ 的收敛半径 $R$。（出处：教材 P37）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-3-例-3-3" aria-label="完成 【例 3.3】求 $\sum_{k=0}^{+\infty} k^k \cdot z^k$ 的收敛半径 $R$"></td><td><strong class="item-title">【例 3.3】求 $\sum_{k=0}^{+\infty} k^k \cdot z^k$ 的收敛半径 $R$</strong><span class="stem">　求 $\sum_{k=0}^{+\infty} k^k \cdot z^k$ 的收敛半径 $R$。（出处：教材 P37）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-10-例-3-4-1" aria-label="完成 【例 3.4(1)】求幂级数 $\sum_{k=1}^{+\infty} k z^{k-1}$ 的和函数"></td><td><strong class="item-title">【例 3.4(1)】求幂级数 $\sum_{k=1}^{+\infty} k z^{k-1}$ 的和函数</strong><span class="stem">　求幂级数 $\sum_{k=1}^{+\infty} k z^{k-1}$ 在收敛圆内的和函数。（出处：教材 P37–38）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-11-例-3-4-2" aria-label="完成 【例 3.4(2)】求幂级数 $\sum_{k=1}^{+\infty} \frac{z^k}{k}$ 的和函数"></td><td><strong class="item-title">【例 3.4(2)】求幂级数 $\sum_{k=1}^{+\infty} \frac{z^k}{k}$ 的和函数</strong><span class="stem">　求幂级数 $\sum_{k=1}^{+\infty} \dfrac{z^k}{k}$ 在收敛圆内的和函数。（出处：教材 P37–38）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-14-例-3-5" aria-label="完成 【例 3.5】将 $f(z)=\sin z$ 在 $z=0$ 处展开成幂级数"></td><td><strong class="item-title">【例 3.5】将 $f(z)=\sin z$ 在 $z=0$ 处展开成幂级数</strong><span class="stem">　将 $f(z)=\sin z$ 在 $z=0$ 处展开成幂级数。（出处：教材 P39–40）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-15-例-3-6" aria-label="完成 【例 3.6】将 $f(z)=\ln(1+z)$ 在 $z=0$ 处展开成泰勒级数"></td><td><strong class="item-title">【例 3.6】将 $f(z)=\ln(1+z)$ 在 $z=0$ 处展开成泰勒级数</strong><span class="stem">　将 $f(z)=\ln(1+z)$（$\ln$ 表示对数的主值）在 $z=0$ 处展开成泰勒级数。（出处：教材 P40）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-16-例-3-7" aria-label="完成 【例 3.7】将 $f(z)=\arctan z$ 在 $z=0$ 处展开成泰勒级数"></td><td><strong class="item-title">【例 3.7】将 $f(z)=\arctan z$ 在 $z=0$ 处展开成泰勒级数</strong><span class="stem">　将 $f(z)=\arctan z$ 在 $z=0$ 处展开成泰勒级数。（出处：教材 P40–41）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-22-例-3-8-1" aria-label="完成 【例 3.8(1)】求 $f(z)=\frac{z}{(2-z)(3-z)}$ 在 $2&amp;lt;\lvert z\rvert&amp;lt;3$ 内的洛朗级数"></td><td><strong class="item-title">【例 3.8(1)】求 $f(z)=\frac{z}{(2-z)(3-z)}$ 在 $2&lt;\lvert z\rvert&lt;3$ 内的洛朗级数</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　试求出函数 $f(z)=\dfrac{z}{(2-z)(3-z)}$ 在环域 $2&lt;\lvert z\rvert &lt; 3$ 中的洛朗级数。（出处：教材 P43）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-23-例-3-8-2" aria-label="完成 【例 3.8(2)】求 $f(z)=\frac{z}{(2-z)(3-z)}$ 在 $3&amp;lt;\lvert z\rvert&amp;lt;+\infty$ 内的洛朗级数"></td><td><strong class="item-title">【例 3.8(2)】求 $f(z)=\frac{z}{(2-z)(3-z)}$ 在 $3&lt;\lvert z\rvert&lt;+\infty$ 内的洛朗级数</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　试求出函数 $f(z)=\dfrac{z}{(2-z)(3-z)}$ 在环域 $3&lt;\lvert z\rvert &lt; +\infty$ 中的洛朗级数。（出处：教材 P43）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-30-例-3-9-1-2-3" aria-label="完成 【例 3.9(1)(2)(3)】找出三类典型函数的奇点并指出其类型"></td><td><strong class="item-title">【例 3.9(1)(2)(3)】找出三类典型函数的奇点并指出其类型</strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="stem">　试找出下列函数的奇点并指出其类型：<b>(1)</b> $\dfrac{\sin z}{z}$；<b>(2)</b> $\dfrac{1}{(z-1)(z-2)}$；<b>(3)</b> $e^{\frac{1}{z}}$。（出处：教材 P44）</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课后习题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-4-习题-3-1" aria-label="完成 【习题 3-1】判断幂级数 $\sum a_k(z-1)^k$ 在 $z=2$ 处的收敛性"></td><td><strong class="item-title">【习题 3-1】判断幂级数 $\sum a_k(z-1)^k$ 在 $z=2$ 处的收敛性</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="stem">　已知幂级数 $\sum_{k=0}^{+\infty} a_k(z-1)^k$ 在 $z=i$ 处收敛，试判断该幂级数在 $z=2$ 处是否收敛。（出处：教材 P45｜答案 P248）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-5-习题-3-2" aria-label="完成 【习题 3-2】已知 $\sum a_k z^k$ 半径为 $R$，求导级数与复合级数半径"></td><td><strong class="item-title">【习题 3-2】已知 $\sum a_k z^k$ 半径为 $R$，求导级数与复合级数半径</strong><span class="stem">　已知幂级数 $\sum_{k=0}^{+\infty} a_k z^k$ 的收敛半径为 $R$，试求幂级数 $\sum_{k=1}^{+\infty} k a_k z^{k-1}$ 和 $\sum_{k=0}^{+\infty} a_k (z-1)^{3k}$ 的收敛半径。（出处：教材 P45｜答案 P248）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-6-习题-3-4-1" aria-label="完成 【习题 3-4(1)】求幂级数 $\sum_{k=0}^{+\infty} k!(z-i)^k$ 的收敛区域"></td><td><strong class="item-title">【习题 3-4(1)】求幂级数 $\sum_{k=0}^{+\infty} k!(z-i)^k$ 的收敛区域</strong><span class="stem">　试求出幂级数 $\sum_{k=0}^{+\infty} k!(z-i)^k$ 的收敛区域。（出处：教材 P45｜答案 P248）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-7-习题-3-4-2" aria-label="完成 【习题 3-4(2)】求幂级数 $\sum_{k=1}^{+\infty} \left(\frac{z+i}{k}\right)^k$ 的收敛区域"></td><td><strong class="item-title">【习题 3-4(2)】求幂级数 $\sum_{k=1}^{+\infty} \left(\frac{z+i}{k}\right)^k$ 的收敛区域</strong><span class="stem">　试求出幂级数 $\sum_{k=1}^{+\infty} \left(\dfrac{z+i}{k}\right)^k$ 的收敛区域。（出处：教材 P45｜答案 P248）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-8-习题-3-4-3" aria-label="完成 【习题 3-4(3)】求幂级数 $\sum_{k=1}^{+\infty} \frac{(z+1)^{2k}}{k^2}$ 的收敛区域"></td><td><strong class="item-title">【习题 3-4(3)】求幂级数 $\sum_{k=1}^{+\infty} \frac{(z+1)^{2k}}{k^2}$ 的收敛区域</strong><span class="stem">　试求出幂级数 $\sum_{k=1}^{+\infty} \dfrac{(z+1)^{2k}}{k^2}$ 的收敛区域。（出处：教材 P45｜答案 P248）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-12-习题-3-3" aria-label="完成 【习题 3-3】求幂级数 $\sum_{n=0}^{+\infty} \frac{1}{(n+1)(n+2)}z^{n+2}\ (\lvert z\rvert&amp;lt;1)$ 的和函数"></td><td><strong class="item-title">【习题 3-3】求幂级数 $\sum_{n=0}^{+\infty} \frac{1}{(n+1)(n+2)}z^{n+2}\ (\lvert z\rvert&lt;1)$ 的和函数</strong><span class="stem">　求幂级数 $\sum_{n=0}^{+\infty} \dfrac{1}{(n+1)(n+2)}z^{n+2}\ (\lvert z\rvert &lt; 1)$ 的和函数。（出处：教材 P45｜答案 P248）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-17-习题-3-5-1" aria-label="完成 【习题 3-5(1)】求 $\frac{2z+3}{z+1}$ 在 $z_0=1$ 处的泰勒级数及收敛半径"></td><td><strong class="item-title">【习题 3-5(1)】求 $\frac{2z+3}{z+1}$ 在 $z_0=1$ 处的泰勒级数及收敛半径</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="stem">　求出函数 $\dfrac{2z+3}{z+1}$ 在 $z_0=1$ 处的泰勒级数及其收敛半径。（出处：教材 P45｜答案 P248）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-18-习题-3-5-2" aria-label="完成 【习题 3-5(2)】求 $\sin^2 z$ 在 $z_0=0$ 处的泰勒级数及收敛半径"></td><td><strong class="item-title">【习题 3-5(2)】求 $\sin^2 z$ 在 $z_0=0$ 处的泰勒级数及收敛半径</strong><span class="stem">　求出函数 $\sin^2 z$ 在 $z_0=0$ 处的泰勒级数及其收敛半径。（出处：教材 P45｜答案 P248）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-19-习题-3-5-3" aria-label="完成 【习题 3-5(3)】求 $(1+z^2)\cos z$ 在 $z_0=0$ 处的泰勒级数及收敛半径"></td><td><strong class="item-title">【习题 3-5(3)】求 $(1+z^2)\cos z$ 在 $z_0=0$ 处的泰勒级数及收敛半径</strong><span class="stem">　求出函数 $(1+z^2)\cos z$ 在 $z_0=0$ 处的泰勒级数及其收敛半径。（出处：教材 P45｜答案 P248）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-20-习题-3-5-4" aria-label="完成 【习题 3-5(4)】求 $\frac{1}{(1+z^2)^2}$ 在 $z_0=0$ 处的泰勒级数及收敛半径"></td><td><strong class="item-title">【习题 3-5(4)】求 $\frac{1}{(1+z^2)^2}$ 在 $z_0=0$ 处的泰勒级数及收敛半径</strong><span class="stem">　求出函数 $\dfrac{1}{(1+z^2)^2}$ 在 $z_0=0$ 处的泰勒级数及其收敛半径。（出处：教材 P45｜答案 P248）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-24-习题-3-6-1" aria-label="完成 【习题 3-6(1)】将 $\frac{1}{(z-3)(z-1)}$ 在两个环域展开为洛朗级数"></td><td><strong class="item-title">【习题 3-6(1)】将 $\frac{1}{(z-3)(z-1)}$ 在两个环域展开为洛朗级数</strong><span class="stem">　将函数 $\dfrac{1}{(z-3)(z-1)}$ 按给定环域展开为洛朗级数：环域 $0&lt;\lvert z-1\rvert&lt;2$ 和 $2&lt;\lvert z-1\rvert&lt;+\infty$。（出处：教材 P45｜答案 P248）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-25-习题-3-6-2" aria-label="完成 【习题 3-6(2)】将 $\frac{1}{z^2+1}$ 在 $0&amp;lt;\lvert z-i\rvert&amp;lt;1$ 展开为洛朗级数"></td><td><strong class="item-title">【习题 3-6(2)】将 $\frac{1}{z^2+1}$ 在 $0&lt;\lvert z-i\rvert&lt;1$ 展开为洛朗级数</strong><span class="stem">　将函数 $\dfrac{1}{z^2+1}$ 在环域 $0&lt;\lvert z-i\rvert&lt;1$ 展开为洛朗级数。（出处：教材 P45｜答案 P248）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-26-习题-3-6-3" aria-label="完成 【习题 3-6(3)】将 $\frac{1}{z^2(z-2)}$ 在 $1&amp;lt;\lvert z-1\rvert&amp;lt;+\infty$ 展开为洛朗级数"></td><td><strong class="item-title">【习题 3-6(3)】将 $\frac{1}{z^2(z-2)}$ 在 $1&lt;\lvert z-1\rvert&lt;+\infty$ 展开为洛朗级数</strong><span class="stem">　将函数 $\dfrac{1}{z^2(z-2)}$ 在环域 $1&lt;\lvert z-1\rvert&lt;+\infty$ 展开为洛朗级数。（出处：教材 P45｜答案 P248）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-27-习题-3-6-4" aria-label="完成 【习题 3-6(4)】将 $\frac{\cos z}{z^3}$ 在 $0&amp;lt;\lvert z\rvert&amp;lt;+\infty$ 展开为洛朗级数"></td><td><strong class="item-title">【习题 3-6(4)】将 $\frac{\cos z}{z^3}$ 在 $0&lt;\lvert z\rvert&lt;+\infty$ 展开为洛朗级数</strong><span class="stem">　将函数 $\dfrac{\cos z}{z^3}$ 在环域 $0&lt;\lvert z\rvert &lt; +\infty$ 展开为洛朗级数。（出处：教材 P45｜答案 P248）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-28-习题-3-6-5" aria-label="完成 【习题 3-6(5)】将 $e^{\frac{2}{1-z}}$ 在 $0&amp;lt;\lvert z-1\rvert&amp;lt;+\infty$ 展开为洛朗级数"></td><td><strong class="item-title">【习题 3-6(5)】将 $e^{\frac{2}{1-z}}$ 在 $0&lt;\lvert z-1\rvert&lt;+\infty$ 展开为洛朗级数</strong><span class="stem">　将函数 $e^{\frac{2}{1-z}}$ 在环域 $0&lt;\lvert z-1\rvert &lt; +\infty$ 展开为洛朗级数。（出处：教材 P45｜答案 P248）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-31-习题-3-7-1" aria-label="完成 【习题 3-7(1)】指出 $\frac{z+2}{z(z+1)(z-1)^3}$ 的奇点和类型"></td><td><strong class="item-title">【习题 3-7(1)】指出 $\frac{z+2}{z(z+1)(z-1)^3}$ 的奇点和类型</strong><span class="stem">　指出函数 $\dfrac{z+2}{z(z+1)(z-1)^3}$ 的奇点和类型。（出处：教材 P46｜答案 P248）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-32-习题-3-7-2" aria-label="完成 【习题 3-7(2)】指出 $\frac{1}{e^z-1}-\frac{1}{z}$ 的奇点和类型"></td><td><strong class="item-title">【习题 3-7(2)】指出 $\frac{1}{e^z-1}-\frac{1}{z}$ 的奇点和类型</strong><span class="stem">　指出函数 $\dfrac{1}{e^z-1}-\dfrac{1}{z}$ 的奇点和类型。（出处：教材 P46｜答案 P249）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-33-习题-3-7-3" aria-label="完成 【习题 3-7(3)】指出 $\frac{1-\cos z}{z^2}$ 的奇点和类型"></td><td><strong class="item-title">【习题 3-7(3)】指出 $\frac{1-\cos z}{z^2}$ 的奇点和类型</strong><span class="stem">　指出函数 $\dfrac{1-\cos z}{z^2}$ 的奇点和类型。（出处：教材 P46｜答案 P249）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-34-习题-3-7-4" aria-label="完成 【习题 3-7(4)】指出 $\frac{1}{z^2\sin(z-1)}$ 的奇点和类型"></td><td><strong class="item-title">【习题 3-7(4)】指出 $\frac{1}{z^2\sin(z-1)}$ 的奇点和类型</strong><span class="stem">　指出函数 $\dfrac{1}{z^2\sin(z-1)}$ 的奇点和类型。（出处：教材 P46｜答案 P249）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-35-习题-3-7-5" aria-label="完成 【习题 3-7(5)】指出 $\tan\frac{1}{z-1}$ 的奇点和类型"></td><td><strong class="item-title">【习题 3-7(5)】指出 $\tan\frac{1}{z-1}$ 的奇点和类型</strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="stem">　指出函数 $\tan\dfrac{1}{z-1}$ 的奇点和类型。（出处：教材 P46｜答案 P249）</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-36-习题-3-7-6" aria-label="完成 【习题 3-7(6)】指出 $\frac{z\sin z}{1-\cos z}$ 的奇点和类型"></td><td><strong class="item-title">【习题 3-7(6)】指出 $\frac{z\sin z}{1-\cos z}$ 的奇点和类型</strong><span class="stem">　指出函数 $\dfrac{z\sin z}{1-\cos z}$ 的奇点和类型。（出处：教材 P46｜答案 P249）</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">变形／变式题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-9-变形-3-1a" aria-label="完成 【变形 3-1a】缺项复幂级数收敛半径与边界分析"></td><td><strong class="item-title">【变形 3-1a】缺项复幂级数收敛半径与边界分析</strong><span class="stem">　求幂级数 $\sum_{k=0}^{+\infty}\dfrac{(z-2)^{3k}}{8^k(k+1)}$ 的收敛半径与收敛边界点的敛散性。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-13-变形-3-2a" aria-label="完成 【变形 3-2a】含二次多项式系数的幂级数求和"></td><td><strong class="item-title">【变形 3-2a】含二次多项式系数的幂级数求和</strong><span class="stem">　求幂级数 $S(z)=\sum_{n=1}^{+\infty} n^2 z^n\ (\lvert z\rvert &lt; 1)$ 的和函数。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-21-变形-3-3a" aria-label="完成 【变形 3-3a】非零中心的高阶极点有理分式泰勒展开"></td><td><strong class="item-title">【变形 3-3a】非零中心的高阶极点有理分式泰勒展开</strong><span class="stem">　求函数 $f(z)=\dfrac{1}{(1-z)^3}$ 在 $z_0=-1$ 处的泰勒级数及其收敛半径。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-29-变形-3-4a" aria-label="完成 【变形 3-4a】含原点奇点的内环洛朗级数展开"></td><td><strong class="item-title">【变形 3-4a】含原点奇点的内环洛朗级数展开</strong><span class="stem">　将函数 $f(z)=\dfrac{1}{z(z-2)}$ 在环域 $0&lt;\lvert z\rvert&lt;2$ 展开为洛朗级数。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-37-变形-3-5a" aria-label="完成 【变形 3-5a】高阶零点抵消与极点阶数综合判定"></td><td><strong class="item-title">【变形 3-5a】高阶零点抵消与极点阶数综合判定</strong><span class="stem">　<strong>强化包说明</strong>：本强化包严格覆盖五大题型（<code>[填空题]</code>、<code>[选择题]</code>、<code>[简答题]</code>、<code>[计算/分析大题]</code>、<code>[作图题]</code>，各至少 3 道）及四大变式维度（<code>[真题同构克隆]</code>、<code>[跨知识点组合]</code>、<code>[同点多题型]</code>、<code>[独立变形变式]</code>），所有题目均挂多标签并按 1 题 1 框零跳步输出。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-38-变式-6-1" aria-label="完成 【变式 6-1】平移中心幂级数的阿贝尔点态判定"></td><td><strong class="item-title">【变式 6-1】平移中心幂级数的阿贝尔点态判定</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="stem">　已知幂级数 $\sum_{k=0}^\infty a_k(z+i)^k$ 在 $z=1+i$ 处收敛，则该幂级数在 $z=-i$ 处________，在 $z=1-i$ 处________。（填“绝对收敛”“发散”或“不能确定”）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-39-变式-6-2" aria-label="完成 【变式 6-2】缺项幂级数收敛半径计算"></td><td><strong class="item-title">【变式 6-2】缺项幂级数收敛半径计算</strong><span class="stem">　幂级数 $\sum_{k=0}^{+\infty}\dfrac{(z-1)^{2k}}{4^k}$ 的收敛半径 $R=$________，其和函数为________（在收敛圆内）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-40-变式-6-3" aria-label="完成 【变式 6-3】阿贝尔定理双边界夹逼范围"></td><td><strong class="item-title">【变式 6-3】阿贝尔定理双边界夹逼范围</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="stem">　若幂级数 $\sum_{k=0}^\infty a_k z^k$ 在 $z_1=3+4i$ 处发散，且在 $z_2=1+i$ 处收敛，则其收敛半径 $R$ 必满足（ ）。 · A. $1 &lt; R &lt; 5$ B. $\sqrt{2} \le R \le 5$ C. $\sqrt{2} &lt; R &lt; 5$ D. $0 \le R \le \sqrt{2}$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-41-变式-6-4" aria-label="完成 【变式 6-4】复幂级数收敛圆域几何作图"></td><td><strong class="item-title">【变式 6-4】复幂级数收敛圆域几何作图</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="stem">　在复平面上作出幂级数 $\sum_{k=0}^{+\infty}\dfrac{(z-1+i)^k}{3^k}$ 的收敛区域图形，并标明圆心坐标、半径与边界虚实线。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-42-变式-6-5" aria-label="完成 【变式 6-5】有理函数非零中心泰勒收敛半径"></td><td><strong class="item-title">【变式 6-5】有理函数非零中心泰勒收敛半径</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="stem">　函数 $f(z)=\dfrac{1}{z^2+4}$ 在 $z_0=1$ 处展开为泰勒级数，其收敛半径 $R=$________。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-43-变式-6-6" aria-label="完成 【变式 6-6】三角平方函数麦克劳林展开前三项"></td><td><strong class="item-title">【变式 6-6】三角平方函数麦克劳林展开前三项</strong><span class="stem">　函数 $f(z)=\cos^2 z$ 在 $z=0$ 处的泰勒展开式的前三项为（ ）。 · A. $1-z^2+\dfrac{z^4}{3}$ B. $1-\dfrac{z^2}{2}+\dfrac{z^4}{24}$ C. $1-2z^2+\dfrac{2z^4}{3}$ D. $1-z^2+\dfrac{z^4}{6}$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-44-变式-6-7" aria-label="完成 【变式 6-7】实轴光滑函数收敛半径受限原因辨析"></td><td><strong class="item-title">【变式 6-7】实轴光滑函数收敛半径受限原因辨析</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="stem">　实函数 $f(x)=\dfrac{1}{1+x^2}$ 在实轴 $(-\infty,+\infty)$ 上处处无穷次可微，为什么它在 $x=0$ 处的麦克劳林级数收敛半径只有 $R=1$？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-45-变式-6-8" aria-label="完成 【变式 6-8】复平面奇点分布与泰勒最大收敛圆作图"></td><td><strong class="item-title">【变式 6-8】复平面奇点分布与泰勒最大收敛圆作图</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="stem">　已知函数 $f(z)=\dfrac{1}{z^2+2z+5}$，请在复平面上标出其全部奇点，并作出它在 $z_0=0$ 处泰勒级数的最大收敛圆区域图。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-46-变式-6-9" aria-label="完成 【变式 6-9】多奇点函数围绕指定中心的解析环域个数"></td><td><strong class="item-title">【变式 6-9】多奇点函数围绕指定中心的解析环域个数</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　函数 $f(z)=\dfrac{1}{z(z-1)(z-3)}$ 围绕中心 $z_0=0$ 可以展开为几个不同的解析洛朗级数（包含泰勒级数）（ ）。 · A. $1$ 个 B. $2$ 个 C. $3$ 个 D. $4$ 个</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-47-变式-6-10" aria-label="完成 【变式 6-10】复合本性奇点洛朗级数项筛选"></td><td><strong class="item-title">【变式 6-10】复合本性奇点洛朗级数项筛选</strong><span class="stem">　函数 $f(z)=z^2\sin\dfrac{1}{z}$ 在 $0&lt;\lvert z\rvert&lt;+\infty$ 内的洛朗展开式中，负幂项的最高负幂次（即最低次幂）的幂次形式为________，含 $z^{-1}$ 项的系数为________。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-48-变式-6-11" aria-label="完成 【变式 6-11】泰勒乘积与分式结合求洛朗前三项"></td><td><strong class="item-title">【变式 6-11】泰勒乘积与分式结合求洛朗前三项</strong><span class="stem">　求函数 $f(z)=\dfrac{e^z}{z(z-1)}$ 在环域 $0&lt;\lvert z\rvert&lt;1$ 内洛朗展开式的前三项（从最低次幂开始）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-49-变式-6-12" aria-label="完成 【变式 6-12】双奇点函数解析环域几何作图"></td><td><strong class="item-title">【变式 6-12】双奇点函数解析环域几何作图</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　对函数 $f(z)=\dfrac{1}{(z-1)(z+2)}$，以 $z_0=1$ 为中心，在复平面上画出它所有的解析环域边界，并标出各环域内的展开式类型（泰勒/洛朗）及范围不等式。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-50-变式-6-13" aria-label="完成 【变式 6-13】零点抵消后的极限与极点阶数判定"></td><td><strong class="item-title">【变式 6-13】零点抵消后的极限与极点阶数判定</strong><span class="stem">　指出函数 $f(z)=\dfrac{\sin z - z}{z^4}$ 的全部奇点及其类型。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-51-变式-6-14" aria-label="完成 【变式 6-14】四类奇点概念对比辨析"></td><td><strong class="item-title">【变式 6-14】四类奇点概念对比辨析</strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="stem">　下列四个函数中，点 $z=0$ 为其本性奇点的是（ ）。 · A. $\dfrac{e^z-1}{z}$ B. $\dfrac{1}{z^3}$ C. $\cos\dfrac{1}{z}$ D. $\dfrac{1}{\sin(1/z)}$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-52-变式-6-15" aria-label="完成 【变式 6-15】极点聚点为何不可展为洛朗级数"></td><td><strong class="item-title">【变式 6-15】极点聚点为何不可展为洛朗级数</strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="stem">　试简述为什么函数 $f(z)=\dfrac{1}{\sin(1/z)}$ 在 $z=0$ 的去心邻域内无法展开为洛朗级数？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-53-变式-6-16" aria-label="完成 【变式 6-16】洛朗系数为何不能套用泰勒导数公式"></td><td><strong class="item-title">【变式 6-16】洛朗系数为何不能套用泰勒导数公式</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　简述为什么在圆环域 $R_1&lt;\lvert z-z_0\rvert&lt;R_2$ 内展开洛朗级数时，系数 $a_k$ 必须写成围道积分 $\frac{1}{2\pi i}\oint_C \frac{f(\xi)}{(\xi-z_0)^{k+1}}\mathrm d\xi$，而不能套用泰勒公式中的 $\frac{f^{(k)}(z_0)}{k!}$？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-54-变式-6-17" aria-label="完成 【变式 6-17】三奇点有理分式在夹层环域的洛朗展开"></td><td><strong class="item-title">【变式 6-17】三奇点有理分式在夹层环域的洛朗展开</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　将函数 $f(z)=\dfrac{1}{z(z-1)(z-3)}$ 在环域 $1&lt;\lvert z\rvert&lt;3$ 内展开为洛朗级数。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+</div>
+<section id="figures-section"><h2>附录 · 本章核心配图集（共 4 图 / 4 框，单框 ≤ 4 子图）</h2><div class="fig-grid">
+<figure class="fig-card fig-wide" id="fig-1"><div class="fig-head"><span class="fig-badge">图 1</span><span class="fig-title">阿贝尔定理与收敛圆结构</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" class="micro-svg" data-svg-id="f1_fig_ch3_series_convergence" data-fig-scope="f1"><title>幂级数阿贝尔定理与收敛圆结构</title>
+<style>[data-fig-scope="f1"] text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;fill:#1e293b}[data-fig-scope="f1"] .ttl{font-size:15px;font-weight:800;fill:#0f172a}[data-fig-scope="f1"] .sub{font-size:12px;font-weight:600;fill:#475569}[data-fig-scope="f1"] .lbl{font-size:13px;font-weight:700;fill:#1e293b}[data-fig-scope="f1"] .val{font-size:12px;font-weight:700;fill:#1d4ed8}[data-fig-scope="f1"] .red{font-size:12.5px;font-weight:800;fill:#dc2626}[data-fig-scope="f1"] .grn{font-size:12.5px;font-weight:800;fill:#15803d}[data-fig-scope="f1"] .org{font-size:12.5px;font-weight:800;fill:#c2410c}[data-fig-scope="f1"] .pur{font-size:12.5px;font-weight:800;fill:#6d28d9}[data-fig-scope="f1"] .wire{stroke:#1e293b;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f1"] .wire-dash{stroke:#64748b;stroke-width:1.6;fill:none;stroke-dasharray:5,4}[data-fig-scope="f1"] .wire-hi{stroke:#dc2626;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f1"] .wire-blue{stroke:#1d4ed8;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f1"] .wire-grn{stroke:#15803d;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f1"] .comp{stroke:#0f172a;stroke-width:2.1;fill:#ffffff;stroke-linejoin:round}[data-fig-scope="f1"] .loop-box{fill:rgba(254,240,138,.22);stroke:#ea580c;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f1"] .loop-blue{fill:rgba(219,234,254,.24);stroke:#2563eb;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f1"] .loop-grn{fill:rgba(220,252,231,.24);stroke:#16a34a;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f1"] .badge{fill:#eff6ff;stroke:#93c5fd;stroke-width:1.2;rx:6}[data-fig-scope="f1"] .badge-warn{fill:#fef2f2;stroke:#fca5a5;stroke-width:1.2;rx:6}[data-fig-scope="f1"] .badge-ok{fill:#f0fdf4;stroke:#86efac;stroke-width:1.2;rx:6}[data-fig-scope="f1"] .axis{stroke:#334155;stroke-width:1.7;fill:none}[data-fig-scope="f1"] .grid{stroke:#e2e8f0;stroke-width:1;fill:none}
+</style>
+<defs>
+  <marker id="f1_fig_ch3_series_convergence_arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/>
+  </marker>
+  <marker id="f1_fig_ch3_series_convergence_arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="f1_fig_ch3_series_convergence_arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="f1_fig_ch3_series_convergence_arr-grn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#15803d"/>
+  </marker>
+  <marker id="f1_fig_ch3_series_convergence_arr-org" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#ea580c"/>
+  </marker>
+</defs>
+<rect width="820" height="340" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="820" height="50" fill="#f8fafc"/><line x1="0" y1="50" x2="820" y2="50" stroke="#cbd5e1" stroke-width="1.2"/><text x="16" y="23" class="ttl">幂级数阿贝尔定理与收敛圆结构</text><text x="16" y="42" class="sub">收敛圆内部绝对/闭域一致收敛，外部必发散，边界需单独判别</text><g data-part="inner_converge" data-focus="inner_converge">
+
+      <rect x="20" y="62" width="380" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="34" y="86" class="ttl" fill="#1e3a8a">(a) 阿贝尔定理与收敛圆内部绝对收敛</text>
+      <circle cx="210" cy="195" r="82" fill="#dcfce7" fill-opacity=".55" stroke="#15803d" stroke-width="2.6" stroke-dasharray="6,3"/>
+      <circle cx="210" cy="195" r="52" fill="#bbf7d0" fill-opacity=".5" stroke="#16a34a" stroke-width="1.8"/>
+      <circle cx="210" cy="195" r="4.5" fill="#0f172a"/><text x="218" y="200" class="lbl">z0</text>
+      <line x1="210" y1="195" x2="282" y2="156" stroke="#15803d" stroke-width="2.2" marker-end="url(#f1_fig_ch3_series_convergence_arr-grn)"/>
+      <text x="252" y="168" class="grn">R</text>
+      <text x="210" y="232" text-anchor="middle" class="grn">闭圆内一致收敛</text>
+      <text x="34" y="308" class="sub">|z-z0| &lt; R 内绝对收敛且和函数解析，可逐项求导/积分</text>
+    
+</g><g data-part="radius_boundary" data-focus="radius_boundary">
+
+      <rect x="418" y="62" width="382" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="432" y="86" class="ttl" fill="#1e3a8a">(b) 收敛半径 R 两大求法与边界态</text>
+      <rect x="442" y="108" width="334" height="100" class="badge"/>
+      <text x="456" y="136" class="val">① 比值法：R = lim |a_n / a_(n+1)|</text>
+      <text x="456" y="164" class="red">② 根值法：R = 1 / limsup |a_n|^(1/n)</text>
+      <text x="456" y="192" class="grn">③ 几何法：R = z0 到最近奇点的距离！</text>
+      <rect x="442" y="220" width="334" height="84" class="badge-warn"/>
+      <text x="456" y="246" class="org">边界圆周 |z-z0| = R 上：</text>
+      <text x="456" y="270" class="sub">至少存在一个奇点；收敛性需逐点单独检验</text>
+      <text x="456" y="292" class="red">外部 |z-z0| &gt; R 必发散！</text>
+    
+</g>
+</svg></div><div class="fig-meta-refs">知识点：K1.2, K1.3 ｜ 题目：例 3.1, 习题 3-1, 变式 6-1, 变式 6-3, 变式 6-4</div></figure>
+<figure class="fig-card fig-wide" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">泰勒收敛圆与最近奇点阻挡</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" class="micro-svg" data-svg-id="f2_fig_ch3_taylor_expansion" data-fig-scope="f2"><title>泰勒展开收敛半径几何意义与间接展开母公式</title>
+<style>[data-fig-scope="f2"] text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;fill:#1e293b}[data-fig-scope="f2"] .ttl{font-size:15px;font-weight:800;fill:#0f172a}[data-fig-scope="f2"] .sub{font-size:12px;font-weight:600;fill:#475569}[data-fig-scope="f2"] .lbl{font-size:13px;font-weight:700;fill:#1e293b}[data-fig-scope="f2"] .val{font-size:12px;font-weight:700;fill:#1d4ed8}[data-fig-scope="f2"] .red{font-size:12.5px;font-weight:800;fill:#dc2626}[data-fig-scope="f2"] .grn{font-size:12.5px;font-weight:800;fill:#15803d}[data-fig-scope="f2"] .org{font-size:12.5px;font-weight:800;fill:#c2410c}[data-fig-scope="f2"] .pur{font-size:12.5px;font-weight:800;fill:#6d28d9}[data-fig-scope="f2"] .wire{stroke:#1e293b;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f2"] .wire-dash{stroke:#64748b;stroke-width:1.6;fill:none;stroke-dasharray:5,4}[data-fig-scope="f2"] .wire-hi{stroke:#dc2626;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f2"] .wire-blue{stroke:#1d4ed8;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f2"] .wire-grn{stroke:#15803d;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f2"] .comp{stroke:#0f172a;stroke-width:2.1;fill:#ffffff;stroke-linejoin:round}[data-fig-scope="f2"] .loop-box{fill:rgba(254,240,138,.22);stroke:#ea580c;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f2"] .loop-blue{fill:rgba(219,234,254,.24);stroke:#2563eb;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f2"] .loop-grn{fill:rgba(220,252,231,.24);stroke:#16a34a;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f2"] .badge{fill:#eff6ff;stroke:#93c5fd;stroke-width:1.2;rx:6}[data-fig-scope="f2"] .badge-warn{fill:#fef2f2;stroke:#fca5a5;stroke-width:1.2;rx:6}[data-fig-scope="f2"] .badge-ok{fill:#f0fdf4;stroke:#86efac;stroke-width:1.2;rx:6}[data-fig-scope="f2"] .axis{stroke:#334155;stroke-width:1.7;fill:none}[data-fig-scope="f2"] .grid{stroke:#e2e8f0;stroke-width:1;fill:none}
+</style>
+<defs>
+  <marker id="f2_fig_ch3_taylor_expansion_arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/>
+  </marker>
+  <marker id="f2_fig_ch3_taylor_expansion_arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="f2_fig_ch3_taylor_expansion_arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="f2_fig_ch3_taylor_expansion_arr-grn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#15803d"/>
+  </marker>
+  <marker id="f2_fig_ch3_taylor_expansion_arr-org" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#ea580c"/>
+  </marker>
+</defs>
+<rect width="820" height="340" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="820" height="50" fill="#f8fafc"/><line x1="0" y1="50" x2="820" y2="50" stroke="#cbd5e1" stroke-width="1.2"/><text x="16" y="23" class="ttl">泰勒展开收敛半径几何意义与间接展开母公式</text><text x="16" y="42" class="sub">收敛半径等于展开中心到最近奇点的距离，优先拆成 1/(1-w) 间接展开</text><g data-part="nearest_singularity" data-focus="nearest_singularity">
+
+      <rect x="20" y="62" width="380" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="34" y="86" class="ttl" fill="#1e3a8a">(a) 泰勒收敛圆被最近奇点“卡死”</text>
+      <circle cx="185" cy="195" r="76" fill="#dbeafe" fill-opacity=".45" stroke="#1d4ed8" stroke-width="2.6"/>
+      <circle cx="185" cy="195" r="4.5" fill="#0f172a"/><text x="165" y="210" class="lbl">z0</text>
+      <text x="261" y="199" class="red">× 奇点 z1 (最近)</text>
+      <text x="320" y="135" class="sub">× 远奇点 z2</text>
+      <line x1="185" y1="195" x2="261" y2="195" stroke="#dc2626" stroke-width="2.4" marker-end="url(#f2_fig_ch3_taylor_expansion_arr-red)"/>
+      <text x="223" y="185" text-anchor="middle" class="red">R = |z1 - z0|</text>
+      <text x="34" y="308" class="grn">口诀：画圆放大直到撞上第一个奇点，半径即 R！</text>
+    
+</g><g data-part="cauchy_kernel" data-focus="cauchy_kernel">
+
+      <rect x="418" y="62" width="382" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="432" y="86" class="ttl" fill="#1e3a8a">(b) 泰勒间接展开五大黄金母公式</text>
+      <rect x="442" y="108" width="334" height="192" class="badge"/>
+      <text x="456" y="136" class="red">① 1/(1-w) = Σ w^n  (|w| &lt; 1，最重要！)</text>
+      <text x="456" y="164" class="val">② e^w = Σ w^n / n!  (|w| &lt; ∞)</text>
+      <text x="456" y="192" class="val">③ sin w = Σ (-1)^n w^(2n+1)/(2n+1)!</text>
+      <text x="456" y="220" class="val">④ cos w = Σ (-1)^n w^(2n)/(2n)!</text>
+      <text x="456" y="248" class="grn">⑤ ln(1+w) = Σ (-1)^n w^(n+1)/(n+1) (|w|&lt;1)</text>
+      <text x="456" y="280" class="org">技巧：把 (z-z0) 凑成 w，绝不硬算高阶导数！</text>
+    
+</g>
+</svg></div><div class="fig-meta-refs">知识点：K2.1, K2.2 ｜ 题目：习题 3-5(1), 变式 6-5, 变式 6-7, 变式 6-8</div></figure>
+<figure class="fig-card fig-wide" id="fig-3"><div class="fig-head"><span class="fig-badge">图 3</span><span class="fig-title">洛朗解析环域与双圆周围道</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" class="micro-svg" data-svg-id="f3_fig_ch3_laurent_annulus" data-fig-scope="f3"><title>洛朗解析环域划分与双圆周围道结构</title>
+<style>[data-fig-scope="f3"] text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;fill:#1e293b}[data-fig-scope="f3"] .ttl{font-size:15px;font-weight:800;fill:#0f172a}[data-fig-scope="f3"] .sub{font-size:12px;font-weight:600;fill:#475569}[data-fig-scope="f3"] .lbl{font-size:13px;font-weight:700;fill:#1e293b}[data-fig-scope="f3"] .val{font-size:12px;font-weight:700;fill:#1d4ed8}[data-fig-scope="f3"] .red{font-size:12.5px;font-weight:800;fill:#dc2626}[data-fig-scope="f3"] .grn{font-size:12.5px;font-weight:800;fill:#15803d}[data-fig-scope="f3"] .org{font-size:12.5px;font-weight:800;fill:#c2410c}[data-fig-scope="f3"] .pur{font-size:12.5px;font-weight:800;fill:#6d28d9}[data-fig-scope="f3"] .wire{stroke:#1e293b;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f3"] .wire-dash{stroke:#64748b;stroke-width:1.6;fill:none;stroke-dasharray:5,4}[data-fig-scope="f3"] .wire-hi{stroke:#dc2626;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f3"] .wire-blue{stroke:#1d4ed8;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f3"] .wire-grn{stroke:#15803d;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f3"] .comp{stroke:#0f172a;stroke-width:2.1;fill:#ffffff;stroke-linejoin:round}[data-fig-scope="f3"] .loop-box{fill:rgba(254,240,138,.22);stroke:#ea580c;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f3"] .loop-blue{fill:rgba(219,234,254,.24);stroke:#2563eb;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f3"] .loop-grn{fill:rgba(220,252,231,.24);stroke:#16a34a;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f3"] .badge{fill:#eff6ff;stroke:#93c5fd;stroke-width:1.2;rx:6}[data-fig-scope="f3"] .badge-warn{fill:#fef2f2;stroke:#fca5a5;stroke-width:1.2;rx:6}[data-fig-scope="f3"] .badge-ok{fill:#f0fdf4;stroke:#86efac;stroke-width:1.2;rx:6}[data-fig-scope="f3"] .axis{stroke:#334155;stroke-width:1.7;fill:none}[data-fig-scope="f3"] .grid{stroke:#e2e8f0;stroke-width:1;fill:none}
+</style>
+<defs>
+  <marker id="f3_fig_ch3_laurent_annulus_arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/>
+  </marker>
+  <marker id="f3_fig_ch3_laurent_annulus_arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="f3_fig_ch3_laurent_annulus_arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="f3_fig_ch3_laurent_annulus_arr-grn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#15803d"/>
+  </marker>
+  <marker id="f3_fig_ch3_laurent_annulus_arr-org" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#ea580c"/>
+  </marker>
+</defs>
+<rect width="820" height="340" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="820" height="50" fill="#f8fafc"/><line x1="0" y1="50" x2="820" y2="50" stroke="#cbd5e1" stroke-width="1.2"/><text x="16" y="23" class="ttl">洛朗解析环域划分与双圆周围道结构</text><text x="16" y="42" class="sub">按 |z-z0| 与各奇点模长大小比值拆环：|w|&lt;1 才能套 1/(1-w)</text><g data-part="annulus_regions" data-focus="annulus_regions">
+
+      <rect x="20" y="62" width="380" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="34" y="86" class="ttl" fill="#1e3a8a">(a) 奇点把平面切成多个同心解析圆环</text>
+      <circle cx="205" cy="195" r="88" fill="#fef3c7" fill-opacity=".45" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="5,3"/>
+      <circle cx="205" cy="195" r="46" fill="#dbeafe" fill-opacity=".55" stroke="#1d4ed8" stroke-width="2.2" stroke-dasharray="5,3"/>
+      <circle cx="205" cy="195" r="4" fill="#0f172a"/><text x="190" y="210" class="lbl">z0</text>
+      <text x="252" y="199" class="red">× z1(r1)</text>
+      <text x="294" y="166" class="org">× z2(r2)</text>
+      <text x="205" y="168" text-anchor="middle" class="val">环1: |z-z0|&lt;r1</text>
+      <text x="205" y="128" text-anchor="middle" class="org">环2: r1&lt;|z-z0|&lt;r2</text>
+      <text x="34" y="308" class="red">铁律：大半径分式按正幂展，小半径分式提大项按负幂展！</text>
+    
+</g><g data-part="dual_circles" data-focus="dual_circles">
+
+      <rect x="418" y="62" width="382" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="432" y="86" class="ttl" fill="#1e3a8a">(b) 洛朗定理双围线：正幂(外圆) + 负幂(内圆)</text>
+      <circle cx="570" cy="192" r="74" fill="#dcfce7" fill-opacity=".35" stroke="#15803d" stroke-width="2.6"/>
+      <circle cx="570" cy="192" r="34" fill="#ffffff" stroke="#dc2626" stroke-width="2.6"/>
+      <text x="570" y="196" text-anchor="middle" class="red">C内(负幂)</text>
+      <text x="570" y="110" text-anchor="middle" class="grn">C外(正幂解析部)</text>
+      <rect x="656" y="118" width="134" height="150" class="badge"/>
+      <text x="666" y="144" class="val">f(z) = Σ c_n (z-z0)^n</text>
+      <text x="666" y="172" class="grn">n ≥ 0：解析部</text>
+      <text x="666" y="198" class="red">n &lt; 0：主要部</text>
+      <text x="666" y="230" class="org">c_-1 = 留数！</text>
+      <text x="432" y="308" class="sub">唯一性：只要在指定环域内凑出级数，它就是唯一洛朗展开</text>
+    
+</g>
+</svg></div><div class="fig-meta-refs">知识点：K3.1, K3.2 ｜ 题目：例 3.8(1), 例 3.8(2), 变式 6-9, 变式 6-12, 变式 6-16, 变式 6-17</div></figure>
+<figure class="fig-card fig-wide" id="fig-4"><div class="fig-head"><span class="fig-badge">图 4</span><span class="fig-title">孤立奇点三分类与非孤立奇点</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" class="micro-svg" data-svg-id="f4_fig_ch3_singularity_types" data-fig-scope="f4"><title>孤立奇点三分类与非孤立奇点（极点聚点）对比</title>
+<style>[data-fig-scope="f4"] text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;fill:#1e293b}[data-fig-scope="f4"] .ttl{font-size:15px;font-weight:800;fill:#0f172a}[data-fig-scope="f4"] .sub{font-size:12px;font-weight:600;fill:#475569}[data-fig-scope="f4"] .lbl{font-size:13px;font-weight:700;fill:#1e293b}[data-fig-scope="f4"] .val{font-size:12px;font-weight:700;fill:#1d4ed8}[data-fig-scope="f4"] .red{font-size:12.5px;font-weight:800;fill:#dc2626}[data-fig-scope="f4"] .grn{font-size:12.5px;font-weight:800;fill:#15803d}[data-fig-scope="f4"] .org{font-size:12.5px;font-weight:800;fill:#c2410c}[data-fig-scope="f4"] .pur{font-size:12.5px;font-weight:800;fill:#6d28d9}[data-fig-scope="f4"] .wire{stroke:#1e293b;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f4"] .wire-dash{stroke:#64748b;stroke-width:1.6;fill:none;stroke-dasharray:5,4}[data-fig-scope="f4"] .wire-hi{stroke:#dc2626;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f4"] .wire-blue{stroke:#1d4ed8;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f4"] .wire-grn{stroke:#15803d;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}[data-fig-scope="f4"] .comp{stroke:#0f172a;stroke-width:2.1;fill:#ffffff;stroke-linejoin:round}[data-fig-scope="f4"] .loop-box{fill:rgba(254,240,138,.22);stroke:#ea580c;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f4"] .loop-blue{fill:rgba(219,234,254,.24);stroke:#2563eb;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f4"] .loop-grn{fill:rgba(220,252,231,.24);stroke:#16a34a;stroke-width:1.8;stroke-dasharray:6,4;rx:8}[data-fig-scope="f4"] .badge{fill:#eff6ff;stroke:#93c5fd;stroke-width:1.2;rx:6}[data-fig-scope="f4"] .badge-warn{fill:#fef2f2;stroke:#fca5a5;stroke-width:1.2;rx:6}[data-fig-scope="f4"] .badge-ok{fill:#f0fdf4;stroke:#86efac;stroke-width:1.2;rx:6}[data-fig-scope="f4"] .axis{stroke:#334155;stroke-width:1.7;fill:none}[data-fig-scope="f4"] .grid{stroke:#e2e8f0;stroke-width:1;fill:none}
+</style>
+<defs>
+  <marker id="f4_fig_ch3_singularity_types_arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/>
+  </marker>
+  <marker id="f4_fig_ch3_singularity_types_arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="f4_fig_ch3_singularity_types_arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="f4_fig_ch3_singularity_types_arr-grn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#15803d"/>
+  </marker>
+  <marker id="f4_fig_ch3_singularity_types_arr-org" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#ea580c"/>
+  </marker>
+</defs>
+<rect width="820" height="340" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="820" height="50" fill="#f8fafc"/><line x1="0" y1="50" x2="820" y2="50" stroke="#cbd5e1" stroke-width="1.2"/><text x="16" y="23" class="ttl">孤立奇点三分类与非孤立奇点（极点聚点）对比</text><text x="16" y="42" class="sub">按洛朗展开负幂项个数秒分：0项可去、有限项极点、无穷项本性；极点聚点属非孤立奇点</text><g data-part="three_types" data-focus="three_types">
+
+      <rect x="20" y="62" width="510" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="34" y="86" class="ttl" fill="#1e3a8a">(a) 孤立奇点三分类（看洛朗展开负幂项个数！）</text>
+      <rect x="34" y="104" width="152" height="196" rx="8" fill="#dcfce7" fill-opacity=".6" stroke="#15803d" stroke-width="1.8"/>
+      <text x="110" y="130" text-anchor="middle" class="grn">① 可去奇点</text>
+      <text x="44" y="158" class="lbl">负幂项：0 项</text>
+      <text x="44" y="186" class="sub">lim f(z) = 有限值</text>
+      <text x="44" y="214" class="val">例：sin z / z (z=0)</text>
+      <text x="44" y="246" class="grn">留数 Res = 0</text>
+
+      <rect x="198" y="104" width="152" height="196" rx="8" fill="#dbeafe" fill-opacity=".6" stroke="#1d4ed8" stroke-width="1.8"/>
+      <text x="274" y="130" text-anchor="middle" class="val">② m 阶极点</text>
+      <text x="208" y="158" class="lbl">负幂项：有限 m 项</text>
+      <text x="208" y="186" class="sub">lim f(z) = ∞</text>
+      <text x="208" y="214" class="val">例：1 / (z-a)^m</text>
+      <text x="208" y="246" class="val">1/f(z) 有 m 阶零点</text>
+
+      <rect x="362" y="104" width="154" height="196" rx="8" fill="#fee2e2" fill-opacity=".6" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="439" y="130" text-anchor="middle" class="red">③ 本性奇点</text>
+      <text x="372" y="158" class="lbl">负幂项：无穷多项</text>
+      <text x="372" y="186" class="sub">lim f(z) 不存在</text>
+      <text x="372" y="214" class="red">例：e^(1/z) (z=0)</text>
+      <text x="372" y="246" class="red">必须直接展开找 c_-1</text>
+    
+</g><g data-part="non_isolated" data-focus="non_isolated">
+
+      <rect x="546" y="62" width="254" height="262" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+      <text x="560" y="86" class="ttl" fill="#c2410c">(b) 非孤立奇点（聚点）</text>
+      <line x1="565" y1="185" x2="780" y2="185" class="axis" marker-end="url(#f4_fig_ch3_singularity_types_arr)"/>
+      <circle cx="600" cy="185" r="5" fill="#dc2626"/>
+      <circle cx="622" cy="185" r="3" fill="#ea580c"/>
+      <circle cx="640" cy="185" r="3" fill="#ea580c"/>
+      <circle cx="668" cy="185" r="3.5" fill="#ea580c"/>
+      <circle cx="715" cy="185" r="4" fill="#ea580c"/>
+      <text x="600" y="168" text-anchor="middle" class="red">聚点 z=0</text>
+      <text x="560" y="228" class="org">例：1 / sin(1/z)</text>
+      <text x="560" y="252" class="sub">极点 z_k = 1/(kπ) 无限挤向 0</text>
+      <text x="560" y="276" class="red">z=0 任何去心邻域都有奇点，</text>
+      <text x="560" y="298" class="red">不能按孤立奇点三类划分！</text>
+    
+</g>
+</svg></div><div class="fig-meta-refs">知识点：K4.1, K4.3 ｜ 题目：例 3.9(1)(2)(3), 习题 3-7(5), 变式 6-14, 变式 6-15</div></figure>
+</div></section>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const root = document.documentElement;
+const sheet = document.querySelector(".sheet");
+const boxes = [...document.querySelectorAll("[data-key]")];
+const storageKey = "course-print-checklist:" + sheet.dataset.chapter;
+const sizes = [...document.querySelectorAll("[data-size]")];
+let fontSize = 8.5;
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+const checked = new Set(Array.isArray(saved) ? saved : []);
+for (const box of boxes) box.checked = checked.has(box.dataset.key);
+
+function updateCount() {
+  const count = boxes.filter(box => box.checked).length;
+  byId("done").textContent = count || "___";
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(boxes.filter(box => box.checked).map(box => box.dataset.key)));
+  } catch {}
+  updateCount();
+}
+
+function fitDisplayMath() {
+  for (const display of sheet.querySelectorAll(".katex-display")) {
+    const math = display.querySelector(".katex-html");
+    if (!math || !display.clientWidth) continue;
+    math.style.zoom = "";
+    const width = math.getBoundingClientRect().width;
+    if (width > display.clientWidth) math.style.zoom = display.clientWidth / width;
+  }
+}
+
+function setFontSize(value) {
+  fontSize = Math.max(6, Math.min(16, value));
+  root.style.setProperty("--fs", fontSize.toFixed(1) + "pt");
+  byId("font-size").textContent = fontSize.toFixed(1) + "pt";
+  for (const button of sizes) button.setAttribute("aria-pressed", Number(button.dataset.size) === fontSize);
+  fitDisplayMath();
+}
+
+for (const button of sizes) button.onclick = () => setFontSize(Number(button.dataset.size));
+byId("smaller").onclick = () => setFontSize(fontSize - 0.5);
+byId("larger").onclick = () => setFontSize(fontSize + 0.5);
+byId("line-height").onchange = (e) => root.style.setProperty("--lh", e.target.value);
+byId("layout").onchange = (e) => {
+  sheet.classList.toggle("two-columns", e.target.value === "double");
+  fitDisplayMath();
+};
+byId("fig-cols").onchange = (e) => {
+  const v = e.target.value;
+  if (v === "smart") {
+    root.style.setProperty("--fig-cols", "2");
+    sheet.classList.remove("force-fig-cols");
+  } else {
+    root.style.setProperty("--fig-cols", v);
+    sheet.classList.add("force-fig-cols");
+  }
+  fitDisplayMath();
+};
+for (const [id, className, inverse] of [
+  ["show-stems", "hide-stems", true], ["show-zero", "hide-page-zero", true],
+  ["show-figs", "hide-figs", true], ["show-notes", "show-notes", false],
+]) {
+  const control = byId(id);
+  const apply = () => {
+    sheet.classList.toggle(className, control.checked !== inverse);
+    fitDisplayMath();
+  };
+  control.addEventListener("change", apply);
+  apply();
+}
+for (const box of boxes) box.addEventListener("change", save);
+byId("clear").onclick = () => {
+  for (const box of boxes) box.checked = false;
+  save();
+};
+byId("print").onclick = () => window.print();
+window.addEventListener("resize", fitDisplayMath);
+window.addEventListener("beforeprint", fitDisplayMath);
+window.addEventListener("afterprint", fitDisplayMath);
+updateCount();
+setFontSize(fontSize);
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(sheet, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}, {left: "\\[", right: "\\]", display: true},
+      ],
+      throwOnError: false,
+    });
+    fitDisplayMath();
+    if (document.fonts) document.fonts.ready.then(fitDisplayMath);
+  }
+});
+</script>
+
+</body></html>

@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学物理方法 · 第7章 一维有限区间中的波动方程 · 打卡表</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: A4 portrait; margin: 7mm 8mm; }
+:root { --fs: 8.5pt; --lh: 1.30; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; background: #fff; font: var(--fs)/var(--lh) "Microsoft YaHei", "PingFang SC", sans-serif; }
+.sheet { max-width: 194mm; margin: auto; }
+.toolbar { margin: 0 0 2mm; padding: 1.5mm 0; border-bottom: 0.5pt solid #888; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 2px 0; }
+.controls label { margin-right: 6px; }
+button, select { font: inherit; color: inherit; background: #fff; border: 0.5pt solid #888; border-radius: 2px; padding: 1px 5px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: #f2f2f2; font-weight: bold; border-color: #222; }
+.page-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5mm; padding-bottom: .8mm; font-variant-numeric: tabular-nums; break-after: avoid; }
+h1 { font-size: 1.17em; margin: 0; }
+h2 { font-size: 1.10em; margin: 1.5mm 0 .5mm; }
+h2, .sec-row { break-after: avoid; page-break-after: avoid; }
+.two-columns .content { column-count: 2; column-gap: 5mm; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0 0 .8mm; }
+td, th { border: 0.5pt solid #888; padding: .25mm .9mm; vertical-align: top; overflow-wrap: anywhere; }
+th { text-align: left; background: #f2f2f2; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+.tick-column { width: 5mm; }
+.tick { text-align: center; padding: .28mm 0; }
+.tick input { appearance: none; display: inline-block; position: relative; vertical-align: text-bottom; padding: 0; margin: 0; width: 10px; height: 10px; border: 1px solid #222; border-radius: 0; background: #fff; cursor: pointer; }
+.tick input:checked::after { content: ""; position: absolute; left: 2px; top: 0; width: 3px; height: 6px; border: solid #000; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); }
+.code { margin-right: .45em; white-space: nowrap; }
+code { font: inherit; }
+mark { background: #ececec; color: inherit; padding: 0 1px; }
+.note { display: none; width: 12%; }
+.show-notes .note { display: table-cell; }
+.show-notes .note-column { display: table-column-group; }
+.hide-stems .stem, .hide-page-zero #page-zero, .hide-figs #figures-section { display: none; }
+.fig-refs { margin-left: .35em; white-space: nowrap; }
+.fig-ref { text-decoration: none; color: #1d4ed8; background: #eff6ff; border: 0.5pt solid #bfdbfe; border-radius: 2px; padding: 0 2.5px; margin-right: 2px; font-size: .88em; font-weight: 700; }
+.fig-ref:hover { background: #dbeafe; }
+#figures-section { margin-top: 2mm; }
+.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2.2mm; }
+.fig-card.fig-wide { grid-column: 1 / -1; }
+.force-fig-cols .fig-card.fig-wide { grid-column: auto; }
+@media screen and (max-width: 560px) { .fig-grid { grid-template-columns: 1fr; } }
+.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.4mm 1.8mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: 1mm; }
+.fig-head { display: flex; align-items: baseline; gap: 5px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .6mm; font-size: .95em; }
+.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 4px; border-radius: 2px; }
+.fig-title { font-weight: 700; }
+.fig-svg { width: 100%; overflow: hidden; }
+.fig-svg svg { width: 100%; height: auto; display: block; max-height: 145mm; }
+.fig-svg svg text, .fig-svg svg tspan { paint-order: stroke fill; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round; stroke-linecap: round; }
+.fig-formula { font-size: .85em; color: #111; border-top: 0.5pt dotted #ccc; padding-top: .5mm; }
+.fig-meta-refs { font-size: .82em; color: #333; background: #f7f7f7; padding: .4mm 1mm; border-top: 0.5pt solid #ddd; }
+.katex { font-size: 1em; }
+.katex-display { margin: .12em 0; }
+.katex-display > .katex { max-width: 100%; }
+.katex-display .katex-html { display: inline-block; }
+@media screen {
+  .sheet { padding: 0 2mm 3mm; }
+  .controls { font-size: 9pt; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { max-width: none; }
+  .fig-ref { color: #000; background: #f2f2f2; border-color: #666; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet" data-chapter="数学物理方法 · 第7章 一维有限区间中的波动方程">
+
+<nav class="toolbar no-print" aria-label="打印设置">
+<div class="controls" style="margin-bottom:4px"><a href="../../index.html" style="text-decoration:none;color:#1d4ed8;font-weight:700;margin-right:10px">← 返回微课总目录</a><a href="../index.html" style="text-decoration:none;color:#334155;font-weight:700">☑️ 全部打卡表</a></div>
+<div class="controls" role="group" aria-label="字号">
+<button type="button" data-size="7.5">7.5pt 超省纸</button>
+<button type="button" data-size="8.5">8.5pt 紧凑</button>
+<button type="button" data-size="9.5">9.5pt 标准</button>
+<button type="button" data-size="10.5">10.5pt 舒适</button>
+<button type="button" id="smaller" aria-label="减小字号">A−</button>
+<button type="button" id="larger" aria-label="增大字号">A+</button>
+<output id="font-size" aria-live="polite">8.5pt</output>
+</div>
+<div class="controls">
+<label>行距 <select id="line-height">
+<option value="1.20">极紧 (1.20)</option><option value="1.30" selected>紧凑 (1.30)</option>
+<option value="1.42">适中 (1.42)</option></select></label>
+<label>排版 <select id="layout">
+<option value="single">单栏</option><option value="double">双栏超省纸</option></select></label>
+<label><input type="checkbox" id="show-stems" checked> 显示完整题干</label>
+<label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
+<label><input type="checkbox" id="show-figs" checked> 显示配图集</label>
+<label>配图 <select id="fig-cols">
+<option value="smart" selected>智能大图(推荐)</option><option value="1">全1列(超大)</option><option value="2">强制2列(省纸)</option></select></label>
+<label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
+<button type="button" id="print">🖨️ 打印 / 存 PDF</button>
+<button type="button" id="clear">清空勾选</button>
+</div>
+</nav>
+
+<header class="page-header"><h1>数学物理方法 · 第7章 一维有限区间中的波动方程</h1><span>共 106 项 ｜ 配图 10 张 ｜ 完成 <span id="done">___</span> / 106 ｜ 日期 ______</span></header>
+<div class="content">
+<section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q1" aria-label="完成 Q1偏导数与四个物理量含义（高数基础）"></td><td><strong class="item-title"><span class="code">Q1</span>偏导数与四个物理量含义（高数基础）</strong><span class="detail">　对二元函数 $u(x,t)$： • $u_t = \dfrac{\partial u}{\partial t}$（固定 $x$ 只对 $t$ 求导） • $u_{tt} = \dfrac{\partial^2 u}{\partial t^2},\ u_x = \dfrac{\partial u}{\partial x},\ u_{xx} = \dfrac{\partial^2 u}{\partial x^2}$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q2" aria-label="完成 Q2小角度近似、胡克定律与静力平衡（中学+大物）"></td><td><strong class="item-title"><span class="code">Q2</span>小角度近似、胡克定律与静力平衡（中学+大物）</strong><span class="detail">　• <strong>小角度</strong> （弧度 $\lvert\theta\rvert \ll 1$）：$\cos\theta \approx 1,\ \sin\theta \approx \tan\theta = u_x$ • <strong>拉杆胡克定律</strong> ：截面应力 $P = \dfrac{F}{S} = Y \dfrac{\Delta u}{\Delta x} \to Y u_x$ • <strong>弹簧胡克定律</strong> ：$\lvert F_{\text{弹}}\rvert = k \lvert\Delta x\rvert$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q3" aria-label="完成 Q3二阶常系数齐次 ODE 与特征方程（高数下）"></td><td><strong class="item-title"><span class="code">Q3</span>二阶常系数齐次 ODE 与特征方程（高数下）</strong><span class="detail">　解 $y''+py'+qy=0$，特征方程 $r^2+pr+q=0$： ① 两不等实根 $r_1, r_2$：$C_1 e^{r_1 x} + C_2 e^{r_2 x}$（对称根 $\pm\mu$ 可写 $C_1\cosh\mu x + C_2\sinh\mu x$） ② 重根 $r_0$：$(C_1+C_2 x)e^{r_0 x}$ ③ 共轭复根 $\alpha\pm\mathrm i\beta$：$e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q4" aria-label="完成 Q4三角特殊值、奇偶化简与三角恒等式（中学基础）"></td><td><strong class="item-title"><span class="code">Q4</span>三角特殊值、奇偶化简与三角恒等式（中学基础）</strong><span class="detail">　• $\sin(n\pi)=0,\ \cos(n\pi)=(-1)^n$ • $\cos\left[(n+\frac12)\pi\right]=0,\ \sin\left[(n+\frac12)\pi\right]=(-1)^n$ • $1-(-1)^n = \begin{cases} 0, &amp; n \text{ 偶} \\ 2, &amp; n \text{ 奇} \end{cases}$ • 积化和差：$\sin A\sin B = \frac12[\cos(A-B)-\cos(A+B)]$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q5" aria-label="完成 Q5三角函数系正交性与归一化常数（第 6 章基础）"></td><td><strong class="item-title"><span class="code">Q5</span>三角函数系正交性与归一化常数（第 6 章基础）</strong><span class="detail">　在 $[0,l]$ 上对四大标准基底（$m\neq n$ 积分为 $0$）： • $\int_0^l \sin\frac{n\pi x}{l}\sin\frac{m\pi x}{l}\mathrm dx = \frac{l}{2}\delta_{mn}\ (n\ge 1)$ • $\int_0^l \cos\frac{n\pi x}{l}\cos\frac{m\pi x}{l}\mathrm dx = \begin{cases} l, &amp; m=n=0 \\ l/2, &amp; m=n\ge 1 \end{cases}$ • 固-自 / 自-固半奇数系同为 $\frac{l}{2}\delta_{mn}\ (n\ge 0)$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q6" aria-label="完成 Q6分部积分表格法与常用现成展开（高数上）"></td><td><strong class="item-title"><span class="code">Q6</span>分部积分表格法与常用现成展开（高数上）</strong><span class="detail">　• <strong>表格法</strong> ：多项式列一路求导至 $0$，三角列一路积分（每次除系数 $\alpha$），按 $+,-,+,-$ 斜乘代上下限。 • 常用现成展开： · 固-自：$x = \sum\limits_{n=0}^\infty \frac{2l(-1)^n}{[(n+\frac12)\pi]^2}\sin\frac{(n+\frac12)\pi x}{l}$ · 固-固：$x = \sum\limits_{n=1}^\infty \frac{2l(-1)^{n+1}}{n\pi}\sin\frac{n\pi x}{l}$ · 自-自：$x^2 = \frac{l^2}{3} + \sum\limits_{n=1}^\infty \frac{4(-1)^n l^2}{n^2\pi^2}\cos\frac{n\pi x}{l}$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q7" aria-label="完成 Q7拉普拉斯变换、部分分式秒拆与卷积（第 5 章）"></td><td><strong class="item-title"><span class="code">Q7</span>拉普拉斯变换、部分分式秒拆与卷积（第 5 章）</strong><span class="detail">　• $\mathscr L[T''] = p^2\bar T(p) - pT(0) - T'(0)$ • $\mathscr L[\sin\omega t] = \frac{\omega}{p^2+\omega^2},\ \mathscr L[\cos\omega t] = \frac{p}{p^2+\omega^2}$ • <strong>秒拆部分分式</strong> ： · $\frac{1}{(p^2+\omega^2)(p^2+\omega_n^2)} = \frac{1}{\omega_n^2-\omega^2}\left(\frac{1}{p^2+\omega^2} - \frac{1}{p^2+\omega_n^2}\right)$ • <strong>卷积定理</strong> ：$\mathscr L^{-1}[\bar F\cdot\bar G] = \int_0^t f(\tau)g(t-\tau)\mathrm d\tau$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q8" aria-label="完成 Q8二阶非齐次 ODE待定系数法（高数下）"></td><td><strong class="item-title"><span class="code">Q8</span>二阶非齐次 ODE待定系数法（高数下）</strong><span class="detail">　解 $T''+2\gamma T'+\omega_{0n}^2 T = c\sin\omega t$： • <strong>通解 = 齐次通解 + 一个特解 $T^*$</strong> • 有阻尼或 $\omega\neq\omega_{0n}$：设 $T^* = P\cos\omega t + Q\sin\omega t$，代入比较 $\cos,\sin$ 系数解 $P,Q$。 • 无阻尼共振（$\gamma=0,\ \omega=\omega_{0n}$）：特解乘 $t$，设 $T^* = t(P\cos\omega t + Q\sin\omega t)$。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q9" aria-label="完成 Q9考场 3 秒分诊路由与具体数字方程化简（实战总则）"></td><td><strong class="item-title"><span class="code">Q9</span>考场 3 秒分诊路由与具体数字方程化简（实战总则）</strong><span class="detail">　<strong>分诊三问</strong> （拿到任何第 7 章题先问 3 句）： · 1. 有阻尼 $u_t$ 吗？→ 空间基底不变，时间套 $e^{-\gamma t}$； · 2. 边界全为 0 吗？→ 不是先令 $u=v+w$ 齐次化（§7.4）； · 3. 方程右边是 0 吗？→ 是直接分离变量（§7.2）；不是按基底展开（§7.3）。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">同级变体 · 课本原形 ⇄ 考场变体</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;A. 三角函数家族&lt;/strong&gt;" aria-label="完成 A. 三角函数家族"></td><td><strong class="item-title"><strong>A. 三角函数家族</strong></strong><span class="detail">　$\sin,\cos,\tan$；$\sin n\pi,\cos n\pi$；$\cos(n+\frac12)\pi$（全章） ⇄ ① $\csc=\frac{1}{\sin},\ \sec=\frac{1}{\cos},\ \cot=\frac{\cos}{\sin}$；老写法 $\operatorname{tg},\operatorname{ctg}$；② 超越方程变 $k\cot kl=-h$；③ $\sin\frac{n\pi}{2}$ 循环 $1,0,-1,0\dots$（$x_0=l/2$ 必现）；④ 积化和差与 $\sin^3 x=\frac{3\sin x-\sin 3x}{4}$ · ★ 见 $\csc/\sec/\cot$ 先翻译回 $\sin/\cos$；首字母反着配对；弹簧换端不要背结果，代边界重推超越方程</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;B. 指数与双曲家族&lt;/strong&gt;" aria-label="完成 B. 指数与双曲家族"></td><td><strong class="item-title"><strong>B. 指数与双曲家族</strong></strong><span class="detail">　$\lambda&lt;0$ 写 $C_1 e^{\sqrt{-\lambda}x} + C_2 e^{-\sqrt{-\lambda}x}$（例 7.4）；$X''+2aX'+\lambda X=0$（习题 7-1(2)） ⇄ ① $C_1\cosh\mu x + C_2\sinh\mu x$（记作 $\operatorname{ch},\operatorname{sh}$）；② $\tanh(\operatorname{th}),\ \coth$；③ 一阶项改号 $-2aX'$ · ★ $\sinh 0=0,\ \cosh 0=1$ 且 $\sinh x=0\iff x=0$，证 $\lambda&lt;0$ 仅零解更短；含一阶项统一列特征方程看根</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;C. 常微分方程家族&lt;/strong&gt;" aria-label="完成 C. 常微分方程家族"></td><td><strong class="item-title"><strong>C. 常微分方程家族</strong></strong><span class="detail">　小阻尼复根（例 7.10–7.11）；拉氏变换解 $T''+\omega^2 T=f$；非共振 $\omega\neq\omega_m$（例 7.7） ⇄ ① <strong>共振 $\omega=\omega_m$</strong> ：特解 $T_p=-\frac{A}{2\omega}t\cos\omega t$；② <strong>待定系数法</strong> 替代拉氏变换；③ 外力换 $\cos\omega t, e^{-\beta t}, t$；④ 临界阻尼 $(A+Bt)e^{-\gamma t}$ / 过阻尼双实根 · ★ 先判 $\omega$ 是否等于 $\omega_m$；有阻尼受迫优先待定系数法；临界/过阻尼按特征方程判别式 $\gamma^2-\omega_{0n}^2$ 分支</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;D. 拉氏变换家族&lt;/strong&gt;" aria-label="完成 D. 拉氏变换家族"></td><td><strong class="item-title"><strong>D. 拉氏变换家族</strong></strong><span class="detail">　$\mathscr L[\sin\omega t]$、零初值 $p^2\bar T$、分子为 $1$ 的部分分式（例 7.6–7.8） ⇄ ① $\mathscr L[\cos\omega t]=\frac{p}{p^2+\omega^2}$ 与分子带 $p$ 部分分式；② $\mathscr L[1]=\frac1p,\ \mathscr L[t]=\frac{1}{p^2},\ \mathscr L[e^{at}]=\frac{1}{p-a}$；③ 非零初值 $-pT(0)-T'(0)$；④ 位移定理与 $\mathscr L[t\sin\omega t]=\frac{2\omega p}{(p^2+\omega^2)^2}$ · ★ 查 Q7 表；分子带 $p$ 同样按 $\frac{1}{\omega_n^2-\omega^2}(\frac{p}{p^2+\omega^2}-\frac{p}{p^2+\omega_n^2})$ 秒拆</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;E. 积分与初值家族&lt;/strong&gt;" aria-label="完成 E. 积分与初值家族"></td><td><strong class="item-title"><strong>E. 积分与初值家族</strong></strong><span class="detail">　一次 $kx$、抛物线、折线、$\psi=0$（习题 7-2～7-5、7-7） ⇄ ① $x^2,x^3$：表格法连做 2–3 次；② <strong>$\psi=v_0\neq 0$</strong> （$B_n$ 分母除 $\omega_n$）；③ 初始即为本征函数（同族免积分，<strong>异族必积分！</strong>）；④ 冲量 $\psi=\frac{I}{\rho}\delta(x-x_0)$ 与循环积分 $e^{\alpha x}\sin\beta x$ · ★ 牢记 $n=0$ 归一化是 $\frac1l$、第三类边界归一化是 $\frac l2+\frac{\sin 2kl}{4k}$；绝不硬背 $\frac2l$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;F. 现成傅里叶展开&lt;/strong&gt;" aria-label="完成 F. 现成傅里叶展开"></td><td><strong class="item-title"><strong>F. 现成傅里叶展开</strong></strong><span class="detail">　$x$ 按固-自展开（例 7.8）；$1$ 按自-固/固-自展开（例 7.11、习题 7-12） ⇄ ① $x$ 按固-固展开 $\sum\frac{2l(-1)^{n+1}}{n\pi}\sin\frac{n\pi x}{l}$；② $1$ 按固-固展开 $\sum\frac{2[1-(-1)^n]}{n\pi}\sin\frac{n\pi x}{l}$ · ★ 齐次化后若右端或初速出现 $x$ 或常数 $1$，直接对照 Q6 查表/复算</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;G. 边界翻译家族&lt;/strong&gt;" aria-label="完成 G. 边界翻译家族"></td><td><strong class="item-title"><strong>G. 边界翻译家族</strong></strong><span class="detail">　应力 $Yu_x=F(t)$（例 7.3）；左端弹簧 $u_x-hu=0$（习题 7-7）；电压传输线；气柱位移 ⇄ ① <strong>总力 vs 应力</strong> （差截面积 $S$）；② <strong>右端 $x=l$ 接弹簧</strong> ：$u_x+\frac{k}{YS}u=0$ <strong>符号变加号</strong> ；③ 弦端点接弹簧 $Tu_x=\pm ku$ / 套光滑杆 $u_x=0$；④ 传输线改求电流 $I$ 或加漏电 $G\neq 0$；⑤ 气柱改以压强为未知量（闭开边界对调） · ★ 永远从端点物理平衡重推符号：左端 $x=0$ 向右拉 $YSu_x=+ku$（减号），右端 $x=l$ 向右拉 $YSu_x=-ku$（加号）</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;H. 物理建模家族&lt;/strong&gt;" aria-label="完成 H. 物理建模家族"></td><td><strong class="item-title"><strong>H. 物理建模家族</strong></strong><span class="detail">　分布外力 $F(x,t)$；阻尼 $-ku_t$；静平衡撤力（习题 7-2～7-7） ⇄ ① 分布外力换 <strong>重力</strong> $f=-g$；② 弹性介质恢复力 $-Ku \implies \omega_n^2=a^2\lambda_n+\frac K\rho$；③ 问角频率 $\omega=2\pi\nu$、周期 $1/\nu$、波长 $a/\nu$；④ “撤力释放”换“ <strong>静止突发外力</strong> ”（零初值 + 非齐次方程/边界） · ★ 撤力释放 = 齐次问题 + 静力初值 $\varphi$；突发外力 = 零初值 + §7.3/§7.4 非齐次求解</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;I. 符号认脸家族&lt;/strong&gt;" aria-label="完成 I. 符号认脸家族"></td><td><strong class="item-title"><strong>I. 符号认脸家族</strong></strong><span class="detail">　$u_t,u_{tt},u_{xx},\ u\vert_{t=0},\ \lambda,\ \nu,\ e^x,\ \delta_{mn}$ ⇄ $\frac{\partial u}{\partial t},\ \dot u,\ \ddot u,\ u(x,0),\ k^2/\beta^2/-\mu,\ f,\ \exp(x)$；希腊字母 $\lambda,\gamma,\omega,\varphi,\psi,\xi,\tau,\rho$ · ★ 考前扫一眼认脸，遇到 $-\mu$ 作为分离常数注意正负号约定</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;J. 区间与数值参数&lt;/strong&gt;" aria-label="完成 J. 区间与数值参数"></td><td><strong class="item-title"><strong>J. 区间与数值参数</strong></strong><span class="detail">　符号波速 $a$ 与区间 $[0,l]$（全章） ⇄ 具体数字方程如 $4u_{tt}-u_{xx}=0,\ u_{tt}=9u_{xx}$；具体区间 $[0,\pi],\ [0,1],\ [0,2l]$ · ★ 先把 $u_{tt}$ 前系数除为 $1$ 再开根号得 $a$；按实际区间长度替换 $l$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;K. 复合积分动作&lt;/strong&gt;" aria-label="完成 K. 复合积分动作"></td><td><strong class="item-title"><strong>K. 复合积分动作</strong></strong><span class="detail">　简单 $\sin\frac{n\pi x}{l}$ 积分 ⇄ $\int\sin(\alpha x)\mathrm dx=-\frac{1}{\alpha}\cos(\alpha x)$（每积一次必除 $\alpha$）；分段点 $x_0$ 拆积分 · ★ 不确定时把积分结果求一次导倒推验算</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;L. 审题分诊路由&lt;/strong&gt;" aria-label="完成 L. 审题分诊路由"></td><td><strong class="item-title"><strong>L. 审题分诊路由</strong></strong><span class="detail">　教材按 §7.1–7.5 章节归类提示 ⇄ 考卷混排无章节提示，常将“单端受力 + 阻尼 + 稳态解”复合出题 · ★ 严格执行 Q9 分诊三问：有阻尼吗 → 边界全 0 吗 → 方程右边为 0 吗</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">本章术语</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:定解问题" aria-label="完成 定解问题"></td><td><strong class="item-title">定解问题</strong><span class="detail">　由描述系统内部共性规律的偏微分方程，加上边界条件与初始条件联立构成的完整数学物理问题。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:自由振动" aria-label="完成 自由振动"></td><td><strong class="item-title">自由振动</strong><span class="detail">　物体内部微元不受任何持续分布外力作用时的振动，对应数学上的齐次偏微分方程 $u_{tt}-a^2u_{xx}=0$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:受迫振动" aria-label="完成 受迫振动"></td><td><strong class="item-title">受迫振动</strong><span class="detail">　物体内部每一个质点都受到持续分布外力 $F(x,t)$ 驱动的振动，对应非齐次偏微分方程 $u_{tt}-a^2u_{xx}=f(x,t)$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:第一类边界条件" aria-label="完成 第一类边界条件"></td><td><strong class="item-title">第一类边界条件</strong><span class="detail">　在空间边界处直接限定物理量位移 $u$ 本身取值的边界条件（如固定端 $u=0$ 或指定位移 $u=g(t)$）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:第二类边界条件" aria-label="完成 第二类边界条件"></td><td><strong class="item-title">第二类边界条件</strong><span class="detail">　在空间边界处限定物理量法向导数 $\frac{\partial u}{\partial x}$ 的边界条件，物理上对应限定表面受力或应力（如自由端 $u_x=0$）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:第三类边界条件" aria-label="完成 第三类边界条件"></td><td><strong class="item-title">第三类边界条件</strong><span class="detail">　在空间边界处物理量自身与其空间导数的线性组合条件，物理上对应弹性支承或弹簧约束（如 $u_x \pm hu = 0$）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:自然边界条件" aria-label="完成 自然边界条件"></td><td><strong class="item-title">自然边界条件</strong><span class="detail">　在无界区域或物理奇点处由物理合理性自发施加的约束（如波幅有限、无穷远处振幅衰减至零）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:本征值问题" aria-label="完成 本征值问题"></td><td><strong class="item-title">本征值问题</strong><span class="detail">　含有未知待定参数 $\lambda$ 的齐次微分方程在齐次边界约束下，寻找存在非零解时 $\lambda$ 的取值及对应解的数学问题。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:本征值与本征函数" aria-label="完成 本征值与本征函数"></td><td><strong class="item-title">本征值与本征函数</strong><span class="detail">　使齐次边值问题存在非零解的离散特征标数 $\lambda_n$ 称为本征值；所对应的特定空间波动模式 $X_n(x)$ 称为本征函数。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:驻波" aria-label="完成 驻波"></td><td><strong class="item-title">驻波</strong><span class="detail">　由振幅和频率相同、传播方向相反的两列相干波叠加而成，波形不向前平移、各点仅在原地作简谐振动的波动状态。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:基频与谐频" aria-label="完成 基频与谐频"></td><td><strong class="item-title">基频与谐频</strong><span class="detail">　系统最低阶、最基础的本征振动频率 $\nu_1$ 称为基频；高于基频的离散振动频率 $\nu_n$ 称为高次谐频。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:齐次化代换" aria-label="完成 齐次化代换"></td><td><strong class="item-title">齐次化代换</strong><span class="detail">　当边界条件含有非零项时，构造满足原边界条件的辅助函数 $w(x,t)$，令 $v=u-w$ 将边界转化为齐次条件的解题手法。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:电报方程" aria-label="完成 电报方程"></td><td><strong class="item-title">电报方程</strong><span class="detail">　描述高频电信号沿具有分布电阻、电感、电容的传输线传播时电压或电流时空分布的有阻尼波动方程。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:稳态解" aria-label="完成 稳态解"></td><td><strong class="item-title">稳态解</strong><span class="detail">　在阻尼耗散系统中，当时间趋于无穷大（$t\to+\infty$）时，暂态自由运动衰减消失后，由持续外力决定的周期振动状态。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第一部分 · 核心知识点</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 1：§7.1 定解问题的建立与物理建模<span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a><a class="fig-ref" href="#fig-2">[图2]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.1" aria-label="完成 K1.1求解四阶段与定解三要素[录音强调]"></td><td><strong class="item-title"><span class="code">K1.1</span>求解四阶段与定解三要素[录音强调]</strong><span class="detail">　<strong>四阶段</strong> ：① 列方程 → ② 定初始状态 → ③ 定边界条件 → ④ 求解分析。 · <strong>定解三要素</strong> ： • 波动方程（区间内部 $0 &lt; x &lt; l$ 动力学） • 边界条件（左右端点 $x=0, l$ 约束） • 初始条件（$t=0$ 的 $u$ 与 $u_t$）</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.2" aria-label="完成 K1.2两端固定弦微元动力学推导[录音强调]"></td><td><strong class="item-title"><span class="code">K1.2</span>两端固定弦微元动力学推导[录音强调]</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="detail">　取微元 $[x, x+\Delta x]$（线密度 $\rho$，张力 $T$）： • 水平平衡：$T_1\cos\theta_1 = T_2\cos\theta_2 \approx T$ • 竖直受力：$T_2\sin\theta_2 - T_1\sin\theta_1 \approx T[u_x(x+\Delta x,t) - u_x(x,t)] = \rho\Delta x u_{tt}$ • 两边除以 $\rho\Delta x$ 取极限： · $u_{tt} - a^2 u_{xx} = 0,\quad a = \sqrt{\dfrac{T}{\rho}}$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.3" aria-label="完成 K1.3均匀轻杆纵向振动推导[录音强调]"></td><td><strong class="item-title"><span class="code">K1.3</span>均匀轻杆纵向振动推导[录音强调]</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="detail">　取微元 $[x, x+\Delta x]$（截面 $S$、体密度 $\rho$、杨氏模量 $Y$）： • 截面应力（胡克定律）：$P = Y u_x$ • 轴向牛顿定律：$[P(x+\Delta x,t) - P(x,t)]S = \rho S\Delta x u_{tt}$ • 约去截面 $S$ 取极限： · $u_{tt} - a^2 u_{xx} = 0,\quad a = \sqrt{\dfrac{Y}{\rho}}$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.4" aria-label="完成 K1.4内部方程齐次性与受迫判据[录音核心强调]"></td><td><strong class="item-title"><span class="code">K1.4</span>内部方程齐次性与受迫判据[录音核心强调]</strong><span class="detail">　$u_{tt} - a^2 u_{xx} = f(x,t)$。 • 弦：线密度 $\rho$，单位长外力 $F$，则 $f = F/\rho$； • 杆：体密度 $\rho$、截面 $S$，单位长外力 $F$，则 $f = F/(\rho S)$。 · <strong>受迫 vs 自由判据</strong> ：当内部外源 $f(x,t)$ 不恒为零时，方程为非齐次；若外力仅施加于单端点，内部方程 <strong>恒为齐次</strong> （属非齐次边界自由振动）。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 2：§7.1 边界条件分类与静平衡初值<span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a><a class="fig-ref" href="#fig-4">[图4]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.5" aria-label="完成 K1.5第一类边界条件（几何位置约束）[教材+录音]"></td><td><strong class="item-title"><span class="code">K1.5</span>第一类边界条件（几何位置约束）[教材+录音]</strong><span class="detail">　$[\beta u]_{x=0\text{ 或 }l} = g(t)$（不含空间导数 $u_x$）： • 齐次（固定端）：$u\vert_{x=0} = 0$ 或 $u\vert_{x=l} = 0$ • 非齐次（指定位移）：$u\vert_{x=0} = g(t)$（如给定弦端位移或传输线端电压）</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.6" aria-label="完成 K1.6第二类边界条件（受力状态约束）[教材+录音]"></td><td><strong class="item-title"><span class="code">K1.6</span>第二类边界条件（受力状态约束）[教材+录音]</strong><span class="detail">　$[\alpha u_x]_{x=0\text{ 或 }l} = g(t)$（仅含空间导数 $u_x$）： • 齐次（自由端）：$u_x\vert_{x=0} = 0$ 或 $u_x\vert_{x=l} = 0$ • 非齐次（受力端）：杆端受拉力 $F(t) \implies u_x\vert_{x=l} = \dfrac{F(t)}{YS}$（弦端受垂直力 $F(t) \implies u_x = \pm\dfrac{F(t)}{T}$）</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.7" aria-label="完成 K1.7第三类边界条件（弹性支承组合）[教材难点]"></td><td><strong class="item-title"><span class="code">K1.7</span>第三类边界条件（弹性支承组合）[教材难点]</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="detail">　物理量 $u$ 与导数 $u_x$ 线性组合： • 左端 $x=0$ 接弹簧 $k$（习题 7-7）：$(u_x - \dfrac{k}{YS}u)\vert_{x=0} = 0$ • 右端 $x=l$ 接弹簧 $k$（变体表 G）：$(u_x + \dfrac{k}{YS}u)\vert_{x=l} = 0$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.8" aria-label="完成 K1.8静平衡撤力题型初始状态求法[教材核心]"></td><td><strong class="item-title"><span class="code">K1.8</span>静平衡撤力题型初始状态求法[教材核心]</strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="detail">　<strong>通用物理准则</strong> ：撤力瞬间初速度恒为零 $u_t\vert_{t=0} = 0$，初始位移 $\varphi(x)$ 等于 <strong>撤力前的静态受力变形曲线</strong> 。 • 抛物线初始形状（习题 7-2）：$\varphi = \dfrac{4h}{l^2}x(l-x)$ • 集中力折线（习题 7-4）：$\varphi$ 顶点高 $h = \dfrac{F_0 x_0(l-x_0)}{Tl}$ • 弹簧拉杆（习题 7-7）：$\varphi = \dfrac{F_0}{k} + \dfrac{F_0}{YS}x$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 3：§7.2 分离变量法与本征值问题<span class="fig-refs"><a class="fig-ref" href="#fig-5">[图5]</a><a class="fig-ref" href="#fig-6">[图6]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.1" aria-label="完成 K2.1分离变量五步骨架与适用前提[教材核心]"></td><td><strong class="item-title"><span class="code">K2.1</span>分离变量五步骨架与适用前提[教材核心]</strong><span class="detail">　<strong>前提</strong> ：<strong>齐次方程 + 齐次边界</strong> 。 · 1. 设 $u(x,t) = X(x)T(t)$ 代入方程 $\implies \dfrac{X''}{X} = \dfrac{T''}{a^2T} = -\lambda$ · 2. 代入端点条件，建立本征值问题：$X''+\lambda X=0$ 与齐次边界 · 3. 分类讨论 $\lambda&lt;0, =0, &gt;0$ 求本征值 $\lambda_n$ 与本征函数 $X_n(x)$ · 4. 时间方程解得 $T_n(t) = A_n\cos\omega_n t + B_n\sin\omega_n t$（$\omega_n = a\sqrt{\lambda_n}$） · 5. 级数线性叠加，代入初值由正交性定系数 $A_n, B_n$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.2" aria-label="完成 K2.2$\lambda$ 分类讨论的几何判据[教材重点]"></td><td><strong class="item-title"><span class="code">K2.2</span>$\lambda$ 分类讨论的几何判据[教材重点]</strong><span class="detail">　对两端固定 $X''+\lambda X=0,\ X(0)=X(l)=0$： • $\lambda&lt;0$（$\mu=\sqrt{-\lambda}$）：$X = C_1\cosh\mu x + C_2\sinh\mu x \implies C_1=C_2=0$（舍） • $\lambda=0$：$X = C_1+C_2 x \implies C_1=C_2=0$（舍） • $\lambda&gt;0$：$X = C_1\cos\sqrt\lambda x + C_2\sin\sqrt\lambda x \implies \lambda_n = (\frac{n\pi}{l})^2,\ X_n = \sin\frac{n\pi x}{l}\ (n\ge 1)$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.3" aria-label="完成 K2.3正交投影求系数与 $B_n$ 除 $\omega_n$ 陷阱[教材核心]"></td><td><strong class="item-title"><span class="code">K2.3</span>正交投影求系数与 $B_n$ 除 $\omega_n$ 陷阱[教材核心]</strong><span class="detail">　由初始条件 $\sum A_n X_n = \varphi(x)$ 与 $\sum \omega_n B_n X_n = \psi(x)$： · $A_n = \dfrac{\int_0^l \varphi X_n\mathrm dx}{\int_0^l X_n^2\mathrm dx},\quad B_n = \dfrac{1}{\omega_n}\dfrac{\int_0^l \psi X_n\mathrm dx}{\int_0^l X_n^2\mathrm dx}$ · 标准三角系归一化分母通常为 $l/2$（两端自由 $n=0$ 时为 $l$）</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.4" aria-label="完成 K2.4四大标准边界本征函数速查表[教材必背]"></td><td><strong class="item-title"><span class="code">K2.4</span>四大标准边界本征函数速查表[教材必背]</strong><span class="fig-refs"><a class="fig-ref" href="#fig-6">[图6]</a></span><span class="detail">　• <strong>固-固</strong> （$u\vert_0=u\vert_l=0$）：$\lambda_n = (\frac{n\pi}{l})^2,\ X_n = \sin\frac{n\pi x}{l}\ (n\ge 1)$ • <strong>自-自</strong> （$u_x\vert_0=u_x\vert_l=0$）：$\lambda_n = (\frac{n\pi}{l})^2,\ X_n = \cos\frac{n\pi x}{l}\ (\mathbf{n\ge 0})$ • <strong>固-自</strong> （$u\vert_0=u_x\vert_l=0$）：$\lambda_n = [\frac{(n+\frac12)\pi}{l}]^2,\ X_n = \sin\frac{(n+\frac12)\pi x}{l}\ (n\ge 0)$ • <strong>自-固</strong> （$u_x\vert_0=u\vert_l=0$）：$\lambda_n = [\frac{(n+\frac12)\pi}{l}]^2,\ X_n = \cos\frac{(n+\frac12)\pi x}{l}\ (n\ge 0)$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.5" aria-label="完成 K2.5驻波频谱分析与管乐奇次谐频[例 7.5 重点]"></td><td><strong class="item-title"><span class="code">K2.5</span>驻波频谱分析与管乐奇次谐频[例 7.5 重点]</strong><span class="detail">　• 固-固弦振动：频率 $\nu_n = \dfrac{na}{2l}\ (n=1,2,3,\dots)$，含基频的全部整数倍谐频； • 闭-开管乐器（例 7.5）：$\nu_n = \dfrac{(2n+1)a}{4l}\ (n=0,1,2,\dots)$，<strong>仅含基频的奇数倍谐频，无偶数倍谐频</strong> ！</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.6" aria-label="完成 K2.6第三类边界超越方程图解[习题 7-7 难点]"></td><td><strong class="item-title"><span class="code">K2.6</span>第三类边界超越方程图解[习题 7-7 难点]</strong><span class="detail">　杆端接弹簧 $X'(0)=hX(0),\ X'(l)=0\ (h=\frac{k}{YS})$： · 巧设满足右端自由的基函数 $X_n = \cos k_n(l-x)$，代入左端边界直接导出本征超越方程： · $$k_n \tan(k_n l) = h = \dfrac{k}{YS}$$ · 由图解法确定无穷多离散正根 $0&lt;k_1&lt;k_2&lt;\dots$，广义正交模长 $\int_0^l \cos^2 k_n(l-x)\mathrm dx = \frac{l}{2} + \frac{\sin 2k_n l}{4k_n}$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 4：§7.3 非齐次波动方程与傅里叶级数展开法<span class="fig-refs"><a class="fig-ref" href="#fig-7">[图7]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.1" aria-label="完成 K3.1基底双展开法核心操作逻辑[教材核心]"></td><td><strong class="item-title"><span class="code">K3.1</span>基底双展开法核心操作逻辑[教材核心]</strong><span class="fig-refs"><a class="fig-ref" href="#fig-7">[图7]</a></span><span class="detail">　步骤： ① 依据齐次边界选取本征基底 $X_n(x)$（满足 $X_n'' = -\lambda_n X_n$）； ② 将未知解与外源同时按基底展开： · $u(x,t) = \sum T_n(t)X_n(x),\quad f(x,t) = \sum f_n(t)X_n(x)$ · 其中 $f_n(t) = \dfrac{\int_0^l f X_n\mathrm dx}{\int_0^l X_n^2\mathrm dx}$； ③ 代入 PDE 逐项比较 $X_n$ 系数，得到各模态独立的二阶非齐次常微分方程： · $$T_n''(t) + \omega_n^2 T_n(t) = f_n(t)$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.2" aria-label="完成 K3.2拉氏卷积公式与零初值统一解[教材核心]"></td><td><strong class="item-title"><span class="code">K3.2</span>拉氏卷积公式与零初值统一解[教材核心]</strong><span class="detail">　零初值 $T_n(0)=T_n'(0)=0$ 时，经拉普拉斯变换解得： · $$\bar T_n(p) = \dfrac{\bar f_n(p)}{p^2+\omega_n^2} \implies T_n(t) = \int_0^t f_n(\tau) \dfrac{\sin\omega_n(t-\tau)}{\omega_n}\mathrm d\tau$$ · 汇总解：$u = \sum\limits_{n=1}^\infty \left[\int_0^t f_n(\tau) \dfrac{\sin\omega_n(t-\tau)}{\omega_n}\mathrm d\tau\right] X_n(x)$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.3" aria-label="完成 K3.3单模态外力对系数与共振项[例 7.7 重点]"></td><td><strong class="item-title"><span class="code">K3.3</span>单模态外力对系数与共振项[例 7.7 重点]</strong><span class="detail">　若外力仅激励第 $m$ 个空间模态 $f(x,t) = A\cos\frac{m\pi x}{l}\sin\omega t$（两端自由）： • 若两项初值均为零，则 $n \neq m$ 时 $T_n(t) \equiv 0$； • 仅需解 $T_m'' + \omega_m^2 T_m = A\sin\omega t$。 ① 非共振（$\omega \neq \omega_m$）： · $T_m(t) = \dfrac{A}{\omega_m^2-\omega^2}\left(\sin\omega t - \dfrac{\omega}{\omega_m}\sin\omega_m t\right)$ ② <strong>共振（$\omega = \omega_m$）</strong> ： · 取极限 $\omega \to \omega_m$ 或待定系数得 $T_m(t) = \dfrac{A}{2\omega_m^2}(\sin\omega_m t - \omega_m t\cos\omega_m t)$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.4" aria-label="完成 K3.4两端自由体系$n=0$ 刚体平移项[习题 7-6 勘误]"></td><td><strong class="item-title"><span class="code">K3.4</span>两端自由体系$n=0$ 刚体平移项[习题 7-6 勘误]</strong><span class="detail">　两端自由时 $\omega_0 = 0$，时间方程退化为 $T_0''(t) = f_0(t)$。 · 直接积分两次并代入初值 $T_0(0)=a_0, T_0'(0)=b_0$： · $$T_0(t) = a_0 + b_0 t + \int_0^t (t-\tau)f_0(\tau)\mathrm d\tau$$ · 若 $f_0(t) = A a_0 \sin\omega t$，则： · $T_0(t) = a_0 + b_0 t + A a_0\left(\dfrac{t}{\omega} - \dfrac{\sin\omega t}{\omega^2}\right)$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 5：§7.4 非齐次边界条件的处理与齐次化代换<span class="fig-refs"><a class="fig-ref" href="#fig-8">[图8]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.1" aria-label="完成 K4.1齐次化代换核心原理（辅助函数代换）[教材核心]"></td><td><strong class="item-title"><span class="code">K4.1</span>齐次化代换核心原理（辅助函数代换）[教材核心]</strong><span class="fig-refs"><a class="fig-ref" href="#fig-8">[图8]</a></span><span class="detail">　令 $u(x,t) = v(x,t) + w(x,t)$。 • 要求辅助函数 $w(x,t)$ <strong>严格满足原非齐次边界条件</strong> ； • 则新变量 $v(x,t) = u - w$ 自动满足 <strong>齐次边界条件</strong> ； • 代入方程与初值，重新计算 $v$ 的内部源与初值： · $$\begin{cases} v_{tt} - a^2 v_{xx} = f - (w_{tt} - a^2 w_{xx}) \\ v \text{ 满足齐次边界} \\ v\vert_{t=0} = \varphi - w\vert_{t=0},\quad v_t\vert_{t=0} = \psi - w_t\vert_{t=0} \end{cases}$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.2" aria-label="完成 K4.2辅助函数 $w(x,t)$经典构造范式[教材必背]"></td><td><strong class="item-title"><span class="code">K4.2</span>辅助函数 $w(x,t)$经典构造范式[教材必背]</strong><span class="detail">　依据边界类型选择最低次空间多项式构造： ① <strong>一端固定 + 一端给位移</strong> （$u(0)=0, u(l)=g(t)$）： · 取空间一次式：$w(x,t) = \dfrac{x}{l}g(t)$ ② <strong>一端固定 + 一端给受力</strong> （$u(0)=0, u_x(l)=g(t)$）： · 取空间一次式：$w(x,t) = x g(t)$ ③ <strong>两端给受力</strong> （$u_x(0)=0, u_x(l)=g(t)$）： · 必须升至空间二次式：$w(x,t) = \dfrac{x^2}{2l}g(t)$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.3" aria-label="完成 K4.3静态常数边界定常解与方程齐次化[例 7.9 重点]"></td><td><strong class="item-title"><span class="code">K4.3</span>静态常数边界定常解与方程齐次化[例 7.9 重点]</strong><span class="detail">　若方程外力与边界均为与时间无关的常数： · 直接令 $w(x)$ 满足常微分方程 $-a^2 w''(x) = A$ 及原常数边界。 · 积分两次定积分常数解出静态平衡线 $w(x)$； · 代入后新变量 $v$ 满足 <strong>完全齐次方程 + 齐次边界</strong> ，一步跳过繁复的展开法！</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.4" aria-label="完成 K4.4正弦边界特解法（免展开通解捷径）[习题 7-9 重点]"></td><td><strong class="item-title"><span class="code">K4.4</span>正弦边界特解法（免展开通解捷径）[习题 7-9 重点]</strong><span class="detail">　仅求交变边界下波动方程通解时： · 设特解 $w(x,t) = X(x)\sin\omega t$，代入得 Helmholtz 型常微分方程 $X'' + \frac{\omega^2}{a^2}X = 0$。 · 巧设 $X(x) = C\sin\frac{\omega(l-x)}{a}$ 自动满足右端，由左端 $X(0)=V_0$ 直接定常数： · $$w(x,t) = V_0 \dfrac{\sin[\omega(l-x)/a]}{\sin(\omega l/a)}\sin\omega t$$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 6：§7.5 有阻尼的波动问题与传输线电报方程<span class="fig-refs"><a class="fig-ref" href="#fig-9">[图9]</a><a class="fig-ref" href="#fig-10">[图10]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K5.1" aria-label="完成 K5.1阻尼波动方程与小阻尼时空解耦[教材核心]"></td><td><strong class="item-title"><span class="code">K5.1</span>阻尼波动方程与小阻尼时空解耦[教材核心]</strong><span class="detail">　方程：$u_{tt} + 2\gamma u_t - a^2 u_{xx} = 0$。 · 分离变量 $u=XT$： • 空间本征问题不变：$X_n(x)$ 与 $\omega_{0n} = a\sqrt{\lambda_n}$ 原封不动！ • 时间方程：$T_n'' + 2\gamma T_n' + \omega_{0n}^2 T_n = 0$ · 小阻尼（$\gamma &lt; \omega_{0n}$）特征根 $r = -\gamma \pm \mathrm i\omega_n$（$\omega_n = \sqrt{\omega_{0n}^2-\gamma^2}$）： · $$T_n(t) = e^{-\gamma t}(A_n\cos\omega_n t + B_n\sin\omega_n t)$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K5.2" aria-label="完成 K5.2零初速下阻尼系数$B_n$ 不为零陷阱[高频失分点]"></td><td><strong class="item-title"><span class="code">K5.2</span>零初速下阻尼系数$B_n$ 不为零陷阱[高频失分点]</strong><span class="detail">　当初始速度为零（$\psi=0$）时： · 对 $T_n(t)$ 求导代入 $t=0$： · $T_n'(0) = -\gamma A_n + \omega_n B_n = 0 \implies B_n = \dfrac{\gamma}{\omega_n}A_n$！ · 时间项必定保留正弦项： · $$T_n(t) = A_n e^{-\gamma t}\left(\cos\omega_n t + \dfrac{\gamma}{\omega_n}\sin\omega_n t\right)$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K5.3" aria-label="完成 K5.3有损传输线电报方程微元推导[教材压轴]"></td><td><strong class="item-title"><span class="code">K5.3</span>有损传输线电报方程微元推导[教材压轴]</strong><span class="fig-refs"><a class="fig-ref" href="#fig-10">[图10]</a></span><span class="detail">　单位长电阻 $R$、电感 $L$、电容 $C$（忽略漏电 $G=0$）： • 回路电位降：$-\dfrac{\partial u}{\partial x} = L\dfrac{\partial I}{\partial t} + RI$ • 节点分流：$-\dfrac{\partial I}{\partial x} = C\dfrac{\partial u}{\partial t}$ · 一式对 $x$ 求导、二式代入 $I_x, I_{tx}$ 消去电流 $I$： · $$u_{tt} + 2\gamma u_t - a^2 u_{xx} = 0,\quad \gamma = \dfrac{R}{2L},\ a = \dfrac{1}{\sqrt{LC}}$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K5.4" aria-label="完成 K5.4一端绝缘一端接电巧取常数 $w(t)$[例 7.11, 习题 7-12]"></td><td><strong class="item-title"><span class="code">K5.4</span>一端绝缘一端接电巧取常数 $w(t)$[例 7.11, 习题 7-12]</strong><span class="detail">　边界为 $u_x(0,t)=0,\ u(l,t)=E$（或 $E_0\sin\omega t$）： • 直接构造 <strong>不含空间变量 $x$ 的 $w(t) = E$</strong> （或 $E_0\sin\omega t$）； • 验算：对 $x$ 导数恒为零 $w_x \equiv 0$，<strong>零成本自动满足绝缘端</strong> ！ • 转化后的变量 $v = u - w$ 采用标准的“自-固”本征基底： · $X_n(x) = \cos\dfrac{(n+\frac12)\pi x}{l}\ (n\ge 0)$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K5.5" aria-label="完成 K5.5阻尼受迫稳态解与有限共振机制[习题 7-11, 7-12 压轴]"></td><td><strong class="item-title"><span class="code">K5.5</span>阻尼受迫稳态解与有限共振机制[习题 7-11, 7-12 压轴]</strong><span class="detail">　系统总响应 $= e^{-\gamma t}(\text{暂态自由衰减解}) + (\text{与外力同频的稳态解})$： • 令 $t\to+\infty$，$e^{-\gamma t}\to 0$，<strong>直接划掉所有带指数衰减的项即得稳态解 $u_{\text{稳}}(x,t)$</strong> ； • 稳态幅值分母：$D = (\omega^2-\omega_{0n}^2)^2 + 4\gamma^2\omega^2 \ge 4\gamma^2\omega^2 &gt; 0$</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第二部分 · 题目追踪</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">定义／证明／简答</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-1-D1" aria-label="完成 【D1】自由振动 vs 受迫振动本质辨析"></td><td><strong class="item-title">【D1】自由振动 vs 受迫振动本质辨析</strong><span class="stem">　试从动力学控制方程与边界条件两方面，严格辨析“自由振动”与“受迫振动”的充要判据。手捏住细绳一端沿垂直方向持续抖动，该绳的振动属于自由振动还是受迫振动？为什么？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-2-D2" aria-label="完成 【D2】微元法推导横波与纵波方程"></td><td><strong class="item-title">【D2】微元法推导横波与纵波方程</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="stem">　分别运用微元动力学分析法，推导两端固定均匀细弦的横振动方程（标明波速与张力、线密度的关系）以及弹性细杆的纵振动方程（标明波速与杨氏模量、体密度的关系）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-3-D3" aria-label="完成 【D3】定解三要素与三类边界条件"></td><td><strong class="item-title">【D3】定解三要素与三类边界条件</strong><span class="stem">　简述一维波动定解问题三个必要组成部分的物理意义与各自职能。写出三类标准边界条件的数学表达并说明其物理本质。为什么悬空弦两端的边界条件不是位移等于零？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-8-D4" aria-label="完成 【D4】管乐器奇数倍谐频与弦乐频谱特征"></td><td><strong class="item-title">【D4】管乐器奇数倍谐频与弦乐频谱特征</strong><span class="stem">　试依据驻波本征解推导，对比两端固定弦乐器与一端封闭、一端开放管乐器的固有振动频谱特征，并从声学波节与边界约束角度解释为何管乐器不含偶数倍谐频。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-27-D5" aria-label="完成 【D5】有损传输线电报方程推导与绝缘端证明"></td><td><strong class="item-title">【D5】有损传输线电报方程推导与绝缘端证明</strong><span class="fig-refs"><a class="fig-ref" href="#fig-10">[图10]</a></span><span class="stem">　一段均匀高频传输线，单位长度分布电阻为 $R$、电感为 $L$、电容为 $C$（忽略电导漏电）。试根据微元电路模型推导电压波动所满足的电报方程，证明开路绝缘端等价于第二类齐次边界条件，并说明为何初始无电流等价于电压初速度为零。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-28-D6" aria-label="完成 【D6】全章解法路由与阻尼共振振幅有限性"></td><td><strong class="item-title">【D6】全章解法路由与阻尼共振振幅有限性</strong><span class="stem">　总结一维波动方程定解问题考场“3秒分诊路由规则”。对比无阻尼系统与有阻尼系统在发生受迫共振时的物理差异，并从能量耗散角度解释为何有阻尼共振振幅保持有限。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">教材例题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-4-例-7-1" aria-label="完成 【例 7.1】两端固定弦的自由振动建模"></td><td><strong class="item-title">【例 7.1】两端固定弦的自由振动建模</strong><span class="stem">　长为 $l$、线密度 $\rho$、初始张力 $T$ 的均匀细弦两端固定于 $x=0$ 及 $x=l$ 处，忽略重力与空气阻力。已知 $t=0$ 时刻弦各点初始位移分布为 $\varphi(x)$，初始速度分布为 $\psi(x)$，建立该振动问题的完整定解问题。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-5-例-7-2" aria-label="完成 【例 7.2】两端固定弦的受迫振动建模"></td><td><strong class="item-title">【例 7.2】两端固定弦的受迫振动建模</strong><span class="stem">　长为 $l$ 的两端固定弦最初处于静止平衡状态。自 $t=0$ 起，弦上每一点受到垂直于弦向上的横向外策动力作用，已知每单位长度所受外力为 $F(x,t)$。建立描述该弦受迫振动的定解问题。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-6-例-7-3" aria-label="完成 【例 7.3】一端固定另一端受力的均匀细杆纵振动建模"></td><td><strong class="item-title">【例 7.3】一端固定另一端受力的均匀细杆纵振动建模</strong><span class="stem">　长为 $l$、截面积为 $S$、杨氏模量为 $Y$、材料体密度为 $\rho$ 的均匀细杆，一端（$x=0$）刚性固定，另一端（$x=l$）受到随时间变化的轴向拉应力 $F(t)$（教材记号为端面应力；若给总拉力记 $F_{\text{总}}(t)=SF(t)$）作用。已知初始时刻纵向位移为 $\varphi(x)$，初始速度为 $\psi(x)$。试建立该纵向振动定解问题。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-9-例-7-4" aria-label="完成 【例 7.4】两端固定弦的自由振动求解"></td><td><strong class="item-title">【例 7.4】两端固定弦的自由振动求解</strong><span class="stem">　求解两端固定弦的自由振动定解问题：$u_{tt}-a^2u_{xx}=0\ (0&lt;x&lt;l, t&gt;0)$，$u(0,t)=u(l,t)=0$，初始条件 $u(x,0)=\varphi(x), u_t(x,0)=\psi(x)$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-10-例-7-5" aria-label="完成 【例 7.5】一端封闭一端开放管乐器空气柱本征振动"></td><td><strong class="item-title">【例 7.5】一端封闭一端开放管乐器空气柱本征振动</strong><span class="stem">　管乐器为直径均匀的细管，一端封闭（$x=0$），另一端开放（$x=l$）。已知管内空气柱微小振动方程为 $u_{tt}-a^2u_{xx}=0$，边界条件为 $u(0,t)=0, u_x(l,t)=0$。试求出管内空气柱的所有本征振动解。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-18-例-7-6" aria-label="完成 【例 7.6】两端固定弦的受迫振动求解"></td><td><strong class="item-title">【例 7.6】两端固定弦的受迫振动求解</strong><span class="stem">　求解两端固定弦在横向外力 $f(x,t)$ 作用下的受迫振动定解问题：$u_{tt}-a^2u_{xx}=f(x,t)\ (0&lt;x&lt;l, t&gt;0)$，$u(0,t)=u(l,t)=0$，初始条件 $u(x,0)=0, u_t(x,0)=0$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-19-例-7-7" aria-label="完成 【例 7.7】两端自由、单一本征函数外力受迫振动"></td><td><strong class="item-title">【例 7.7】两端自由、单一本征函数外力受迫振动</strong><span class="stem">　求解两端自由杆在特定单频外力作用下的受迫振动定解问题：$u_{tt}-a^2u_{xx}=A\cos\frac{m\pi x}{l}\sin\omega t$，边界条件 $u_x(0,t)=0, u_x(l,t)=0$，初始条件 $u(x,0)=0, u_t(x,0)=0$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-22-例-7-8" aria-label="完成 【例 7.8】一端固定、另一端受周期应力细杆纵振动"></td><td><strong class="item-title">【例 7.8】一端固定、另一端受周期应力细杆纵振动</strong><span class="stem">　求解细杆受力纵振动定解问题：$u_{tt}-a^2u_{xx}=0\ (0&lt;x&lt;l, t&gt;0)$，边界条件 $u(0,t)=0, u_x(l,t)=A\sin\omega t$，初始条件 $u(x,0)=0, u_t(x,0)=0$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-23-例-7-9" aria-label="完成 【例 7.9】常外力 + 常数非齐次边界（稳态解齐次化）"></td><td><strong class="item-title">【例 7.9】常外力 + 常数非齐次边界（稳态解齐次化）</strong><span class="stem">　求解定解问题：$u_{tt}-a^2u_{xx}=A\ (a&gt;0, A, B\text{为常数})$，边界条件 $u(0,t)=0, u(l,t)=B$，初始条件 $u(x,0)=\frac{xB}{l}, u_t(x,0)=0$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-29-例-7-10" aria-label="完成 【例 7.10】两端固定弦的小阻尼自由振动"></td><td><strong class="item-title">【例 7.10】两端固定弦的小阻尼自由振动</strong><span class="stem">　求解具有微小阻尼的两端固定弦自由振动定解问题：$u_{tt}+2\gamma u_t-a^2u_{xx}=0\ (0&lt;x&lt;l, t&gt;0)$，边界条件 $u(0,t)=u(l,t)=0$，初始条件 $u(x,0)=\varphi(x), u_t(x,0)=\psi(x)$（假定小阻尼条件 $\gamma &lt; \frac{\pi a}{l}$）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-30-例-7-11" aria-label="完成 【例 7.11】一端绝缘另一端接稳恒电压有损传输线与稳态解"></td><td><strong class="item-title">【例 7.11】一端绝缘另一端接稳恒电压有损传输线与稳态解</strong><span class="stem">　长为 $l$ 的高频传输线，单位长度参数为 $R, L, C$（忽略漏电），初始电压与电流处处为零。一端（$x=0$）绝缘，另一端（$x=l$）自 $t=0$ 起施加稳恒电压 $E$。求传输线上各处瞬时电压分布函数 $u(x,t)$ 以及 $t\to+\infty$ 时的稳定解。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课后习题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-11-习题-7-1" aria-label="完成 【习题 7-1】两个本征值问题求解"></td><td><strong class="item-title">【习题 7-1】两个本征值问题求解</strong><span class="stem">　求解下列本征值问题： <b>(1)</b> $X''+\lambda X=0,\ X'(0)=0,\ X(l)=0$； <b>(2)</b> $X''+2aX'+\lambda X=0\ (0&lt;a&lt;\sqrt\lambda),\ X(0)=0,\ X(l)=0$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-12-习题-7-2" aria-label="完成 【习题 7-2】抛物线初始形状弦的自由振动"></td><td><strong class="item-title">【习题 7-2】抛物线初始形状弦的自由振动</strong><span class="stem">　长为 $l$ 的两端固定弦由于受到风力作用，在初始时刻（$t=0$）形成了对称的抛物线形状（中点高度为 $h$），并且处于瞬时静止状态。试求解风力撤销后弦的自由振动问题。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-13-习题-7-3" aria-label="完成 【习题 7-3】固定-自由细杆纵向自由振动"></td><td><strong class="item-title">【习题 7-3】固定-自由细杆纵向自由振动</strong><span class="stem">　均匀细杆一端固定（$x=0$），另一端自由（$x=l$）。已知初始时刻位移为 $u(x,0)=kx$，初始速度为 $u_t(x,0)=0$。试求解杆的纵向自由振动。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-14-习题-7-4" aria-label="完成 【习题 7-4】一点受垂直力 $F_0$ 释放后的弦振动"></td><td><strong class="item-title">【习题 7-4】一点受垂直力 $F_0$ 释放后的弦振动</strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="stem">　长为 $l$ 的弦两端固定，弦中张力为 $T$，线密度为 $\rho$。在距一端 $x_0$ 处的点上施加垂直于弦的外力，已知垂直分力为 $F_0$ 使弦静态平衡。若外力突然撤销，试求解弦的自由振动问题。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-15-习题-7-5" aria-label="完成 【习题 7-5】拉伸后释放的固定-自由细杆"></td><td><strong class="item-title">【习题 7-5】拉伸后释放的固定-自由细杆</strong><span class="stem">　长为 $l$、截面积为 $S$、杨氏模量为 $Y$、密度为 $\rho$ 的细杆，一端固定（$x=0$），另一端受纵向外力 $F_0$ 作用而伸长静止。试求解外力 $F_0$ 突然撤销后杆的自由振动问题。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-16-习题-7-7" aria-label="完成 【习题 7-7】第三类边界：弹簧固结细杆自由振动"></td><td><strong class="item-title">【习题 7-7】第三类边界：弹簧固结细杆自由振动</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　细杆一端（$x=0$）被弹性固结（弹性系数为 $k$），另一端（$x=l$）受纵向力 $F_0$ 作用达到静态平衡。若纵向力 $F_0$ 突然消失，试求解杆的自由纵振动问题（截面积 $S$，杨氏模量 $Y$，材料密度 $\rho$，忽略阻尼）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-20-习题-7-6" aria-label="完成 【习题 7-6】两端自由 + 非齐次方程 + 非零初值（含 $n=0$ 补正）"></td><td><strong class="item-title">【习题 7-6】两端自由 + 非齐次方程 + 非零初值（含 $n=0$ 补正）</strong><span class="stem">　求解定解问题：$u_{tt}-a^2u_{xx}=A\phi(x)\sin\omega t\ (0\le x\le l, a&gt;0, t\ge 0)$，边界条件 $u_x(0,t)=0, u_x(l,t)=0$，初始条件 $u(x,0)=\phi(x), u_t(x,0)=\psi(x)$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-24-习题-7-8" aria-label="完成 【习题 7-8】一端自由、另一端受周期力细杆受迫振动"></td><td><strong class="item-title">【习题 7-8】一端自由、另一端受周期力细杆受迫振动</strong><span class="stem">　长为 $l$ 的均匀纵杆，一端自由（$x=0$），另一端受纵向力 $F(t)=F_0\sin\omega t$ 作用（$x=l$）。设杆初始处于静止状态，求解杆的纵向受迫振动问题（截面积 $S$，杨氏模量 $Y$，密度 $\rho$）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-25-习题-7-9" aria-label="完成 【习题 7-9】交流电源驱动理想传输线通解"></td><td><strong class="item-title">【习题 7-9】交流电源驱动理想传输线通解</strong><span class="stem">　长为 $l$ 的理想传输线一端连接电动势为 $V_0\sin\omega t$ 的交流电源，另一端短路，此时传输线中的稳恒振荡问题可归结为：$u_{tt}-a^2u_{xx}=0\ (a^2=\frac{1}{L_0C_0}, 0\le x\le l, t\ge 0)$，边界条件 $u(0,t)=V_0\sin\omega t, u(l,t)=0$。试求出该问题的通解。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-31-习题-7-10" aria-label="完成 【习题 7-10】拉伸后释放的小阻尼细杆纵振动"></td><td><strong class="item-title">【习题 7-10】拉伸后释放的小阻尼细杆纵振动</strong><span class="stem">　均匀细杆一端固定（$x=0$），另一端（$x=l$）受纵向力 $F_0$ 作用达到静态平衡。若考虑介质微小阻尼作用（阻尼因子为 $\gamma$），试求解纵向力 $F_0$ 撤销后杆的小阻尼纵向振动问题（截面积 $S$，杨氏模量 $Y$，材料密度 $\rho$）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-32-习题-7-11" aria-label="完成 【习题 7-11】周期分布外力弦振动：无阻尼、小阻尼与稳定解"></td><td><strong class="item-title">【习题 7-11】周期分布外力弦振动：无阻尼、小阻尼与稳定解</strong><span class="stem">　设长为 $l$ 的两端固定弦从 $t=0$ 起受到线密度为 $F_0(x)\sin\omega t$ 的横向作用力，初静止。试分别求解：<b>(1)</b> 无阻尼解；<b>(2)</b> 小阻尼（因子 $\gamma$）解；<b>(3)</b> 讨论 $t\to+\infty$ 时的稳定解。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-33-习题-7-12" aria-label="完成 【习题 7-12】高频电压驱动有损传输线通解与稳定解"></td><td><strong class="item-title">【习题 7-12】高频电压驱动有损传输线通解与稳定解</strong><span class="stem">　长为 $l$ 的均匀传输线单位长度参数为 $R_0, L_0, C_0$（忽略漏电），初始电压与电流处处为零。若从 $t=0$ 起，一端（$x=0$）施加高频电压 $E_0\sin\omega t$，另一端（$x=l$）绝缘。试求传输线中的电压波动函数 $u(x,t)$，并讨论 $t\to+\infty$ 时的稳定解。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">变形／变式题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-7-变形-7-1a" aria-label="完成 【变形 7-1a】悬空绳边界条件与无约束自由振动建模"></td><td><strong class="item-title">【变形 7-1a】悬空绳边界条件与无约束自由振动建模</strong><span class="stem">　长为 $l$ 的均匀细弦两端不固定、悬空置于光滑水平桌面上，初始状态已知。建立该自由体系的定解问题。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-17-变形-7-4a" aria-label="完成 【变形 7-4a】中点拨弦 $x_0=l/2$ 谐频偶数阶全消"></td><td><strong class="item-title">【变形 7-4a】中点拨弦 $x_0=l/2$ 谐频偶数阶全消</strong><span class="stem">　在【习题 7-4】中，若施加垂直外力 $F_0$ 的位置恰好位于弦的中点 $x_0 = l/2$，求外力撤销后的振动解，并从驻波波节物理意义解释为何所有偶次谐频全部消失。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-21-变形-7-7a" aria-label="完成 【变形 7-7a】共振情形 $\omega=\omega_m$ 特解与长期项发散"></td><td><strong class="item-title">【变形 7-7a】共振情形 $\omega=\omega_m$ 特解与长期项发散</strong><span class="stem">　在【例 7.7】中，若外加交变策动力的频率严格等于系统的第 $m$ 阶固有角频率，即 $\omega = \omega_m = \frac{m\pi a}{l}$，求此时受迫振动的闭合表达式。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-26-变形-7-8a" aria-label="完成 【变形 7-8a】右端改受恒力 $F_0$ 的齐次化与稳态振荡"></td><td><strong class="item-title">【变形 7-8a】右端改受恒力 $F_0$ 的齐次化与稳态振荡</strong><span class="stem">　在【例 7.8】中，若右端施加的外力不是交变载荷，而是自 $t=0$ 起持续施加恒定拉力，即 $u_x(l,t) = \frac{F_0}{YS} = C$，其余初始静止条件不变，求位移响应。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-34-变形-7-11a" aria-label="完成 【变形 7-11a】阻尼外力改余弦 $F_0(x)\cos\omega t$ 的稳态解"></td><td><strong class="item-title">【变形 7-11a】阻尼外力改余弦 $F_0(x)\cos\omega t$ 的稳态解</strong><span class="stem">　在【习题 7-11】中，若施加的分布交变横向外力改为余弦激励 $F_0(x)\cos\omega t$，其余参数与初始条件完全不变，直接推导其长时稳态解。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-35-7-F6-01" aria-label="完成 【7-F6-01】前两阶角频率与中点节点"></td><td><strong class="item-title">【7-F6-01】前两阶角频率与中点节点</strong><span class="fig-refs"><a class="fig-ref" href="#fig-5">[图5]</a></span><span class="stem">　均匀弦满足 $u_{tt}=9u_{xx}$，$0&lt;x&lt;\pi$，两端固定。<b>（1）</b>填空：第一、第二阶固有角频率依次为 ____、____。<b>（2）</b>单选：单独激发前两阶中的某一阶时，哪一阶的中点始终是节点？A. 仅第一阶；B. 仅第二阶；C. 两阶都是；D. 两阶都不是。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-36-7-F6-02" aria-label="完成 【7-F6-02】混合端点的最低两阶谱"></td><td><strong class="item-title">【7-F6-02】混合端点的最低两阶谱</strong><span class="fig-refs"><a class="fig-ref" href="#fig-6">[图6]</a></span><span class="stem">　$u_{tt}=4u_{xx}$，$0&lt;x&lt;\pi$，左端固定、右端自由。单选：哪项正确给出按从低到高排列的前两阶角频率及最低阶空间模态？A. $1,3$，$\sin(x/2)$；B. $1,3$，$\cos(x/2)$；C. $2,4$，$\sin x$；D. $0,2$，$1$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-37-7-F6-03" aria-label="完成 【7-F6-03】中点测不到哪些模态"></td><td><strong class="item-title">【7-F6-03】中点测不到哪些模态</strong><span class="fig-refs"><a class="fig-ref" href="#fig-6">[图6]</a></span><span class="stem">　在区间 $0&lt;x&lt;l$ 对同一根均匀细杆分别做固-固与自-自自由振动实验。传感器只测 $x=l/2$ 的位移。针对正整数编号 $n$，写出两种实验中单独激发却始终测不到的模态编号，并说明自-自零模态在中点是否可见。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-38-7-F6-04" aria-label="完成 【7-F6-04】双自由杆的平均位移"></td><td><strong class="item-title">【7-F6-04】双自由杆的平均位移</strong><span class="fig-refs"><a class="fig-ref" href="#fig-7">[图7]</a></span><span class="stem">　自由端细杆满足 $u_{tt}-u_{xx}=6$（$0&lt;x&lt;\pi$），$u_x(0,t)=u_x(\pi,t)=0$，$u(x,0)=2+\cos x$，$u_t(x,0)=3$。填空：空间平均位移 $M(t)=\dfrac{1}{\pi}\int_0^\pi u(x,t)\,\mathrm dx=$ ____。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-39-7-F6-05" aria-label="完成 【7-F6-05】边界抬升后的内源"></td><td><strong class="item-title">【7-F6-05】边界抬升后的内源</strong><span class="fig-refs"><a class="fig-ref" href="#fig-8">[图8]</a></span><span class="stem">　$u_{tt}-u_{xx}=0$（$0&lt;x&lt;1$），$u(0,t)=0$，$u(1,t)=t^3$，初位移及初速度均为零。取 $w=xt^3$，令 $v=u-w$。<b>（1）</b>单选：$v$ 方程右端是 A. $6xt$，B. $-6xt$，C. $6t$，D. $-6t$。<b>（2）</b>简答：写出 $v$ 的边界与初值，并说明内源为何带负号。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-40-7-F6-06" aria-label="完成 【7-F6-06】零初速的衰减模态系数"></td><td><strong class="item-title">【7-F6-06】零初速的衰减模态系数</strong><span class="fig-refs"><a class="fig-ref" href="#fig-9">[图9]</a></span><span class="stem">　$u_{tt}+2u_t-5u_{xx}=0$，$0&lt;x&lt;\pi$，两端固定，$u(x,0)=2\sin x$，$u_t(x,0)=0$。写成 $u=e^{-t}(A\cos\beta t+B\sin\beta t)\sin x$，填空：$\beta=$ ____，$B=$ ____。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-41-7-F6-07" aria-label="完成 【7-F6-07】走出小阻尼后的时间因子"></td><td><strong class="item-title">【7-F6-07】走出小阻尼后的时间因子</strong><span class="fig-refs"><a class="fig-ref" href="#fig-9">[图9]</a></span><span class="stem">　$u_{tt}+2\gamma u_t-4u_{xx}=0$，$0&lt;x&lt;\pi$，两端固定，$u(x,0)=\sin x$，$u_t(x,0)=0$。只考察被激发的第一模态。判断 $\gamma=2$ 与 $\gamma=3$ 时的阻尼类型，分别写出时间通解的形式，并用初值求出临界阻尼情形的时间因子。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-42-7-F6-08" aria-label="完成 【7-F6-08】抛物线释弦与指定时刻读数"></td><td><strong class="item-title">【7-F6-08】抛物线释弦与指定时刻读数</strong><span class="fig-refs"><a class="fig-ref" href="#fig-5">[图5]</a></span><span class="stem">　两端固定弦长 $\pi$、波速 $2$，其初位移为 $x(\pi-x)$、初速度为零。求位移 $u(x,t)$ 的完整正弦级数，再求 $u(\pi/2,\pi/4)$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-43-7-F6-09" aria-label="完成 【7-F6-09】静态抬升与两种初值模态"></td><td><strong class="item-title">【7-F6-09】静态抬升与两种初值模态</strong><span class="fig-refs"><a class="fig-ref" href="#fig-8">[图8]</a></span><span class="stem">　$u_{tt}-u_{xx}=2$（$0&lt;x&lt;1$），$u(0,t)=0$，$u(1,t)=2$。给定 $u(x,0)=x(3-x)+\sin(\pi x)$、$u_t(x,0)=2\pi\sin(2\pi x)$。求静态平衡位移与完整振动解，并检验初值和边界。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-44-7-F6-10" aria-label="完成 【7-F6-10】有阻尼单模态在固有频率处受迫"></td><td><strong class="item-title">【7-F6-10】有阻尼单模态在固有频率处受迫</strong><span class="fig-refs"><a class="fig-ref" href="#fig-9">[图9]</a></span><span class="stem">　$u_{tt}+2u_t-4u_{xx}=8\sin x\sin(2t)$，$0&lt;x&lt;\pi$，两端固定，初位移和初速度均为零。求完整位移与长时周期稳态位移，并指出稳态模态振幅。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+</div>
+<section id="figures-section"><h2>附录 · 本章核心配图集（共 10 图 / 10 框，单框 ≤ 4 子图）</h2><div class="fig-grid">
+<figure class="fig-card fig-wide" id="fig-1"><div class="fig-head"><span class="fig-badge">图 1</span><span class="fig-title">弦的横振动 · 微元张力正交分解</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-label="弦的横振动 · 微元张力正交分解" class="micro-svg" data-svg-id="f1_fig_7_1_string" data-fig-scope="f1">
+  <title>弦的横振动 · 微元张力正交分解</title>
+  
+  <style>[data-fig-scope="f1"] text{ font-family: "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif; }[data-fig-scope="f1"] path, [data-fig-scope="f1"] line{ stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="f1_fig_7_1_string_arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#1d4ed8"/></marker>
+    <marker id="f1_fig_7_1_string_arr-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#dc2626"/></marker>
+    <marker id="f1_fig_7_1_string_arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#047857"/></marker>
+    <marker id="f1_fig_7_1_string_arr-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#b45309"/></marker>
+    <marker id="f1_fig_7_1_string_arr-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="512" fill="#ffffff"/>
+  <text x="32" y="38" fill="#0f172a" font-size="24" font-weight="700">弦的横振动 · 微元 [x, x+Δx] 隔离受力与直角分解</text>
+  <text x="32" y="65" fill="#475569" font-size="15.5">局部放大图（竖直向上为正）：两端张力沿切线方向，水平分力等长抵消，右端更陡故竖直合力向上</text>
+
+  <g data-part="part1">
+    <g data-part="string">
+      <line x1="70" y1="435" x2="865" y2="435" stroke="#64748b" stroke-width="1.6" marker-end="url(#f1_fig_7_1_string_arr-s)"/>
+      <line x1="70" y1="435" x2="70" y2="88" stroke="#64748b" stroke-width="1.6" marker-end="url(#f1_fig_7_1_string_arr-s)"/>
+      <text x="875" y="440" fill="#334155" font-size="17" font-weight="600">x</text>
+      <text x="60" y="94" fill="#334155" font-size="17" font-weight="600" text-anchor="end">u</text>
+      <text x="60" y="455" fill="#475569" font-size="16" text-anchor="end">O</text>
+
+      <path d="M135.0,360.2 L145.0,360.7 L155.0,360.9 L165.0,361.1 L175.0,361.0 L185.0,360.8 L195.0,360.3 L205.0,359.8 L215.0,359.0 L225.0,358.1 L235.0,357.0 L245.0,355.7 L255.0,354.3 L265.0,352.6 L275.0,350.9 L285.0,348.9 L295.0,346.8 L305.0,344.4 L315.0,342.0 L325.0,339.3 L335.0,336.5" stroke="#94a3b8" stroke-width="2.4" stroke-dasharray="7 6" fill="none"/>
+      <path d="M560.0,227.2 L570.0,220.6 L580.0,214.3 L590.0,208.4 L600.0,202.9 L610.0,197.7 L620.0,192.9 L630.0,188.4 L640.0,184.3 L650.0,180.6 L660.0,177.2 L670.0,174.2 L680.0,171.5 L690.0,169.2 L700.0,167.3 L710.0,165.7 L720.0,164.5 L730.0,163.6" stroke="#94a3b8" stroke-width="2.4" stroke-dasharray="7 6" fill="none"/>
+    </g>
+
+    <g data-part="seg">
+      <line x1="340.0" y1="335.0" x2="340.0" y2="435" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <line x1="560.0" y1="227.2" x2="560.0" y2="435" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+      <line x1="360.0" y1="431" x2="360.0" y2="339.0" stroke="#2563eb" stroke-width="1.8" marker-start="url(#f1_fig_7_1_string_arr-b)" marker-end="url(#f1_fig_7_1_string_arr-b)"/>
+      <text x="370.0" y="394" fill="#1d4ed8" font-size="16.5" font-weight="600">u(x,t)</text>
+
+      <line x1="340.0" y1="335.0" x2="586.0" y2="335.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <line x1="580.0" y1="331.0" x2="580.0" y2="231.2" stroke="#047857" stroke-width="1.8" marker-start="url(#f1_fig_7_1_string_arr-g)" marker-end="url(#f1_fig_7_1_string_arr-g)"/>
+      <text x="592.0" y="286.1" fill="#047857" font-size="16.5" font-weight="600">Δu</text>
+
+      <path d="M340.0,335.0 L350.0,331.9 L360.0,328.7 L370.0,325.2 L380.0,321.6 L390.0,317.8 L400.0,313.9 L410.0,309.8 L420.0,305.5 L430.0,301.0 L440.0,296.4 L450.0,291.6 L460.0,286.6 L470.0,281.4 L480.0,276.1 L490.0,270.6 L500.0,264.9 L510.0,259.0 L520.0,253.0 L530.0,246.8 L540.0,240.5 L550.0,233.9 L560.0,227.2" stroke="#b45309" stroke-width="6" fill="none"/>
+
+      <line x1="445" y1="290.0" x2="445" y2="155" stroke="#dc2626" stroke-width="2.8" marker-end="url(#f1_fig_7_1_string_arr-r)"/>
+      <text x="433" y="176" fill="#dc2626" font-size="18.5" font-weight="700" text-anchor="end">a = u<tspan baseline-shift="sub" font-size="13">tt</tspan>（向上加速）</text>
+
+      <text x="468" y="366" fill="#92400e" font-size="17" font-weight="600" text-anchor="middle">微元质量 dm = ρΔx</text>
+
+      <text x="340.0" y="458" fill="#0f172a" font-size="18" font-weight="600" text-anchor="middle">x</text>
+      <text x="560.0" y="458" fill="#0f172a" font-size="18" font-weight="600" text-anchor="middle">x + Δx</text>
+      <line x1="340.0" y1="468" x2="340.0" y2="480" stroke="#b45309" stroke-width="1.8"/>
+      <line x1="560.0" y1="468" x2="560.0" y2="480" stroke="#b45309" stroke-width="1.8"/>
+      <line x1="340.0" y1="474" x2="560.0" y2="474" stroke="#b45309" stroke-width="1.8"/>
+      <text x="450" y="497" fill="#b45309" font-size="16.5" font-weight="600" text-anchor="middle">微元区间 Δx</text>
+    </g>
+
+    <g data-part="T">
+      <polygon points="340.0,335.0 175.0,335.0 175.0,384.5" fill="#eff6ff" fill-opacity="0.72" stroke="none"/>
+      <line x1="340.0" y1="335.0" x2="175.0" y2="335.0" stroke="#047857" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#f1_fig_7_1_string_arr-g)"/>
+      <line x1="175.0" y1="335.0" x2="175.0" y2="384.5" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#f1_fig_7_1_string_arr-r)"/>
+      <path d="M187.0,335.0 V347.0 H175.0" stroke="#475569" stroke-width="1.3" fill="none"/>
+      <line x1="340.0" y1="335.0" x2="175.0" y2="384.5" stroke="#1d4ed8" stroke-width="2.8" marker-end="url(#f1_fig_7_1_string_arr-b)"/>
+      <path d="M272.0,335.0 A68.0,68.0 0 0,0 274.9,354.5" stroke="#b45309" stroke-width="2" fill="none"/>
+      <text x="256.0" y="353.0" fill="#b45309" font-size="17" font-weight="700" text-anchor="middle">θ<tspan baseline-shift="sub" font-size="12">1</tspan></text>
+      <text x="257.5" y="324.0" fill="#047857" font-size="16.5" font-weight="600" text-anchor="middle">T<tspan baseline-shift="sub" font-size="12">1</tspan> cos θ<tspan baseline-shift="sub" font-size="12">1</tspan></text>
+      <text x="265.5" y="385.8" fill="#1d4ed8" font-size="18" font-weight="700" text-anchor="middle">T<tspan baseline-shift="sub" font-size="13">1</tspan></text>
+      <text x="163.0" y="365.8" fill="#dc2626" font-size="16.5" font-weight="700" text-anchor="end">T<tspan baseline-shift="sub" font-size="12">1</tspan> sin θ<tspan baseline-shift="sub" font-size="12">1</tspan></text>
+
+      <polygon points="560.0,227.2 725.0,227.2 725.0,115.0" fill="#eff6ff" fill-opacity="0.72" stroke="none"/>
+      <line x1="560.0" y1="227.2" x2="725.0" y2="227.2" stroke="#047857" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#f1_fig_7_1_string_arr-g)"/>
+      <line x1="725.0" y1="227.2" x2="725.0" y2="115.0" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#f1_fig_7_1_string_arr-r)"/>
+      <path d="M713.0,227.2 V215.2 H725.0" stroke="#475569" stroke-width="1.3" fill="none"/>
+      <line x1="560.0" y1="227.2" x2="725.0" y2="115.0" stroke="#1d4ed8" stroke-width="2.8" marker-end="url(#f1_fig_7_1_string_arr-b)"/>
+      <path d="M622.0,227.2 A62.0,62.0 0 0,0 611.3,192.3" stroke="#b45309" stroke-width="2" fill="none"/>
+      <text x="640.0" y="213.2" fill="#b45309" font-size="17" font-weight="700" text-anchor="middle">θ<tspan baseline-shift="sub" font-size="12">2</tspan></text>
+      <text x="642.5" y="251.2" fill="#047857" font-size="16.5" font-weight="600" text-anchor="middle">T<tspan baseline-shift="sub" font-size="12">2</tspan> cos θ<tspan baseline-shift="sub" font-size="12">2</tspan></text>
+      <text x="624.5" y="159.1" fill="#1d4ed8" font-size="18" font-weight="700" text-anchor="middle">T<tspan baseline-shift="sub" font-size="13">2</tspan></text>
+      <text x="739.0" y="177.1" fill="#dc2626" font-size="16.5" font-weight="700" text-anchor="start">T<tspan baseline-shift="sub" font-size="12">2</tspan> sin θ<tspan baseline-shift="sub" font-size="12">2</tspan></text>
+
+      <circle cx="340.0" cy="335.0" r="4.5" fill="#0f172a"/>
+      <circle cx="560.0" cy="227.2" r="4.5" fill="#0f172a"/>
+    </g>
+  </g>
+</svg></div><div class="fig-meta-refs">知识点：K1.2 ｜ 题目：D2</div></figure>
+<figure class="fig-card fig-wide" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">细杆的纵振动 · 截面受力与轴向应变</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" role="img" aria-label="细杆的纵振动 · 截面受力与轴向应变" class="micro-svg" data-svg-id="f2_fig_7_1_rod" data-fig-scope="f2">
+<title >细杆的纵振动 · 截面受力与轴向应变</title>
+  
+<style >[data-fig-scope="f2"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f2"] path, [data-fig-scope="f2"] line{stroke-linecap:round;stroke-linejoin:round}</style>
+<defs ><marker id="f2_fig_7_1_rod_b" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#1d55a5" stroke-width="0" fill="#1d55a5"/></marker>
+<marker id="f2_fig_7_1_rod_r" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#b42332" stroke-width="0" fill="#b42332"/></marker>
+<marker id="f2_fig_7_1_rod_g" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#13745c" stroke-width="0" fill="#13745c"/></marker>
+<marker id="f2_fig_7_1_rod_a" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#955200" stroke-width="0" fill="#955200"/></marker>
+<marker id="f2_fig_7_1_rod_d" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#64748b" stroke-width="0" fill="#64748b"/></marker>
+<marker id="f2_fig_7_1_rod_m" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#475569" stroke-width="0" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="900" height="450" rx="0" fill="#ffffff" stroke="none"/>
+<text x="32" y="42" fill="#17263c" font-size="26" text-anchor="start" font-weight="650" xml:space="preserve">细杆的纵振动 · 截面受力与轴向应变</text>
+<g data-part="part1"><text x="32" y="73" fill="#475569" font-size="17" text-anchor="start" xml:space="preserve">参考坐标沿未变形杆取值 · 杨氏模量 Y，体密度 ρ，截面积 S</text>
+<line x1="86" y1="162" x2="86" y2="206" stroke="#17263c" stroke-width="2.4"/>
+<line x1="86" y1="164" x2="76" y2="172" stroke="#64748b" stroke-width="1.5"/>
+<line x1="86" y1="174" x2="76" y2="182" stroke="#64748b" stroke-width="1.5"/>
+<line x1="86" y1="184" x2="76" y2="192" stroke="#64748b" stroke-width="1.5"/>
+<line x1="86" y1="194" x2="76" y2="202" stroke="#64748b" stroke-width="1.5"/>
+<rect x="86" y="157" width="672" height="54" rx="0" fill="#eaf2fc" stroke="#1d55a5"/>
+<line x1="86" y1="184" x2="838" y2="184" stroke="#64748b" stroke-width="1.3" stroke-dasharray="6 6" marker-end="url(#f2_fig_7_1_rod_d)"/>
+<text x="86" y="240" fill="#475569" font-size="17" text-anchor="middle" xml:space="preserve">x=0（固定）</text>
+<text x="758" y="240" fill="#475569" font-size="17" text-anchor="middle" xml:space="preserve">x=l</text>
+<text x="853" y="189" fill="#475569" font-size="17" text-anchor="middle" xml:space="preserve">+x</text>
+<line x1="758" y1="159" x2="835" y2="159" stroke="#b42332" stroke-width="2.6" marker-end="url(#f2_fig_7_1_rod_r)"/>
+<text x="799" y="143" fill="#b42332" font-size="18" text-anchor="middle" xml:space="preserve">F(t)</text>
+<g data-part="seg"><rect x="310" y="157" width="244" height="54" rx="0" fill="#fff1d8" stroke="#955200"/>
+<ellipse cx="310" cy="184" rx="12" ry="27" stroke="#955200" fill="#ffe1a8" stroke-width="1.7"/>
+<ellipse cx="554" cy="184" rx="12" ry="27" stroke="#955200" fill="#ffe1a8" stroke-width="1.7"/>
+<text x="432" y="190" fill="#955200" font-size="20" text-anchor="middle" xml:space="preserve">微元质量 ρSΔx</text>
+<line x1="310" y1="153" x2="310" y2="124" stroke="#cbd5e1" stroke-width="1.5"/>
+<line x1="554" y1="153" x2="554" y2="124" stroke="#cbd5e1" stroke-width="1.5"/>
+<line x1="310" y1="124" x2="165" y2="124" stroke="#1d55a5" stroke-width="2.6" marker-end="url(#f2_fig_7_1_rod_b)"/>
+<line x1="554" y1="124" x2="731" y2="124" stroke="#1d55a5" stroke-width="2.6" marker-end="url(#f2_fig_7_1_rod_b)"/>
+<text x="235" y="112" fill="#1d55a5" font-size="19" text-anchor="middle" xml:space="preserve">P(x,t) S</text>
+<text x="657" y="112" fill="#1d55a5" font-size="19" text-anchor="middle" xml:space="preserve">P(x+Δx,t) S</text>
+<line x1="566" y1="193" x2="602" y2="224" stroke="#955200" stroke-width="1.5"/>
+<text x="612" y="231" fill="#955200" font-size="18" text-anchor="start" xml:space="preserve">截面积 S</text>
+<line x1="310" y1="212" x2="310" y2="261" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="554" y1="212" x2="554" y2="261" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>
+<text x="310" y="249" fill="#475569" font-size="18" text-anchor="middle" xml:space="preserve">x</text>
+<text x="554" y="249" fill="#475569" font-size="18" text-anchor="middle" xml:space="preserve">x+Δx</text>
+<line x1="310" y1="262" x2="310" y2="274" stroke="#955200" stroke-width="1.5"/>
+<line x1="554" y1="262" x2="554" y2="274" stroke="#955200" stroke-width="1.5"/>
+<line x1="310" y1="268" x2="554" y2="268" stroke="#955200" stroke-width="1.5"/>
+<text x="432.0" y="294" fill="#955200" font-size="18" text-anchor="middle" xml:space="preserve">微元 [x, x+Δx]</text>
+<line x1="379" y1="226" x2="493" y2="226" stroke="#b42332" stroke-width="2.6" marker-end="url(#f2_fig_7_1_rod_r)"/>
+<text x="434" y="249" fill="#b42332" font-size="18" text-anchor="middle" xml:space="preserve">a = u<tspan baseline-shift="sub" font-size="13.0">tt</tspan></text></g>
+<rect x="32" y="318" width="836" height="113" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="51" y="349" fill="#17263c" font-size="19" text-anchor="start" font-weight="650" xml:space="preserve">端点位移</text>
+<line x1="179" y1="386" x2="755" y2="386" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="310" y1="365" x2="378" y2="365" stroke="#13745c" stroke-width="2.6" marker-end="url(#f2_fig_7_1_rod_g)"/>
+<line x1="554" y1="365" x2="660" y2="365" stroke="#13745c" stroke-width="2.6" marker-end="url(#f2_fig_7_1_rod_g)"/>
+<text x="344" y="347" fill="#13745c" font-size="17" text-anchor="middle" xml:space="preserve">u(x,t)</text>
+<text x="607" y="347" fill="#13745c" font-size="17" text-anchor="middle" xml:space="preserve">u(x+Δx,t)</text>
+<line x1="310" y1="358" x2="310" y2="392" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 4"/>
+<line x1="378" y1="358" x2="378" y2="392" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 4"/>
+<line x1="554" y1="358" x2="554" y2="392" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 4"/>
+<line x1="660" y1="358" x2="660" y2="392" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 4"/>
+<text x="450" y="415" fill="#475569" font-size="18" text-anchor="middle" xml:space="preserve">伸长量 Δu = u(x+Δx,t) − u(x,t)     应变 u<tspan baseline-shift="sub" font-size="13.0">x</tspan> = lim(Δu/Δx)（Δx→0）</text>
+</g>
+</svg></div><div class="fig-meta-refs">知识点：K1.3 ｜ 题目：D2</div></figure>
+<figure class="fig-card fig-wide" id="fig-3"><div class="fig-head"><span class="fig-badge">图 3</span><span class="fig-title">弹性支承 · 端面力平衡与撤力初值</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 590" role="img" aria-label="弹性支承 · 端面力平衡与撤力初值" class="micro-svg" data-svg-id="f3_fig_7_1_spring" data-fig-scope="f3">
+<title >弹性支承 · 端面力平衡与撤力初值</title>
+  
+<style >[data-fig-scope="f3"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f3"] path, [data-fig-scope="f3"] line{stroke-linecap:round;stroke-linejoin:round}</style>
+<defs ><marker id="f3_fig_7_1_spring_b" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#1d55a5" stroke-width="0" fill="#1d55a5"/></marker>
+<marker id="f3_fig_7_1_spring_r" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#b42332" stroke-width="0" fill="#b42332"/></marker>
+<marker id="f3_fig_7_1_spring_g" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#13745c" stroke-width="0" fill="#13745c"/></marker>
+<marker id="f3_fig_7_1_spring_a" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#955200" stroke-width="0" fill="#955200"/></marker>
+<marker id="f3_fig_7_1_spring_d" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#64748b" stroke-width="0" fill="#64748b"/></marker>
+<marker id="f3_fig_7_1_spring_m" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#475569" stroke-width="0" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="900" height="590" rx="0" fill="#ffffff" stroke="none"/>
+<text x="32" y="42" fill="#17263c" font-size="26" text-anchor="start" font-weight="650" xml:space="preserve">弹性支承 · 端面力平衡与撤力初值</text>
+<g data-part="part1"><rect x="32" y="69" width="408" height="264" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="460" y="69" width="408" height="264" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="236" y="103" fill="#17263c" font-size="21" text-anchor="middle" font-weight="650" xml:space="preserve">左端 x=0 · 弹簧拉伸</text>
+<text x="664" y="103" fill="#17263c" font-size="21" text-anchor="middle" font-weight="650" xml:space="preserve">右端 x=l · 弹簧压缩</text>
+<rect x="242" y="198" width="168" height="26" rx="0" fill="#eaf2fc" stroke="#1d55a5"/>
+<path d="M54,211 L69.67,216 L85.33,206 L101.00,216 L116.67,206 L132.33,216 L148.00,206 L163.67,216 L179.33,206 L195.00,216 L210.67,206 L226.33,216 L242,211" stroke="#1d55a5" stroke-width="2.6" fill="none"/>
+<line x1="54" y1="189" x2="54" y2="233" stroke="#17263c" stroke-width="2.4"/>
+<line x1="54" y1="191" x2="44" y2="199" stroke="#64748b" stroke-width="1.5"/>
+<line x1="54" y1="201" x2="44" y2="209" stroke="#64748b" stroke-width="1.5"/>
+<line x1="54" y1="211" x2="44" y2="219" stroke="#64748b" stroke-width="1.5"/>
+<line x1="54" y1="221" x2="44" y2="229" stroke="#64748b" stroke-width="1.5"/>
+<line x1="193" y1="193" x2="193" y2="252" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="242" y1="224" x2="242" y2="251" stroke="#cbd5e1" stroke-width="1.5"/>
+<line x1="193" y1="250" x2="242" y2="250" stroke="#13745c" stroke-width="2.6" marker-end="url(#f3_fig_7_1_spring_g)"/>
+<text x="250" y="256" fill="#13745c" font-size="16" text-anchor="start" xml:space="preserve">u &gt; 0</text>
+<line x1="242" y1="135" x2="242" y2="195" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4 4"/>
+<line x1="242" y1="183" x2="149" y2="183" stroke="#b42332" stroke-width="2.6" marker-end="url(#f3_fig_7_1_spring_r)"/>
+<text x="177" y="173" fill="#b42332" font-size="18" text-anchor="middle" xml:space="preserve">−ku</text>
+<line x1="242" y1="147" x2="336" y2="147" stroke="#1d55a5" stroke-width="2.6" marker-end="url(#f3_fig_7_1_spring_b)"/>
+<text x="304" y="137" fill="#1d55a5" font-size="18" text-anchor="middle" xml:space="preserve">+YSu<tspan baseline-shift="sub" font-size="13.0">x</tspan></text>
+<text x="102" y="235" fill="#1d55a5" font-size="18" text-anchor="middle" xml:space="preserve">k</text>
+<circle cx="242" cy="211" r="4" stroke="#17263c" stroke-width="1.6" fill="#17263c"/>
+<rect x="505" y="198" width="165" height="26" rx="0" fill="#eaf2fc" stroke="#1d55a5"/>
+<path d="M670,211 L685.00,216 L700.00,206 L715.00,216 L730.00,206 L745.00,216 L760.00,206 L775.00,216 L790.00,206 L805.00,216 L820.00,206 L835.00,216 L850,211" stroke="#1d55a5" stroke-width="2.6" fill="none"/>
+<line x1="850" y1="189" x2="850" y2="233" stroke="#17263c" stroke-width="2.4"/>
+<line x1="850" y1="191" x2="860" y2="199" stroke="#64748b" stroke-width="1.5"/>
+<line x1="850" y1="201" x2="860" y2="209" stroke="#64748b" stroke-width="1.5"/>
+<line x1="850" y1="211" x2="860" y2="219" stroke="#64748b" stroke-width="1.5"/>
+<line x1="850" y1="221" x2="860" y2="229" stroke="#64748b" stroke-width="1.5"/>
+<line x1="621" y1="193" x2="621" y2="252" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="670" y1="224" x2="670" y2="251" stroke="#cbd5e1" stroke-width="1.5"/>
+<line x1="621" y1="250" x2="670" y2="250" stroke="#13745c" stroke-width="2.6" marker-end="url(#f3_fig_7_1_spring_g)"/>
+<text x="678" y="256" fill="#13745c" font-size="16" text-anchor="start" xml:space="preserve">u &gt; 0</text>
+<line x1="670" y1="135" x2="670" y2="195" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4 4"/>
+<line x1="670" y1="183" x2="577" y2="183" stroke="#b42332" stroke-width="2.6" marker-end="url(#f3_fig_7_1_spring_r)"/>
+<text x="605" y="173" fill="#b42332" font-size="18" text-anchor="middle" xml:space="preserve">−ku</text>
+<line x1="670" y1="147" x2="576" y2="147" stroke="#1d55a5" stroke-width="2.6" marker-end="url(#f3_fig_7_1_spring_b)"/>
+<text x="608" y="137" fill="#1d55a5" font-size="18" text-anchor="middle" xml:space="preserve">−YSu<tspan baseline-shift="sub" font-size="13.0">x</tspan></text>
+<text x="784" y="235" fill="#1d55a5" font-size="18" text-anchor="middle" xml:space="preserve">k</text>
+<circle cx="670" cy="211" r="4" stroke="#17263c" stroke-width="1.6" fill="#17263c"/>
+<text x="236" y="285" fill="#17263c" font-size="20" text-anchor="middle" xml:space="preserve">YSu<tspan baseline-shift="sub" font-size="14.4">x</tspan> − ku = 0</text>
+<text x="664" y="285" fill="#17263c" font-size="20" text-anchor="middle" xml:space="preserve">−YSu<tspan baseline-shift="sub" font-size="14.4">x</tspan> − ku = 0</text>
+<text x="236" y="315" fill="#17263c" font-size="18" text-anchor="middle" xml:space="preserve">u<tspan baseline-shift="sub" font-size="13.0">x</tspan>(0,t) − [k/(YS)]u(0,t) = 0</text>
+<text x="664" y="315" fill="#17263c" font-size="18" text-anchor="middle" xml:space="preserve">u<tspan baseline-shift="sub" font-size="13.0">x</tspan>(l,t) + [k/(YS)]u(l,t) = 0</text>
+<rect x="32" y="352" width="836" height="218" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="51" y="387" fill="#17263c" font-size="21" text-anchor="start" font-weight="650" xml:space="preserve">习题 7-7 · 右端 F<tspan baseline-shift="sub" font-size="15.1">0</tspan> 作用下的静伸长</text>
+<line x1="85" y1="433" x2="85" y2="477" stroke="#17263c" stroke-width="2.4"/>
+<line x1="85" y1="435" x2="75" y2="443" stroke="#64748b" stroke-width="1.5"/>
+<line x1="85" y1="445" x2="75" y2="453" stroke="#64748b" stroke-width="1.5"/>
+<line x1="85" y1="455" x2="75" y2="463" stroke="#64748b" stroke-width="1.5"/>
+<line x1="85" y1="465" x2="75" y2="473" stroke="#64748b" stroke-width="1.5"/>
+<path d="M85,455 L100.42,460 L115.83,450 L131.25,460 L146.67,450 L162.08,460 L177.50,450 L192.92,460 L208.33,450 L223.75,460 L239.17,450 L254.58,460 L270,455" stroke="#1d55a5" stroke-width="2.6" fill="none"/>
+<rect x="270" y="441" width="473" height="28" rx="0" fill="#eaf2fc" stroke="#1d55a5"/>
+<line x1="743" y1="455" x2="825" y2="455" stroke="#b42332" stroke-width="2.6" marker-end="url(#f3_fig_7_1_spring_r)"/>
+<text x="798" y="439" fill="#b42332" font-size="20" text-anchor="middle" xml:space="preserve">F<tspan baseline-shift="sub" font-size="14.4">0</tspan></text>
+<line x1="174" y1="415" x2="174" y2="508" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5 5"/>
+<line x1="270" y1="469" x2="270" y2="509" stroke="#cbd5e1" stroke-width="1.5"/>
+<line x1="498" y1="469" x2="498" y2="509" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5 5"/>
+<line x1="616" y1="469" x2="616" y2="509" stroke="#cbd5e1" stroke-width="1.5"/>
+<line x1="174" y1="506" x2="270" y2="506" stroke="#13745c" stroke-width="2.6" marker-end="url(#f3_fig_7_1_spring_g)"/>
+<line x1="270" y1="506" x2="498" y2="506" stroke="#64748b" stroke-width="2.6" stroke-dasharray="5 5" marker-end="url(#f3_fig_7_1_spring_d)"/>
+<line x1="498" y1="506" x2="616" y2="506" stroke="#955200" stroke-width="2.6" marker-end="url(#f3_fig_7_1_spring_a)"/>
+<text x="222" y="539" fill="#13745c" font-size="17" text-anchor="middle" xml:space="preserve">弹簧伸长 F<tspan baseline-shift="sub" font-size="12.2">0</tspan>/k</text>
+<text x="388" y="539" fill="#475569" font-size="17" text-anchor="middle" xml:space="preserve">参考段长 x</text>
+<text x="571" y="539" fill="#955200" font-size="17" text-anchor="middle" xml:space="preserve">杆段伸长 F<tspan baseline-shift="sub" font-size="12.2">0</tspan>x/(YS)</text>
+<circle cx="616" cy="455" r="4" stroke="#1d55a5" stroke-width="1.6" fill="#1d55a5"/>
+<text x="616" y="429" fill="#1d55a5" font-size="17" text-anchor="middle" xml:space="preserve">参考坐标 x 的材料点</text>
+<text x="422" y="429" fill="#1d55a5" font-size="18" text-anchor="middle" xml:space="preserve">P = F<tspan baseline-shift="sub" font-size="13.0">0</tspan>/S</text>
+</g>
+</svg></div><div class="fig-meta-refs">知识点：K1.7 ｜ 题目：习题 7-7</div></figure>
+<figure class="fig-card fig-wide" id="fig-4"><div class="fig-head"><span class="fig-badge">图 4</span><span class="fig-title">集中力拨弦 · 释放前的折线平衡</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" role="img" aria-label="集中力拨弦 · 释放前的折线平衡" class="micro-svg" data-svg-id="f4_fig_7_1_plucked" data-fig-scope="f4">
+<title >集中力拨弦 · 释放前的折线平衡</title>
+  
+<style >[data-fig-scope="f4"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f4"] path, [data-fig-scope="f4"] line{stroke-linecap:round;stroke-linejoin:round}</style>
+<defs ><marker id="f4_fig_7_1_plucked_b" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#1d55a5" stroke-width="0" fill="#1d55a5"/></marker>
+<marker id="f4_fig_7_1_plucked_r" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#b42332" stroke-width="0" fill="#b42332"/></marker>
+<marker id="f4_fig_7_1_plucked_g" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#13745c" stroke-width="0" fill="#13745c"/></marker>
+<marker id="f4_fig_7_1_plucked_a" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#955200" stroke-width="0" fill="#955200"/></marker>
+<marker id="f4_fig_7_1_plucked_d" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#64748b" stroke-width="0" fill="#64748b"/></marker>
+<marker id="f4_fig_7_1_plucked_m" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#475569" stroke-width="0" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="900" height="450" rx="0" fill="#ffffff" stroke="none"/>
+<text x="32" y="42" fill="#17263c" font-size="26" text-anchor="start" font-weight="650" xml:space="preserve">集中力拨弦 · 释放前的折线平衡</text>
+<g data-part="part1"><line x1="94" y1="355" x2="823" y2="355" stroke="#64748b" stroke-width="1.5" marker-end="url(#f4_fig_7_1_plucked_d)"/>
+<line x1="94" y1="355" x2="94" y2="85" stroke="#64748b" stroke-width="1.5" marker-end="url(#f4_fig_7_1_plucked_d)"/>
+<text x="833" y="360" fill="#475569" font-size="17" text-anchor="start" xml:space="preserve">x</text>
+<text x="85" y="88" fill="#475569" font-size="17" text-anchor="end" xml:space="preserve">u</text>
+<line x1="94" y1="333" x2="94" y2="377" stroke="#17263c" stroke-width="2.4"/>
+<line x1="94" y1="335" x2="84" y2="343" stroke="#64748b" stroke-width="1.5"/>
+<line x1="94" y1="345" x2="84" y2="353" stroke="#64748b" stroke-width="1.5"/>
+<line x1="94" y1="355" x2="84" y2="363" stroke="#64748b" stroke-width="1.5"/>
+<line x1="94" y1="365" x2="84" y2="373" stroke="#64748b" stroke-width="1.5"/>
+<line x1="804" y1="333" x2="804" y2="377" stroke="#17263c" stroke-width="2.4"/>
+<line x1="804" y1="335" x2="814" y2="343" stroke="#64748b" stroke-width="1.5"/>
+<line x1="804" y1="345" x2="814" y2="353" stroke="#64748b" stroke-width="1.5"/>
+<line x1="804" y1="355" x2="814" y2="363" stroke="#64748b" stroke-width="1.5"/>
+<line x1="804" y1="365" x2="814" y2="373" stroke="#64748b" stroke-width="1.5"/>
+<path d="M94,355 L390,187 L804,355" stroke="#1d55a5" stroke-width="4" fill="none"/>
+<line x1="390" y1="187" x2="390" y2="355" stroke="#13745c" stroke-width="1.8" stroke-dasharray="6 5"/>
+<path d="M390,344 H401 V355" stroke="#64748b" stroke-width="1.2" fill="none"/>
+<line x1="390" y1="187" x2="390" y2="82" stroke="#b42332" stroke-width="2.6" marker-end="url(#f4_fig_7_1_plucked_r)"/>
+<text x="409" y="100" fill="#b42332" font-size="22" text-anchor="start" xml:space="preserve">F<tspan baseline-shift="sub" font-size="15.8">0</tspan></text>
+<line x1="390" y1="187" x2="270" y2="255" stroke="#1d55a5" stroke-width="2.6" marker-end="url(#f4_fig_7_1_plucked_b)"/>
+<text x="251" y="232" fill="#1d55a5" font-size="21" text-anchor="middle" xml:space="preserve">T<tspan baseline-shift="sub" font-size="15.1">1</tspan></text>
+<line x1="390" y1="187" x2="510" y2="235.7" stroke="#1d55a5" stroke-width="2.6" marker-end="url(#f4_fig_7_1_plucked_b)"/>
+<text x="525" y="253" fill="#1d55a5" font-size="21" text-anchor="middle" xml:space="preserve">T<tspan baseline-shift="sub" font-size="15.1">2</tspan></text>
+<line x1="390" y1="187" x2="270" y2="187" stroke="#13745c" stroke-width="2.6" stroke-dasharray="5 4" marker-end="url(#f4_fig_7_1_plucked_g)"/>
+<line x1="390" y1="187" x2="510" y2="187" stroke="#13745c" stroke-width="2.6" stroke-dasharray="5 4" marker-end="url(#f4_fig_7_1_plucked_g)"/>
+<text x="332" y="140" fill="#13745c" font-size="17" text-anchor="middle" xml:space="preserve">T<tspan baseline-shift="sub" font-size="12.2">1</tspan> cos θ<tspan baseline-shift="sub" font-size="12.2">1</tspan></text>
+<text x="475" y="140" fill="#13745c" font-size="17" text-anchor="middle" xml:space="preserve">T<tspan baseline-shift="sub" font-size="12.2">2</tspan> cos θ<tspan baseline-shift="sub" font-size="12.2">2</tspan></text>
+<line x1="270" y1="187" x2="270" y2="255" stroke="#b42332" stroke-width="2.6" stroke-dasharray="4 4" marker-end="url(#f4_fig_7_1_plucked_r)"/>
+<line x1="510" y1="187" x2="510" y2="235.7" stroke="#b42332" stroke-width="2.6" stroke-dasharray="4 4" marker-end="url(#f4_fig_7_1_plucked_r)"/>
+<text x="253" y="166" fill="#b42332" font-size="18" text-anchor="middle" xml:space="preserve">T<tspan baseline-shift="sub" font-size="13.0">1</tspan> sin θ<tspan baseline-shift="sub" font-size="13.0">1</tspan></text>
+<text x="525" y="166" fill="#b42332" font-size="18" text-anchor="middle" xml:space="preserve">T<tspan baseline-shift="sub" font-size="13.0">2</tspan> sin θ<tspan baseline-shift="sub" font-size="13.0">2</tspan></text>
+<path d="M280,187 V197 H270 M500,187 V197 H510" stroke="#64748b" stroke-width="1.3" fill="none"/>
+<path d="M330,187 A60,60 0 0,0 337.8,216.6 M450,187 A60,60 0 0,1 445.6,209.6" stroke="#955200" stroke-width="2" fill="none"/>
+<text x="314" y="217" fill="#955200" font-size="18" text-anchor="middle" xml:space="preserve">θ<tspan baseline-shift="sub" font-size="13.0">1</tspan></text>
+<text x="476" y="216" fill="#955200" font-size="18" text-anchor="middle" xml:space="preserve">θ<tspan baseline-shift="sub" font-size="13.0">2</tspan></text>
+<line x1="426" y1="187" x2="426" y2="355" stroke="#13745c" stroke-width="2" marker-end="url(#f4_fig_7_1_plucked_g)" marker-start="url(#f4_fig_7_1_plucked_g)"/>
+<text x="441" y="314" fill="#13745c" font-size="21" text-anchor="start" xml:space="preserve">h</text>
+<circle cx="390" cy="187" r="4" stroke="#17263c" stroke-width="1.6" fill="#17263c"/>
+<text x="94" y="391" fill="#17263c" font-size="20" text-anchor="middle" xml:space="preserve">0</text>
+<text x="390" y="381" fill="#17263c" font-size="20" text-anchor="middle" xml:space="preserve">x<tspan baseline-shift="sub" font-size="14.4">0</tspan></text>
+<text x="804" y="391" fill="#17263c" font-size="20" text-anchor="middle" xml:space="preserve">l</text>
+<line x1="94" y1="391" x2="94" y2="403" stroke="#955200" stroke-width="1.5"/>
+<line x1="390" y1="391" x2="390" y2="403" stroke="#955200" stroke-width="1.5"/>
+<line x1="94" y1="397" x2="390" y2="397" stroke="#955200" stroke-width="1.5"/>
+<text x="242.0" y="423" fill="#955200" font-size="18" text-anchor="middle" xml:space="preserve">x<tspan baseline-shift="sub" font-size="13.0">0</tspan></text>
+<line x1="390" y1="391" x2="390" y2="403" stroke="#955200" stroke-width="1.5"/>
+<line x1="804" y1="391" x2="804" y2="403" stroke="#955200" stroke-width="1.5"/>
+<line x1="390" y1="397" x2="804" y2="397" stroke="#955200" stroke-width="1.5"/>
+<text x="597.0" y="423" fill="#955200" font-size="18" text-anchor="middle" xml:space="preserve">l−x<tspan baseline-shift="sub" font-size="13.0">0</tspan></text>
+</g>
+</svg></div><div class="fig-meta-refs">知识点：K1.8 ｜ 题目：习题 7-4</div></figure>
+<figure class="fig-card fig-wide" id="fig-5"><div class="fig-head"><span class="fig-badge">图 5</span><span class="fig-title">两端固定弦 · 前三阶驻波</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 553" role="img" aria-label="两端固定弦 · 前三阶驻波" class="micro-svg" data-svg-id="f5_fig_7_2_standing_wave" data-fig-scope="f5">
+<title >两端固定弦 · 前三阶驻波</title>
+<style >[data-fig-scope="f5"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f5"] path, [data-fig-scope="f5"] line{stroke-linecap:round;stroke-linejoin:round}</style>
+<defs ><marker id="f5_fig_7_2_standing_wave_b" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#1d55a5" stroke-width="0" fill="#1d55a5"/></marker>
+<marker id="f5_fig_7_2_standing_wave_r" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#b42332" stroke-width="0" fill="#b42332"/></marker>
+<marker id="f5_fig_7_2_standing_wave_g" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#13745c" stroke-width="0" fill="#13745c"/></marker>
+<marker id="f5_fig_7_2_standing_wave_a" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#955200" stroke-width="0" fill="#955200"/></marker>
+<marker id="f5_fig_7_2_standing_wave_d" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#64748b" stroke-width="0" fill="#64748b"/></marker>
+<marker id="f5_fig_7_2_standing_wave_m" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#475569" stroke-width="0" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="900" height="553" rx="0" fill="#ffffff" stroke="none"/>
+<text x="32" y="42" fill="#17263c" font-size="26" text-anchor="start" font-weight="650" xml:space="preserve">两端固定弦 · 前三阶驻波</text>
+<g data-part="part1"><g data-part="n1"><rect x="32" y="86" width="836" height="114" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="51" y="119" fill="#1d55a5" font-size="21" text-anchor="start" font-weight="650" xml:space="preserve">n=1</text>
+<text x="51" y="147" fill="#1d55a5" font-size="17" text-anchor="start" xml:space="preserve">X<tspan baseline-shift="sub" font-size="12.2">1</tspan> = sin(πx/l)</text>
+<line x1="208" y1="161" x2="757" y2="161" stroke="#64748b" stroke-width="1.4" marker-end="url(#f5_fig_7_2_standing_wave_d)"/>
+<text x="766" y="167" fill="#475569" font-size="16" text-anchor="start" xml:space="preserve">x</text>
+<path d="M208.00,161.00 L211.25,160.37 L214.50,159.74 L217.75,159.12 L221.00,158.49 L224.25,157.86 L227.50,157.24 L230.75,156.62 L234.00,155.99 L237.25,155.37 L240.50,154.76 L243.75,154.14 L247.00,153.53 L250.25,152.92 L253.50,152.31 L256.75,151.71 L260.00,151.11 L263.25,150.52 L266.50,149.92 L269.75,149.34 L273.00,148.75 L276.25,148.18 L279.50,147.60 L282.75,147.03 L286.00,146.47 L289.25,145.92 L292.50,145.36 L295.75,144.82 L299.00,144.28 L302.25,143.75 L305.50,143.22 L308.75,142.70 L312.00,142.19 L315.25,141.69 L318.50,141.19 L321.75,140.70 L325.00,140.22 L328.25,139.74 L331.50,139.28 L334.75,138.82 L338.00,138.37 L341.25,137.93 L344.50,137.50 L347.75,137.08 L351.00,136.67 L354.25,136.26 L357.50,135.87 L360.75,135.49 L364.00,135.11 L367.25,134.75 L370.50,134.39 L373.75,134.05 L377.00,133.72 L380.25,133.39 L383.50,133.08 L386.75,132.78 L390.00,132.49 L393.25,132.21 L396.50,131.94 L399.75,131.68 L403.00,131.44 L406.25,131.20 L409.50,130.98 L412.75,130.77 L416.00,130.57 L419.25,130.38 L422.50,130.20 L425.75,130.04 L429.00,129.88 L432.25,129.74 L435.50,129.61 L438.75,129.50 L442.00,129.39 L445.25,129.30 L448.50,129.22 L451.75,129.15 L455.00,129.10 L458.25,129.06 L461.50,129.02 L464.75,129.01 L468.00,129.00 L471.25,129.01 L474.50,129.02 L477.75,129.06 L481.00,129.10 L484.25,129.15 L487.50,129.22 L490.75,129.30 L494.00,129.39 L497.25,129.50 L500.50,129.61 L503.75,129.74 L507.00,129.88 L510.25,130.04 L513.50,130.20 L516.75,130.38 L520.00,130.57 L523.25,130.77 L526.50,130.98 L529.75,131.20 L533.00,131.44 L536.25,131.68 L539.50,131.94 L542.75,132.21 L546.00,132.49 L549.25,132.78 L552.50,133.08 L555.75,133.39 L559.00,133.72 L562.25,134.05 L565.50,134.39 L568.75,134.75 L572.00,135.11 L575.25,135.49 L578.50,135.87 L581.75,136.26 L585.00,136.67 L588.25,137.08 L591.50,137.50 L594.75,137.93 L598.00,138.37 L601.25,138.82 L604.50,139.28 L607.75,139.74 L611.00,140.22 L614.25,140.70 L617.50,141.19 L620.75,141.69 L624.00,142.19 L627.25,142.70 L630.50,143.22 L633.75,143.75 L637.00,144.28 L640.25,144.82 L643.50,145.36 L646.75,145.92 L650.00,146.47 L653.25,147.03 L656.50,147.60 L659.75,148.18 L663.00,148.75 L666.25,149.34 L669.50,149.92 L672.75,150.52 L676.00,151.11 L679.25,151.71 L682.50,152.31 L685.75,152.92 L689.00,153.53 L692.25,154.14 L695.50,154.76 L698.75,155.37 L702.00,155.99 L705.25,156.62 L708.50,157.24 L711.75,157.86 L715.00,158.49 L718.25,159.12 L721.50,159.74 L724.75,160.37 L728.00,161.00" stroke="#1d55a5" stroke-width="2.9" fill="none"/>
+<circle cx="208.0" cy="161" r="4" stroke="#17263c" stroke-width="1.6" fill="#ffffff"/>
+<circle cx="728.0" cy="161" r="4" stroke="#17263c" stroke-width="1.6" fill="#ffffff"/>
+<circle cx="468.0" cy="129" r="4" stroke="#1d55a5" stroke-width="1.6" fill="#1d55a5"/>
+<text x="208" y="186" fill="#475569" font-size="16" text-anchor="middle" xml:space="preserve">0</text>
+<text x="728" y="186" fill="#475569" font-size="16" text-anchor="middle" xml:space="preserve">l</text>
+<text x="815" y="127" fill="#1d55a5" font-size="18" text-anchor="middle" xml:space="preserve">2l</text></g>
+<g data-part="n2"><rect x="32" y="213" width="836" height="114" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="51" y="246" fill="#b42332" font-size="21" text-anchor="start" font-weight="650" xml:space="preserve">n=2</text>
+<text x="51" y="274" fill="#b42332" font-size="17" text-anchor="start" xml:space="preserve">X<tspan baseline-shift="sub" font-size="12.2">2</tspan> = sin(2πx/l)</text>
+<line x1="208" y1="288" x2="757" y2="288" stroke="#64748b" stroke-width="1.4" marker-end="url(#f5_fig_7_2_standing_wave_d)"/>
+<text x="766" y="294" fill="#475569" font-size="16" text-anchor="start" xml:space="preserve">x</text>
+<path d="M208.00,288.00 L211.25,286.74 L214.50,285.49 L217.75,284.24 L221.00,282.99 L224.25,281.76 L227.50,280.53 L230.75,279.31 L234.00,278.11 L237.25,276.92 L240.50,275.75 L243.75,274.60 L247.00,273.47 L250.25,272.36 L253.50,271.28 L256.75,270.22 L260.00,269.19 L263.25,268.19 L266.50,267.22 L269.75,266.28 L273.00,265.37 L276.25,264.50 L279.50,263.67 L282.75,262.87 L286.00,262.11 L289.25,261.39 L292.50,260.72 L295.75,260.08 L299.00,259.49 L302.25,258.94 L305.50,258.44 L308.75,257.98 L312.00,257.57 L315.25,257.20 L318.50,256.88 L321.75,256.61 L325.00,256.39 L328.25,256.22 L331.50,256.10 L334.75,256.02 L338.00,256.00 L341.25,256.02 L344.50,256.10 L347.75,256.22 L351.00,256.39 L354.25,256.61 L357.50,256.88 L360.75,257.20 L364.00,257.57 L367.25,257.98 L370.50,258.44 L373.75,258.94 L377.00,259.49 L380.25,260.08 L383.50,260.72 L386.75,261.39 L390.00,262.11 L393.25,262.87 L396.50,263.67 L399.75,264.50 L403.00,265.37 L406.25,266.28 L409.50,267.22 L412.75,268.19 L416.00,269.19 L419.25,270.22 L422.50,271.28 L425.75,272.36 L429.00,273.47 L432.25,274.60 L435.50,275.75 L438.75,276.92 L442.00,278.11 L445.25,279.31 L448.50,280.53 L451.75,281.76 L455.00,282.99 L458.25,284.24 L461.50,285.49 L464.75,286.74 L468.00,288.00 L471.25,289.26 L474.50,290.51 L477.75,291.76 L481.00,293.01 L484.25,294.24 L487.50,295.47 L490.75,296.69 L494.00,297.89 L497.25,299.08 L500.50,300.25 L503.75,301.40 L507.00,302.53 L510.25,303.64 L513.50,304.72 L516.75,305.78 L520.00,306.81 L523.25,307.81 L526.50,308.78 L529.75,309.72 L533.00,310.63 L536.25,311.50 L539.50,312.33 L542.75,313.13 L546.00,313.89 L549.25,314.61 L552.50,315.28 L555.75,315.92 L559.00,316.51 L562.25,317.06 L565.50,317.56 L568.75,318.02 L572.00,318.43 L575.25,318.80 L578.50,319.12 L581.75,319.39 L585.00,319.61 L588.25,319.78 L591.50,319.90 L594.75,319.98 L598.00,320.00 L601.25,319.98 L604.50,319.90 L607.75,319.78 L611.00,319.61 L614.25,319.39 L617.50,319.12 L620.75,318.80 L624.00,318.43 L627.25,318.02 L630.50,317.56 L633.75,317.06 L637.00,316.51 L640.25,315.92 L643.50,315.28 L646.75,314.61 L650.00,313.89 L653.25,313.13 L656.50,312.33 L659.75,311.50 L663.00,310.63 L666.25,309.72 L669.50,308.78 L672.75,307.81 L676.00,306.81 L679.25,305.78 L682.50,304.72 L685.75,303.64 L689.00,302.53 L692.25,301.40 L695.50,300.25 L698.75,299.08 L702.00,297.89 L705.25,296.69 L708.50,295.47 L711.75,294.24 L715.00,293.01 L718.25,291.76 L721.50,290.51 L724.75,289.26 L728.00,288.00" stroke="#b42332" stroke-width="2.9" fill="none"/>
+<circle cx="208.0" cy="288" r="4" stroke="#17263c" stroke-width="1.6" fill="#ffffff"/>
+<circle cx="468.0" cy="288" r="4" stroke="#17263c" stroke-width="1.6" fill="#ffffff"/>
+<circle cx="728.0" cy="288" r="4" stroke="#17263c" stroke-width="1.6" fill="#ffffff"/>
+<circle cx="338.0" cy="256" r="4" stroke="#b42332" stroke-width="1.6" fill="#b42332"/>
+<circle cx="598.0" cy="320" r="4" stroke="#b42332" stroke-width="1.6" fill="#b42332"/>
+<text x="208" y="313" fill="#475569" font-size="16" text-anchor="middle" xml:space="preserve">0</text>
+<text x="728" y="313" fill="#475569" font-size="16" text-anchor="middle" xml:space="preserve">l</text>
+<text x="815" y="254" fill="#b42332" font-size="18" text-anchor="middle" xml:space="preserve">l</text></g>
+<g data-part="n3"><rect x="32" y="340" width="836" height="114" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="51" y="373" fill="#13745c" font-size="21" text-anchor="start" font-weight="650" xml:space="preserve">n=3</text>
+<text x="51" y="401" fill="#13745c" font-size="17" text-anchor="start" xml:space="preserve">X<tspan baseline-shift="sub" font-size="12.2">3</tspan> = sin(3πx/l)</text>
+<line x1="208" y1="415" x2="757" y2="415" stroke="#64748b" stroke-width="1.4" marker-end="url(#f5_fig_7_2_standing_wave_d)"/>
+<text x="766" y="421" fill="#475569" font-size="16" text-anchor="start" xml:space="preserve">x</text>
+<path d="M208.00,415.00 L211.25,413.12 L214.50,411.24 L217.75,409.37 L221.00,407.53 L224.25,405.71 L227.50,403.92 L230.75,402.18 L234.00,400.47 L237.25,398.82 L240.50,397.22 L243.75,395.69 L247.00,394.22 L250.25,392.82 L253.50,391.50 L256.75,390.26 L260.00,389.11 L263.25,388.05 L266.50,387.08 L269.75,386.21 L273.00,385.44 L276.25,384.77 L279.50,384.20 L282.75,383.74 L286.00,383.39 L289.25,383.15 L292.50,383.02 L295.75,383.01 L299.00,383.10 L302.25,383.30 L305.50,383.61 L308.75,384.04 L312.00,384.57 L315.25,385.20 L318.50,385.94 L321.75,386.78 L325.00,387.72 L328.25,388.75 L331.50,389.87 L334.75,391.08 L338.00,392.37 L341.25,393.74 L344.50,395.19 L347.75,396.70 L351.00,398.28 L354.25,399.92 L357.50,401.60 L360.75,403.34 L364.00,405.11 L367.25,406.92 L370.50,408.76 L373.75,410.62 L377.00,412.49 L380.25,414.37 L383.50,416.26 L386.75,418.14 L390.00,420.01 L393.25,421.86 L396.50,423.69 L399.75,425.48 L403.00,427.25 L406.25,428.97 L409.50,430.64 L412.75,432.25 L416.00,433.81 L419.25,435.30 L422.50,436.72 L425.75,438.07 L429.00,439.33 L432.25,440.51 L435.50,441.61 L438.75,442.61 L442.00,443.51 L445.25,444.32 L448.50,445.02 L451.75,445.62 L455.00,446.12 L458.25,446.50 L461.50,446.78 L464.75,446.94 L468.00,447.00 L471.25,446.94 L474.50,446.78 L477.75,446.50 L481.00,446.12 L484.25,445.62 L487.50,445.02 L490.75,444.32 L494.00,443.51 L497.25,442.61 L500.50,441.61 L503.75,440.51 L507.00,439.33 L510.25,438.07 L513.50,436.72 L516.75,435.30 L520.00,433.81 L523.25,432.25 L526.50,430.64 L529.75,428.97 L533.00,427.25 L536.25,425.48 L539.50,423.69 L542.75,421.86 L546.00,420.01 L549.25,418.14 L552.50,416.26 L555.75,414.37 L559.00,412.49 L562.25,410.62 L565.50,408.76 L568.75,406.92 L572.00,405.11 L575.25,403.34 L578.50,401.60 L581.75,399.92 L585.00,398.28 L588.25,396.70 L591.50,395.19 L594.75,393.74 L598.00,392.37 L601.25,391.08 L604.50,389.87 L607.75,388.75 L611.00,387.72 L614.25,386.78 L617.50,385.94 L620.75,385.20 L624.00,384.57 L627.25,384.04 L630.50,383.61 L633.75,383.30 L637.00,383.10 L640.25,383.01 L643.50,383.02 L646.75,383.15 L650.00,383.39 L653.25,383.74 L656.50,384.20 L659.75,384.77 L663.00,385.44 L666.25,386.21 L669.50,387.08 L672.75,388.05 L676.00,389.11 L679.25,390.26 L682.50,391.50 L685.75,392.82 L689.00,394.22 L692.25,395.69 L695.50,397.22 L698.75,398.82 L702.00,400.47 L705.25,402.18 L708.50,403.92 L711.75,405.71 L715.00,407.53 L718.25,409.37 L721.50,411.24 L724.75,413.12 L728.00,415.00" stroke="#13745c" stroke-width="2.9" fill="none"/>
+<circle cx="208.0" cy="415" r="4" stroke="#17263c" stroke-width="1.6" fill="#ffffff"/>
+<circle cx="381.33333333333337" cy="415" r="4" stroke="#17263c" stroke-width="1.6" fill="#ffffff"/>
+<circle cx="554.6666666666667" cy="415" r="4" stroke="#17263c" stroke-width="1.6" fill="#ffffff"/>
+<circle cx="728.0" cy="415" r="4" stroke="#17263c" stroke-width="1.6" fill="#ffffff"/>
+<circle cx="294.6666666666667" cy="383" r="4" stroke="#13745c" stroke-width="1.6" fill="#13745c"/>
+<circle cx="468.0" cy="447" r="4" stroke="#13745c" stroke-width="1.6" fill="#13745c"/>
+<circle cx="641.3333333333333" cy="383" r="4" stroke="#13745c" stroke-width="1.6" fill="#13745c"/>
+<text x="208" y="440" fill="#475569" font-size="16" text-anchor="middle" xml:space="preserve">0</text>
+<text x="728" y="440" fill="#475569" font-size="16" text-anchor="middle" xml:space="preserve">l</text>
+<text x="815" y="381" fill="#13745c" font-size="18" text-anchor="middle" xml:space="preserve">2l/3</text></g>
+<text x="450" y="477" fill="#475569" font-size="18" text-anchor="middle" xml:space="preserve">空心为波节 X<tspan baseline-shift="sub" font-size="13.0">n</tspan>=0，实心为波腹 |X<tspan baseline-shift="sub" font-size="13.0">n</tspan>|=1 · 各行右上为波长</text>
+<rect x="32" y="494" width="836" height="56" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="450" y="526" fill="#17263c" font-size="20" text-anchor="middle" font-weight="650" xml:space="preserve">每段相邻波节间隔 l/n = 半个波长    →    波长 = 2l/n</text></g>
+</svg></div><div class="fig-meta-refs">题目：7-F6-01, 7-F6-08</div></figure>
+<figure class="fig-card fig-wide" id="fig-6"><div class="fig-head"><span class="fig-badge">图 6</span><span class="fig-title">四类边界 · 零位移与零斜率</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" role="img" aria-label="四类边界 · 零位移与零斜率" class="micro-svg" data-svg-id="f6_fig_7_2_boundary_modes" data-fig-scope="f6">
+<title >四类边界 · 零位移与零斜率</title>
+<style >[data-fig-scope="f6"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f6"] path, [data-fig-scope="f6"] line{stroke-linecap:round;stroke-linejoin:round}</style>
+<defs ><marker id="f6_fig_7_2_boundary_modes_b" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#1d55a5" stroke-width="0" fill="#1d55a5"/></marker>
+<marker id="f6_fig_7_2_boundary_modes_r" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#b42332" stroke-width="0" fill="#b42332"/></marker>
+<marker id="f6_fig_7_2_boundary_modes_g" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#13745c" stroke-width="0" fill="#13745c"/></marker>
+<marker id="f6_fig_7_2_boundary_modes_a" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#955200" stroke-width="0" fill="#955200"/></marker>
+<marker id="f6_fig_7_2_boundary_modes_d" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#64748b" stroke-width="0" fill="#64748b"/></marker>
+<marker id="f6_fig_7_2_boundary_modes_m" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#475569" stroke-width="0" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="900" height="660" rx="0" fill="#ffffff" stroke="none"/>
+<text x="32" y="42" fill="#17263c" font-size="26" text-anchor="start" font-weight="650" xml:space="preserve">四类边界 · 零位移与零斜率</text>
+<g data-part="part1"><rect x="32" y="68" width="408" height="231" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="53" y="96" fill="#17263c" font-size="21" text-anchor="start" font-weight="650" xml:space="preserve">固–固</text>
+<text x="53" y="122" fill="#1d55a5" font-size="18" text-anchor="start" xml:space="preserve">X<tspan baseline-shift="sub" font-size="13.0">n</tspan> = sin(nπx/l)，n≥1</text>
+<text x="53" y="146" fill="#475569" font-size="17" text-anchor="start" xml:space="preserve">X(0)=0，X(l)=0</text>
+<line x1="67" y1="226" x2="399" y2="226" stroke="#64748b" stroke-width="1.5"/>
+<line x1="67" y1="184" x2="67" y2="262" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="399" y1="184" x2="399" y2="262" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="67" y="253" fill="#475569" font-size="15" text-anchor="middle" xml:space="preserve">0</text>
+<text x="399" y="253" fill="#475569" font-size="15" text-anchor="middle" xml:space="preserve">l</text>
+<text x="236" y="285" fill="#475569" font-size="15" text-anchor="middle" xml:space="preserve">波长 2l/n，含 n 个半波</text>
+<path d="M67.00,226.00 L69.08,225.37 L71.15,224.74 L73.22,224.12 L75.30,223.49 L77.38,222.86 L79.45,222.24 L81.53,221.62 L83.60,220.99 L85.67,220.37 L87.75,219.76 L89.83,219.14 L91.90,218.53 L93.97,217.92 L96.05,217.31 L98.12,216.71 L100.20,216.11 L102.28,215.52 L104.35,214.92 L106.42,214.34 L108.50,213.75 L110.58,213.18 L112.65,212.60 L114.72,212.03 L116.80,211.47 L118.88,210.92 L120.95,210.36 L123.03,209.82 L125.10,209.28 L127.17,208.75 L129.25,208.22 L131.32,207.70 L133.40,207.19 L135.47,206.69 L137.55,206.19 L139.62,205.70 L141.70,205.22 L143.78,204.74 L145.85,204.28 L147.93,203.82 L150.00,203.37 L152.07,202.93 L154.15,202.50 L156.22,202.08 L158.30,201.67 L160.38,201.26 L162.45,200.87 L164.53,200.49 L166.60,200.11 L168.68,199.75 L170.75,199.39 L172.82,199.05 L174.90,198.72 L176.97,198.39 L179.05,198.08 L181.12,197.78 L183.20,197.49 L185.28,197.21 L187.35,196.94 L189.43,196.68 L191.50,196.44 L193.57,196.20 L195.65,195.98 L197.72,195.77 L199.80,195.57 L201.88,195.38 L203.95,195.20 L206.03,195.04 L208.10,194.88 L210.18,194.74 L212.25,194.61 L214.32,194.50 L216.40,194.39 L218.47,194.30 L220.55,194.22 L222.62,194.15 L224.70,194.10 L226.78,194.06 L228.85,194.02 L230.93,194.01 L233.00,194.00 L235.07,194.01 L237.15,194.02 L239.22,194.06 L241.30,194.10 L243.38,194.15 L245.45,194.22 L247.53,194.30 L249.60,194.39 L251.68,194.50 L253.75,194.61 L255.82,194.74 L257.90,194.88 L259.98,195.04 L262.05,195.20 L264.12,195.38 L266.20,195.57 L268.27,195.77 L270.35,195.98 L272.43,196.20 L274.50,196.44 L276.57,196.68 L278.65,196.94 L280.73,197.21 L282.80,197.49 L284.88,197.78 L286.95,198.08 L289.02,198.39 L291.10,198.72 L293.18,199.05 L295.25,199.39 L297.32,199.75 L299.40,200.11 L301.48,200.49 L303.55,200.87 L305.62,201.26 L307.70,201.67 L309.77,202.08 L311.85,202.50 L313.93,202.93 L316.00,203.37 L318.07,203.82 L320.15,204.28 L322.23,204.74 L324.30,205.22 L326.38,205.70 L328.45,206.19 L330.52,206.69 L332.60,207.19 L334.68,207.70 L336.75,208.22 L338.82,208.75 L340.90,209.28 L342.98,209.82 L345.05,210.36 L347.12,210.92 L349.20,211.47 L351.27,212.03 L353.35,212.60 L355.43,213.18 L357.50,213.75 L359.57,214.34 L361.65,214.92 L363.73,215.52 L365.80,216.11 L367.88,216.71 L369.95,217.31 L372.02,217.92 L374.10,218.53 L376.18,219.14 L378.25,219.76 L380.32,220.37 L382.40,220.99 L384.48,221.62 L386.55,222.24 L388.62,222.86 L390.70,223.49 L392.77,224.12 L394.85,224.74 L396.93,225.37 L399.00,226.00" stroke="#1d55a5" stroke-width="2.9" fill="none"/>
+<circle cx="67" cy="226" r="4" stroke="#1d55a5" stroke-width="1.6" fill="#ffffff"/>
+<circle cx="399" cy="226" r="4" stroke="#1d55a5" stroke-width="1.6" fill="#ffffff"/>
+<rect x="460" y="68" width="408" height="231" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="481" y="96" fill="#17263c" font-size="21" text-anchor="start" font-weight="650" xml:space="preserve">自–自</text>
+<text x="481" y="122" fill="#1d55a5" font-size="18" text-anchor="start" xml:space="preserve">X<tspan baseline-shift="sub" font-size="13.0">n</tspan> = cos(nπx/l)，n≥0</text>
+<text x="481" y="146" fill="#475569" font-size="17" text-anchor="start" xml:space="preserve">X′(0)=0，X′(l)=0</text>
+<line x1="495" y1="226" x2="827" y2="226" stroke="#64748b" stroke-width="1.5"/>
+<line x1="495" y1="184" x2="495" y2="262" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="827" y1="184" x2="827" y2="262" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="495" y="253" fill="#475569" font-size="15" text-anchor="middle" xml:space="preserve">0</text>
+<text x="827" y="253" fill="#475569" font-size="15" text-anchor="middle" xml:space="preserve">l</text>
+<text x="664" y="285" fill="#475569" font-size="15" text-anchor="middle" xml:space="preserve">正阶波长 2l/n；零阶 X<tspan baseline-shift="sub" font-size="10.8">0</tspan>=1，λ<tspan baseline-shift="sub" font-size="10.8">0</tspan>=0</text>
+<path d="M495.00,194.00 L497.07,194.01 L499.15,194.02 L501.23,194.06 L503.30,194.10 L505.38,194.15 L507.45,194.22 L509.52,194.30 L511.60,194.39 L513.67,194.50 L515.75,194.61 L517.83,194.74 L519.90,194.88 L521.98,195.04 L524.05,195.20 L526.12,195.38 L528.20,195.57 L530.27,195.77 L532.35,195.98 L534.42,196.20 L536.50,196.44 L538.58,196.68 L540.65,196.94 L542.73,197.21 L544.80,197.49 L546.88,197.78 L548.95,198.08 L551.02,198.39 L553.10,198.72 L555.17,199.05 L557.25,199.39 L559.33,199.75 L561.40,200.11 L563.48,200.49 L565.55,200.87 L567.62,201.26 L569.70,201.67 L571.77,202.08 L573.85,202.50 L575.92,202.93 L578.00,203.37 L580.08,203.82 L582.15,204.28 L584.23,204.74 L586.30,205.22 L588.38,205.70 L590.45,206.19 L592.52,206.69 L594.60,207.19 L596.67,207.70 L598.75,208.22 L600.83,208.75 L602.90,209.28 L604.98,209.82 L607.05,210.36 L609.12,210.92 L611.20,211.47 L613.27,212.03 L615.35,212.60 L617.42,213.18 L619.50,213.75 L621.58,214.34 L623.65,214.92 L625.73,215.52 L627.80,216.11 L629.88,216.71 L631.95,217.31 L634.02,217.92 L636.10,218.53 L638.17,219.14 L640.25,219.76 L642.33,220.37 L644.40,220.99 L646.48,221.62 L648.55,222.24 L650.62,222.86 L652.70,223.49 L654.77,224.12 L656.85,224.74 L658.92,225.37 L661.00,226.00 L663.08,226.63 L665.15,227.26 L667.23,227.88 L669.30,228.51 L671.38,229.14 L673.45,229.76 L675.52,230.38 L677.60,231.01 L679.67,231.63 L681.75,232.24 L683.83,232.86 L685.90,233.47 L687.98,234.08 L690.05,234.69 L692.12,235.29 L694.20,235.89 L696.27,236.48 L698.35,237.08 L700.42,237.66 L702.50,238.25 L704.58,238.82 L706.65,239.40 L708.73,239.97 L710.80,240.53 L712.88,241.08 L714.95,241.64 L717.02,242.18 L719.10,242.72 L721.17,243.25 L723.25,243.78 L725.33,244.30 L727.40,244.81 L729.48,245.31 L731.55,245.81 L733.62,246.30 L735.70,246.78 L737.77,247.26 L739.85,247.72 L741.92,248.18 L744.00,248.63 L746.08,249.07 L748.15,249.50 L750.23,249.92 L752.30,250.33 L754.38,250.74 L756.45,251.13 L758.52,251.51 L760.60,251.89 L762.67,252.25 L764.75,252.61 L766.83,252.95 L768.90,253.28 L770.98,253.61 L773.05,253.92 L775.12,254.22 L777.20,254.51 L779.27,254.79 L781.35,255.06 L783.42,255.32 L785.50,255.56 L787.58,255.80 L789.65,256.02 L791.73,256.23 L793.80,256.43 L795.88,256.62 L797.95,256.80 L800.02,256.96 L802.10,257.12 L804.17,257.26 L806.25,257.39 L808.33,257.50 L810.40,257.61 L812.48,257.70 L814.55,257.78 L816.62,257.85 L818.70,257.90 L820.77,257.94 L822.85,257.98 L824.92,257.99 L827.00,258.00" stroke="#1d55a5" stroke-width="2.9" fill="none"/>
+<line x1="480" y1="194.0" x2="509" y2="194.0" stroke="#1d55a5" stroke-width="2.1"/>
+<line x1="812" y1="258.0" x2="841" y2="258.0" stroke="#1d55a5" stroke-width="2.1"/>
+<line x1="495" y1="180" x2="827" y2="180" stroke="#955200" stroke-width="1.7" stroke-dasharray="5 5"/>
+<text x="664" y="176" fill="#955200" font-size="14" text-anchor="middle" xml:space="preserve">零模态 X<tspan baseline-shift="sub" font-size="10.1">0</tspan>=1（错开显示）</text>
+<rect x="32" y="320" width="408" height="231" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="53" y="348" fill="#17263c" font-size="21" text-anchor="start" font-weight="650" xml:space="preserve">固–自</text>
+<text x="53" y="374" fill="#1d55a5" font-size="18" text-anchor="start" xml:space="preserve">X<tspan baseline-shift="sub" font-size="13.0">n</tspan> = sin[(n+½)πx/l]，n≥0</text>
+<text x="53" y="398" fill="#475569" font-size="17" text-anchor="start" xml:space="preserve">X(0)=0，X′(l)=0</text>
+<line x1="67" y1="478" x2="399" y2="478" stroke="#64748b" stroke-width="1.5"/>
+<line x1="67" y1="436" x2="67" y2="514" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="399" y1="436" x2="399" y2="514" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="67" y="505" fill="#475569" font-size="15" text-anchor="middle" xml:space="preserve">0</text>
+<text x="399" y="505" fill="#475569" font-size="15" text-anchor="middle" xml:space="preserve">l</text>
+<text x="236" y="537" fill="#475569" font-size="15" text-anchor="middle" xml:space="preserve">波长 4l/(2n+1)，含 2n+1 个四分之一波</text>
+<g data-part="n0"><path d="M67.00,478.00 L69.08,477.69 L71.15,477.37 L73.22,477.06 L75.30,476.74 L77.38,476.43 L79.45,476.12 L81.53,475.80 L83.60,475.49 L85.67,475.18 L87.75,474.86 L89.83,474.55 L91.90,474.24 L93.97,473.93 L96.05,473.62 L98.12,473.30 L100.20,472.99 L102.28,472.68 L104.35,472.37 L106.42,472.07 L108.50,471.76 L110.58,471.45 L112.65,471.14 L114.72,470.84 L116.80,470.53 L118.88,470.22 L120.95,469.92 L123.03,469.62 L125.10,469.31 L127.17,469.01 L129.25,468.71 L131.32,468.41 L133.40,468.11 L135.47,467.81 L137.55,467.52 L139.62,467.22 L141.70,466.92 L143.78,466.63 L145.85,466.34 L147.93,466.04 L150.00,465.75 L152.07,465.46 L154.15,465.18 L156.22,464.89 L158.30,464.60 L160.38,464.32 L162.45,464.03 L164.53,463.75 L166.60,463.47 L168.68,463.19 L170.75,462.92 L172.82,462.64 L174.90,462.36 L176.97,462.09 L179.05,461.82 L181.12,461.55 L183.20,461.28 L185.28,461.01 L187.35,460.75 L189.43,460.48 L191.50,460.22 L193.57,459.96 L195.65,459.70 L197.72,459.45 L199.80,459.19 L201.88,458.94 L203.95,458.69 L206.03,458.44 L208.10,458.19 L210.18,457.94 L212.25,457.70 L214.32,457.46 L216.40,457.22 L218.47,456.98 L220.55,456.74 L222.62,456.51 L224.70,456.28 L226.78,456.05 L228.85,455.82 L230.93,455.60 L233.00,455.37 L235.07,455.15 L237.15,454.93 L239.22,454.72 L241.30,454.50 L243.38,454.29 L245.45,454.08 L247.53,453.87 L249.60,453.67 L251.68,453.46 L253.75,453.26 L255.82,453.07 L257.90,452.87 L259.98,452.68 L262.05,452.49 L264.12,452.30 L266.20,452.11 L268.27,451.93 L270.35,451.75 L272.43,451.57 L274.50,451.39 L276.57,451.22 L278.65,451.05 L280.73,450.88 L282.80,450.72 L284.88,450.55 L286.95,450.39 L289.02,450.23 L291.10,450.08 L293.18,449.93 L295.25,449.78 L297.32,449.63 L299.40,449.49 L301.48,449.35 L303.55,449.21 L305.62,449.07 L307.70,448.94 L309.77,448.81 L311.85,448.68 L313.93,448.56 L316.00,448.44 L318.07,448.32 L320.15,448.20 L322.23,448.09 L324.30,447.98 L326.38,447.87 L328.45,447.77 L330.52,447.66 L332.60,447.57 L334.68,447.47 L336.75,447.38 L338.82,447.29 L340.90,447.20 L342.98,447.12 L345.05,447.04 L347.12,446.96 L349.20,446.88 L351.27,446.81 L353.35,446.74 L355.43,446.68 L357.50,446.61 L359.57,446.56 L361.65,446.50 L363.73,446.44 L365.80,446.39 L367.88,446.35 L369.95,446.30 L372.02,446.26 L374.10,446.22 L376.18,446.19 L378.25,446.15 L380.32,446.12 L382.40,446.10 L384.48,446.08 L386.55,446.06 L388.62,446.04 L390.70,446.02 L392.77,446.01 L394.85,446.01 L396.93,446.00 L399.00,446.00" stroke="#1d55a5" stroke-width="2.9" fill="none"/>
+<circle cx="67" cy="478" r="3" stroke="#1d55a5" stroke-width="1.6" fill="#ffffff"/>
+<line x1="383" y1="446" x2="413" y2="446" stroke="#1d55a5" stroke-width="2"/></g>
+<g data-part="n1"><path d="M67.00,478.00 L69.08,477.06 L71.15,476.12 L73.22,475.18 L75.30,474.24 L77.38,473.30 L79.45,472.37 L81.53,471.45 L83.60,470.53 L85.67,469.62 L87.75,468.71 L89.83,467.81 L91.90,466.92 L93.97,466.04 L96.05,465.18 L98.12,464.32 L100.20,463.47 L102.28,462.64 L104.35,461.82 L106.42,461.01 L108.50,460.22 L110.58,459.45 L112.65,458.69 L114.72,457.94 L116.80,457.22 L118.88,456.51 L120.95,455.82 L123.03,455.15 L125.10,454.50 L127.17,453.87 L129.25,453.26 L131.32,452.68 L133.40,452.11 L135.47,451.57 L137.55,451.05 L139.62,450.55 L141.70,450.08 L143.78,449.63 L145.85,449.21 L147.93,448.81 L150.00,448.44 L152.07,448.09 L154.15,447.77 L156.22,447.47 L158.30,447.20 L160.38,446.96 L162.45,446.74 L164.53,446.56 L166.60,446.39 L168.68,446.26 L170.75,446.15 L172.82,446.08 L174.90,446.02 L176.97,446.00 L179.05,446.01 L181.12,446.04 L183.20,446.10 L185.28,446.19 L187.35,446.30 L189.43,446.44 L191.50,446.61 L193.57,446.81 L195.65,447.04 L197.72,447.29 L199.80,447.57 L201.88,447.87 L203.95,448.20 L206.03,448.56 L208.10,448.94 L210.18,449.35 L212.25,449.78 L214.32,450.23 L216.40,450.72 L218.47,451.22 L220.55,451.75 L222.62,452.30 L224.70,452.87 L226.78,453.46 L228.85,454.08 L230.93,454.72 L233.00,455.37 L235.07,456.05 L237.15,456.74 L239.22,457.46 L241.30,458.19 L243.38,458.94 L245.45,459.70 L247.53,460.48 L249.60,461.28 L251.68,462.09 L253.75,462.92 L255.82,463.75 L257.90,464.60 L259.98,465.46 L262.05,466.34 L264.12,467.22 L266.20,468.11 L268.27,469.01 L270.35,469.92 L272.43,470.84 L274.50,471.76 L276.57,472.68 L278.65,473.62 L280.73,474.55 L282.80,475.49 L284.88,476.43 L286.95,477.37 L289.02,478.31 L291.10,479.26 L293.18,480.20 L295.25,481.14 L297.32,482.07 L299.40,483.01 L301.48,483.93 L303.55,484.86 L305.62,485.78 L307.70,486.69 L309.77,487.59 L311.85,488.48 L313.93,489.37 L316.00,490.25 L318.07,491.11 L320.15,491.97 L322.23,492.81 L324.30,493.64 L326.38,494.45 L328.45,495.25 L330.52,496.04 L332.60,496.81 L334.68,497.56 L336.75,498.30 L338.82,499.02 L340.90,499.72 L342.98,500.40 L345.05,501.07 L347.12,501.71 L349.20,502.33 L351.27,502.93 L353.35,503.51 L355.43,504.07 L357.50,504.61 L359.57,505.12 L361.65,505.61 L363.73,506.07 L365.80,506.51 L367.88,506.93 L369.95,507.32 L372.02,507.68 L374.10,508.02 L376.18,508.34 L378.25,508.62 L380.32,508.88 L382.40,509.12 L384.48,509.32 L386.55,509.50 L388.62,509.65 L390.70,509.78 L392.77,509.88 L394.85,509.94 L396.93,509.99 L399.00,510.00" stroke="#b42332" stroke-width="2.9" stroke-dasharray="7 5" fill="none"/>
+<circle cx="67" cy="478" r="3" stroke="#b42332" stroke-width="1.6" fill="#ffffff"/>
+<line x1="383" y1="510" x2="413" y2="510" stroke="#b42332" stroke-width="2" stroke-dasharray="7 5"/></g>
+<g data-part="n2"><path d="M67.00,478.00 L69.08,476.43 L71.15,474.86 L73.22,473.30 L75.30,471.76 L77.38,470.22 L79.45,468.71 L81.53,467.22 L83.60,465.75 L85.67,464.32 L87.75,462.92 L89.83,461.55 L91.90,460.22 L93.97,458.94 L96.05,457.70 L98.12,456.51 L100.20,455.37 L102.28,454.29 L104.35,453.26 L106.42,452.30 L108.50,451.39 L110.58,450.55 L112.65,449.78 L114.72,449.07 L116.80,448.44 L118.88,447.87 L120.95,447.38 L123.03,446.96 L125.10,446.61 L127.17,446.35 L129.25,446.15 L131.32,446.04 L133.40,446.00 L135.47,446.04 L137.55,446.15 L139.62,446.35 L141.70,446.61 L143.78,446.96 L145.85,447.38 L147.93,447.87 L150.00,448.44 L152.07,449.07 L154.15,449.78 L156.22,450.55 L158.30,451.39 L160.38,452.30 L162.45,453.26 L164.53,454.29 L166.60,455.37 L168.68,456.51 L170.75,457.70 L172.82,458.94 L174.90,460.22 L176.97,461.55 L179.05,462.92 L181.12,464.32 L183.20,465.75 L185.28,467.22 L187.35,468.71 L189.43,470.22 L191.50,471.76 L193.57,473.30 L195.65,474.86 L197.72,476.43 L199.80,478.00 L201.88,479.57 L203.95,481.14 L206.03,482.70 L208.10,484.24 L210.18,485.78 L212.25,487.29 L214.32,488.78 L216.40,490.25 L218.47,491.68 L220.55,493.08 L222.62,494.45 L224.70,495.78 L226.78,497.06 L228.85,498.30 L230.93,499.49 L233.00,500.63 L235.07,501.71 L237.15,502.74 L239.22,503.70 L241.30,504.61 L243.38,505.45 L245.45,506.22 L247.53,506.93 L249.60,507.56 L251.68,508.13 L253.75,508.62 L255.82,509.04 L257.90,509.39 L259.98,509.65 L262.05,509.85 L264.12,509.96 L266.20,510.00 L268.27,509.96 L270.35,509.85 L272.43,509.65 L274.50,509.39 L276.57,509.04 L278.65,508.62 L280.73,508.13 L282.80,507.56 L284.88,506.93 L286.95,506.22 L289.02,505.45 L291.10,504.61 L293.18,503.70 L295.25,502.74 L297.32,501.71 L299.40,500.63 L301.48,499.49 L303.55,498.30 L305.62,497.06 L307.70,495.78 L309.77,494.45 L311.85,493.08 L313.93,491.68 L316.00,490.25 L318.07,488.78 L320.15,487.29 L322.23,485.78 L324.30,484.24 L326.38,482.70 L328.45,481.14 L330.52,479.57 L332.60,478.00 L334.68,476.43 L336.75,474.86 L338.82,473.30 L340.90,471.76 L342.98,470.22 L345.05,468.71 L347.12,467.22 L349.20,465.75 L351.27,464.32 L353.35,462.92 L355.43,461.55 L357.50,460.22 L359.57,458.94 L361.65,457.70 L363.73,456.51 L365.80,455.37 L367.88,454.29 L369.95,453.26 L372.02,452.30 L374.10,451.39 L376.18,450.55 L378.25,449.78 L380.32,449.07 L382.40,448.44 L384.48,447.87 L386.55,447.38 L388.62,446.96 L390.70,446.61 L392.77,446.35 L394.85,446.15 L396.93,446.04 L399.00,446.00" stroke="#13745c" stroke-width="2.9" stroke-dasharray="2 5" fill="none"/>
+<circle cx="67" cy="478" r="3" stroke="#13745c" stroke-width="1.6" fill="#ffffff"/>
+<line x1="383" y1="446" x2="413" y2="446" stroke="#13745c" stroke-width="2" stroke-dasharray="2 5"/></g>
+<rect x="460" y="320" width="408" height="231" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="481" y="348" fill="#17263c" font-size="21" text-anchor="start" font-weight="650" xml:space="preserve">自–固</text>
+<text x="481" y="374" fill="#1d55a5" font-size="18" text-anchor="start" xml:space="preserve">X<tspan baseline-shift="sub" font-size="13.0">n</tspan> = cos[(n+½)πx/l]，n≥0</text>
+<text x="481" y="398" fill="#475569" font-size="17" text-anchor="start" xml:space="preserve">X′(0)=0，X(l)=0</text>
+<line x1="495" y1="478" x2="827" y2="478" stroke="#64748b" stroke-width="1.5"/>
+<line x1="495" y1="436" x2="495" y2="514" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="827" y1="436" x2="827" y2="514" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="495" y="505" fill="#475569" font-size="15" text-anchor="middle" xml:space="preserve">0</text>
+<text x="827" y="505" fill="#475569" font-size="15" text-anchor="middle" xml:space="preserve">l</text>
+<text x="664" y="537" fill="#475569" font-size="15" text-anchor="middle" xml:space="preserve">波长 4l/(2n+1)，含 2n+1 个四分之一波</text>
+<path d="M495.00,446.00 L497.07,446.00 L499.15,446.01 L501.23,446.01 L503.30,446.02 L505.38,446.04 L507.45,446.06 L509.52,446.08 L511.60,446.10 L513.67,446.12 L515.75,446.15 L517.83,446.19 L519.90,446.22 L521.98,446.26 L524.05,446.30 L526.12,446.35 L528.20,446.39 L530.27,446.44 L532.35,446.50 L534.42,446.56 L536.50,446.61 L538.58,446.68 L540.65,446.74 L542.73,446.81 L544.80,446.88 L546.88,446.96 L548.95,447.04 L551.02,447.12 L553.10,447.20 L555.17,447.29 L557.25,447.38 L559.33,447.47 L561.40,447.57 L563.48,447.66 L565.55,447.77 L567.62,447.87 L569.70,447.98 L571.77,448.09 L573.85,448.20 L575.92,448.32 L578.00,448.44 L580.08,448.56 L582.15,448.68 L584.23,448.81 L586.30,448.94 L588.38,449.07 L590.45,449.21 L592.52,449.35 L594.60,449.49 L596.67,449.63 L598.75,449.78 L600.83,449.93 L602.90,450.08 L604.98,450.23 L607.05,450.39 L609.12,450.55 L611.20,450.72 L613.27,450.88 L615.35,451.05 L617.42,451.22 L619.50,451.39 L621.58,451.57 L623.65,451.75 L625.73,451.93 L627.80,452.11 L629.88,452.30 L631.95,452.49 L634.02,452.68 L636.10,452.87 L638.17,453.07 L640.25,453.26 L642.33,453.46 L644.40,453.67 L646.48,453.87 L648.55,454.08 L650.62,454.29 L652.70,454.50 L654.77,454.72 L656.85,454.93 L658.92,455.15 L661.00,455.37 L663.08,455.60 L665.15,455.82 L667.23,456.05 L669.30,456.28 L671.38,456.51 L673.45,456.74 L675.52,456.98 L677.60,457.22 L679.67,457.46 L681.75,457.70 L683.83,457.94 L685.90,458.19 L687.98,458.44 L690.05,458.69 L692.12,458.94 L694.20,459.19 L696.27,459.45 L698.35,459.70 L700.42,459.96 L702.50,460.22 L704.58,460.48 L706.65,460.75 L708.73,461.01 L710.80,461.28 L712.88,461.55 L714.95,461.82 L717.02,462.09 L719.10,462.36 L721.17,462.64 L723.25,462.92 L725.33,463.19 L727.40,463.47 L729.48,463.75 L731.55,464.03 L733.62,464.32 L735.70,464.60 L737.77,464.89 L739.85,465.18 L741.92,465.46 L744.00,465.75 L746.08,466.04 L748.15,466.34 L750.23,466.63 L752.30,466.92 L754.38,467.22 L756.45,467.52 L758.52,467.81 L760.60,468.11 L762.67,468.41 L764.75,468.71 L766.83,469.01 L768.90,469.31 L770.98,469.62 L773.05,469.92 L775.12,470.22 L777.20,470.53 L779.27,470.84 L781.35,471.14 L783.42,471.45 L785.50,471.76 L787.58,472.07 L789.65,472.37 L791.73,472.68 L793.80,472.99 L795.88,473.30 L797.95,473.62 L800.02,473.93 L802.10,474.24 L804.17,474.55 L806.25,474.86 L808.33,475.18 L810.40,475.49 L812.48,475.80 L814.55,476.12 L816.62,476.43 L818.70,476.74 L820.77,477.06 L822.85,477.37 L824.92,477.69 L827.00,478.00" stroke="#1d55a5" stroke-width="2.9" fill="none"/>
+<line x1="480" y1="446.0" x2="509" y2="446.0" stroke="#1d55a5" stroke-width="2.1"/>
+<circle cx="827" cy="478" r="4" stroke="#1d55a5" stroke-width="1.6" fill="#ffffff"/>
+<text x="450" y="582" fill="#475569" font-size="17" text-anchor="middle" xml:space="preserve">空心点表示零位移，短横线表示水平切线。固–自窗中实线、虚线、点线依次为 n=0、1、2。</text>
+<rect x="32" y="598" width="836" height="56" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="450" y="630" fill="#17263c" font-size="20" text-anchor="middle" font-weight="650" xml:space="preserve">λ<tspan baseline-shift="sub" font-size="14.4">n</tspan> = (nπ/l)<tspan baseline-shift="super" font-size="14.4">2</tspan>（两端同类）     λ<tspan baseline-shift="sub" font-size="14.4">n</tspan> = [(n+½)π/l]<tspan baseline-shift="super" font-size="14.4">2</tspan>（两端异类）</text></g>
+</svg></div><div class="fig-meta-refs">知识点：K2.4 ｜ 题目：7-F6-02, 7-F6-03</div></figure>
+<figure class="fig-card fig-wide" id="fig-7"><div class="fig-head"><span class="fig-badge">图 7</span><span class="fig-title">非齐次波动 · 外源投影与单模态响应</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 601" role="img" aria-label="非齐次波动 · 外源投影与单模态响应" class="micro-svg" data-svg-id="f7_fig_7_3_fourier_modes" data-fig-scope="f7">
+<title >非齐次波动 · 外源投影与单模态响应</title>
+  
+<style >[data-fig-scope="f7"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f7"] path, [data-fig-scope="f7"] line{stroke-linecap:round;stroke-linejoin:round}</style>
+<defs ><marker id="f7_fig_7_3_fourier_modes_b" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#1d55a5" stroke-width="0" fill="#1d55a5"/></marker>
+<marker id="f7_fig_7_3_fourier_modes_r" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#b42332" stroke-width="0" fill="#b42332"/></marker>
+<marker id="f7_fig_7_3_fourier_modes_g" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#13745c" stroke-width="0" fill="#13745c"/></marker>
+<marker id="f7_fig_7_3_fourier_modes_a" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#955200" stroke-width="0" fill="#955200"/></marker>
+<marker id="f7_fig_7_3_fourier_modes_d" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#64748b" stroke-width="0" fill="#64748b"/></marker>
+<marker id="f7_fig_7_3_fourier_modes_m" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#475569" stroke-width="0" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="900" height="601" rx="0" fill="#ffffff" stroke="none"/>
+<text x="32" y="42" fill="#17263c" font-size="26" text-anchor="start" font-weight="650" xml:space="preserve">非齐次波动 · 外源投影与单模态响应</text>
+<g data-part="part1"><rect x="32" y="68" width="408" height="233" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="460" y="68" width="408" height="233" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="51" y="100" fill="#17263c" font-size="21" text-anchor="start" font-weight="650" xml:space="preserve">外源截面 f(x,t*)</text>
+<text x="479" y="100" fill="#17263c" font-size="21" text-anchor="start" font-weight="650" xml:space="preserve">空间投影系数 f<tspan baseline-shift="sub" font-size="15.1">n</tspan>(t*)</text>
+<line x1="77" y1="220" x2="399" y2="220" stroke="#64748b" stroke-width="1.5" marker-end="url(#f7_fig_7_3_fourier_modes_d)"/>
+<line x1="77" y1="220" x2="77" y2="124" stroke="#64748b" stroke-width="1.5" marker-end="url(#f7_fig_7_3_fourier_modes_d)"/>
+<text x="409" y="225" fill="#475569" font-size="17" text-anchor="start" xml:space="preserve">x</text>
+<text x="68" y="127" fill="#475569" font-size="17" text-anchor="end" xml:space="preserve">f</text>
+<path d="M77.00,144.64 L78.89,144.66 L80.79,144.73 L82.68,144.85 L84.58,145.01 L86.47,145.21 L88.36,145.46 L90.26,145.76 L92.15,146.10 L94.04,146.48 L95.94,146.91 L97.83,147.38 L99.72,147.90 L101.62,148.45 L103.51,149.05 L105.41,149.69 L107.30,150.37 L109.19,151.09 L111.09,151.84 L112.98,152.64 L114.88,153.47 L116.77,154.33 L118.66,155.23 L120.56,156.17 L122.45,157.14 L124.34,158.13 L126.24,159.16 L128.13,160.22 L130.03,161.31 L131.92,162.42 L133.81,163.56 L135.71,164.72 L137.60,165.90 L139.49,167.11 L141.39,168.34 L143.28,169.58 L145.18,170.85 L147.07,172.13 L148.96,173.42 L150.86,174.73 L152.75,176.05 L154.64,177.38 L156.54,178.72 L158.43,180.06 L160.32,181.41 L162.22,182.77 L164.11,184.13 L166.01,185.50 L167.90,186.86 L169.79,188.22 L171.69,189.58 L173.58,190.94 L175.47,192.29 L177.37,193.63 L179.26,194.97 L181.16,196.30 L183.05,197.62 L184.94,198.92 L186.84,200.22 L188.73,201.50 L190.62,202.76 L192.52,204.01 L194.41,205.24 L196.31,206.45 L198.20,207.64 L200.09,208.82 L201.99,209.97 L203.88,211.09 L205.78,212.20 L207.67,213.28 L209.56,214.33 L211.46,215.36 L213.35,216.37 L215.24,217.34 L217.14,218.29 L219.03,219.21 L220.93,220.10 L222.82,220.96 L224.71,221.79 L226.61,222.59 L228.50,223.36 L230.39,224.10 L232.29,224.81 L234.18,225.48 L236.07,226.12 L237.97,226.74 L239.86,227.32 L241.76,227.86 L243.65,228.38 L245.54,228.86 L247.44,229.32 L249.33,229.74 L251.22,230.13 L253.12,230.49 L255.01,230.81 L256.91,231.11 L258.80,231.38 L260.69,231.61 L262.59,231.82 L264.48,232.00 L266.38,232.15 L268.27,232.27 L270.16,232.37 L272.06,232.44 L273.95,232.48 L275.84,232.50 L277.74,232.50 L279.63,232.47 L281.52,232.42 L283.42,232.34 L285.31,232.25 L287.21,232.13 L289.10,232.00 L290.99,231.85 L292.89,231.68 L294.78,231.49 L296.68,231.29 L298.57,231.08 L300.46,230.85 L302.36,230.61 L304.25,230.35 L306.14,230.09 L308.04,229.82 L309.93,229.53 L311.82,229.25 L313.72,228.95 L315.61,228.65 L317.51,228.34 L319.40,228.04 L321.29,227.73 L323.19,227.41 L325.08,227.10 L326.98,226.79 L328.87,226.48 L330.76,226.17 L332.66,225.87 L334.55,225.56 L336.44,225.27 L338.34,224.98 L340.23,224.70 L342.12,224.42 L344.02,224.15 L345.91,223.90 L347.81,223.65 L349.70,223.41 L351.59,223.18 L353.49,222.97 L355.38,222.77 L357.27,222.58 L359.17,222.40 L361.06,222.24 L362.96,222.09 L364.85,221.95 L366.74,221.83 L368.64,221.73 L370.53,221.64 L372.43,221.57 L374.32,221.51 L376.21,221.47 L378.11,221.45 L380.00,221.44" stroke="#1d55a5" stroke-width="2.9" fill="none"/>
+<text x="77" y="274" fill="#475569" font-size="16" text-anchor="middle" xml:space="preserve">0</text>
+<text x="380" y="274" fill="#475569" font-size="16" text-anchor="middle" xml:space="preserve">l</text>
+<line x1="526" y1="241" x2="824" y2="241" stroke="#64748b" stroke-width="1.5" marker-end="url(#f7_fig_7_3_fourier_modes_d)"/>
+<line x1="526" y1="241" x2="526" y2="126" stroke="#64748b" stroke-width="1.5" marker-end="url(#f7_fig_7_3_fourier_modes_d)"/>
+<text x="834" y="246" fill="#475569" font-size="17" text-anchor="start" xml:space="preserve">n</text>
+<text x="517" y="129" fill="#475569" font-size="17" text-anchor="end" xml:space="preserve">f<tspan baseline-shift="sub" font-size="12.2">n</tspan></text>
+<rect x="567" y="201.8" width="42" height="39.199999999999996" rx="3" fill="#955200" stroke="none"/>
+<text x="588" y="192.8" fill="#955200" font-size="16" text-anchor="middle" xml:space="preserve">0.35</text>
+<text x="588" y="268" fill="#475569" font-size="16" text-anchor="middle" xml:space="preserve">0</text>
+<rect x="669" y="151.39999999999998" width="42" height="89.60000000000001" rx="3" fill="#1d55a5" stroke="none"/>
+<text x="690" y="142.39999999999998" fill="#1d55a5" font-size="16" text-anchor="middle" xml:space="preserve">0.8</text>
+<text x="690" y="268" fill="#475569" font-size="16" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="771" y="193.96" width="42" height="47.04" rx="3" fill="#13745c" stroke="none"/>
+<text x="792" y="184.96" fill="#13745c" font-size="16" text-anchor="middle" xml:space="preserve">0.42</text>
+<text x="792" y="268" fill="#475569" font-size="16" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="32" y="321" width="836" height="260" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="51" y="353" fill="#17263c" font-size="21" text-anchor="start" font-weight="650" xml:space="preserve">单模态零初值响应 · 共振 ω=ω<tspan baseline-shift="sub" font-size="15.1">m</tspan></text>
+<line x1="92" y1="452" x2="823" y2="452" stroke="#64748b" stroke-width="1.5" marker-end="url(#f7_fig_7_3_fourier_modes_d)"/>
+<line x1="92" y1="452" x2="92" y2="374" stroke="#64748b" stroke-width="1.5" marker-end="url(#f7_fig_7_3_fourier_modes_d)"/>
+<text x="833" y="457" fill="#475569" font-size="17" text-anchor="start" xml:space="preserve">t</text>
+<text x="83" y="377" fill="#475569" font-size="17" text-anchor="end" xml:space="preserve">T<tspan baseline-shift="sub" font-size="12.2">m</tspan></text>
+<path d="M92.00,452.00 L96.34,452.00 L100.67,451.99 L105.01,451.98 L109.35,451.95 L113.69,451.90 L118.03,451.82 L122.36,451.72 L126.70,451.59 L131.04,451.42 L135.38,451.21 L139.71,450.96 L144.05,450.67 L148.39,450.34 L152.72,449.96 L157.06,449.54 L161.40,449.07 L165.74,448.56 L170.07,448.01 L174.41,447.42 L178.75,446.80 L183.09,446.14 L187.43,445.46 L191.76,444.75 L196.10,444.03 L200.44,443.29 L204.78,442.55 L209.11,441.80 L213.45,441.07 L217.79,440.35 L222.12,439.66 L226.46,439.00 L230.80,438.37 L235.14,437.79 L239.47,437.27 L243.81,436.80 L248.15,436.41 L252.49,436.09 L256.82,435.86 L261.16,435.71 L265.50,435.66 L269.84,435.71 L274.18,435.87 L278.51,436.14 L282.85,436.52 L287.19,437.01 L291.52,437.62 L295.86,438.35 L300.20,439.20 L304.54,440.16 L308.88,441.24 L313.21,442.43 L317.55,443.72 L321.89,445.12 L326.23,446.62 L330.56,448.21 L334.90,449.88 L339.24,451.62 L343.57,453.43 L347.91,455.29 L352.25,457.20 L356.59,459.14 L360.93,461.10 L365.26,463.06 L369.60,465.02 L373.94,466.96 L378.27,468.87 L382.61,470.73 L386.95,472.53 L391.29,474.26 L395.62,475.89 L399.96,477.43 L404.30,478.85 L408.64,480.14 L412.98,481.29 L417.31,482.29 L421.65,483.13 L425.99,483.79 L430.32,484.28 L434.66,484.57 L439.00,484.67 L443.34,484.57 L447.68,484.26 L452.01,483.75 L456.35,483.02 L460.69,482.08 L465.02,480.93 L469.36,479.58 L473.70,478.02 L478.04,476.26 L482.38,474.31 L486.71,472.18 L491.05,469.88 L495.39,467.41 L499.73,464.80 L504.06,462.04 L508.40,459.17 L512.74,456.19 L517.08,453.13 L521.41,449.99 L525.75,446.80 L530.09,443.58 L534.42,440.35 L538.76,437.12 L543.10,433.93 L547.44,430.79 L551.77,427.71 L556.11,424.73 L560.45,421.87 L564.79,419.13 L569.12,416.56 L573.46,414.15 L577.80,411.94 L582.14,409.93 L586.48,408.16 L590.81,406.62 L595.15,405.34 L599.49,404.32 L603.83,403.59 L608.16,403.14 L612.50,402.99 L616.84,403.14 L621.17,403.60 L625.51,404.37 L629.85,405.44 L634.19,406.83 L638.52,408.51 L642.86,410.49 L647.20,412.76 L651.54,415.32 L655.88,418.13 L660.21,421.21 L664.55,424.52 L668.89,428.05 L673.23,431.79 L677.56,435.70 L681.90,439.78 L686.24,443.99 L690.58,448.32 L694.91,452.73 L699.25,457.20 L703.59,461.70 L707.92,466.21 L712.26,470.69 L716.60,475.12 L720.94,479.47 L725.27,483.70 L729.61,487.80 L733.95,491.74 L738.29,495.47 L742.62,499.00 L746.96,502.27 L751.30,505.28 L755.64,508.00 L759.98,510.40 L764.31,512.47 L768.65,514.20 L772.99,515.56 L777.33,516.55 L781.66,517.14 L786.00,517.35" stroke="#b42332" stroke-width="2.9" fill="none"/>
+<line x1="92" y1="452" x2="786" y2="386.6548728053323" stroke="#955200" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="92" y1="452" x2="786" y2="517.3451271946677" stroke="#955200" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="573" y="391" fill="#955200" font-size="16" text-anchor="middle" xml:space="preserve">长期项 ±At/(2ω<tspan baseline-shift="sub" font-size="11.5">m</tspan>) 的界线</text>
+<text x="450" y="555" fill="#b42332" font-size="20" text-anchor="middle" xml:space="preserve">T<tspan baseline-shift="sub" font-size="14.4">m</tspan>(t) = A[sin(ω<tspan baseline-shift="sub" font-size="14.4">m</tspan>t) − ω<tspan baseline-shift="sub" font-size="14.4">m</tspan>t cos(ω<tspan baseline-shift="sub" font-size="14.4">m</tspan>t)]/(2ω<tspan baseline-shift="sub" font-size="14.4">m</tspan><tspan baseline-shift="super" font-size="14.4">2</tspan>)</text>
+</g>
+</svg></div><div class="fig-meta-refs">知识点：K3.1 ｜ 题目：7-F6-04</div></figure>
+<figure class="fig-card fig-wide" id="fig-8"><div class="fig-head"><span class="fig-badge">图 8</span><span class="fig-title">非齐次边界 · 总位移、辅助线与相对位移</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 356" role="img" aria-label="非齐次边界 · 总位移、辅助线与相对位移" class="micro-svg" data-svg-id="f8_fig_7_4_homogenization" data-fig-scope="f8">
+<title >非齐次边界 · 总位移、辅助线与相对位移</title>
+  
+<style >[data-fig-scope="f8"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f8"] path, [data-fig-scope="f8"] line{stroke-linecap:round;stroke-linejoin:round}</style>
+<defs ><marker id="f8_fig_7_4_homogenization_b" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#1d55a5" stroke-width="0" fill="#1d55a5"/></marker>
+<marker id="f8_fig_7_4_homogenization_r" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#b42332" stroke-width="0" fill="#b42332"/></marker>
+<marker id="f8_fig_7_4_homogenization_g" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#13745c" stroke-width="0" fill="#13745c"/></marker>
+<marker id="f8_fig_7_4_homogenization_a" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#955200" stroke-width="0" fill="#955200"/></marker>
+<marker id="f8_fig_7_4_homogenization_d" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#64748b" stroke-width="0" fill="#64748b"/></marker>
+<marker id="f8_fig_7_4_homogenization_m" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#475569" stroke-width="0" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="900" height="356" rx="0" fill="#ffffff" stroke="none"/>
+<text x="32" y="42" fill="#17263c" font-size="26" text-anchor="start" font-weight="650" xml:space="preserve">非齐次边界 · 总位移、辅助线与相对位移</text>
+<g data-part="part1"><text x="32" y="71" fill="#475569" font-size="17" text-anchor="start" xml:space="preserve">同一时刻的空间截面 · 取 w(x,t)=x g(t)/l</text>
+<line x1="92" y1="301" x2="817" y2="301" stroke="#64748b" stroke-width="1.5" marker-end="url(#f8_fig_7_4_homogenization_d)"/>
+<line x1="92" y1="301" x2="92" y2="96" stroke="#64748b" stroke-width="1.5" marker-end="url(#f8_fig_7_4_homogenization_d)"/>
+<text x="827" y="306" fill="#475569" font-size="17" text-anchor="start" xml:space="preserve">x</text>
+<text x="83" y="99" fill="#475569" font-size="17" text-anchor="end" xml:space="preserve">u</text>
+<g data-part="init"><path d="M92.00,301.00 L96.26,298.53 L100.51,296.07 L104.77,293.60 L109.03,291.14 L113.28,288.67 L117.54,286.22 L121.79,283.76 L126.05,281.31 L130.31,278.86 L134.56,276.42 L138.82,273.99 L143.07,271.56 L147.33,269.14 L151.59,266.72 L155.84,264.32 L160.10,261.92 L164.36,259.53 L168.61,257.16 L172.87,254.79 L177.12,252.43 L181.38,250.09 L185.64,247.76 L189.89,245.44 L194.15,243.13 L198.41,240.84 L202.66,238.56 L206.92,236.29 L211.18,234.05 L215.43,231.81 L219.69,229.60 L223.94,227.40 L228.20,225.21 L232.46,223.05 L236.71,220.90 L240.97,218.78 L245.22,216.67 L249.48,214.58 L253.74,212.51 L257.99,210.46 L262.25,208.43 L266.51,206.43 L270.76,204.44 L275.02,202.48 L279.27,200.54 L283.53,198.63 L287.79,196.73 L292.04,194.87 L296.30,193.02 L300.56,191.20 L304.81,189.40 L309.07,187.63 L313.32,185.89 L317.58,184.17 L321.84,182.48 L326.09,180.81 L330.35,179.17 L334.61,177.56 L338.86,175.97 L343.12,174.41 L347.38,172.88 L351.63,171.38 L355.89,169.90 L360.14,168.46 L364.40,167.04 L368.66,165.65 L372.91,164.29 L377.17,162.96 L381.43,161.66 L385.68,160.38 L389.94,159.14 L394.19,157.93 L398.45,156.75 L402.71,155.59 L406.96,154.47 L411.22,153.38 L415.48,152.31 L419.73,151.28 L423.99,150.28 L428.24,149.30 L432.50,148.36 L436.76,147.45 L441.01,146.57 L445.27,145.71 L449.52,144.89 L453.78,144.10 L458.04,143.34 L462.29,142.61 L466.55,141.91 L470.81,141.23 L475.06,140.59 L479.32,139.98 L483.57,139.40 L487.83,138.84 L492.09,138.32 L496.34,137.83 L500.60,137.36 L504.86,136.92 L509.11,136.51 L513.37,136.13 L517.62,135.78 L521.88,135.46 L526.14,135.16 L530.39,134.89 L534.65,134.65 L538.91,134.43 L543.16,134.25 L547.42,134.08 L551.67,133.95 L555.93,133.84 L560.19,133.75 L564.44,133.70 L568.70,133.66 L572.96,133.65 L577.21,133.66 L581.47,133.70 L585.73,133.76 L589.98,133.85 L594.24,133.95 L598.49,134.08 L602.75,134.23 L607.01,134.41 L611.26,134.60 L615.52,134.81 L619.77,135.05 L624.03,135.30 L628.29,135.57 L632.54,135.86 L636.80,136.17 L641.06,136.50 L645.31,136.85 L649.57,137.21 L653.83,137.59 L658.08,137.98 L662.34,138.39 L666.59,138.81 L670.85,139.25 L675.11,139.70 L679.36,140.17 L683.62,140.64 L687.88,141.13 L692.13,141.63 L696.39,142.15 L700.64,142.67 L704.90,143.20 L709.16,143.74 L713.41,144.29 L717.67,144.85 L721.92,145.42 L726.18,145.99 L730.44,146.57 L734.69,147.16 L738.95,147.75 L743.21,148.35 L747.46,148.95 L751.72,149.55 L755.98,150.16 L760.23,150.76 L764.49,151.38 L768.74,151.99 L773.00,152.60" stroke="#1d55a5" stroke-width="2.9" fill="none"/>
+<text x="338" y="154" fill="#1d55a5" font-size="20" text-anchor="middle" xml:space="preserve">u(x,t)</text></g>
+<g data-part="w"><path d="M92.00,301.00 L96.26,300.07 L100.51,299.14 L104.77,298.22 L109.03,297.29 L113.28,296.36 L117.54,295.44 L121.79,294.51 L126.05,293.58 L130.31,292.65 L134.56,291.73 L138.82,290.80 L143.07,289.87 L147.33,288.94 L151.59,288.01 L155.84,287.09 L160.10,286.16 L164.36,285.23 L168.61,284.31 L172.87,283.38 L177.12,282.45 L181.38,281.52 L185.64,280.60 L189.89,279.67 L194.15,278.74 L198.41,277.81 L202.66,276.88 L206.92,275.96 L211.18,275.03 L215.43,274.10 L219.69,273.18 L223.94,272.25 L228.20,271.32 L232.46,270.39 L236.71,269.46 L240.97,268.54 L245.22,267.61 L249.48,266.68 L253.74,265.75 L257.99,264.83 L262.25,263.90 L266.51,262.97 L270.76,262.05 L275.02,261.12 L279.27,260.19 L283.53,259.26 L287.79,258.33 L292.04,257.41 L296.30,256.48 L300.56,255.55 L304.81,254.62 L309.07,253.70 L313.32,252.77 L317.58,251.84 L321.84,250.91 L326.09,249.99 L330.35,249.06 L334.61,248.13 L338.86,247.21 L343.12,246.28 L347.38,245.35 L351.63,244.42 L355.89,243.50 L360.14,242.57 L364.40,241.64 L368.66,240.71 L372.91,239.79 L377.17,238.86 L381.43,237.93 L385.68,237.00 L389.94,236.07 L394.19,235.15 L398.45,234.22 L402.71,233.29 L406.96,232.37 L411.22,231.44 L415.48,230.51 L419.73,229.58 L423.99,228.66 L428.24,227.73 L432.50,226.80 L436.76,225.87 L441.01,224.94 L445.27,224.02 L449.52,223.09 L453.78,222.16 L458.04,221.24 L462.29,220.31 L466.55,219.38 L470.81,218.45 L475.06,217.53 L479.32,216.60 L483.57,215.67 L487.83,214.74 L492.09,213.81 L496.34,212.89 L500.60,211.96 L504.86,211.03 L509.11,210.10 L513.37,209.18 L517.62,208.25 L521.88,207.32 L526.14,206.40 L530.39,205.47 L534.65,204.54 L538.91,203.61 L543.16,202.69 L547.42,201.76 L551.67,200.83 L555.93,199.90 L560.19,198.98 L564.44,198.05 L568.70,197.12 L572.96,196.19 L577.21,195.26 L581.47,194.34 L585.73,193.41 L589.98,192.48 L594.24,191.56 L598.49,190.63 L602.75,189.70 L607.01,188.77 L611.26,187.85 L615.52,186.92 L619.77,185.99 L624.03,185.06 L628.29,184.14 L632.54,183.21 L636.80,182.28 L641.06,181.35 L645.31,180.43 L649.57,179.50 L653.83,178.57 L658.08,177.64 L662.34,176.72 L666.59,175.79 L670.85,174.86 L675.11,173.93 L679.36,173.00 L683.62,172.08 L687.88,171.15 L692.13,170.22 L696.39,169.30 L700.64,168.37 L704.90,167.44 L709.16,166.51 L713.41,165.59 L717.67,164.66 L721.92,163.73 L726.18,162.80 L730.44,161.88 L734.69,160.95 L738.95,160.02 L743.21,159.09 L747.46,158.17 L751.72,157.24 L755.98,156.31 L760.23,155.38 L764.49,154.45 L768.74,153.53 L773.00,152.60" stroke="#955200" stroke-width="2.9" stroke-dasharray="7 5" fill="none"/>
+<text x="543" y="246" fill="#955200" font-size="20" text-anchor="middle" xml:space="preserve">w(x,t)</text>
+<line x1="459.74" y1="220.864" x2="459.74" y2="143.04252282889237" stroke="#13745c" stroke-width="2.1" marker-end="url(#f8_fig_7_4_homogenization_g)" marker-start="url(#f8_fig_7_4_homogenization_g)"/>
+<text x="474.74" y="186.9532614144462" fill="#13745c" font-size="18" text-anchor="start" xml:space="preserve">v = u − w</text></g>
+<circle cx="92" cy="301" r="4" stroke="#17263c" stroke-width="1.6" fill="#17263c"/>
+<circle cx="773" cy="152.60000000000002" r="4" stroke="#17263c" stroke-width="1.6" fill="#17263c"/>
+<text x="788" y="158.60000000000002" fill="#475569" font-size="17" text-anchor="start" xml:space="preserve">g(t)</text>
+<text x="92" y="330" fill="#475569" font-size="18" text-anchor="middle" xml:space="preserve">0</text>
+<text x="773" y="330" fill="#475569" font-size="18" text-anchor="middle" xml:space="preserve">l</text>
+</g>
+</svg></div><div class="fig-meta-refs">知识点：K4.1 ｜ 题目：7-F6-05, 7-F6-09</div></figure>
+<figure class="fig-card fig-wide" id="fig-9"><div class="fig-head"><span class="fig-badge">图 9</span><span class="fig-title">小阻尼自由振动 · 包络、周期与相位</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 402" role="img" aria-label="小阻尼自由振动 · 包络、周期与相位" class="micro-svg" data-svg-id="f9_fig_7_5_damped_wave" data-fig-scope="f9">
+<title >小阻尼自由振动 · 包络、周期与相位</title>
+  
+<style >[data-fig-scope="f9"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f9"] path, [data-fig-scope="f9"] line{stroke-linecap:round;stroke-linejoin:round}</style>
+<defs ><marker id="f9_fig_7_5_damped_wave_b" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#1d55a5" stroke-width="0" fill="#1d55a5"/></marker>
+<marker id="f9_fig_7_5_damped_wave_r" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#b42332" stroke-width="0" fill="#b42332"/></marker>
+<marker id="f9_fig_7_5_damped_wave_g" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#13745c" stroke-width="0" fill="#13745c"/></marker>
+<marker id="f9_fig_7_5_damped_wave_a" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#955200" stroke-width="0" fill="#955200"/></marker>
+<marker id="f9_fig_7_5_damped_wave_d" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#64748b" stroke-width="0" fill="#64748b"/></marker>
+<marker id="f9_fig_7_5_damped_wave_m" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#475569" stroke-width="0" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="900" height="402" rx="0" fill="#ffffff" stroke="none"/>
+<text x="32" y="42" fill="#17263c" font-size="26" text-anchor="start" font-weight="650" xml:space="preserve">小阻尼自由振动 · 包络、周期与相位</text>
+<g data-part="part1"><text x="32" y="72" fill="#475569" font-size="17" text-anchor="start" xml:space="preserve">示例取 γ/ω<tspan baseline-shift="sub" font-size="12.2">n</tspan>=0.15 且初速为零，δ<tspan baseline-shift="sub" font-size="12.2">n</tspan>=arctan(γ/ω<tspan baseline-shift="sub" font-size="12.2">n</tspan>)。</text>
+<line x1="93" y1="230" x2="832" y2="230" stroke="#64748b" stroke-width="1.5" marker-end="url(#f9_fig_7_5_damped_wave_d)"/>
+<line x1="93" y1="230" x2="93" y2="103" stroke="#64748b" stroke-width="1.5" marker-end="url(#f9_fig_7_5_damped_wave_d)"/>
+<text x="842" y="235" fill="#475569" font-size="17" text-anchor="start" xml:space="preserve">t</text>
+<text x="84" y="106" fill="#475569" font-size="17" text-anchor="end" xml:space="preserve">T<tspan baseline-shift="sub" font-size="12.2">n</tspan></text>
+<g data-part="env"><path d="M93.00,130.00 L97.37,131.46 L101.74,132.90 L106.11,134.32 L110.47,135.72 L114.84,137.10 L119.21,138.46 L123.58,139.79 L127.95,141.11 L132.32,142.41 L136.69,143.69 L141.06,144.95 L145.43,146.20 L149.79,147.42 L154.16,148.63 L158.53,149.82 L162.90,150.99 L167.27,152.15 L171.64,153.28 L176.01,154.41 L180.38,155.51 L184.74,156.60 L189.11,157.67 L193.48,158.73 L197.85,159.77 L202.22,160.80 L206.59,161.81 L210.96,162.81 L215.32,163.79 L219.69,164.76 L224.06,165.71 L228.43,166.65 L232.80,167.58 L237.17,168.49 L241.54,169.39 L245.91,170.27 L250.28,171.15 L254.64,172.01 L259.01,172.86 L263.38,173.69 L267.75,174.51 L272.12,175.33 L276.49,176.12 L280.86,176.91 L285.23,177.69 L289.59,178.45 L293.96,179.21 L298.33,179.95 L302.70,180.68 L307.07,181.40 L311.44,182.11 L315.81,182.81 L320.18,183.50 L324.54,184.18 L328.91,184.85 L333.28,185.51 L337.65,186.16 L342.02,186.80 L346.39,187.43 L350.76,188.06 L355.12,188.67 L359.49,189.27 L363.86,189.87 L368.23,190.46 L372.60,191.03 L376.97,191.60 L381.34,192.16 L385.71,192.72 L390.07,193.26 L394.44,193.80 L398.81,194.33 L403.18,194.85 L407.55,195.36 L411.92,195.87 L416.29,196.37 L420.66,196.86 L425.02,197.35 L429.39,197.82 L433.76,198.29 L438.13,198.76 L442.50,199.21 L446.87,199.66 L451.24,200.11 L455.61,200.54 L459.98,200.97 L464.34,201.40 L468.71,201.82 L473.08,202.23 L477.45,202.64 L481.82,203.04 L486.19,203.43 L490.56,203.82 L494.93,204.20 L499.29,204.58 L503.66,204.95 L508.03,205.32 L512.40,205.68 L516.77,206.03 L521.14,206.38 L525.51,206.73 L529.88,207.07 L534.24,207.40 L538.61,207.73 L542.98,208.06 L547.35,208.38 L551.72,208.70 L556.09,209.01 L560.46,209.31 L564.83,209.62 L569.19,209.91 L573.56,210.21 L577.93,210.50 L582.30,210.78 L586.67,211.06 L591.04,211.34 L595.41,211.61 L599.77,211.88 L604.14,212.15 L608.51,212.41 L612.88,212.66 L617.25,212.92 L621.62,213.17 L625.99,213.41 L630.36,213.66 L634.73,213.90 L639.09,214.13 L643.46,214.36 L647.83,214.59 L652.20,214.82 L656.57,215.04 L660.94,215.26 L665.31,215.47 L669.67,215.68 L674.04,215.89 L678.41,216.10 L682.78,216.30 L687.15,216.50 L691.52,216.70 L695.89,216.90 L700.26,217.09 L704.62,217.28 L708.99,217.46 L713.36,217.65 L717.73,217.83 L722.10,218.00 L726.47,218.18 L730.84,218.35 L735.21,218.52 L739.58,218.69 L743.94,218.86 L748.31,219.02 L752.68,219.18 L757.05,219.34 L761.42,219.49 L765.79,219.65 L770.16,219.80 L774.52,219.95 L778.89,220.09 L783.26,220.24 L787.63,220.38 L792.00,220.52" stroke="#955200" stroke-width="2.9" stroke-dasharray="7 5" fill="none"/>
+<path d="M93.00,330.00 L97.37,328.54 L101.74,327.10 L106.11,325.68 L110.47,324.28 L114.84,322.90 L119.21,321.54 L123.58,320.21 L127.95,318.89 L132.32,317.59 L136.69,316.31 L141.06,315.05 L145.43,313.80 L149.79,312.58 L154.16,311.37 L158.53,310.18 L162.90,309.01 L167.27,307.85 L171.64,306.72 L176.01,305.59 L180.38,304.49 L184.74,303.40 L189.11,302.33 L193.48,301.27 L197.85,300.23 L202.22,299.20 L206.59,298.19 L210.96,297.19 L215.32,296.21 L219.69,295.24 L224.06,294.29 L228.43,293.35 L232.80,292.42 L237.17,291.51 L241.54,290.61 L245.91,289.73 L250.28,288.85 L254.64,287.99 L259.01,287.14 L263.38,286.31 L267.75,285.49 L272.12,284.67 L276.49,283.88 L280.86,283.09 L285.23,282.31 L289.59,281.55 L293.96,280.79 L298.33,280.05 L302.70,279.32 L307.07,278.60 L311.44,277.89 L315.81,277.19 L320.18,276.50 L324.54,275.82 L328.91,275.15 L333.28,274.49 L337.65,273.84 L342.02,273.20 L346.39,272.57 L350.76,271.94 L355.12,271.33 L359.49,270.73 L363.86,270.13 L368.23,269.54 L372.60,268.97 L376.97,268.40 L381.34,267.84 L385.71,267.28 L390.07,266.74 L394.44,266.20 L398.81,265.67 L403.18,265.15 L407.55,264.64 L411.92,264.13 L416.29,263.63 L420.66,263.14 L425.02,262.65 L429.39,262.18 L433.76,261.71 L438.13,261.24 L442.50,260.79 L446.87,260.34 L451.24,259.89 L455.61,259.46 L459.98,259.03 L464.34,258.60 L468.71,258.18 L473.08,257.77 L477.45,257.36 L481.82,256.96 L486.19,256.57 L490.56,256.18 L494.93,255.80 L499.29,255.42 L503.66,255.05 L508.03,254.68 L512.40,254.32 L516.77,253.97 L521.14,253.62 L525.51,253.27 L529.88,252.93 L534.24,252.60 L538.61,252.27 L542.98,251.94 L547.35,251.62 L551.72,251.30 L556.09,250.99 L560.46,250.69 L564.83,250.38 L569.19,250.09 L573.56,249.79 L577.93,249.50 L582.30,249.22 L586.67,248.94 L591.04,248.66 L595.41,248.39 L599.77,248.12 L604.14,247.85 L608.51,247.59 L612.88,247.34 L617.25,247.08 L621.62,246.83 L625.99,246.59 L630.36,246.34 L634.73,246.10 L639.09,245.87 L643.46,245.64 L647.83,245.41 L652.20,245.18 L656.57,244.96 L660.94,244.74 L665.31,244.53 L669.67,244.32 L674.04,244.11 L678.41,243.90 L682.78,243.70 L687.15,243.50 L691.52,243.30 L695.89,243.10 L700.26,242.91 L704.62,242.72 L708.99,242.54 L713.36,242.35 L717.73,242.17 L722.10,242.00 L726.47,241.82 L730.84,241.65 L735.21,241.48 L739.58,241.31 L743.94,241.14 L748.31,240.98 L752.68,240.82 L757.05,240.66 L761.42,240.51 L765.79,240.35 L770.16,240.20 L774.52,240.05 L778.89,239.91 L783.26,239.76 L787.63,239.62 L792.00,239.48" stroke="#955200" stroke-width="2.9" stroke-dasharray="7 5" fill="none"/>
+<text x="560" y="173" fill="#955200" font-size="18" text-anchor="middle" xml:space="preserve">包络 ±C<tspan baseline-shift="sub" font-size="13.0">n</tspan>e<tspan baseline-shift="super" font-size="13.0">−γt</tspan></text></g>
+<g data-part="osc"><path d="M93.00,131.11 L97.37,131.59 L101.74,133.01 L106.11,135.33 L110.47,138.51 L114.84,142.48 L119.21,147.18 L123.58,152.55 L127.95,158.52 L132.32,165.01 L136.69,171.94 L141.06,179.23 L145.43,186.80 L149.79,194.57 L154.16,202.46 L158.53,210.39 L162.90,218.28 L167.27,226.05 L171.64,233.64 L176.01,240.97 L180.38,247.98 L184.74,254.62 L189.11,260.82 L193.48,266.54 L197.85,271.74 L202.22,276.39 L206.59,280.45 L210.96,283.90 L215.32,286.73 L219.69,288.93 L224.06,290.50 L228.43,291.43 L232.80,291.73 L237.17,291.43 L241.54,290.54 L245.91,289.09 L250.28,287.11 L254.64,284.63 L259.01,281.70 L263.38,278.34 L267.75,274.62 L272.12,270.57 L276.49,266.25 L280.86,261.69 L285.23,256.97 L289.59,252.11 L293.96,247.19 L298.33,242.24 L302.70,237.32 L307.07,232.46 L311.44,227.73 L315.81,223.15 L320.18,218.78 L324.54,214.63 L328.91,210.76 L333.28,207.19 L337.65,203.94 L342.02,201.04 L346.39,198.51 L350.76,196.35 L355.12,194.58 L359.49,193.21 L363.86,192.24 L368.23,191.66 L372.60,191.46 L376.97,191.65 L381.34,192.21 L385.71,193.11 L390.07,194.35 L394.44,195.90 L398.81,197.73 L403.18,199.82 L407.55,202.15 L411.92,204.67 L416.29,207.37 L420.66,210.22 L425.02,213.17 L429.39,216.20 L433.76,219.27 L438.13,222.36 L442.50,225.43 L446.87,228.46 L451.24,231.42 L455.61,234.27 L459.98,237.01 L464.34,239.59 L468.71,242.01 L473.08,244.24 L477.45,246.27 L481.82,248.08 L486.19,249.66 L490.56,251.00 L494.93,252.11 L499.29,252.96 L503.66,253.57 L508.03,253.94 L512.40,254.05 L516.77,253.94 L521.14,253.59 L525.51,253.03 L529.88,252.25 L534.24,251.29 L538.61,250.14 L542.98,248.84 L547.35,247.39 L551.72,245.81 L556.09,244.12 L560.46,242.35 L564.83,240.51 L569.19,238.62 L573.56,236.70 L577.93,234.77 L582.30,232.85 L586.67,230.96 L591.04,229.11 L595.41,227.33 L599.77,225.63 L604.14,224.01 L608.51,222.50 L612.88,221.11 L617.25,219.85 L621.62,218.72 L625.99,217.73 L630.36,216.89 L634.73,216.20 L639.09,215.67 L643.46,215.29 L647.83,215.06 L652.20,214.98 L656.57,215.06 L660.94,215.27 L665.31,215.63 L669.67,216.11 L674.04,216.71 L678.41,217.43 L682.78,218.24 L687.15,219.15 L691.52,220.13 L695.89,221.18 L700.26,222.29 L704.62,223.44 L708.99,224.62 L713.36,225.82 L717.73,227.02 L722.10,228.22 L726.47,229.40 L730.84,230.55 L735.21,231.67 L739.58,232.73 L743.94,233.74 L748.31,234.68 L752.68,235.55 L757.05,236.34 L761.42,237.04 L765.79,237.66 L770.16,238.18 L774.52,238.61 L778.89,238.95 L783.26,239.19 L787.63,239.33 L792.00,239.37" stroke="#1d55a5" stroke-width="2.9" fill="none"/>
+<circle cx="93" cy="131.10636471317025" r="4" stroke="#1d55a5" stroke-width="1.6" fill="#1d55a5"/>
+<circle cx="372.59999999999997" cy="191.46499359495118" r="4" stroke="#1d55a5" stroke-width="1.6" fill="#1d55a5"/>
+<line x1="93" y1="131.10636471317025" x2="126" y2="131.10636471317025" stroke="#13745c" stroke-width="2"/>
+<text x="139" y="111" fill="#13745c" font-size="16" text-anchor="start" xml:space="preserve">T<tspan baseline-shift="sub" font-size="11.5">n</tspan>′(0)=0</text>
+<line x1="93" y1="236" x2="93" y2="350" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4 4"/>
+<line x1="372.59999999999997" y1="199.46499359495118" x2="372.59999999999997" y2="350" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4 4"/>
+<line x1="93" y1="344" x2="93" y2="356" stroke="#13745c" stroke-width="1.5"/>
+<line x1="372.59999999999997" y1="344" x2="372.59999999999997" y2="356" stroke="#13745c" stroke-width="1.5"/>
+<line x1="93" y1="350" x2="372.59999999999997" y2="350" stroke="#13745c" stroke-width="1.5"/>
+<text x="232.79999999999998" y="376" fill="#13745c" font-size="18" text-anchor="middle" xml:space="preserve">相邻峰值间隔 2π/ω<tspan baseline-shift="sub" font-size="13.0">n</tspan></text>
+<text x="669" y="276" fill="#1d55a5" font-size="19" text-anchor="middle" xml:space="preserve">T<tspan baseline-shift="sub" font-size="13.7">n</tspan>(t)</text></g>
+</g>
+</svg></div><div class="fig-meta-refs">题目：7-F6-06, 7-F6-07, 7-F6-10</div></figure>
+<figure class="fig-card fig-wide" id="fig-10"><div class="fig-head"><span class="fig-badge">图 10</span><span class="fig-title">有损传输线 · 电报方程的微元电路</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 504" role="img" aria-label="有损传输线 · 电报方程的微元电路" class="micro-svg" data-svg-id="f10_fig_7_5_telegraph_circuit" data-fig-scope="f10">
+<title >有损传输线 · 电报方程的微元电路</title>
+  
+<style >[data-fig-scope="f10"] text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}[data-fig-scope="f10"] path, [data-fig-scope="f10"] line{stroke-linecap:round;stroke-linejoin:round}</style>
+<defs ><marker id="f10_fig_7_5_telegraph_circuit_b" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#1d55a5" stroke-width="0" fill="#1d55a5"/></marker>
+<marker id="f10_fig_7_5_telegraph_circuit_r" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#b42332" stroke-width="0" fill="#b42332"/></marker>
+<marker id="f10_fig_7_5_telegraph_circuit_g" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#13745c" stroke-width="0" fill="#13745c"/></marker>
+<marker id="f10_fig_7_5_telegraph_circuit_a" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#955200" stroke-width="0" fill="#955200"/></marker>
+<marker id="f10_fig_7_5_telegraph_circuit_d" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#64748b" stroke-width="0" fill="#64748b"/></marker>
+<marker id="f10_fig_7_5_telegraph_circuit_m" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" stroke="#475569" stroke-width="0" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="900" height="504" rx="0" fill="#ffffff" stroke="none"/>
+<text x="32" y="42" fill="#17263c" font-size="26" text-anchor="start" font-weight="650" xml:space="preserve">有损传输线 · 电报方程的微元电路</text>
+<g data-part="part1"><text x="32" y="72" fill="#475569" font-size="17" text-anchor="start" xml:space="preserve">R、L、C 为单位长度参数，G=0 · 电压以回线为参考，电流正方向沿 +x</text>
+<line x1="180" y1="97" x2="180" y2="109" stroke="#955200" stroke-width="1.5"/>
+<line x1="685" y1="97" x2="685" y2="109" stroke="#955200" stroke-width="1.5"/>
+<line x1="180" y1="103" x2="685" y2="103" stroke="#955200" stroke-width="1.5"/>
+<text x="432.5" y="129" fill="#955200" font-size="18" text-anchor="middle" xml:space="preserve">微元 [x, x+Δx]</text>
+<line x1="84" y1="232" x2="293" y2="232" stroke="#17263c" stroke-width="2.7"/>
+<line x1="396" y1="232" x2="465" y2="232" stroke="#17263c" stroke-width="2.7"/>
+<line x1="593" y1="232" x2="838" y2="232" stroke="#17263c" stroke-width="2.7"/>
+<line x1="84" y1="407" x2="838" y2="407" stroke="#17263c" stroke-width="2.7"/>
+<path d="M293,232 L301.58,237 L310.17,227 L318.75,237 L327.33,227 L335.92,237 L344.50,227 L353.08,237 L361.67,227 L370.25,237 L378.83,227 L387.42,237 L396,232" stroke="#b42332" stroke-width="2.6" fill="none"/>
+<text x="344" y="269" fill="#b42332" font-size="18" text-anchor="middle" xml:space="preserve">RΔx</text>
+<path d="M465,232 a16,20 0 0,1 32,0 a16,20 0 0,1 32,0 a16,20 0 0,1 32,0 a16,20 0 0,1 32,0" stroke="#955200" stroke-width="2.8" fill="none"/>
+<text x="530" y="269" fill="#955200" font-size="18" text-anchor="middle" xml:space="preserve">LΔx</text>
+<line x1="297" y1="187" x2="390" y2="187" stroke="#b42332" stroke-width="2.6" marker-end="url(#f10_fig_7_5_telegraph_circuit_r)"/>
+<text x="344" y="174" fill="#b42332" font-size="18" text-anchor="middle" xml:space="preserve">V<tspan baseline-shift="sub" font-size="13.0">R</tspan> = RΔx I</text>
+<line x1="470" y1="187" x2="589" y2="187" stroke="#955200" stroke-width="2.6" marker-end="url(#f10_fig_7_5_telegraph_circuit_a)"/>
+<text x="530" y="174" fill="#955200" font-size="18" text-anchor="middle" xml:space="preserve">V<tspan baseline-shift="sub" font-size="13.0">L</tspan> = LΔx I<tspan baseline-shift="sub" font-size="13.0">t</tspan></text>
+<text x="289" y="218" fill="#b42332" font-size="17" text-anchor="middle" xml:space="preserve">+</text>
+<text x="401" y="218" fill="#b42332" font-size="17" text-anchor="middle" xml:space="preserve">−</text>
+<text x="463" y="218" fill="#955200" font-size="17" text-anchor="middle" xml:space="preserve">+</text>
+<text x="597" y="218" fill="#955200" font-size="17" text-anchor="middle" xml:space="preserve">−</text>
+<line x1="104" y1="209" x2="242" y2="209" stroke="#1d55a5" stroke-width="2.6" marker-end="url(#f10_fig_7_5_telegraph_circuit_b)"/>
+<text x="173" y="194" fill="#1d55a5" font-size="18" text-anchor="middle" xml:space="preserve">I(x,t)</text>
+<line x1="708" y1="209" x2="816" y2="209" stroke="#1d55a5" stroke-width="2.6" marker-end="url(#f10_fig_7_5_telegraph_circuit_b)"/>
+<text x="761" y="194" fill="#1d55a5" font-size="18" text-anchor="middle" xml:space="preserve">I(x+Δx,t)</text>
+<line x1="685" y1="232" x2="685" y2="320" stroke="#17263c" stroke-width="2.7"/>
+<line x1="685" y1="341" x2="685" y2="407" stroke="#17263c" stroke-width="2.7"/>
+<line x1="666" y1="320" x2="704" y2="320" stroke="#13745c" stroke-width="3.5"/>
+<line x1="666" y1="341" x2="704" y2="341" stroke="#13745c" stroke-width="3.5"/>
+<line x1="656" y1="250" x2="656" y2="308" stroke="#13745c" stroke-width="2.6" marker-end="url(#f10_fig_7_5_telegraph_circuit_g)"/>
+<text x="635" y="290" fill="#13745c" font-size="18" text-anchor="middle" xml:space="preserve">I<tspan baseline-shift="sub" font-size="13.0">C</tspan></text>
+<text x="718" y="336" fill="#13745c" font-size="19" text-anchor="start" xml:space="preserve">CΔx</text>
+<text x="708" y="311" fill="#13745c" font-size="16" text-anchor="middle" xml:space="preserve">+</text>
+<text x="708" y="365" fill="#13745c" font-size="16" text-anchor="middle" xml:space="preserve">−</text>
+<line x1="180" y1="385" x2="180" y2="255" stroke="#1d55a5" stroke-width="2.6" marker-end="url(#f10_fig_7_5_telegraph_circuit_b)"/>
+<text x="164" y="320" fill="#1d55a5" font-size="18" text-anchor="end" xml:space="preserve">u(x,t)</text>
+<text x="194" y="269" fill="#1d55a5" font-size="17" text-anchor="middle" xml:space="preserve">+</text>
+<text x="194" y="387" fill="#1d55a5" font-size="17" text-anchor="middle" xml:space="preserve">−</text>
+<line x1="822" y1="385" x2="822" y2="255" stroke="#1d55a5" stroke-width="2.6" marker-end="url(#f10_fig_7_5_telegraph_circuit_b)"/>
+<text x="838" y="269" fill="#1d55a5" font-size="17" text-anchor="middle" xml:space="preserve">+</text>
+<text x="838" y="387" fill="#1d55a5" font-size="17" text-anchor="middle" xml:space="preserve">−</text>
+<text x="800" y="382" fill="#1d55a5" font-size="17" text-anchor="end" xml:space="preserve">u(x+Δx,t)</text>
+<path d="M270,375 V289 Q270,281 279,281 H584 Q593,281 593,290 V370 Q593,379 584,379 H287" stroke="#64748b" stroke-width="1.7" stroke-dasharray="6 5" fill="none" marker-end="url(#f10_fig_7_5_telegraph_circuit_d)"/>
+<text x="431" y="335" fill="#475569" font-size="19" text-anchor="middle" xml:space="preserve">顺时针 KVL</text>
+<circle cx="685" cy="232" r="4" stroke="#17263c" stroke-width="1.6" fill="#17263c"/>
+<circle cx="685" cy="407" r="4" stroke="#17263c" stroke-width="1.6" fill="#17263c"/>
+<circle cx="180" cy="232" r="4" stroke="#17263c" stroke-width="1.6" fill="#17263c"/>
+<text x="450" y="446" fill="#475569" font-size="18" text-anchor="middle" xml:space="preserve">开路端   I=I<tspan baseline-shift="sub" font-size="13.0">t</tspan>=0 → u<tspan baseline-shift="sub" font-size="13.0">x</tspan>=0      初始   I(x,0)≡0 → u<tspan baseline-shift="sub" font-size="13.0">t</tspan>(x,0)=0</text>
+<text x="450" y="479" fill="#475569" font-size="17" text-anchor="middle" xml:space="preserve">例 7.11   x=0 绝缘，x=l 接 u(l,t)=E，稳态电压为 E</text></g>
+</svg></div><div class="fig-meta-refs">知识点：K5.3 ｜ 题目：D5</div></figure>
+</div></section>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const root = document.documentElement;
+const sheet = document.querySelector(".sheet");
+const boxes = [...document.querySelectorAll("[data-key]")];
+const storageKey = "course-print-checklist:" + sheet.dataset.chapter;
+const sizes = [...document.querySelectorAll("[data-size]")];
+let fontSize = 8.5;
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+const checked = new Set(Array.isArray(saved) ? saved : []);
+for (const box of boxes) box.checked = checked.has(box.dataset.key);
+
+function updateCount() {
+  const count = boxes.filter(box => box.checked).length;
+  byId("done").textContent = count || "___";
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(boxes.filter(box => box.checked).map(box => box.dataset.key)));
+  } catch {}
+  updateCount();
+}
+
+function fitDisplayMath() {
+  for (const display of sheet.querySelectorAll(".katex-display")) {
+    const math = display.querySelector(".katex-html");
+    if (!math || !display.clientWidth) continue;
+    math.style.zoom = "";
+    const width = math.getBoundingClientRect().width;
+    if (width > display.clientWidth) math.style.zoom = display.clientWidth / width;
+  }
+}
+
+function setFontSize(value) {
+  fontSize = Math.max(6, Math.min(16, value));
+  root.style.setProperty("--fs", fontSize.toFixed(1) + "pt");
+  byId("font-size").textContent = fontSize.toFixed(1) + "pt";
+  for (const button of sizes) button.setAttribute("aria-pressed", Number(button.dataset.size) === fontSize);
+  fitDisplayMath();
+}
+
+for (const button of sizes) button.onclick = () => setFontSize(Number(button.dataset.size));
+byId("smaller").onclick = () => setFontSize(fontSize - 0.5);
+byId("larger").onclick = () => setFontSize(fontSize + 0.5);
+byId("line-height").onchange = (e) => root.style.setProperty("--lh", e.target.value);
+byId("layout").onchange = (e) => {
+  sheet.classList.toggle("two-columns", e.target.value === "double");
+  fitDisplayMath();
+};
+byId("fig-cols").onchange = (e) => {
+  const v = e.target.value;
+  if (v === "smart") {
+    root.style.setProperty("--fig-cols", "2");
+    sheet.classList.remove("force-fig-cols");
+  } else {
+    root.style.setProperty("--fig-cols", v);
+    sheet.classList.add("force-fig-cols");
+  }
+  fitDisplayMath();
+};
+for (const [id, className, inverse] of [
+  ["show-stems", "hide-stems", true], ["show-zero", "hide-page-zero", true],
+  ["show-figs", "hide-figs", true], ["show-notes", "show-notes", false],
+]) {
+  const control = byId(id);
+  const apply = () => {
+    sheet.classList.toggle(className, control.checked !== inverse);
+    fitDisplayMath();
+  };
+  control.addEventListener("change", apply);
+  apply();
+}
+for (const box of boxes) box.addEventListener("change", save);
+byId("clear").onclick = () => {
+  for (const box of boxes) box.checked = false;
+  save();
+};
+byId("print").onclick = () => window.print();
+window.addEventListener("resize", fitDisplayMath);
+window.addEventListener("beforeprint", fitDisplayMath);
+window.addEventListener("afterprint", fitDisplayMath);
+updateCount();
+setFontSize(fontSize);
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(sheet, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}, {left: "\\[", right: "\\]", display: true},
+      ],
+      throwOnError: false,
+    });
+    fitDisplayMath();
+    if (document.fonts) document.fonts.ready.then(fitDisplayMath);
+  }
+});
+</script>
+
+</body></html>
