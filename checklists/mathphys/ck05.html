@@ -383,7 +383,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
   </marker>
 </defs>
 <rect width="820" height="340" fill="#ffffff" rx="8"/>
-<rect x="0" y="0" width="820" height="50" fill="#f8fafc"/><line x1="0" y1="50" x2="820" y2="50" stroke="#cbd5e1" stroke-width="1.2"/><text x="16" y="23" class="ttl">理想 LC 振荡回路与拉氏复频域代数方程映射</text><text x="16" y="42" class="sub">拉普拉斯变换把微分变乘 p、积分变除 p，并自动嵌入初始条件 i(0)</text><g data-part="circuit_eq" data-focus="circuit_eq">
+<rect x="0" y="0" width="820" height="50" fill="#f8fafc"/><line x1="0" y1="50" x2="820" y2="50" stroke="#cbd5e1" stroke-width="1.2"/><text x="16" y="23" class="ttl">理想 LC 振荡回路与拉氏复频域代数方程映射</text><text x="16" y="42" class="sub">拉普拉斯变换把微分变乘 p、积分变除 p，并计入初始条件 i(0) 和 q(0)</text><g data-part="circuit_eq" data-focus="circuit_eq">
 
       <rect x="20" y="62" width="380" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
       <text x="34" y="86" class="ttl" fill="#1e3a8a">(a) 理想 LC 振荡回路（图 5.2 · 微积分方程）</text>
@@ -404,8 +404,8 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <!-- 电流 i(t) -->
       <line x1="125" y1="130" x2="155" y2="130" stroke="#ea580c" stroke-width="2.4" marker-end="url(#f4_fig_ch5_lc_circuit_arr-org)"/>
       <text x="140" y="152" text-anchor="middle" class="org">i(t)</text>
-      <text x="34" y="280" class="val">KVL：L di/dt + (1/C) ∫[0,t] i(τ)dτ = E(t)</text>
-      <text x="34" y="306" class="sub">初值：i(0)=i0，q(0)=q0</text>
+      <text x="34" y="280" class="val">KVL：L di/dt + (1/C) ∫[0,t] i(τ)dτ + q₀/C = E(t)</text>
+      <text x="34" y="306" class="sub">初值：i(0)=i0，q(0)=q₀</text>
     
 </g><g data-part="s_domain_eq" data-focus="s_domain_eq">
 
@@ -414,8 +414,9 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <rect x="440" y="108" width="338" height="196" class="badge"/>
       <text x="454" y="136" class="red">• 微分变乘 p：L[i′] = p I(p) - i(0)</text>
       <text x="454" y="166" class="grn">• 积分变除 p：L[∫i] = I(p) / p</text>
-      <text x="454" y="198" class="val">代数方程：(pL + 1/(pC)) I(p) = E(p) + L i(0)</text>
-      <text x="454" y="232" class="org">⇒ I(p) = [p E(p) + p L i(0)] / [L(p² + ω0²)]</text>
+      <text x="454" y="190" class="val">代数方程：(pL + 1/(pC)) I(p)</text>
+      <text x="518" y="207" class="val">= E(p) + L i(0) − q₀/(pC)</text>
+      <text x="454" y="232" class="org">⇒ I(p) = [p E(p) + p L i(0) − q₀/C] / [L(p² + ω0²)]</text>
       <text x="454" y="264" class="sub">其中固有频率 ω0 = 1 / √(LC)</text>
       <text x="454" y="290" class="grn">最后反演即得全响应 i(t)（自动带齐初值！）</text>
     

@@ -150,6 +150,10 @@ body.has-audio .cue:hover{background:rgba(254,240,138,.45)}
 .svg-stage.is-panning,.svg-stage.is-panning .micro-svg [data-focus]{cursor:grabbing}
 .svg-pull-grip{position:sticky;z-index:1;bottom:4px;left:calc(100% - 108px);display:block;width:104px;margin:4px 4px 4px auto;cursor:nwse-resize;touch-action:none;user-select:none}
 .fig-cap{width:100%;font-size:13.5px;line-height:1.75;color:#1e293b;margin-top:8px;background:rgba(248,250,252,.96);padding:8px 12px;border-radius:8px;border:1px solid #e2e8f0;border-left:3.5px solid var(--ac);text-align:left}
+.fig-cap-fold{margin-top:6px;border:1px dashed #cbd5e1;border-radius:8px;padding:4px 10px;background:#f8fafc}
+.fig-cap-fold summary{cursor:pointer;font-size:12.4px;font-weight:700;color:#475569;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.fig-cap-fold summary::-webkit-details-marker{display:none}
+.fig-cap-fold .fig-cap{margin-top:6px;border:none;border-left:3px solid var(--ac);background:transparent;padding:4px 8px}
 .fig-qa{width:100%;margin-top:8px;padding:9px 12px;background:#fffbeb;border:1.5px dashed #f59e0b;border-radius:8px;font-size:12.8px;color:#451a03;line-height:1.65;text-align:left}
 .fig-qa-title{font-weight:800;color:#b45309;margin-bottom:4px;font-size:13px}
 .fig-qa ul{margin:0;padding-left:18px}
@@ -204,7 +208,7 @@ body.no-audio #float-win{bottom:20px}
 .float-head button:hover{background:#1d4ed8;color:#fff}
 .float-body{flex:1;min-height:0;padding:10px 12px;background:#fff;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px;display:flex;flex-direction:column;align-items:center}
 .float-body .svg-stage{flex:1;min-height:0;max-height:78vh}
-.float-foot{flex:none;font-size:12.5px;color:#334155;background:#f8fafc;border-top:1px solid var(--rule);padding:6px 12px}
+.float-foot{flex:none;max-height:120px;overflow-y:auto;font-size:12.5px;color:#334155;background:#f8fafc;border-top:1px solid var(--rule);padding:6px 12px}
 .float-hint{font-size:11px;color:var(--muted);margin-left:6px;font-weight:400}
 
 /* 题目页筛选条与题卡 */
@@ -394,16 +398,33 @@ body.no-audio #float-win{bottom:20px}
 .wb-light .wb-calc-step.active{background:#fefce8;border-left-color:#d97706}
 .wb-calc-step-hd{font-size:11.8px;font-weight:800;color:var(--wb-accent);margin-bottom:4px;display:flex;justify-content:space-between}
 
-.wb-arena{position:relative;flex:1;display:grid;grid-template-columns:1.15fr 0.95fr;gap:14px;padding:16px;background-image:radial-gradient(var(--wb-grid) 1.2px,transparent 1.2px);background-size:22px 22px;min-height:540px}
-@media(max-width:960px){.wb-arena{grid-template-columns:1fr;min-height:auto}}
+.wb-arena{position:relative;flex:1;display:grid;grid-template-columns:1.85fr 1fr;gap:14px;padding:12px 14px;background-image:radial-gradient(var(--wb-grid) 1.2px,transparent 1.2px);background-size:22px 22px;min-height:calc(100vh - 220px)}
+.wb-arena.wb-single-board{grid-template-columns:1fr}
+.wb-arena.wb-single-board .wb-feed-wrap{display:none}
+.wb-arena.wb-single-board .wb-calc-board{max-height:calc(100vh - 290px);max-width:940px;margin:0 auto}
+.wb-stage-speech{display:none;margin-top:10px;padding:9px 14px;border-radius:10px;border:1px solid var(--wb-border);background:rgba(250,204,21,.1);color:var(--wb-chalk);font-size:13.2px;line-height:1.55}
+.wb-arena.wb-single-board .wb-stage-speech{display:block}
+@media(max-width:1024px){.wb-arena{grid-template-columns:1fr;min-height:auto}}
 
-.wb-stage{background:var(--wb-surface);border:1px solid var(--wb-border);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;position:relative;min-height:380px}
-.wb-stage-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;font-weight:800;color:var(--wb-chalk)}
-.wb-stage-body{flex:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:10px;padding:8px}
-.wb-shell:not(.wb-light) .wb-stage-body .wb-svg-wrap{background:#f8fafc;border-radius:10px;padding:10px;width:100%;box-shadow:0 6px 24px rgba(0,0,0,.3)}
-.wb-light .wb-stage-body .wb-svg-wrap{background:#fff;border:1px solid var(--wb-border);border-radius:10px;padding:10px;width:100%}
-.wb-svg-wrap svg{width:100%;height:auto;max-height:430px;display:block}
-.wb-stage-cap{margin-top:8px;font-size:12.5px;color:var(--wb-muted);line-height:1.55}
+.wb-stage{background:var(--wb-surface);border:1px solid var(--wb-border);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;position:relative;min-height:460px}
+.wb-stage-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;font-weight:800;color:var(--wb-chalk);flex-wrap:wrap}
+.wb-cam-bar{display:none;align-items:center;gap:4px;flex-wrap:wrap}
+.wb-cam-bar.show{display:inline-flex}
+.wb-cam-btn{border:1px solid var(--wb-border);background:var(--wb-card);color:var(--wb-muted);font:inherit;font-size:11.4px;font-weight:700;padding:2px 8px;border-radius:99px;cursor:pointer;transition:.15s}
+.wb-cam-btn:hover{border-color:var(--wb-accent);color:var(--wb-ink)}
+.wb-cam-btn.on{background:rgba(56,189,248,.18);color:#38bdf8;border-color:rgba(56,189,248,.48)}
+.wb-light .wb-cam-btn.on{background:#e0f2fe;color:#0369a1;border-color:#7dd3fc}
+.wb-state-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:99px;font-size:11.6px;font-weight:800;background:rgba(56,189,248,.18);color:#38bdf8;border:1px solid rgba(56,189,248,.4)}
+.wb-light .wb-state-pill{background:#e0f2fe;color:#0369a1;border-color:#7dd3fc}
+.wb-stage-body{flex:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:10px;padding:4px}
+.wb-shell:not(.wb-light) .wb-stage-body .wb-svg-wrap{background:#f8fafc;border-radius:10px;padding:8px;width:100%;height:100%;min-height:400px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;box-shadow:0 6px 24px rgba(0,0,0,.3);cursor:grab;user-select:none}
+.wb-light .wb-stage-body .wb-svg-wrap{background:#fff;border:1px solid var(--wb-border);border-radius:10px;padding:8px;width:100%;height:100%;min-height:400px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;cursor:grab;user-select:none}
+.wb-svg-wrap.is-dragging{cursor:grabbing}
+.wb-cam-layer{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transform-origin:center center;will-change:transform;transition:transform .62s cubic-bezier(.22,.8,.28,1)}
+.wb-svg-wrap.is-dragging .wb-cam-layer{transition:none}
+.wb-svg-wrap svg{width:100%;height:auto;max-height:calc(100vh - 255px);min-height:360px;display:block}
+.wb-stage-cap{margin-top:6px;font-size:12.2px;color:var(--wb-accent);font-weight:700;line-height:1.45}
+.wb-stage-cap:empty{display:none}
 .wb-blank-hero{text-align:center;max-width:440px;padding:24px 16px}
 .wb-blank-hero h3{margin:0 0 8px;font-size:20px;color:var(--wb-chalk)}
 .wb-blank-hero p{margin:0 0 18px;font-size:13.8px;color:var(--wb-muted);line-height:1.7}
@@ -412,13 +433,40 @@ body.no-audio #float-win{bottom:20px}
 .wb-formula-focus .wb-ff-tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:99px;background:rgba(56,189,248,.18);color:var(--wb-accent);margin-bottom:10px}
 .wb-formula-focus .wb-ff-body{font-size:17px;line-height:1.8;color:var(--wb-ink)}
 
-/* 叠加标注层：红圈与虚线逻辑连线 */
+/* 叠加标注层：真人手绘笔记（红圈/波浪线/短箭头/避坑叉/荧光笔）与自动淡出 */
 .wb-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:12;overflow:visible}
 @keyframes wbStrokeDraw{from{stroke-dashoffset:var(--wb-len,600)}to{stroke-dashoffset:0}}
 @keyframes wbDashFlow{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@keyframes wbCurrentFlow{from{stroke-dashoffset:28}to{stroke-dashoffset:0}}
 @keyframes wbFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.wb-red-ring{fill:rgba(239,68,68,.06);stroke:#ef4444;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:wbStrokeDraw .75s cubic-bezier(.22,.9,.36,1) forwards;filter:drop-shadow(0 0 6px rgba(239,68,68,.45))}
-.wb-link-arrow{fill:none;stroke:#ef4444;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:8 6;animation:wbDashFlow 1.1s linear infinite;filter:drop-shadow(0 0 4px rgba(239,68,68,.35))}
+.wb-flow-line{fill:none;stroke:#0ea5e9;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:7 14;animation:wbCurrentFlow .85s linear infinite;filter:drop-shadow(0 0 2.5px rgba(14,165,233,.55))}
+.wb-flow-line.flow-trap{stroke:#ef4444;filter:drop-shadow(0 0 2.5px rgba(239,68,68,.55))}
+.wb-svg-live-layer{pointer-events:none}
+.wb-note-group{opacity:1;transition:opacity .65s ease}
+.wb-note-group.fading{opacity:0}
+.wb-red-ring,.wb-note-ring{fill:rgba(239,68,68,.05);stroke:#ef4444;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(239,68,68,.32))}
+.wb-note-wave{fill:none;stroke:#f59e0b;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2.5px rgba(245,158,11,.3))}
+.wb-light .wb-note-wave{stroke:#d97706}
+.wb-note-arrow{fill:none;stroke:#0284c7;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2.5px rgba(2,132,199,.32))}
+.wb-light .wb-note-arrow{stroke:#0284c7}
+.wb-note-cross{fill:none;stroke:#ef4444;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(239,68,68,.38))}
+.wb-note-excl{fill:none;stroke:#ef4444;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(239,68,68,.38))}
+.wb-note-tap{fill:rgba(56,189,248,.16);stroke:#0284c7;stroke-width:1.6;animation:wbTapPulse .9s ease-out 2}
+@keyframes wbTapPulse{0%{opacity:.95;stroke-width:2.2}100%{opacity:.25;stroke-width:1}}
+.wb-note-under{fill:none;stroke:#0284c7;stroke-width:1.9;stroke-linecap:round}
+.wb-note-double{fill:none;stroke:#ef4444;stroke-width:1.8;stroke-linecap:round}
+.wb-note-strike{fill:none;stroke:#ef4444;stroke-width:2.2;stroke-linecap:round}
+.wb-note-brace{fill:rgba(14,165,233,.06);stroke:#0284c7;stroke-width:1.6;stroke-dasharray:5 4;rx:7}
+.wb-note-tag{font-size:11px;font-weight:800;fill:#0369a1;paint-order:stroke fill;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.wb-note-tag.tag-red{fill:#dc2626}
+.wb-note-trend-up{font-size:12.5px;font-weight:900;fill:#dc2626;paint-order:stroke fill;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.wb-note-trend-dn{font-size:12.5px;font-weight:900;fill:#2563eb;paint-order:stroke fill;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.wb-trace-wire{fill:none;stroke:#38bdf8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.82;filter:drop-shadow(0 0 3px rgba(56,189,248,.48))}
+.wb-light .wb-trace-wire{stroke:#2563eb;filter:drop-shadow(0 0 2.5px rgba(37,99,235,.38))}
+.wb-trace-wire.trace-trap{stroke:#ef4444;filter:drop-shadow(0 0 3px rgba(239,68,68,.45))}
+.wb-note-hl{fill:none;stroke:rgba(250,204,21,.34);stroke-linecap:round;stroke-linejoin:round}
+.wb-light .wb-note-hl{stroke:rgba(250,204,21,.46)}
+.wb-link-arrow{fill:none;stroke:#ef4444;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:8 6;animation:wbDashFlow 1.1s linear infinite;filter:drop-shadow(0 0 4px rgba(239,68,68,.35))}
 .wb-callout-pill{font-size:12px;font-weight:800;fill:#fff}
 .wb-draw-el{transition:opacity .45s ease}
 
@@ -446,13 +494,13 @@ body.no-audio #float-win{bottom:20px}
 .wb-light .wb-step-body .patch-box{background:#f0fdf4;color:#166534}
 .wb-speech-dock{padding:9px 14px;border-top:1px solid var(--wb-border);background:rgba(250,204,21,.1);color:var(--wb-chalk);font-size:13px;line-height:1.55;min-height:42px}
 
-/* 逐句领先显现 + 实时词句高亮 */
-.wb-seg{display:inline;border-radius:5px;padding:1px 3px;transition:opacity .32s ease,background .25s ease,color .25s ease,box-shadow .25s ease}
-.wb-seg.seg-hidden{opacity:0;pointer-events:none;visibility:hidden}
-.wb-seg.seg-lead{opacity:.68}
+/* 本拍完整可读预读 + 实时词句高亮（绝不隐藏半截公式阻碍阅读） */
+.wb-seg{display:inline;border-radius:5px;padding:1px 3px;transition:opacity .26s ease,background .22s ease,color .22s ease,box-shadow .22s ease}
+.wb-seg.seg-hidden{opacity:.68;pointer-events:auto;visibility:visible}
+.wb-seg.seg-lead{opacity:.86}
 .wb-seg.seg-speaking{opacity:1;background:rgba(250,204,21,.28);color:#fef08a;box-shadow:0 0 0 1px rgba(250,204,21,.55)}
 .wb-light .wb-seg.seg-speaking{background:#fef08a;color:#713f12;box-shadow:0 0 0 1px #eab308}
-.wb-seg.seg-done{opacity:.88}
+.wb-seg.seg-done{opacity:.94}
 .wb-seg-block{display:block;margin:6px 0}
 
 /* 情景剧本模式下的极简一页纸板书行 */
@@ -468,11 +516,14 @@ body.no-audio #float-win{bottom:20px}
 .wb-hist-item{padding:5px 7px;margin-top:5px;border-radius:7px;background:var(--wb-card);cursor:pointer;color:var(--wb-muted);font-size:12.4px;border:1px solid transparent}
 .wb-hist-item:hover{border-color:var(--wb-accent);color:var(--wb-ink)}
 
-/* 虚拟粉笔 / 教棍光标 */
-.wb-chalk{position:absolute;left:0;top:0;width:44px;height:44px;pointer-events:none;z-index:25;opacity:0;transform:translate(-999px,-999px);will-change:transform,opacity;transition:opacity .22s ease;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+/* 虚拟粉笔 / 笔记画笔（专属左侧舞台，空闲自动收起隐身，随标注类型微调笔尖光色） */
+.wb-chalk{position:absolute;left:0;top:0;width:44px;height:44px;pointer-events:none;z-index:25;opacity:0;transform:translate(-999px,-999px);will-change:transform,opacity;transition:opacity .28s ease;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
 .wb-chalk.on{opacity:1}
-.wb-chalk.pointer-mode{transition:transform .42s cubic-bezier(.22,.85,.36,1),opacity .22s ease}
+.wb-chalk.pointer-mode{transition:transform .34s cubic-bezier(.22,.85,.36,1),opacity .28s ease}
 .wb-chalk .chalk-tip-glow{animation:wbTipPulse 1.1s ease-in-out infinite}
+.wb-chalk.pen-red .chalk-tip-glow{fill:#f87171}
+.wb-chalk.pen-blue .chalk-tip-glow{fill:#38bdf8}
+.wb-chalk.pen-hl .chalk-tip-glow{fill:#fde047}
 @keyframes wbTipPulse{0%,100%{opacity:.95;r:3.5}50%{opacity:.45;r:6.2}}
 .wb-light .wb-chalk .chalk-body{fill:#2563eb}
 .wb-light .wb-chalk .chalk-wrap{fill:#1d4ed8}
@@ -604,7 +655,12 @@ body.no-audio .wb-ask-dock{bottom:22px}
         <div class="wb-stage">
           <div class="wb-stage-hd">
             <span id="wbStageTitle">🎬 活板书舞台 · 空白就绪</span>
-            <span id="wbStageHint" style="font-size:11.8px;color:var(--wb-muted)">随语音逐笔描边 + 红圈连线</span>
+            <div class="wb-cam-bar" id="wbCamBar">
+              <button class="wb-cam-btn on" id="wbAutoCamBtn" onclick="wbToggleAutoCam()" title="随讲解自动放大聚焦局部回路与器件">🎯 自动镜头</button>
+              <button class="wb-cam-btn" onclick="wbCamStepZoom(0.28)" title="放大画面">🔍+</button>
+              <button class="wb-cam-btn" onclick="wbCamStepZoom(-0.28)" title="缩小画面">🔍−</button>
+              <button class="wb-cam-btn" onclick="wbCamReset()" title="复位到全景视角">⟲ 全景</button>
+            </div>
           </div>
           <div class="wb-stage-body" id="wbStageBody">
             <div class="wb-blank-hero">
@@ -614,6 +670,7 @@ body.no-audio .wb-ask-dock{bottom:22px}
             </div>
           </div>
           <div class="wb-stage-cap" id="wbStageCap"></div>
+          <div class="wb-stage-speech" id="wbStageSpeech">🎙️ 语音就绪 · 按空格键可随时暂停 / 继续</div>
         </div>
         <div class="wb-feed-wrap">
           <div class="wb-feed-hd">
@@ -629,8 +686,11 @@ body.no-audio .wb-ask-dock{bottom:22px}
         </div>
         <svg class="wb-overlay" id="wbOverlay" aria-hidden="true">
           <defs>
-            <marker id="wbArrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"></path>
+            <marker id="wbArrowHead" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#ef4444"></path>
+            </marker>
+            <marker id="wbArrowHeadBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#0284c7"></path>
             </marker>
           </defs>
         </svg>
@@ -1205,15 +1265,22 @@ function renderFigCard(figId, titleOverride, inProb) {
       meta.states.map((s, idx) => `<button class="st-chip${idx === 0 ? " on" : ""}" data-st="${s.k}">${s.label}</button>`).join("") +
       `<button class="st-reset" data-st-reset="1" title="清除算式高亮">重置高亮</button></div>`
     : "";
-  const fbar = meta.focus.length
+  const effectiveFocus = (meta.focus && meta.focus.length) ? meta.focus : extractAutoPanels(svg);
+  const fbar = effectiveFocus.length
     ? `<div class="focus-bar"><button class="fc-chip on" data-k="__all">总览</button>` +
-      meta.focus.map(f => `<button class="fc-chip" data-k="${f.k}">${f.label}</button>`).join("") + `</div>`
+      effectiveFocus.map(f => `<button class="fc-chip" data-k="${f.k}">${f.label}</button>`).join("") + `</div>`
     : "";
   const capHtml = meta.cap || (meta.states.length ? "💡 点击下方不同计算步骤/式子，或点击上方状态按钮，电路图将自动切换等效形态并高亮对应回路/元件！" : (meta.focus.length ? "💡 点击上方标签或直接点击图上区域，即可「点哪亮哪」聚焦查看！" : ""));
   const qaHtml = meta.qa && meta.qa.length
     ? `<div class="fig-qa"><div class="fig-qa-title">📊 识图与破局点拷问</div><ul>${meta.qa.map(q => `<li>${decorateTerms(q)}</li>`).join("")}</ul></div>`
     : "";
   const pinBtn = inProb ? `<button class="pin-btn" onclick="toggleStickyFig(this)" title="固定在顶部，滚动查看各步骤式子时电路图始终可见">📌 吸顶固定</button>` : "";
+  const capIsLong = !!(capHtml && (stripTags(capHtml).length > 52 || capHtml.includes("$$")));
+  const capBlock = capHtml
+    ? (capIsLong
+      ? `<details class="fig-cap-fold"><summary><span>📐 查看本图关联公式与说明</span><span>点击展开 ▾</span></summary><div class="fig-cap">${capHtml}</div></details>`
+      : `<div class="fig-cap">${capHtml}</div>`)
+    : "";
   return `
     <div class="fig-card" data-fig-card="${figId}">
       <div class="fig-head">
@@ -1223,7 +1290,7 @@ function renderFigCard(figId, titleOverride, inProb) {
       ${sbar}
       ${fbar}
       ${renderSvgStage(svg)}
-      ${capHtml ? `<div class="fig-cap">${capHtml}</div>` : ""}
+      ${capBlock}
       ${qaHtml}
     </div>`;
 }
@@ -1286,9 +1353,68 @@ function syncProbFig(probAnchor, spec, rowEl) {
   applyFigStateAndHighlight(fc, parsed.state, parsed.parts, meta);
 }
 
+/* 若多面板图未显式声明 focus，自动按 data-part="partN" 提取独立子面板按钮，打破多图锁死一框！ */
+function extractAutoPanels(svgStr) {
+  if (!svgStr || svgStr.includes("data-state=")) return [];
+  const tmp = document.createElement("div");
+  tmp.innerHTML = svgStr;
+  const svg = tmp.querySelector("svg");
+  if (!svg) return [];
+  const parts = Array.from(svg.querySelectorAll("[data-part]"));
+  if (parts.length < 2) return [];
+  const out = [];
+  parts.forEach((p, idx) => {
+    const k = p.getAttribute("data-part");
+    if (!k) return;
+    const firstTxt = (p.querySelector("text")?.textContent || "").trim().replace(/\s+/g, " ").slice(0, 14);
+    out.push({ k, label: firstTxt || `子图 ${idx + 1}`, desc: firstTxt || `聚焦查看 ${k}` });
+  });
+  return out;
+}
+
+function cropSvgViewBoxToElements(svg, els) {
+  if (!svg || !svg.dataset.origViewBox) return;
+  if (!els || !els.length) {
+    svg.setAttribute("viewBox", svg.dataset.origViewBox);
+    return;
+  }
+  const orig = svg.dataset.origViewBox.trim().split(/[\s,]+/).map(Number);
+  if (orig.length !== 4 || !orig[2] || !orig[3]) return;
+  let inv;
+  try { inv = svg.getScreenCTM().inverse(); } catch (e) { return; }
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  els.forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (!r.width && !r.height) return;
+    const x1 = inv.a * r.left + inv.c * r.top + inv.e;
+    const y1 = inv.b * r.left + inv.d * r.top + inv.f;
+    const x2 = inv.a * r.right + inv.c * r.bottom + inv.e;
+    const y2 = inv.b * r.right + inv.d * r.bottom + inv.f;
+    minX = Math.min(minX, x1, x2);
+    minY = Math.min(minY, y1, y2);
+    maxX = Math.max(maxX, x1, x2);
+    maxY = Math.max(maxY, y1, y2);
+  });
+  if (!isFinite(minX) || !isFinite(maxX)) return;
+  const pad = 14;
+  const nx = Math.max(orig[0], minX - pad);
+  const ny = Math.max(orig[1], minY - pad);
+  const nw = Math.min(orig[2], (maxX - minX) + pad * 2);
+  const nh = Math.min(orig[3], (maxY - minY) + pad * 2);
+  // 只有当局部面积明显小于原图时才裁切铺满画框，避免单图微幅抖动
+  if (nw > 40 && nh > 40 && (nw * nh) < (orig[2] * orig[3] * 0.78)) {
+    svg.setAttribute("viewBox", `${nx.toFixed(1)} ${ny.toFixed(1)} ${nw.toFixed(1)} ${nh.toFixed(1)}`);
+  } else {
+    svg.setAttribute("viewBox", svg.dataset.origViewBox);
+  }
+}
+
 function bindInteractiveSvg(container, focuses, defaultCap, capEl) {
   const svg = container.querySelector("svg");
   if (!svg) return;
+  if (!svg.dataset.origViewBox && svg.getAttribute("viewBox")) {
+    svg.dataset.origViewBox = svg.getAttribute("viewBox");
+  }
   let activeKey = null;
   function setFocus(k) {
     activeKey = (activeKey === k) ? null : k;
@@ -1299,17 +1425,23 @@ function bindInteractiveSvg(container, focuses, defaultCap, capEl) {
     if (!activeKey) {
       svg.classList.remove("has-focus");
       svg.querySelectorAll(".f-on").forEach(el => el.classList.remove("f-on"));
+      cropSvgViewBoxToElements(svg, null);
       if (capEl) {
-        capEl.innerHTML = defaultCap || "💡 点击上方标签或直接点击图上区域，即可「点哪亮哪」聚焦查看！";
+        capEl.innerHTML = defaultCap || "💡 点击上方标签或直接点击图上区域，即可「点哪亮哪」并自动放大铺满画框！";
         renderMath(capEl);
       }
       return;
     }
     svg.classList.add("has-focus");
-    svg.querySelectorAll("[data-focus],[data-detail]").forEach(el => {
-      const list = (el.getAttribute("data-focus") || el.getAttribute("data-detail") || "").split(",");
-      el.classList.toggle("f-on", list.includes(activeKey));
+    const matched = [];
+    svg.querySelectorAll("[data-focus],[data-detail],[data-part]").forEach(el => {
+      const list = (el.getAttribute("data-focus") || el.getAttribute("data-detail") || el.getAttribute("data-part") || "").split(",");
+      const hit = list.includes(activeKey);
+      el.classList.toggle("f-on", hit);
+      if (hit) matched.push(el);
     });
+    // 自动将选中的子图/面板无损裁切铺满 100% 画框！
+    cropSvgViewBoxToElements(svg, matched);
     const info = (focuses || []).find(x => x.k === activeKey);
     if (capEl) {
       capEl.innerHTML = info ? `<b>🎯 ${info.label}：</b>${info.desc}` : (defaultCap || "");
@@ -1337,7 +1469,8 @@ function initFigCards(scopeEl) {
     const meta = getFigMeta(figId);
     const capEl = fc.querySelector(".fig-cap");
     initSvgStage(fc);
-    bindInteractiveSvg(fc, meta.focus, meta.cap, capEl);
+    const effFocus = (meta.focus && meta.focus.length) ? meta.focus : extractAutoPanels(SVG_MAP[figId] || "");
+    bindInteractiveSvg(fc, effFocus, meta.cap, capEl);
     if (meta.states && meta.states.length) {
       applyFigStateAndHighlight(fc, meta.states[0].k, [], meta);
       fc.querySelectorAll(".st-chip").forEach(ch => {
@@ -2044,20 +2177,39 @@ const fwBody = document.getElementById("fw-body");
 const fwFoot = document.getElementById("fw-foot");
 const fwTitle = document.getElementById("fw-title");
 
-function openFloatWin(title, svgStr, defaultCap, focuses, initFocusKey) {
+function openFloatWin(title, svgStr, defaultCap, focuses, initFocusKey, states, metaObj) {
   fwTitle.textContent = title || "浮窗看图";
   let html = "";
-  if (focuses && focuses.length) {
+  if (states && states.length) {
+    html += `<div class="state-bar"><span class="state-bar-lbl">⚡ 电路/图态：</span>` +
+      states.map((s, idx) => `<button class="st-chip${idx === 0 ? " on" : ""}" data-st="${s.k}">${s.label}</button>`).join("") + `</div>`;
+  }
+  const effFocus = (focuses && focuses.length) ? focuses : extractAutoPanels(svgStr);
+  if (effFocus.length) {
     html += `<div class="focus-bar"><button class="fc-chip on" data-k="__all">总览</button>` +
-      focuses.map(f => `<button class="fc-chip" data-k="${f.k}">${f.label}</button>`).join("") + `</div>`;
+      effFocus.map(f => `<button class="fc-chip" data-k="${f.k}">${f.label}</button>`).join("") + `</div>`;
   }
   html += renderSvgStage(svgStr);
   clearSvgStages(fwBody);
   fwBody.innerHTML = html;
-  fwFoot.innerHTML = defaultCap || (focuses && focuses.length ? "💡 点击标签或直接点击图上区域，即可「点哪亮哪」聚焦查看！" : "");
+  const capIsLong = !!(defaultCap && (stripTags(defaultCap).length > 52 || defaultCap.includes("$$")));
+  fwFoot.innerHTML = defaultCap
+    ? (capIsLong
+      ? `<details class="fig-cap-fold" style="margin:0"><summary><span>📐 查看本图关联公式与说明</span><span>点击展开 ▾</span></summary><div class="fig-cap">${defaultCap}</div></details>`
+      : defaultCap)
+    : (effFocus.length ? "💡 点击上方子图标签即可放大铺满画框！" : "");
   fw.classList.add("open");
   initSvgStage(fwBody, fw);
-  bindInteractiveSvg(fwBody, focuses || [], defaultCap || "", fwFoot);
+  const footCapTarget = fwFoot.querySelector(".fig-cap") || fwFoot;
+  bindInteractiveSvg(fwBody, effFocus, defaultCap || "", footCapTarget);
+  if (states && states.length) {
+    fwBody.querySelectorAll(".st-chip").forEach(btn => {
+      btn.onclick = () => {
+        const sk = btn.getAttribute("data-st");
+        applyFigStateAndHighlight(fwBody, sk, [], metaObj || { states });
+      };
+    });
+  }
   if (initFocusKey) {
     const ch = fwBody.querySelector(`.fc-chip[data-k="${initFocusKey}"]`);
     if (ch) ch.click();
@@ -2069,7 +2221,7 @@ function openFloatWinById(figId, focusKey, stateKey = "") {
   const svgStr = SVG_MAP[figId];
   if (!svgStr) return;
   const meta = getFigMeta(figId);
-  openFloatWin(meta.title, svgStr, meta.cap, meta.focus, focusKey || "");
+  openFloatWin(meta.title, svgStr, meta.cap, meta.focus, focusKey || "", meta.states || [], meta);
   if (meta.states.length) {
     const state = meta.states.find(item => item.k === stateKey) || meta.states[0];
     applyFigStateAndHighlight(fwBody, state.k, (focusKey || "").split("+").filter(Boolean), meta);
@@ -2372,14 +2524,39 @@ function buildBoardTimeline() {
     }
   }
 
-  const firstFigOf = (figLinks, scene, fallbackFigs) => {
-    if (scene && SVG_MAP[scene]) return scene;
-    if (figLinks && figLinks.length) {
-      const f = typeof figLinks[0] === "string" ? figLinks[0] : (figLinks[0].id || "");
-      if (f && SVG_MAP[f]) return f;
+  // 统一图引用解析（兼容 fig / fig:part1+part2 / fig@state:part1+part2，绝不丢失分区或图态）
+  const resolveFigRef = (figLinks, scene, fallbackFigs) => {
+    const tryParse = (raw) => {
+      if (!raw) return null;
+      const s = typeof raw === "string" ? raw : (raw.id || raw.spec || "");
+      if (!s) return null;
+      const sp = parseFigSpec(s);
+      if (sp && sp.fid && SVG_MAP[sp.fid]) return sp;
+      return null;
+    };
+    const sceneSp = tryParse(scene);
+    const list = Array.isArray(figLinks) ? figLinks.map(tryParse).filter(Boolean) : [];
+    const bestLink = list.find(x => x.state && x.parts?.length)
+      || list.find(x => x.state)
+      || list.find(x => x.parts?.length)
+      || list[0]
+      || null;
+    if (sceneSp && bestLink && sceneSp.fid === bestLink.fid) {
+      return {
+        figId: sceneSp.fid,
+        figState: sceneSp.state || bestLink.state || "",
+        parts: (sceneSp.parts && sceneSp.parts.length) ? sceneSp.parts : (bestLink.parts || [])
+      };
     }
-    if (fallbackFigs && fallbackFigs.length && SVG_MAP[fallbackFigs[0]]) return fallbackFigs[0];
-    return "";
+    if (sceneSp) return { figId: sceneSp.fid, figState: sceneSp.state || "", parts: sceneSp.parts || [] };
+    if (bestLink) return { figId: bestLink.fid, figState: bestLink.state || "", parts: bestLink.parts || [] };
+    if (Array.isArray(fallbackFigs)) {
+      for (const fb of fallbackFigs) {
+        const sp = tryParse(fb);
+        if (sp) return { figId: sp.fid, figState: sp.state || "", parts: sp.parts || [] };
+      }
+    }
+    return { figId: "", figState: "", parts: [] };
   };
 
   // 2. 第 0 页前置知识速补（全量纳入，不漏一条 Q）
@@ -2394,12 +2571,13 @@ function buildBoardTimeline() {
         { obj: q.trap, role: "trap", roleLabel: `⚠️ ${q.code} · 易错与变体` }
       ]) {
         if (!tr.obj || (!tr.obj.html && !tr.obj.speech)) continue;
+        const ref = resolveFigRef(null, tr.obj.scene, []);
         wbSteps.push({
           blockId: bid, secIdx, secTitle: "⚡ 前置知识速补", code: q.code || "", topic: q.topic || "",
           role: tr.role, roleLabel: tr.roleLabel, cueId: tr.obj.id || "",
           html: tr.obj.html || "", speech: tr.obj.speech || stripTags(tr.obj.html || ""),
-          figId: firstFigOf(null, tr.obj.scene, []), part_hl: tr.obj.part_hl || [],
-          calcMode: true, stemHtml: `<b>⚡ 前置搭桥 ${q.code}：</b>${q.topic || ""}`
+          figId: ref.figId, figState: ref.figState, part_hl: (tr.obj.part_hl && tr.obj.part_hl.length) ? tr.obj.part_hl : ref.parts,
+          calcMode: !ref.figId, stemHtml: `<b>⚡ 前置搭桥 ${q.code}：</b>${q.topic || ""}`
         });
       }
     }
@@ -2410,11 +2588,12 @@ function buildBoardTimeline() {
     const bid = pushBlock("🧭 本章导学");
     const secIdx = pushSec("🧭 本章导学", bid);
     const c = PAGE_DATA.intro.cue;
+    const ref = resolveFigRef(null, c.scene, Object.keys(SVG_MAP));
     wbSteps.push({
       blockId: bid, secIdx, secTitle: "🧭 本章导学", code: "导学", topic: PAGE_DATA.intro.title || "本章导学",
       role: "main", roleLabel: "🧭 开篇导学", cueId: c.id || "",
       html: c.html || "", speech: c.speech || stripTags(c.html || ""),
-      figId: firstFigOf(null, c.scene, Object.keys(SVG_MAP)), part_hl: c.part_hl || []
+      figId: ref.figId, figState: ref.figState, part_hl: (c.part_hl && c.part_hl.length) ? c.part_hl : ref.parts
     });
   }
 
@@ -2424,10 +2603,10 @@ function buildBoardTimeline() {
     const shortTag = (sec.title || `专题${sIdx + 1}`).replace(/（[^）]*）/g, "").slice(0, 12);
     const bid = pushBlock(`🦴 ${shortTag}`);
     const secIdx = pushSec("🦴 " + sec.title, bid);
-    let lastFig = (sec.figs && sec.figs.length && SVG_MAP[sec.figs[0]]) ? sec.figs[0] : "";
+    let lastFigRef = resolveFigRef(null, "", sec.figs);
     for (const r of (sec.rows || [])) {
-      const rowFig = firstFigOf(r.fig_links, (r.main && r.main.scene) || "", sec.figs) || lastFig;
-      if (rowFig) lastFig = rowFig;
+      const rowRef = resolveFigRef(r.fig_links, (r.main && r.main.scene) || "", sec.figs);
+      if (rowRef.figId) lastFigRef = rowRef;
       const triples = [
         { obj: r.main, role: "main", roleLabel: `🦴 ${r.code} · 写板书与公式` },
         { obj: r.explain, role: "explain", roleLabel: `💡 ${r.code} · 情景白话拆解` },
@@ -2435,19 +2614,21 @@ function buildBoardTimeline() {
       ];
       for (const tr of triples) {
         if (!tr.obj || (!tr.obj.html && !tr.obj.speech)) continue;
-        const fid = firstFigOf(r.fig_links, tr.obj.scene, [rowFig]);
+        const ref = resolveFigRef(r.fig_links, tr.obj.scene, [lastFigRef.figId]);
+        const mergedParts = (tr.obj.part_hl && tr.obj.part_hl.length) ? tr.obj.part_hl : (ref.parts.length ? ref.parts : (ref.figId === lastFigRef.figId ? lastFigRef.parts : []));
+        const mergedState = ref.figState || (ref.figId === lastFigRef.figId ? lastFigRef.figState : "");
         wbSteps.push({
           blockId: bid, secIdx, secTitle: sec.title, code: r.code || "", topic: r.topic || "",
           role: tr.role, roleLabel: tr.roleLabel, cueId: tr.obj.id || "",
           html: tr.obj.html || "", speech: tr.obj.speech || stripTags(tr.obj.html || ""),
-          figId: fid, part_hl: tr.obj.part_hl || [],
-          calcMode: !fid, stemHtml: `<b>🦴 ${r.code}：</b>${r.topic || ""}`
+          figId: ref.figId, figState: mergedState, part_hl: mergedParts,
+          calcMode: !ref.figId, stemHtml: `<b>🦴 ${r.code}：</b>${r.topic || ""}`
         });
       }
     }
   });
 
-  // 5. 全量题目实战精讲（全部例题/自测/习题，纯计算题左侧自动开启详细算式推导黑板！）
+  // 5. 全量题目实战精讲（全部例题/自测/习题；保留题干图与每步状态/回路上下文继承）
   const probs = PAGE_DATA.problems || [];
   if (probs.length) {
     const bid = pushBlock(`✍️ 题目实战(${probs.length}题)`);
@@ -2455,20 +2636,25 @@ function buildBoardTimeline() {
       const shortTitle = stripTags(p.title || "").slice(0, 26);
       const secIdx = pushSec("✍️ " + shortTitle, bid);
       const stemHtml = `<b>📌 题干：</b>${p.stem || p.title || ""}`;
+      const probBaseRef = resolveFigRef(p.fig_links, p.fig_id || "", []);
+      let prevFigId = probBaseRef.figId;
+      let prevState = probBaseRef.figState;
       for (const st of (p.steps || [])) {
         for (const tr of [
           { obj: st.main, role: "quiz", roleLabel: `🧮 ${st.step || "推演"} · 详细算式与求解` },
           { obj: st.explain, role: "explain", roleLabel: `💡 ${st.step || "推演"} · 思路与文字说明` }
         ]) {
           if (!tr.obj || (!tr.obj.html && !tr.obj.speech)) continue;
-          const spec = (st.fig_links || []).filter(ref => typeof ref === "string").map(parseFigSpec)
-            .find(ref => ref.state && SVG_MAP[ref.fid]);
-          const fid = spec ? spec.fid : firstFigOf(null, tr.obj.scene, p.fig_id ? [p.fig_id] : []);
+          const ref = resolveFigRef(st.fig_links, tr.obj.scene, [p.fig_id, prevFigId]);
+          const fid = ref.figId;
+          const fState = ref.figState || (fid && fid === prevFigId ? prevState : "");
+          const parts = (ref.parts && ref.parts.length) ? ref.parts : ((tr.obj.part_hl && tr.obj.part_hl.length) ? tr.obj.part_hl : (fid === probBaseRef.figId ? probBaseRef.parts : []));
+          if (fid) { prevFigId = fid; if (fState) prevState = fState; }
           wbSteps.push({
             blockId: bid, secIdx, secTitle: shortTitle, code: st.step || "", topic: shortTitle,
             role: tr.role, roleLabel: tr.roleLabel, cueId: tr.obj.id || "",
             html: tr.obj.html || "", speech: tr.obj.speech || stripTags(tr.obj.html || ""),
-            figId: fid, figState: spec?.state || "", part_hl: spec?.parts || tr.obj.part_hl || [],
+            figId: fid, figState: fState, part_hl: parts,
             calcMode: !fid, stemHtml
           });
         }
@@ -2516,18 +2702,203 @@ function wbJumpBlock(bid) {
 
 let wbDrawToken = 0;
 let wbTextRafId = 0;
-let wbFigCache = { figId: "", shapes: [], texts: [], drawnCount: 0, textShown: 0 };
+let wbDrawRafId = 0;
+let wbChalkHideTimer = 0;
+let wbNoteTimers = [];
+let wbFigCache = { figId: "", shapes: [], fades: [], texts: [], hasBeats: false };
 let wbChalkBusy = false;
+
+/* ---------- 虚拟摄像机（Auto Zoom & Pan：随讲解自动平滑推近局部回路/器件 + 手动接管） ---------- */
+let wbCamState = { scale: 1, tx: 0, ty: 0, auto: true, manualOverride: false };
+
+function wbApplyCam(instant) {
+  const wrap = document.querySelector("#wbStageBody .wb-svg-wrap");
+  const layer = document.querySelector("#wbStageBody .wb-cam-layer");
+  if (!layer) return;
+  if (instant && wrap) wrap.classList.add("is-dragging");
+  layer.style.transform = `translate(${wbCamState.tx.toFixed(1)}px, ${wbCamState.ty.toFixed(1)}px) scale(${wbCamState.scale.toFixed(3)})`;
+  if (instant && wrap) requestAnimationFrame(() => wrap.classList.remove("is-dragging"));
+}
+
+function wbCamReset() {
+  wbCamState.scale = 1;
+  wbCamState.tx = 0;
+  wbCamState.ty = 0;
+  wbCamState.manualOverride = false;
+  wbApplyCam(false);
+}
+
+function wbCamStepZoom(delta) {
+  wbCamState.manualOverride = true;
+  wbCamState.scale = Math.max(0.85, Math.min(3.0, wbCamState.scale + delta));
+  if (wbCamState.scale <= 1.02) { wbCamState.tx = 0; wbCamState.ty = 0; }
+  wbApplyCam(false);
+}
+
+function wbToggleAutoCam() {
+  wbCamState.auto = !wbCamState.auto;
+  wbCamState.manualOverride = false;
+  const btn = document.getElementById("wbAutoCamBtn");
+  if (btn) btn.classList.toggle("on", wbCamState.auto);
+  if (!wbCamState.auto) wbCamReset();
+  else if (wbIdx >= 0 && wbSteps[wbIdx]) wbAutoFocusCurrentStep(wbSteps[wbIdx]);
+}
+
+function wbBindCamInteractions(wrapEl) {
+  if (!wrapEl || wrapEl.dataset.camBound) return;
+  wrapEl.dataset.camBound = "1";
+  wrapEl.addEventListener("wheel", e => {
+    e.preventDefault();
+    wbCamState.manualOverride = true;
+    const step = e.deltaY < 0 ? 0.16 : -0.16;
+    wbCamState.scale = Math.max(0.85, Math.min(3.0, wbCamState.scale + step));
+    if (wbCamState.scale <= 1.02) { wbCamState.tx = 0; wbCamState.ty = 0; }
+    wbApplyCam(true);
+  }, { passive: false });
+
+  let dragging = false, sx = 0, sy = 0, stx = 0, sty = 0;
+  wrapEl.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    dragging = true;
+    sx = e.clientX; sy = e.clientY;
+    stx = wbCamState.tx; sty = wbCamState.ty;
+    wrapEl.classList.add("is-dragging");
+    try { wrapEl.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  wrapEl.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    wbCamState.manualOverride = true;
+    wbCamState.tx = stx + (e.clientX - sx);
+    wbCamState.ty = sty + (e.clientY - sy);
+    wbApplyCam(true);
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    wrapEl.classList.remove("is-dragging");
+  };
+  wrapEl.addEventListener("pointerup", endDrag);
+  wrapEl.addEventListener("pointercancel", endDrag);
+  wrapEl.addEventListener("dblclick", () => wbCamReset());
+}
+
+/* 自动计算目标局部（回路/器件）包围盒并平滑推近放大到 1.30x ~ 1.95x */
+function wbCamFocusElements(els) {
+  if (!wbCamState.auto || wbCamState.manualOverride) return;
+  const wrap = document.querySelector("#wbStageBody .wb-svg-wrap");
+  const layer = document.querySelector("#wbStageBody .wb-cam-layer");
+  if (!wrap || !layer) return;
+  if (!els || !els.length) { wbCamReset(); return; }
+
+  // 先在当前相机参数下反推目标在 scale=1, tx=0, ty=0 时的基准坐标，避免递归误差
+  const wr = wrap.getBoundingClientRect();
+  if (!wr.width || !wr.height) return;
+  const wcx = wr.left + wr.width / 2;
+  const wcy = wr.top + wr.height / 2;
+  const curS = wbCamState.scale || 1;
+  const curTx = wbCamState.tx || 0;
+  const curTy = wbCamState.ty || 0;
+
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  els.forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (!r.width && !r.height) return;
+    const x1 = (r.left - wcx - curTx) / curS;
+    const y1 = (r.top - wcy - curTy) / curS;
+    const x2 = (r.right - wcx - curTx) / curS;
+    const y2 = (r.bottom - wcy - curTy) / curS;
+    if (x1 < minX) minX = x1;
+    if (y1 < minY) minY = y1;
+    if (x2 > maxX) maxX = x2;
+    if (y2 > maxY) maxY = y2;
+  });
+  if (!isFinite(minX) || !isFinite(maxX)) { wbCamReset(); return; }
+
+  const bw = Math.max(60, maxX - minX + 48);
+  const bh = Math.max(50, maxY - minY + 42);
+  // 若目标区域本身已经占满全图 78% 以上，保持全景视野不强行放大
+  if (bw >= wr.width * 0.78 && bh >= wr.height * 0.78) {
+    wbCamState.scale = 1; wbCamState.tx = 0; wbCamState.ty = 0;
+    wbApplyCam(false);
+    return;
+  }
+  const targetS = Math.max(1.22, Math.min(1.95, Math.min((wr.width * 0.76) / bw, (wr.height * 0.76) / bh)));
+  const tcx = (minX + maxX) / 2;
+  const tcy = (minY + maxY) / 2;
+  const maxTx = (wr.width * (targetS - 1)) / 2 + 24;
+  const maxTy = (wr.height * (targetS - 1)) / 2 + 24;
+  wbCamState.scale = targetS;
+  wbCamState.tx = Math.max(-maxTx, Math.min(maxTx, -tcx * targetS));
+  wbCamState.ty = Math.max(-maxTy, Math.min(maxTy, -tcy * targetS));
+  wbApplyCam(false);
+}
+
+function wbAutoFocusCurrentStep(step, segs) {
+  const stageBody = document.getElementById("wbStageBody");
+  const svg = stageBody ? stageBody.querySelector("svg") : null;
+  if (!svg || !step) return;
+  const activeStateGrp = Array.from(svg.querySelectorAll("[data-state]")).find(g => {
+    const cs = window.getComputedStyle ? window.getComputedStyle(g) : null;
+    return cs ? (cs.display !== "none" && cs.visibility !== "hidden") : (g.getAttribute("display") !== "none");
+  });
+  const scope = activeStateGrp || svg;
+  const targets = [];
+  const pids = (step.part_hl && step.part_hl.length) ? step.part_hl : (step.highlight_id ? [step.highlight_id] : []);
+  pids.forEach(pid => {
+    try {
+      scope.querySelectorAll(`[data-part="${pid}"], [data-focus*="${pid}"], #${CSS.escape(pid)}`).forEach(el => targets.push(el));
+    } catch (e) {
+      scope.querySelectorAll(`[data-part="${pid}"]`).forEach(el => targets.push(el));
+    }
+  });
+  // 若没有显式 part_hl，则按本步命中的器件符号集合自动聚焦局部区域
+  if (!targets.length) {
+    const stepText = (step.speech || "") + " " + (segs ? segs.map(wbExtractSegTextAndTex).join(" ") : stripTags(step.html || ""));
+    const stepSyms = wbExtractTextSymbols(stepText);
+    const symEntries = wbIndexSvgSymbols(scope, svg);
+    symEntries.forEach(e => {
+      for (const s of e.syms) { if (stepSyms.has(s)) { targets.push(e.el); break; } }
+    });
+  }
+  wbCamFocusElements(targets);
+}
+
+function wbSetChalkStyle(chalkEl, cls) {
+  if (!chalkEl) return;
+  chalkEl.classList.remove("pen-red", "pen-blue", "pen-hl");
+  if (cls) chalkEl.classList.add(cls);
+}
 
 function wbMoveChalk(chalkEl, x, y, pointerMode) {
   if (!chalkEl) return;
+  if (wbChalkHideTimer) { clearTimeout(wbChalkHideTimer); wbChalkHideTimer = 0; }
   chalkEl.classList.add("on");
   chalkEl.classList.toggle("pointer-mode", !!pointerMode);
   chalkEl.style.transform = `translate(${(x - 5).toFixed(1)}px, ${(y - 5).toFixed(1)}px)`;
 }
 
 function wbHideChalk(chalkEl) {
+  if (wbChalkHideTimer) { clearTimeout(wbChalkHideTimer); wbChalkHideTimer = 0; }
   if (chalkEl) chalkEl.classList.remove("on");
+}
+
+function wbScheduleHideChalk(chalkEl, token, delayMs) {
+  if (wbChalkHideTimer) clearTimeout(wbChalkHideTimer);
+  wbChalkHideTimer = setTimeout(() => {
+    if (token === wbDrawToken && !wbChalkBusy) wbHideChalk(chalkEl);
+  }, delayMs || 360);
+}
+
+function wbClearNotes(overlayEl) {
+  wbNoteTimers.forEach(t => clearTimeout(t));
+  wbNoteTimers = [];
+  const overlay = overlayEl || document.getElementById("wbOverlay");
+  if (overlay) {
+    const defs = overlay.querySelector("defs");
+    overlay.innerHTML = "";
+    if (defs) overlay.appendChild(defs);
+  }
+  document.querySelectorAll("#wbStageBody svg .wb-svg-live-layer").forEach(g => g.remove());
 }
 
 function wbSvgPointToArena(el, pt, arenaEl) {
@@ -2542,44 +2913,80 @@ function wbSvgPointToArena(el, pt, arenaEl) {
   return { x: sx - ar.left, y: sy - ar.top };
 }
 
+/* 严格判定某 SVG 元素是否具备“可见描边”，彻底杜绝透明热区/纯色块导致画笔虚空画画 */
+function wbIsDrawableStroke(el) {
+  if (!el || el.closest("defs, marker, clipPath, mask")) return false;
+  const tag = el.tagName.toLowerCase();
+  if (tag === "rect") {
+    const w = parseFloat(el.getAttribute("width") || "0");
+    const h = parseFloat(el.getAttribute("height") || "0");
+    if (w > 300 || h > 170) return false;
+  }
+  const cs = window.getComputedStyle ? window.getComputedStyle(el) : null;
+  if (cs) {
+    if (cs.display === "none" || cs.visibility === "hidden") return false;
+    if (parseFloat(cs.opacity || "1") < 0.08) return false;
+    const st = (cs.stroke || "").trim().toLowerCase();
+    if (!st || st === "none" || st === "transparent" || st === "rgba(0, 0, 0, 0)") return false;
+    if (parseFloat(cs.strokeOpacity || "1") < 0.08) return false;
+    if (parseFloat(cs.strokeWidth || "1") <= 0.15) return false;
+  } else {
+    const st = (el.getAttribute("stroke") || "").trim().toLowerCase();
+    if (!st || st === "none" || st === "transparent") return false;
+  }
+  let len = 0;
+  try { len = el.getTotalLength ? el.getTotalLength() : 0; } catch (e) { len = 0; }
+  return len > 2 && len < 6000;
+}
+
+function wbIsStaticBgBeat(beatVal) {
+  const b = (beatVal || "").trim().toLowerCase();
+  return !b || b === "bg" || b === "base" || b === "static" || b === "b0";
+}
+
 function wbPrepareProgressiveSvg(svgEl, figId) {
   const shapes = [];
+  const fades = [];
   const texts = [];
-  if (!svgEl) return { figId, shapes, texts, drawnCount: 0, textShown: 0 };
+  let hasBeats = false;
+  if (!svgEl) return { figId, shapes, fades, texts, hasBeats };
 
   svgEl.querySelectorAll("path, line, polyline, polygon, circle, ellipse, rect").forEach(el => {
-    if (el.closest("defs") || el.closest("marker")) return;
-    const tag = el.tagName.toLowerCase();
-    if (tag === "rect" && parseFloat(el.getAttribute("width") || "0") > 340 && parseFloat(el.getAttribute("height") || "0") > 180) {
-      el.style.opacity = "0.95";
-      return;
-    }
-    let len = 0;
-    try { len = el.getTotalLength ? el.getTotalLength() : 0; } catch (e) { len = 0; }
-    if (len > 1.5 && len < 6000) {
+    if (el.closest("defs, marker, clipPath, mask")) return;
+    const beatGrp = el.closest("[data-beat]");
+    const beatVal = beatGrp ? (beatGrp.getAttribute("data-beat") || "").trim() : "";
+    if (beatVal && !wbIsStaticBgBeat(beatVal)) hasBeats = true;
+    el.dataset.wbBeat = beatVal;
+
+    if (wbIsDrawableStroke(el)) {
+      let len = 0;
+      try { len = el.getTotalLength ? el.getTotalLength() : 0; } catch (e) { len = 0; }
       const origDash = el.getAttribute("stroke-dasharray") || "";
-      const beatGrp = el.closest("[data-beat]");
       el.dataset.wbLen = String(len);
       el.dataset.wbOrigDash = origDash;
-      el.dataset.wbBeat = beatGrp ? (beatGrp.getAttribute("data-beat") || "") : "";
-      el.style.strokeDasharray = `${len} ${len}`;
-      el.style.strokeDashoffset = `${len}`;
-      el.style.opacity = "0";
-      el.style.transition = "none";
       shapes.push(el);
+    } else if (beatVal && !wbIsStaticBgBeat(beatVal)) {
+      // 纯填充色块/小箭头/辅助区域：仅随对应节拍柔和淡入，绝不交给画笔虚空描边
+      const cs = window.getComputedStyle ? window.getComputedStyle(el) : null;
+      const origOp = cs ? cs.opacity : (el.getAttribute("opacity") || "1");
+      if (parseFloat(origOp || "1") >= 0.05) {
+        el.dataset.wbOrigOp = origOp || "1";
+        fades.push(el);
+      }
     }
   });
 
   svgEl.querySelectorAll("text").forEach(t => {
-    if (t.closest("defs")) return;
+    if (t.closest("defs, marker")) return;
     const beatGrp = t.closest("[data-beat]");
-    t.dataset.wbBeat = beatGrp ? (beatGrp.getAttribute("data-beat") || "") : "";
-    t.style.opacity = "0";
-    t.style.transition = "opacity .35s ease";
+    const beatVal = beatGrp ? (beatGrp.getAttribute("data-beat") || "").trim() : "";
+    if (beatVal && !wbIsStaticBgBeat(beatVal)) hasBeats = true;
+    t.dataset.wbBeat = beatVal;
+    t.style.transition = "opacity .32s ease";
     texts.push(t);
   });
 
-  return { figId, shapes, texts, drawnCount: 0, textShown: 0 };
+  return { figId, shapes, fades, texts, hasBeats };
 }
 
 function wbInstantShowShape(el) {
@@ -2598,18 +3005,30 @@ function wbHideShape(el) {
   el.style.strokeDashoffset = `${len}`;
 }
 
-function wbDrawOnePathWithChalk(el, chalkEl, arenaEl, durMs, token) {
+function wbInstantShowFade(el) {
+  el.style.transition = "opacity .32s ease";
+  el.style.opacity = el.dataset.wbOrigOp || "1";
+}
+
+function wbHideFade(el) {
+  el.style.transition = "none";
+  el.style.opacity = "0";
+}
+
+function wbDrawOnePathWithChalk(el, chalkEl, arenaEl, durMs, token, penCls) {
   return new Promise(resolve => {
     const len = parseFloat(el.dataset.wbLen || "0");
     if (!len || token !== wbDrawToken) { wbInstantShowShape(el); resolve(); return; }
+    wbSetChalkStyle(chalkEl, penCls || "");
     el.style.transition = "none";
     el.style.opacity = "1";
     el.style.strokeDasharray = `${len} ${len}`;
     el.style.strokeDashoffset = `${len}`;
     const t0 = performance.now();
+    const safeDur = Math.max(90, durMs || 300);
     function frame(now) {
       if (token !== wbDrawToken) { resolve(); return; }
-      const p = Math.min(1, (now - t0) / durMs);
+      const p = Math.min(1, (now - t0) / safeDur);
       const ease = 1 - Math.pow(1 - p, 2);
       const cur = len * ease;
       el.style.strokeDashoffset = `${(len - cur).toFixed(1)}`;
@@ -2636,7 +3055,6 @@ function wbRevealTextsUpTo(cache, ratio) {
   for (let i = 0; i < cache.texts.length; i++) {
     cache.texts[i].style.opacity = i < target ? "1" : "0";
   }
-  cache.textShown = target;
 }
 
 function wbComputeFigSpan(idx) {
@@ -2649,35 +3067,38 @@ function wbComputeFigSpan(idx) {
   return { pos: idx - start, total: Math.max(1, end - start + 1), start, end };
 }
 
-function wbPointChalkToActiveSeg(chalkEl, arenaEl) {
-  if (wbChalkBusy || !chalkEl || !arenaEl) return;
-  const seg = arenaEl.querySelector(".wb-seg.seg-speaking") || arenaEl.querySelector(".wb-seg.seg-lead");
-  if (!seg) return;
-  const sr = seg.getBoundingClientRect();
-  const ar = arenaEl.getBoundingClientRect();
-  if (!sr.width && !sr.height) return;
-  const px = Math.min(ar.width - 28, sr.right - ar.left + 4);
-  const py = Math.max(24, Math.min(ar.height - 24, sr.top - ar.top + sr.height * 0.65));
-  wbMoveChalk(chalkEl, px, py, true);
-}
-
+/* 自然笔速演示整图轮廓（用于子板书或用户手动点击「重绘当前图」；底图跳过，只画可见描边） */
 function animateSvgStrokeDraw(svgEl, chalkEl, arenaEl) {
   if (!svgEl) return;
   const tempCache = wbPrepareProgressiveSvg(svgEl, "__sub__");
   const token = ++wbDrawToken;
+  tempCache.shapes.forEach(wbHideShape);
+  tempCache.fades.forEach(wbHideFade);
+  tempCache.texts.forEach(t => { t.style.opacity = "0"; });
   (async () => {
     const total = tempCache.shapes.length;
-    const perMs = Math.max(85, Math.min(240, Math.round(2200 / Math.max(total, 1))));
+    if (!total) {
+      tempCache.fades.forEach(wbInstantShowFade);
+      wbRevealTextsUpTo(tempCache, 1);
+      wbHideChalk(chalkEl);
+      return;
+    }
+    wbChalkBusy = true;
+    const totalDur = Math.max(550, Math.min(1650, 380 + total * 55)) / Math.max(0.5, wbRate);
+    const perMs = Math.max(45, Math.min(180, Math.round(totalDur / total)));
     for (let i = 0; i < total; i++) {
       if (token !== wbDrawToken) return;
-      await wbDrawOnePathWithChalk(tempCache.shapes[i], chalkEl, arenaEl, perMs, token);
-      wbRevealTextsUpTo(tempCache, (i + 1) / Math.max(total, 1));
+      await wbDrawOnePathWithChalk(tempCache.shapes[i], chalkEl, arenaEl, perMs, token, "");
+      wbRevealTextsUpTo(tempCache, (i + 1) / total);
     }
+    tempCache.fades.forEach(wbInstantShowFade);
     wbRevealTextsUpTo(tempCache, 1);
+    wbChalkBusy = false;
+    wbScheduleHideChalk(chalkEl, token, 350);
   })();
 }
 
-/* ---------- 逐句拆分（保护 KaTeX 公式原子块）+ 语图同拍实时时钟 ---------- */
+/* ---------- 逐句拆分（保护 KaTeX 公式原子块） ---------- */
 function wbTokenizeHtmlToSegs(html) {
   const box = document.createElement("div");
   box.innerHTML = html || "";
@@ -2756,10 +3177,913 @@ function wbTokenizeHtmlToSegs(html) {
   return segs;
 }
 
-/* 语图同拍主时钟：按音频实时进度同步驱动 [粉笔一笔一画作图] + [文字领先显现与词句高亮] + [尾段画红圈连线] */
-function wbStartSyncedClock(step, activeBody, actCard, chalkEl, arenaEl, drawPlan) {
+/* ---------- 统一电路/物理符号归一化 + <use> 文本索引 + 容器安全滚动 ---------- */
+function wbNormSym(raw) {
+  if (!raw) return "";
+  const subMap = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9" };
+  let s = String(raw)
+    .replace(/\\dot\{([^}]+)\}/g, "$1")
+    .replace(/\\vec\{([^}]+)\}/g, "$1")
+    .replace(/\\mathrm\{([^}]+)\}/g, "$1")
+    .replace(/\\text\{([^}]+)\}/g, "$1")
+    .replace(/\\beta/g, "β").replace(/\\alpha/g, "α").replace(/\\omega/g, "ω").replace(/\\mu/g, "μ").replace(/\\pi/g, "π")
+    .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, ch => subMap[ch] || ch)
+    .replace(/[\u0307\u0302\u0304{}'′\s_]/g, "")
+    .replace(/^[+\-−±]+/, "");
+  return s;
+}
+
+/* 工科电路中英器件名/物理量 ↔ 标准符号别名表（让口语与中文讲解也能 100% 精准指到图上元件） */
+const WB_CN_SYM_ALIASES = [
+  [/基极电流|基极静态电流/g, ["IBQ", "IB", "ib"]],
+  [/集电极电流|集电极静态电流/g, ["ICQ", "IC", "ic"]],
+  [/发射极电流|发射极静态电流/g, ["IEQ", "IE", "ie"]],
+  [/基极偏置电阻|基极电阻|上偏置电阻|下偏置电阻|分压电阻/g, ["RB", "RB1", "RB2"]],
+  [/集电极电阻/g, ["RC"]],
+  [/发射极电阻|负反馈电阻/g, ["RE", "RF"]],
+  [/负载电阻|负载/g, ["RL"]],
+  [/输入耦合电容|耦合电容/g, ["C1", "C2"]],
+  [/输出耦合电容/g, ["C2"]],
+  [/旁路电容|发射极电容/g, ["CE"]],
+  [/直流电源|供电电源|电源电压/g, ["VCC", "VDD", "VBB"]],
+  [/管压降|集射极电压|集射电压|输出静态电压/g, ["UCEQ", "UCE", "VCE"]],
+  [/发射结电压|基射电压|导通压降/g, ["UBEQ", "UBE", "VBE"]],
+  [/基极电位|基极电压/g, ["VB", "UB", "VBQ"]],
+  [/发射极电位|发射极电压/g, ["VE", "UE", "VEQ"]],
+  [/集电极电位|集电极电压/g, ["VC", "UC", "VCQ"]],
+  [/输入电压|输入信号/g, ["UI", "ui"]],
+  [/输出电压|输出信号/g, ["UO", "uo"]],
+  [/输入电流/g, ["II", "ii"]],
+  [/输出电流|负载电流/g, ["IL", "IO"]],
+  [/受控电流源|受控源/g, ["βIB", "βib"]],
+  [/动态电阻|输入微变电阻|微变等效电阻/g, ["RBE", "rbe"]],
+  [/输入电阻/g, ["RI", "Ri"]],
+  [/输出电阻/g, ["RO", "Ro"]],
+  [/稳压电流|反向电流/g, ["IZ", "IR"]],
+  [/三极管|晶体管/g, ["T", "Q"]],
+  [/二极管|稳压管/g, ["D", "VD", "DZ"]],
+  [/基极(?![电电阻])/g, ["B", "b"]],
+  [/集电极(?![电电阻])/g, ["C", "c"]],
+  [/发射极(?![电电阻])/g, ["E", "e"]]
+];
+
+function wbExtractTextSymbols(str) {
+  const out = new Set();
+  if (!str) return out;
+  const cleaned = String(str)
+    .replace(/\\dot\{([^}]+)\}/g, "$1")
+    .replace(/\\mathrm\{([^}]+)\}/g, "$1")
+    .replace(/\\beta/g, "β").replace(/\\alpha/g, "α").replace(/\\omega/g, "ω").replace(/\\mu/g, "μ");
+  // 1. 英文/公式符号提取
+  const re = /(?:β|\\beta)?[A-Za-z][A-Za-z0-9_₀-₉\u0307{}]{0,8}/g;
+  let m;
+  while ((m = re.exec(cleaned)) !== null) {
+    const norm = wbNormSym(m[0]);
+    if ((norm.length >= 2 && norm.length <= 8 && /[A-Za-zβ]/.test(norm)) || /^[TDQVD]$/.test(norm) || /^[bce]$/.test(m[0].trim())) {
+      out.add(norm);
+      out.add(norm.toUpperCase());
+      if (norm.length >= 3 && /Q$/i.test(norm)) {
+        const noQ = norm.slice(0, -1);
+        out.add(noQ);
+        out.add(noQ.toUpperCase());
+      }
+    }
+  }
+  // 2. 中文器件/物理量别名映射
+  for (const [rx, syms] of WB_CN_SYM_ALIASES) {
+    rx.lastIndex = 0;
+    if (rx.test(cleaned)) {
+      syms.forEach(s => { out.add(s); out.add(s.toUpperCase()); });
+    }
+  }
+  return out;
+}
+
+function wbExtractSegTextAndTex(segEl) {
+  if (!segEl) return "";
+  let txt = segEl.textContent || "";
+  segEl.querySelectorAll('annotation[encoding="application/x-tex"]').forEach(a => {
+    txt += " " + (a.textContent || "");
+  });
+  return txt;
+}
+
+/* 扫描当前可见图态/图块内的所有符号标签（同时支持原生 <text> 与 <use href="#..."> 引用的 <defs> 文字！） */
+function wbIndexSvgSymbols(scope, svg) {
+  const entries = [];
+  if (!scope || !svg) return entries;
+  const addEntry = (el, rawText) => {
+    const txt = (rawText || "").trim();
+    if (!txt || txt.length > 26) return;
+    const r = el.getBoundingClientRect();
+    if (!r.width && !r.height) return;
+    const syms = wbExtractTextSymbols(txt);
+    entries.push({
+      el,
+      raw: txt,
+      syms,
+      isOpen: /开路|断路/.test(txt),
+      isShort: /短路|旁路/.test(txt),
+      cx: r.left + r.width / 2,
+      cy: r.top + r.height / 2
+    });
+  };
+  scope.querySelectorAll("text").forEach(t => {
+    if (t.closest("defs, marker")) return;
+    const cs = window.getComputedStyle ? window.getComputedStyle(t) : null;
+    if (cs && (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity || "1") < 0.05)) return;
+    addEntry(t, t.textContent);
+  });
+  scope.querySelectorAll("use").forEach(u => {
+    if (u.closest("defs, marker")) return;
+    const cs = window.getComputedStyle ? window.getComputedStyle(u) : null;
+    if (cs && (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity || "1") < 0.05)) return;
+    const href = u.getAttribute("href") || u.getAttribute("xlink:href") || "";
+    if (!href.startsWith("#")) return;
+    const ref = svg.querySelector(href);
+    if (ref && ref.tagName.toLowerCase() === "text") {
+      addEntry(u, ref.textContent);
+    }
+  });
+  return entries;
+}
+
+/* 只在直接滚动容器内部温和滚动，绝不把整页或上方电路图滚出视口 */
+function wbScrollWithinParent(el, container) {
+  if (!el || !container) return;
+  const er = el.getBoundingClientRect();
+  const cr = container.getBoundingClientRect();
+  if (er.top < cr.top + 12) {
+    container.scrollTo({ top: Math.max(0, container.scrollTop + (er.top - cr.top) - 18), behavior: "smooth" });
+  } else if (er.bottom > cr.bottom - 12) {
+    container.scrollTo({ top: container.scrollTop + (er.bottom - cr.bottom) + 22, behavior: "smooth" });
+  }
+}
+
+/* ---------- 电路/物理图真实回路导线提取 + 方向箭头动态描线 ---------- */
+function wbIsCleanWirePath(geomEl) {
+  const tag = geomEl.tagName.toLowerCase();
+  if (!["path", "line", "polyline"].includes(tag)) return false;
+  const cls = (geomEl.getAttribute("class") || "");
+  if (cls.includes("wire-dash")) return false;
+  const dashAttr = (geomEl.getAttribute("stroke-dasharray") || "").trim();
+  if (dashAttr && dashAttr !== "none") return false;
+  if (tag === "path") {
+    const d = geomEl.getAttribute("d") || "";
+    // 排除含多个 M/m 子路径的复合元件符号（如三极管、接地三横线）
+    const mCount = (d.match(/[Mm]/g) || []).length;
+    if (mCount > 1) return false;
+    // 排除电阻锯齿路径（连续密集相对折线 >= 6 段）
+    const zigCount = (d.match(/[lL]\s*-?\d/g) || []).length;
+    if (zigCount >= 6) return false;
+  }
+  return true;
+}
+
+function wbEnsureSvgFlowMarkers(svg) {
+  if (!svg) return;
+  const ns = "http://www.w3.org/2000/svg";
+  let defs = svg.querySelector("defs");
+  if (!defs) {
+    defs = document.createElementNS(ns, "defs");
+    svg.insertBefore(defs, svg.firstChild);
+  }
+  if (!defs.querySelector("#wbFlowArrBlue")) {
+    const mk = document.createElementNS(ns, "marker");
+    mk.setAttribute("id", "wbFlowArrBlue");
+    mk.setAttribute("viewBox", "0 0 10 10");
+    mk.setAttribute("refX", "8.5");
+    mk.setAttribute("refY", "5");
+    mk.setAttribute("markerUnits", "userSpaceOnUse");
+    mk.setAttribute("markerWidth", "9");
+    mk.setAttribute("markerHeight", "9");
+    mk.setAttribute("orient", "auto-start-reverse");
+    const mp = document.createElementNS(ns, "path");
+    mp.setAttribute("d", "M 0 1.5 L 9.5 5 L 0 8.5 z");
+    mp.setAttribute("fill", "#0284c7");
+    mk.appendChild(mp);
+    defs.appendChild(mk);
+  }
+  if (!defs.querySelector("#wbFlowArrRed")) {
+    const mk = document.createElementNS(ns, "marker");
+    mk.setAttribute("id", "wbFlowArrRed");
+    mk.setAttribute("viewBox", "0 0 10 10");
+    mk.setAttribute("refX", "8.5");
+    mk.setAttribute("refY", "5");
+    mk.setAttribute("markerUnits", "userSpaceOnUse");
+    mk.setAttribute("markerWidth", "9");
+    mk.setAttribute("markerHeight", "9");
+    mk.setAttribute("orient", "auto-start-reverse");
+    const mp = document.createElementNS(ns, "path");
+    mp.setAttribute("d", "M 0 1.5 L 9.5 5 L 0 8.5 z");
+    mp.setAttribute("fill", "#ef4444");
+    mk.appendChild(mp);
+    defs.appendChild(mk);
+  }
+}
+
+/* 将任意导线/箭头转换到当前 SVG 自身坐标系，确保自动缩放/手动拖拽时 0 像素错位！ */
+function wbSampleElToSvgPath(geomEl, ctmEl, svg, ux, uy) {
+  let len = 0;
+  try { len = geomEl.getTotalLength ? geomEl.getTotalLength() : 0; } catch (e) { len = 0; }
+  if (len < 12 || len > 3200) return null;
+  const ctm = ctmEl.getScreenCTM && ctmEl.getScreenCTM();
+  const svgCtm = svg.getScreenCTM && svg.getScreenCTM();
+  if (!ctm || !svgCtm) return null;
+  let invSvg;
+  try { invSvg = svgCtm.inverse(); } catch (e) { return null; }
+  const steps = Math.max(2, Math.min(28, Math.ceil(len / 14)));
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const pt = geomEl.getPointAtLength((len * i) / steps);
+    const lx = pt.x + (ux || 0);
+    const ly = pt.y + (uy || 0);
+    const sx = ctm.a * lx + ctm.c * ly + ctm.e;
+    const sy = ctm.b * lx + ctm.d * ly + ctm.f;
+    const vx = invSvg.a * sx + invSvg.c * sy + invSvg.e;
+    const vy = invSvg.b * sx + invSvg.d * sy + invSvg.f;
+    if (!isFinite(vx) || !isFinite(vy)) return null;
+    pts.push(`${vx.toFixed(1)} ${vy.toFixed(1)}`);
+  }
+  const hasMarker = !!(geomEl.getAttribute("marker-end") || ctmEl.getAttribute("marker-end"));
+  return pts.length >= 2 ? { d: "M " + pts.join(" L "), len, hasDir: hasMarker } : null;
+}
+
+function wbCollectLoopWirePaths(svg, step, arenaEl, segs) {
+  if (!svg || !step) return [];
+
+  const activeStateGrp = Array.from(svg.querySelectorAll("[data-state]")).find(g => {
+    const cs = window.getComputedStyle ? window.getComputedStyle(g) : null;
+    return cs ? (cs.display !== "none" && cs.visibility !== "hidden") : (g.getAttribute("display") !== "none");
+  });
+  const scope = activeStateGrp || svg;
+  const pids = (step.part_hl && step.part_hl.length) ? step.part_hl : (step.highlight_id ? [step.highlight_id] : []);
+  const results = [];
+  const seen = new Set();
+
+  const tryPushGeom = (geomEl, ctmEl, ux, uy, forceDir) => {
+    if (!geomEl || results.length >= 14) return;
+    if (!wbIsCleanWirePath(geomEl)) return;
+    const info = wbSampleElToSvgPath(geomEl, ctmEl, svg, ux, uy);
+    if (info && !seen.has(info.d)) {
+      seen.add(info.d);
+      if (forceDir) info.hasDir = true;
+      results.push(info);
+    }
+  };
+
+  // 1. 优先从显式指定的 [data-part] / [data-focus] 回路中收集干净导线与电流箭头
+  for (const pid of pids) {
+    let nodes = [];
+    try {
+      nodes = Array.from(scope.querySelectorAll(`[data-part="${pid}"], [data-focus*="${pid}"], #${CSS.escape(pid)}`));
+    } catch (e) {
+      nodes = Array.from(scope.querySelectorAll(`[data-part="${pid}"]`));
+    }
+    for (const root of nodes) {
+      const rcs = window.getComputedStyle ? window.getComputedStyle(root) : null;
+      if (rcs && (rcs.display === "none" || rcs.visibility === "hidden")) continue;
+      if (["path", "line", "polyline"].includes(root.tagName.toLowerCase())) {
+        tryPushGeom(root, root, 0, 0, false);
+      }
+      root.querySelectorAll("path, line, polyline, use").forEach(child => {
+        if (results.length >= 14) return;
+        const ctag = child.tagName.toLowerCase();
+        if (ctag === "use") {
+          const href = child.getAttribute("href") || child.getAttribute("xlink:href") || "";
+          if (!href.startsWith("#")) return;
+          const refEl = svg.querySelector(href);
+          if (!refEl) return;
+          const ux = parseFloat(child.getAttribute("x") || "0") || 0;
+          const uy = parseFloat(child.getAttribute("y") || "0") || 0;
+          tryPushGeom(refEl, child, ux, uy, false);
+        } else {
+          tryPushGeom(child, child, 0, 0, false);
+        }
+      });
+    }
+  }
+
+  // 2. 普通单态旧图自动激活：若无显式回路（或尚未收集到带方向箭头），自动查找本步提到的电流/信号符号附近的参考箭头！
+  if (results.length === 0) {
+    const stepText = (step.speech || "") + " " + (segs ? segs.map(wbExtractSegTextAndTex).join(" ") : stripTags(step.html || ""));
+    const stepSyms = wbExtractTextSymbols(stepText);
+    const symEntries = wbIndexSvgSymbols(scope, svg);
+    const matchedSyms = symEntries.filter(e => {
+      for (const s of e.syms) { if (stepSyms.has(s)) return true; }
+      return false;
+    });
+    if (matchedSyms.length) {
+      // 收集 scope 内所有带 marker-end 的电流/信号箭头路径
+      const arrowCandidates = [];
+      scope.querySelectorAll("path[marker-end], line[marker-end], use").forEach(el => {
+        if (el.closest("defs, marker")) return;
+        if (el.tagName.toLowerCase() === "use") {
+          const href = el.getAttribute("href") || el.getAttribute("xlink:href") || "";
+          if (!href.startsWith("#")) return;
+          const ref = svg.querySelector(href);
+          if (ref && ref.getAttribute("marker-end")) arrowCandidates.push({ geom: ref, ctm: el, ux: parseFloat(el.getAttribute("x") || "0") || 0, uy: parseFloat(el.getAttribute("y") || "0") || 0 });
+        } else {
+          arrowCandidates.push({ geom: el, ctm: el, ux: 0, uy: 0 });
+        }
+      });
+      for (const cand of arrowCandidates) {
+        const cr = cand.ctm.getBoundingClientRect();
+        if (!cr.width && !cr.height) continue;
+        const ccx = cr.left + cr.width / 2, ccy = cr.top + cr.height / 2;
+        const near = matchedSyms.some(m => Math.hypot(m.cx - ccx, m.cy - ccy) < 75);
+        if (near) tryPushGeom(cand.geom, cand.ctm, cand.ux, cand.uy, true);
+      }
+    }
+  }
+
+  // 把带明确方向箭头（marker-end）的电流路径排在前面优先画，强化方向感知
+  results.sort((a, b) => (b.hasDir ? 1 : 0) - (a.hasDir ? 1 : 0));
+  return results;
+}
+
+/* 活图核心：把高亮回路、方向箭头与持续流动的电流光流直接注入 SVG 内部，缩放/推镜 0 错位！ */
+async function wbPlayLoopTrace(wireList, overlay, arenaEl, chalkEl, token, isTrap) {
+  const stageBody = document.getElementById("wbStageBody");
+  const svg = stageBody ? stageBody.querySelector("svg") : null;
+  if (!wireList || !wireList.length || !svg || !arenaEl || token !== wbDrawToken) return;
+  wbEnsureSvgFlowMarkers(svg);
+  svg.querySelectorAll(".wb-svg-live-layer").forEach(g => g.remove());
+
+  const ns = "http://www.w3.org/2000/svg";
+  const grp = document.createElementNS(ns, "g");
+  grp.setAttribute("class", "wb-svg-live-layer");
+  svg.appendChild(grp);
+
+  const rate = Math.max(0.5, wbRate);
+  const totalDur = Math.max(560, Math.min(1400, 360 + wireList.length * 90)) / rate;
+  const perDur = Math.max(65, Math.round(totalDur / wireList.length));
+  const arrowId = isTrap ? "wbFlowArrRed" : "wbFlowArrBlue";
+
+  wbChalkBusy = true;
+  for (const w of wireList) {
+    if (token !== wbDrawToken) break;
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("d", w.d);
+    p.setAttribute("class", "wb-trace-wire" + (isTrap ? " trace-trap" : ""));
+    // 严格方向证据约束：只给原图有明确电流/光线参考方向（hasDir）的支路加方向箭头，绝不凭长度瞎猜箭头！
+    if (w.hasDir) {
+      p.setAttribute("marker-end", `url(#${arrowId})`);
+    }
+    grp.appendChild(p);
+    let len = w.len || 80;
+    try { len = p.getTotalLength ? p.getTotalLength() : len; } catch (e) {}
+    p.dataset.wbLen = String(len);
+    await wbDrawOnePathWithChalk(p, chalkEl, arenaEl, perDur, token, isTrap ? "pen-red" : "pen-blue");
+
+    // 只有存在明确方向证据的支路才叠加流动电流光流，无方向导线保持干净静态高亮
+    if (token === wbDrawToken && w.hasDir) {
+      const flow = document.createElementNS(ns, "path");
+      flow.setAttribute("d", w.d);
+      flow.setAttribute("class", "wb-flow-line" + (isTrap ? " flow-trap" : ""));
+      grp.appendChild(flow);
+    }
+  }
+  wbChalkBusy = false;
+  wbScheduleHideChalk(chalkEl, token, 320);
+}
+
+/* ---------- 真人笔记手绘原语 + 器件符号精准定位 + 2.2s 真实阅读寿命 ---------- */
+const WB_TRAP_RE = /注意|切忌|易错|避坑|误区|陷阱|别漏|不要|不能|符号|负号|漏掉|错误|小心|严禁/;
+const WB_OPEN_RE = /开路|短路|断路|断开|旁路|无效|去掉|置零/;
+const WB_CAUSE_RE = /因此|所以|由此|代入|推出|导致|从而|得到|对应|指向|变为/;
+
+function wbFindTriggerProgressForSyms(symSet, rawKw, segs, cum, fallbackP) {
+  if (!segs || !segs.length) return fallbackP;
+  for (let i = 0; i < segs.length; i++) {
+    const segRaw = wbExtractSegTextAndTex(segs[i]);
+    if (rawKw && segRaw.includes(rawKw)) {
+      const prev = i > 0 ? cum[i - 1] : 0.04;
+      return Math.max(0.06, Math.min(0.84, prev + 0.02));
+    }
+    if (symSet && symSet.size) {
+      const segSyms = wbExtractTextSymbols(segRaw);
+      for (const s of symSet) {
+        if (segSyms.has(s)) {
+          const prev = i > 0 ? cum[i - 1] : 0.04;
+          return Math.max(0.06, Math.min(0.84, prev + 0.02));
+        }
+      }
+    }
+  }
+  return fallbackP;
+}
+
+/* 按句内真实出现顺序提取本拍所有提到的电路器件/物理量，并附带紧随其后的 ↑ / ↓ 变化趋势！ */
+function wbExtractOrderedMentions(segs, cum, speech) {
+  const mentions = [];
+  const upRe = /^\s*(?:↑|\\uparrow|增大|升高|变大|增加|上升|提高|抬高|偏大|变高)/;
+  const dnRe = /^\s*(?:↓|\\downarrow|减小|降低|变小|减少|下降|拉低|偏小|变低)/;
+
+  const scanChunk = (chunkText, baseP, spanP) => {
+    if (!chunkText) return;
+    const len = Math.max(1, chunkText.length);
+    const hits = [];
+
+    // 1. 英文/公式符号匹配
+    const symRe = /(?:β|\\beta)?[A-Za-z][A-Za-z0-9_₀-₉\u0307{}]{0,8}/g;
+    let m;
+    while ((m = symRe.exec(chunkText)) !== null) {
+      const norm = wbNormSym(m[0]);
+      if ((norm.length >= 2 && norm.length <= 8 && /[A-Za-zβ]/.test(norm)) || /^[TDQ]$/.test(norm)) {
+        const after = chunkText.slice(m.index + m[0].length, m.index + m[0].length + 14);
+        const trend = upRe.test(after) ? "up" : (dnRe.test(after) ? "dn" : "");
+        const syms = [norm, norm.toUpperCase()];
+        if (norm.length >= 3 && /Q$/i.test(norm)) { syms.push(norm.slice(0, -1), norm.slice(0, -1).toUpperCase()); }
+        hits.push({ pos: m.index, syms, trend });
+      }
+    }
+
+    // 2. 中文器件/物理量别名匹配
+    for (const [rx, syms] of WB_CN_SYM_ALIASES) {
+      rx.lastIndex = 0;
+      let cm;
+      while ((cm = rx.exec(chunkText)) !== null) {
+        const after = chunkText.slice(cm.index + cm[0].length, cm.index + cm[0].length + 14);
+        const trend = upRe.test(after) ? "up" : (dnRe.test(after) ? "dn" : "");
+        hits.push({ pos: cm.index, syms: syms.flatMap(s => [s, s.toUpperCase()]), trend });
+      }
+    }
+
+    hits.sort((a, b) => a.pos - b.pos);
+    for (const h of hits) {
+      const p = baseP + (h.pos / len) * spanP;
+      mentions.push({ syms: new Set(h.syms), trend: h.trend, p: Math.max(0.06, Math.min(0.88, p)) });
+    }
+  };
+
+  if (segs && segs.length) {
+    for (let i = 0; i < segs.length; i++) {
+      const prev = i > 0 ? cum[i - 1] : 0.04;
+      const next = cum[i] || 0.9;
+      scanChunk(wbExtractSegTextAndTex(segs[i]), prev, Math.max(0.04, next - prev));
+    }
+  } else if (speech) {
+    scanChunk(speech, 0.06, 0.80);
+  }
+  return mentions;
+}
+
+/* 若目标是文字标签，自动合并紧邻 38px 内的真实元件本体（电阻框/晶体管圆圈等），让粉笔指到真元件！ */
+function wbResolveComponentRect(el, scope) {
+  const tr = el.getBoundingClientRect();
+  if (!scope || !el.closest || !el.closest("svg")) return tr;
+  if (el.tagName.toLowerCase() !== "text" && el.tagName.toLowerCase() !== "use") return tr;
+  const cx = tr.left + tr.width / 2;
+  const cy = tr.top + tr.height / 2;
+  let best = null, bestDist = 42;
+  scope.querySelectorAll("rect.comp, circle, polygon").forEach(cand => {
+    if (cand.closest("defs, marker")) return;
+    const cr = cand.getBoundingClientRect();
+    if (!cr.width || !cr.height || cr.width > 120 || cr.height > 120) return;
+    const d = Math.hypot((cr.left + cr.width / 2) - cx, (cr.top + cr.height / 2) - cy);
+    if (d < bestDist) { bestDist = d; best = cr; }
+  });
+  if (!best) return tr;
+  const left = Math.min(tr.left, best.left);
+  const top = Math.min(tr.top, best.top);
+  const right = Math.max(tr.right, best.right);
+  const bottom = Math.max(tr.bottom, best.bottom);
+  return { left, top, right, bottom, width: right - left, height: bottom - top };
+}
+
+function wbBuildAnnotationPlan(step, stageBody, segs, cum, hasDrawOrTrace) {
+  const items = [];
+  if (!step || !stageBody) return items;
+  const svg = stageBody.querySelector("svg");
+  const segTexts = segs ? segs.map(wbExtractSegTextAndTex).join(" ") : stripTags(step.html || "");
+  const speechFull = (step.speech || "") + " " + segTexts;
+  const stepSyms = wbExtractTextSymbols(speechFull);
+  const isTrap = step.role === "trap" || !!step.callout || WB_TRAP_RE.test(step.speech || "");
+  const isOpenTopic = WB_OPEN_RE.test(speechFull);
+  const isChain = /→|⇒|\\to|\\rightarrow|导致|引起|从而|负反馈|连锁|增大.*减小|升高.*降低|↑.*↓|↓.*↑/.test(speechFull);
+  const isCause = isChain || WB_CAUSE_RE.test(step.speech || "");
+  const minStartP = hasDrawOrTrace ? 0.20 : 0.08;
+  const usedEls = new Set();
+
+  const pushUnique = (el, kind, triggerP, fromEl, trend, scopeEl) => {
+    if (!el || usedEls.has(el)) return;
+    const r = el.getBoundingClientRect();
+    if (!r.width && !r.height) return;
+    if (r.width < 6 && r.height < 6) return;
+    usedEls.add(el);
+    items.push({ el, kind, triggerP: Math.max(minStartP, Math.min(0.88, triggerP)), fromEl: fromEl || null, trend: trend || "", scopeEl: scopeEl || null, fired: false });
+  };
+
+  if (svg) {
+    const activeStateGrp = Array.from(svg.querySelectorAll("[data-state]")).find(g => {
+      const cs = window.getComputedStyle ? window.getComputedStyle(g) : null;
+      return cs ? (cs.display !== "none" && cs.visibility !== "hidden") : (g.getAttribute("display") !== "none");
+    });
+    const baseScope = activeStateGrp || svg;
+    let symScope = baseScope;
+    if (step.part_hl && step.part_hl.length === 1) {
+      try {
+        const sub = baseScope.querySelector(`[data-part="${step.part_hl[0]}"], [data-focus*="${step.part_hl[0]}"]`);
+        if (sub) symScope = sub;
+      } catch (e) {}
+    }
+
+    const symEntries = wbIndexSvgSymbols(symScope, svg);
+
+    // 1. 开路/短路/置零消去：干脆用一道斜杠 '/' 划掉并就近贴写极简“开路”或“=0”（空间邻近原则）
+    if (isOpenTopic) {
+      const matchedOpen = symEntries.find(e => e.isOpen && Array.from(e.syms).some(s => stepSyms.has(s)))
+        || symEntries.find(e => e.isOpen);
+      if (matchedOpen) {
+        const tp = wbFindTriggerProgressForSyms(matchedOpen.syms, matchedOpen.raw.slice(0, 4), segs, cum, minStartP);
+        pushUnique(matchedOpen.el, "strike", tp, null, "", symScope);
+        if (items.length) items[items.length - 1].spatialTag = matchedOpen.isShort ? "短路" : (/=0|为零/.test(speechFull) ? "=0" : "开路");
+      }
+    }
+
+    // 1.5 等效并联/串联打包（Spatial Contiguity + Grouping）：如 Rc ∥ RL 或 Rb1 ∥ Rb2，在图上将两个成员打包成柔和虚线等效组！
+    const parMatch = speechFull.match(/([A-Za-z][A-Za-z0-9_{}₀-₉]{1,6})\s*(?:∥|\\parallel|并联)\s*([A-Za-z][A-Za-z0-9_{}₀-₉]{1,6})/);
+    if (parMatch) {
+      const s1 = wbNormSym(parMatch[1]).toUpperCase();
+      const s2 = wbNormSym(parMatch[2]).toUpperCase();
+      const e1 = symEntries.find(e => e.syms.has(s1));
+      const e2 = symEntries.find(e => e.syms.has(s2) && e !== e1);
+      if (e1 && e2) {
+        const tp = wbFindTriggerProgressForSyms(new Set([s1, s2]), "", segs, cum, minStartP + 0.08);
+        pushUnique(e1.el, "group_brace", tp, e2.el, "", symScope);
+        if (items.length) {
+          items[items.length - 1].groupEls = [e1.el, e2.el];
+          items[items.length - 1].spatialTag = "∥ 等效";
+        }
+        usedEls.add(e2.el);
+      }
+    }
+
+    // 2. 按真实名师克制语义指点元件（严格对象消歧：同名未消歧宁可留白，绝不瞎指！）：
+    const orderedMentions = wbExtractOrderedMentions(segs, cum, step.speech || "");
+    const maxItems = isChain ? 6 : 3;
+    let ringUsed = false;
+    let chainStepNo = 0;
+    for (const m of orderedMentions) {
+      if (items.length >= maxItems) break;
+      const cands = symEntries.filter(e => {
+        if (e.isOpen && isOpenTopic) return false;
+        if (usedEls.has(e.el)) return false;
+        for (const s of e.syms) { if (m.syms.has(s)) return true; }
+        return false;
+      });
+      // 对象消歧：若泛称同时命中多个不同元件（如 Q1 与 Q2），遵循 Coherence 留白原则不瞎猜
+      if (cands.length !== 1) continue;
+      const entry = cands[0];
+      let kind = "tap";
+      let badgeText = "";
+      if (isChain || m.trend) {
+        chainStepNo += 1;
+        const circled = ["①", "②", "③", "④", "⑤", "⑥", "⑦"][chainStepNo - 1] || String(chainStepNo);
+        badgeText = circled + (m.trend === "up" ? "↑" : (m.trend === "dn" ? "↓" : ""));
+        kind = "tap";
+      } else if (isTrap && items.length === 0) {
+        kind = "excl";
+      } else if (!ringUsed && items.length === 0) {
+        kind = "ring";
+        ringUsed = true;
+      } else {
+        kind = (items.length % 2 === 1) ? "underline" : "tap";
+      }
+      pushUnique(entry.el, kind, m.p, null, m.trend, symScope);
+      if (badgeText && items.length) items[items.length - 1].badgeText = badgeText;
+    }
+
+    // 3. 若未匹配到具体器件符号且本拍也没描过回路，再兜底标注显式 part_hl 区域
+    if (!items.length && !hasDrawOrTrace) {
+      const pids = (step.part_hl && step.part_hl.length) ? step.part_hl : (step.highlight_id ? [step.highlight_id] : []);
+      pids.slice(0, 1).forEach((pid, idx) => {
+        let target = null;
+        try { target = baseScope.querySelector(`[data-part="${pid}"], [data-focus*="${pid}"], #${CSS.escape(pid)}`); }
+        catch (e) { target = baseScope.querySelector(`[data-part="${pid}"]`); }
+        if (target) pushUnique(target, isTrap ? "excl" : "ring", minStartP + idx * 0.24, null, "", baseScope);
+      });
+    }
+  } else {
+    // 宽屏单黑板纯算式推演：只做有明确课堂语义的标记（单下划线=条件/中间量、双下划线=核心结论公式、荧光笔=关键式、红叹号=易错坑点；绝不乱拉长箭头）
+    const actCalc = stageBody.querySelector(".wb-calc-step.active, .wb-formula-focus");
+    if (actCalc) {
+      const katexNodes = Array.from(actCalc.querySelectorAll(".katex-display, .katex")).filter(el => {
+        if (el.classList.contains("katex") && el.closest(".katex-display")) return false;
+        const r = el.getBoundingClientRect();
+        return r.width >= 16 && r.height >= 12;
+      });
+      const boldNodes = Array.from(actCalc.querySelectorAll("b, strong")).filter(el => {
+        const txt = (el.textContent || "").trim();
+        return txt.length >= 2 && txt.length <= 24 && !el.closest(".wb-calc-step-hd");
+      });
+
+      const candidates = [...katexNodes.slice(0, 3), ...boldNodes.slice(0, 1)].slice(0, 3);
+      const isConclusion = /因此|所以|综上|结论|故|最终|求得/.test(speechFull);
+      candidates.forEach((el, idx) => {
+        const tp = 0.14 + idx * 0.26;
+        let kind = "underline";
+        if (isTrap && idx === 0) kind = "excl";
+        else if (idx === candidates.length - 1 && isConclusion && el.classList.contains("katex-display")) kind = "double_under";
+        else if (idx === 0 && el.classList.contains("katex-display")) kind = "highlight";
+        else kind = "underline";
+        pushUnique(el, kind, tp, null, "", null);
+      });
+    }
+  }
+
+  items.sort((a, b) => a.triggerP - b.triggerP);
+  const minGap = isChain ? 0.09 : 0.14;
+  for (let i = 1; i < items.length; i++) {
+    if (items[i].triggerP < items[i - 1].triggerP + minGap) {
+      items[i].triggerP = Math.min(0.90, items[i - 1].triggerP + minGap);
+    }
+  }
+  return items;
+}
+
+/* 将屏幕矩形映射为目标坐标系（SVG 本地坐标 或 arena 覆盖层坐标），保证缩放拖拽 0 像素错位！ */
+function wbRectToTargetCoords(rect, targetSvg, arenaRect) {
+  if (targetSvg && targetSvg.getScreenCTM) {
+    try {
+      const inv = targetSvg.getScreenCTM().inverse();
+      const x1 = inv.a * rect.left + inv.c * rect.top + inv.e;
+      const y1 = inv.b * rect.left + inv.d * rect.top + inv.f;
+      const x2 = inv.a * rect.right + inv.c * rect.bottom + inv.e;
+      const y2 = inv.b * rect.right + inv.d * rect.bottom + inv.f;
+      const left = Math.min(x1, x2), right = Math.max(x1, x2);
+      const top = Math.min(y1, y2), bottom = Math.max(y1, y2);
+      return { left, right, top, bottom, width: right - left, height: bottom - top, cx: (left + right) / 2, cy: (top + bottom) / 2 };
+    } catch (e) {}
+  }
+  const left = rect.left - arenaRect.left;
+  const right = rect.right - arenaRect.left;
+  const top = rect.top - arenaRect.top;
+  const bottom = rect.bottom - arenaRect.top;
+  return { left, right, top, bottom, width: right - left, height: bottom - top, cx: (left + right) / 2, cy: (top + bottom) / 2 };
+}
+
+/* 在 SVG 内部（有图时，随缩放/平移 100% 同步零错位！）或覆盖层（纯算式黑板）中由画笔亲手绘出 1 个临时笔记动作 */
+async function wbPlayNoteAction(item, overlay, arenaEl, chalkEl, token) {
+  if (!item || !item.el || !overlay || !arenaEl || token !== wbDrawToken) return;
+  const arenaRect = arenaEl.getBoundingClientRect();
+  const stageEl = arenaEl.querySelector(".wb-stage") || arenaEl;
+  const stageRect = stageEl.getBoundingClientRect();
+  const trRaw = wbResolveComponentRect(item.el, item.scopeEl);
+  if (!arenaRect.width || !arenaRect.height || (!trRaw.width && !trRaw.height)) return;
+  if (trRaw.left > stageRect.right + 8) return;
+
+  // 若目标位于舞台 SVG 内部，直接将笔记画进 SVG 本地坐标系，缩放/拖拽 0 像素错位！
+  const hostSvg = (item.el.closest && item.el.closest("svg")) || null;
+  const useSvgHost = !!(hostSvg && hostSvg.closest("#wbStageBody"));
+  const ns = "http://www.w3.org/2000/svg";
+  let parentSvg = overlay;
+  let arrowMarkerUrl = "url(#wbArrowHeadBlue)";
+  let bounds;
+
+  if (useSvgHost) {
+    wbEnsureSvgFlowMarkers(hostSvg);
+    parentSvg = hostSvg;
+    arrowMarkerUrl = "url(#wbFlowArrBlue)";
+    const vb = hostSvg.viewBox && hostSvg.viewBox.baseVal;
+    bounds = (vb && vb.width > 0)
+      ? { left: vb.x + 4, top: vb.y + 4, right: vb.x + vb.width - 4, bottom: vb.y + vb.height - 4 }
+      : wbRectToTargetCoords(stageRect, hostSvg, arenaRect);
+  } else {
+    overlay.setAttribute("viewBox", `0 0 ${arenaRect.width} ${arenaRect.height}`);
+    bounds = {
+      left: stageRect.left - arenaRect.left + 6,
+      top: stageRect.top - arenaRect.top + 6,
+      right: stageRect.right - arenaRect.left - 6,
+      bottom: stageRect.bottom - arenaRect.top - 6
+    };
+  }
+
+  const grp = document.createElementNS(ns, "g");
+  grp.setAttribute("class", useSvgHost ? "wb-note-group wb-svg-live-layer" : "wb-note-group");
+  parentSvg.appendChild(grp);
+
+  const box = wbRectToTargetCoords(trRaw, useSvgHost ? hostSvg : null, arenaRect);
+  const { left, right, top, bottom, width, height, cx, cy } = box;
+  const rate = Math.max(0.5, wbRate);
+  const pathsToDraw = [];
+
+  if (item.kind === "tap") {
+    // 真人老师最常用的“笔尖轻点一下 + 柔和光点涟漪”，清爽不挡图
+    const rr = Math.max(9, Math.min(Math.max(width, height) / 2 + 5, 28));
+    const c = document.createElementNS(ns, "circle");
+    c.setAttribute("cx", cx.toFixed(1));
+    c.setAttribute("cy", cy.toFixed(1));
+    c.setAttribute("r", rr.toFixed(1));
+    c.setAttribute("class", "wb-note-tap");
+    grp.appendChild(c);
+    const tipPos = wbSvgPointToArena(c, { x: cx, y: cy }, arenaEl);
+    wbSetChalkStyle(chalkEl, "pen-blue");
+    wbMoveChalk(chalkEl, tipPos.x, tipPos.y, true);
+  } else if (item.kind === "underline") {
+    const x1 = Math.max(bounds.left, left - 2);
+    const x2 = Math.min(bounds.right, right + 2);
+    const y0 = bottom + 3.5;
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("d", `M ${x1.toFixed(1)} ${y0.toFixed(1)} Q ${((x1 + x2) / 2).toFixed(1)} ${(y0 + 1.2).toFixed(1)} ${Math.max(x1 + 16, x2).toFixed(1)} ${y0.toFixed(1)}`);
+    p.setAttribute("class", "wb-note-under");
+    pathsToDraw.push({ el: p, dur: 220 / rate, pen: "pen-blue" });
+  } else if (item.kind === "double_under") {
+    const x1 = Math.max(bounds.left, left - 3);
+    const x2 = Math.min(bounds.right, right + 3);
+    const y1 = bottom + 3.5;
+    const y2 = bottom + 7.5;
+    const p1 = document.createElementNS(ns, "path");
+    p1.setAttribute("d", `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${Math.max(x1 + 20, x2).toFixed(1)} ${y1.toFixed(1)}`);
+    p1.setAttribute("class", "wb-note-double");
+    const p2 = document.createElementNS(ns, "path");
+    p2.setAttribute("d", `M ${x1.toFixed(1)} ${y2.toFixed(1)} L ${Math.max(x1 + 20, x2).toFixed(1)} ${y2.toFixed(1)}`);
+    p2.setAttribute("class", "wb-note-double");
+    pathsToDraw.push({ el: p1, dur: 190 / rate, pen: "pen-red" });
+    pathsToDraw.push({ el: p2, dur: 190 / rate, pen: "pen-red" });
+  } else if (item.kind === "group_brace") {
+    // 等效并联/串联打包虚线框（把参与等效的两个器件收拢成一个整体）
+    let gLeft = left, gTop = top, gRight = right, gBottom = bottom;
+    if (item.groupEls && item.groupEls.length > 1) {
+      item.groupEls.forEach(ge => {
+        const gr = wbResolveComponentRect(ge, item.scopeEl);
+        const gb = wbRectToTargetCoords(gr, useSvgHost ? hostSvg : null, arenaRect);
+        gLeft = Math.min(gLeft, gb.left);
+        gTop = Math.min(gTop, gb.top);
+        gRight = Math.max(gRight, gb.right);
+        gBottom = Math.max(gBottom, gb.bottom);
+      });
+    }
+    const pad = 7;
+    const bx = Math.max(bounds.left, gLeft - pad);
+    const by = Math.max(bounds.top, gTop - pad);
+    const bw = Math.min(bounds.right - bx, (gRight - gLeft) + pad * 2);
+    const bh = Math.min(bounds.bottom - by, (gBottom - gTop) + pad * 2);
+    const rEl = document.createElementNS(ns, "rect");
+    rEl.setAttribute("x", bx.toFixed(1));
+    rEl.setAttribute("y", by.toFixed(1));
+    rEl.setAttribute("width", Math.max(24, bw).toFixed(1));
+    rEl.setAttribute("height", Math.max(20, bh).toFixed(1));
+    rEl.setAttribute("class", "wb-note-brace");
+    grp.appendChild(rEl);
+    if (item.spatialTag) {
+      const tagEl = document.createElementNS(ns, "text");
+      tagEl.setAttribute("x", (bx + bw / 2).toFixed(1));
+      tagEl.setAttribute("y", Math.max(bounds.top + 11, by - 4).toFixed(1));
+      tagEl.setAttribute("text-anchor", "middle");
+      tagEl.setAttribute("class", "wb-note-tag");
+      tagEl.textContent = item.spatialTag;
+      grp.appendChild(tagEl);
+    }
+  } else if (item.kind === "strike") {
+    // 等效变换消元/开路：干脆利落一道斜杠 '/' 划掉 + 就近空间邻近短贴标（开路/=0）
+    const rx = Math.max(8, Math.min(width / 2 + 4, 24));
+    const ry = Math.max(8, Math.min(height / 2 + 4, 18));
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("d", `M ${(cx - rx).toFixed(1)} ${(cy + ry).toFixed(1)} L ${(cx + rx).toFixed(1)} ${(cy - ry).toFixed(1)}`);
+    p.setAttribute("class", "wb-note-strike");
+    pathsToDraw.push({ el: p, dur: 180 / rate, pen: "pen-red" });
+    if (item.spatialTag) {
+      const tagEl = document.createElementNS(ns, "text");
+      tagEl.setAttribute("x", Math.min(bounds.right - 14, right + 4).toFixed(1));
+      tagEl.setAttribute("y", Math.max(bounds.top + 12, top + 6).toFixed(1));
+      tagEl.setAttribute("class", "wb-note-tag tag-red");
+      tagEl.textContent = item.spatialTag;
+      grp.appendChild(tagEl);
+    }
+  } else if (item.kind === "ring") {
+    const rx = Math.max(14, Math.min(width / 2 + 9, 96));
+    const ry = Math.max(11, Math.min(height / 2 + 7, 54));
+    const d = `M ${(cx + rx).toFixed(1)} ${(cy - 2).toFixed(1)} A ${rx.toFixed(1)} ${ry.toFixed(1)} 0 1 0 ${(cx - rx).toFixed(1)} ${cy.toFixed(1)} A ${(rx * 1.03).toFixed(1)} ${(ry * 0.97).toFixed(1)} 0 1 0 ${(cx + rx * 0.96).toFixed(1)} ${(cy + 3.5).toFixed(1)}`;
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("d", d);
+    p.setAttribute("class", "wb-note-ring");
+    pathsToDraw.push({ el: p, dur: 320 / rate, pen: "pen-red" });
+  } else if (item.kind === "wave") {
+    const x1 = Math.max(bounds.left, left - 3);
+    const x2 = Math.min(bounds.right, right + 3);
+    const y0 = bottom + 4;
+    const spanW = Math.max(20, x2 - x1);
+    const segN = Math.max(4, Math.min(14, Math.round(spanW / 10)));
+    const stepW = spanW / segN;
+    let d = `M ${x1.toFixed(1)} ${y0.toFixed(1)}`;
+    for (let i = 0; i < segN; i++) {
+      const mx = x1 + (i + 0.5) * stepW;
+      const ex = x1 + (i + 1) * stepW;
+      const amp = (i % 2 === 0) ? -2.8 : 2.8;
+      d += ` Q ${mx.toFixed(1)} ${(y0 + amp).toFixed(1)} ${ex.toFixed(1)} ${y0.toFixed(1)}`;
+    }
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("d", d);
+    p.setAttribute("class", "wb-note-wave");
+    pathsToDraw.push({ el: p, dur: 280 / rate, pen: "pen-hl" });
+  } else if (item.kind === "highlight") {
+    const x1 = Math.max(bounds.left, left - 5);
+    const x2 = Math.min(bounds.right, right + 5);
+    const sw = Math.max(11, Math.min(24, height + 5));
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("d", `M ${x1.toFixed(1)} ${cy.toFixed(1)} L ${x2.toFixed(1)} ${cy.toFixed(1)}`);
+    p.setAttribute("class", "wb-note-hl");
+    p.setAttribute("stroke-width", sw.toFixed(1));
+    pathsToDraw.push({ el: p, dur: 250 / rate, pen: "pen-hl" });
+  } else if (item.kind === "excl") {
+    const x1 = Math.max(bounds.left, left - 2);
+    const x2 = Math.min(bounds.right - 16, right + 2);
+    const y0 = bottom + 3.5;
+    const pLine = document.createElementNS(ns, "path");
+    pLine.setAttribute("d", `M ${x1.toFixed(1)} ${y0.toFixed(1)} L ${Math.max(x1 + 18, x2).toFixed(1)} ${y0.toFixed(1)}`);
+    pLine.setAttribute("class", "wb-note-excl");
+    const ex = Math.min(bounds.right - 8, right + 10);
+    const eyTop = Math.max(bounds.top + 8, top - 2);
+    const pBar = document.createElementNS(ns, "path");
+    pBar.setAttribute("d", `M ${ex.toFixed(1)} ${eyTop.toFixed(1)} L ${ex.toFixed(1)} ${(eyTop + 12).toFixed(1)}`);
+    pBar.setAttribute("class", "wb-note-excl");
+    const pDot = document.createElementNS(ns, "path");
+    pDot.setAttribute("d", `M ${ex.toFixed(1)} ${(eyTop + 16.5).toFixed(1)} L ${ex.toFixed(1)} ${(eyTop + 18.8).toFixed(1)}`);
+    pDot.setAttribute("class", "wb-note-excl");
+    pathsToDraw.push({ el: pLine, dur: 200 / rate, pen: "pen-red" });
+    pathsToDraw.push({ el: pBar, dur: 115 / rate, pen: "pen-red" });
+    pathsToDraw.push({ el: pDot, dur: 80 / rate, pen: "pen-red" });
+  } else if (item.kind === "cross") {
+    const sz = 9;
+    const p1 = document.createElementNS(ns, "path");
+    p1.setAttribute("d", `M ${(cx - sz).toFixed(1)} ${(cy - sz).toFixed(1)} L ${(cx + sz).toFixed(1)} ${(cy + sz).toFixed(1)}`);
+    p1.setAttribute("class", "wb-note-cross");
+    const p2 = document.createElementNS(ns, "path");
+    p2.setAttribute("d", `M ${(cx + sz).toFixed(1)} ${(cy - sz).toFixed(1)} L ${(cx - sz).toFixed(1)} ${(cy + sz).toFixed(1)}`);
+    p2.setAttribute("class", "wb-note-cross");
+    pathsToDraw.push({ el: p1, dur: 135 / rate, pen: "pen-red" });
+    pathsToDraw.push({ el: p2, dur: 135 / rate, pen: "pen-red" });
+  } else if (item.kind === "arrow") {
+    let sx = Math.max(bounds.left + 8, left - 36);
+    let sy = Math.max(bounds.top + 10, top - 18);
+    let ex = Math.max(bounds.left + 10, left - 4);
+    let ey = cy;
+    if (item.fromEl) {
+      const frRaw = wbResolveComponentRect(item.fromEl, item.scopeEl);
+      if (frRaw.width || frRaw.height) {
+        const fbox = wbRectToTargetCoords(frRaw, useSvgHost ? hostSvg : null, arenaRect);
+        sx = fbox.cx;
+        sy = fbox.bottom + 3;
+        ex = cx;
+        ey = top - 5;
+      }
+    }
+    const mx = (sx + ex) / 2 - 12;
+    const my = (sy + ey) / 2;
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("d", `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`);
+    p.setAttribute("class", "wb-note-arrow");
+    p.setAttribute("marker-end", arrowMarkerUrl);
+    pathsToDraw.push({ el: p, dur: 270 / rate, pen: "pen-blue" });
+  }
+
+  wbChalkBusy = true;
+  for (const job of pathsToDraw) {
+    if (token !== wbDrawToken) break;
+    grp.appendChild(job.el);
+    let len = 120;
+    try { len = job.el.getTotalLength ? job.el.getTotalLength() : 120; } catch (e) {}
+    job.el.dataset.wbLen = String(len);
+    await wbDrawOnePathWithChalk(job.el, chalkEl, arenaEl, job.dur, token, job.pen);
+  }
+  if (token === wbDrawToken && (item.badgeText || item.trend)) {
+    const tEl = document.createElementNS(ns, "text");
+    tEl.setAttribute("x", Math.min(bounds.right - 14, right + 4).toFixed(1));
+    tEl.setAttribute("y", Math.max(bounds.top + 12, top + 6).toFixed(1));
+    tEl.setAttribute("class", item.trend === "dn" ? "wb-note-trend-dn" : "wb-note-trend-up");
+    tEl.textContent = item.badgeText || (item.trend === "up" ? "↑" : "↓");
+    grp.appendChild(tEl);
+  }
+  wbChalkBusy = false;
+  wbScheduleHideChalk(chalkEl, token, 320);
+
+  if (token === wbDrawToken) {
+    const tFade = setTimeout(() => {
+      if (token !== wbDrawToken) return;
+      if (ENABLE_AUDIO && !isPlaying) return;
+      grp.classList.add("fading");
+      const tRm = setTimeout(() => { try { grp.remove(); } catch (e) {} }, 700);
+      wbNoteTimers.push(tRm);
+    }, 2200);
+    wbNoteTimers.push(tFade);
+  }
+}
+
+/* 语图同拍主时钟：
+   1. 分层剧本图按自然笔速（0.42~1.55s）画出本拍新增笔迹；
+   2. 电路/物理图带 part_hl 回路时，画笔直接沿着对应真实导线动态描出高亮路线；
+   3. 讲到重点/公式/开路断口/避坑词时实时卡点落笔做手绘笔记（1.8s 自动淡出）；
+   4. 纯算式推演自动合并为宽屏单黑板，绝不左右重复写两遍。 */
+function wbStartSyncedClock(step, activeBody, actCard, chalkEl, arenaEl, drawPlan, traceWires) {
   if (wbTextRafId) cancelAnimationFrame(wbTextRafId);
+  if (wbDrawRafId) cancelAnimationFrame(wbDrawRafId);
   const myToken = ++wbDrawToken;
+  wbClearNotes(document.getElementById("wbOverlay"));
+  wbChalkBusy = false;
+  wbHideChalk(chalkEl);
+
   const segs = Array.from(activeBody.querySelectorAll(".wb-seg"));
   const weights = segs.map(s => parseFloat(s.dataset.w || "8"));
   const totalW = weights.reduce((a, b) => a + b, 0) || 1;
@@ -2767,70 +4091,110 @@ function wbStartSyncedClock(step, activeBody, actCard, chalkEl, arenaEl, drawPla
   let acc = 0;
   for (const w of weights) { acc += w; cum.push(acc / totalW); }
 
-  // 计算本拍要画的线条总长度与累计长度
   const batch = drawPlan ? drawPlan.batchShapes : [];
+  const batchFades = drawPlan ? (drawPlan.batchFades || []) : [];
   const batchTexts = drawPlan ? drawPlan.batchTexts : [];
   const lens = batch.map(el => parseFloat(el.dataset.wbLen || "0"));
   const totalLen = lens.reduce((a, b) => a + b, 0);
+  const hasTrace = Array.isArray(traceWires) && traceWires.length > 0;
 
-  // 清除旧红圈叠加层
-  const overlay = document.getElementById("wbOverlay");
-  if (overlay) {
-    const defs = overlay.querySelector("defs");
-    overlay.innerHTML = "";
-    if (defs) overlay.appendChild(defs);
+  const stageBody = document.getElementById("wbStageBody");
+  const notePlan = wbBuildAnnotationPlan(step, stageBody, segs, cum, batch.length > 0 || hasTrace);
+  const noteQueue = [];
+  let noteRunning = false;
+
+  async function flushNoteQueue() {
+    if (noteRunning || wbChalkBusy) return;
+    noteRunning = true;
+    const overlay = document.getElementById("wbOverlay");
+    while (noteQueue.length && myToken === wbDrawToken) {
+      if (wbChalkBusy) break;
+      const item = noteQueue.shift();
+      await wbPlayNoteAction(item, overlay, arenaEl, chalkEl, myToken);
+    }
+    noteRunning = false;
+  }
+
+  // A. 分层剧本图：按自然笔速一气呵成画完本拍新增线条
+  if (batch.length > 0 && totalLen > 0) {
+    wbChalkBusy = true;
+    wbSetChalkStyle(chalkEl, "");
+    const drawDurMs = Math.max(420, Math.min(1550, 360 + totalLen * 0.55)) / Math.max(0.5, wbRate);
+    const drawT0 = performance.now() + 70;
+    function drawTick(now) {
+      if (curView !== "board" || myToken !== wbDrawToken) return;
+      const dp = Math.min(1, Math.max(0, (now - drawT0) / drawDurMs));
+      const curDist = totalLen * dp;
+      let walked = 0;
+      let activeTipPos = null;
+
+      for (let i = 0; i < batch.length; i++) {
+        const el = batch[i];
+        const len = lens[i];
+        if (curDist >= walked + len) {
+          wbInstantShowShape(el);
+        } else if (curDist > walked && len > 0) {
+          const local = curDist - walked;
+          el.style.transition = "none";
+          el.style.opacity = "1";
+          el.style.strokeDasharray = `${len} ${len}`;
+          el.style.strokeDashoffset = `${(len - local).toFixed(1)}`;
+          try {
+            if (el.getPointAtLength) {
+              const pt = el.getPointAtLength(Math.min(len, local));
+              activeTipPos = wbSvgPointToArena(el, pt, arenaEl);
+            }
+          } catch (e) {}
+        } else {
+          wbHideShape(el);
+        }
+        walked += len;
+      }
+
+      const fTarget = Math.ceil(batchFades.length * Math.min(1, dp * 1.15));
+      for (let i = 0; i < batchFades.length; i++) {
+        if (i < fTarget) wbInstantShowFade(batchFades[i]);
+        else wbHideFade(batchFades[i]);
+      }
+      const tTarget = Math.ceil(batchTexts.length * Math.min(1, dp * 1.15));
+      for (let i = 0; i < batchTexts.length; i++) {
+        batchTexts[i].style.opacity = i < tTarget ? "1" : "0";
+      }
+
+      if (activeTipPos && dp < 1) {
+        wbMoveChalk(chalkEl, activeTipPos.x, activeTipPos.y, false);
+      }
+      if (dp < 1) {
+        wbDrawRafId = requestAnimationFrame(drawTick);
+      } else {
+        batch.forEach(wbInstantShowShape);
+        batchFades.forEach(wbInstantShowFade);
+        batchTexts.forEach(t => { t.style.opacity = "1"; });
+        wbChalkBusy = false;
+        if (noteQueue.length) flushNoteQueue();
+        else wbScheduleHideChalk(chalkEl, myToken, 360);
+      }
+    }
+    wbDrawRafId = requestAnimationFrame(drawTick);
+  } else {
+    batchFades.forEach(wbInstantShowFade);
+    batchTexts.forEach(t => { t.style.opacity = "1"; });
+    // B. 电路图/物理图带回路或电流箭头时：等镜头推近到位后，画笔沿放大后的真实导线描出方向箭头并启动流动电流！
+    if (hasTrace) {
+      const overlay = document.getElementById("wbOverlay");
+      const isTrap = step.role === "trap" || !!step.callout;
+      setTimeout(() => {
+        if (myToken !== wbDrawToken) return;
+        wbPlayLoopTrace(traceWires, overlay, arenaEl, chalkEl, myToken, isTrap).then(() => {
+          if (myToken === wbDrawToken && noteQueue.length) flushNoteQueue();
+        });
+      }, 320);
+    }
   }
 
   const fallbackDurMs = Math.max(4200, Math.min(9000, (step.speech || "").length * 155)) / Math.max(0.5, wbRate);
   const startWall = performance.now();
   let lastActive = -2;
-  let ringTriggered = false;
-  wbChalkBusy = batch.length > 0;
-
-  function applyDrawAt(p) {
-    if (!batch.length) return;
-    // 在音频 0.02 ~ 0.78 区间内，把本拍图形随语音匀速同步画出来！
-    const dp = Math.min(1, Math.max(0, (p - 0.02) / 0.76));
-    const curDist = totalLen * dp;
-    let walked = 0;
-    let activeTipPos = null;
-
-    for (let i = 0; i < batch.length; i++) {
-      const el = batch[i];
-      const len = lens[i];
-      if (curDist >= walked + len) {
-        wbInstantShowShape(el);
-      } else if (curDist > walked && len > 0) {
-        const local = curDist - walked;
-        el.style.transition = "none";
-        el.style.opacity = "1";
-        el.style.strokeDasharray = `${len} ${len}`;
-        el.style.strokeDashoffset = `${(len - local).toFixed(1)}`;
-        try {
-          if (el.getPointAtLength) {
-            const pt = el.getPointAtLength(Math.min(len, local));
-            activeTipPos = wbSvgPointToArena(el, pt, arenaEl);
-          }
-        } catch (e) {}
-      } else {
-        wbHideShape(el);
-      }
-      walked += len;
-    }
-
-    // 文字标注随本拍画图进度同步渐现
-    const tTarget = Math.ceil(batchTexts.length * Math.min(1, dp * 1.15));
-    for (let i = 0; i < batchTexts.length; i++) {
-      batchTexts[i].style.opacity = i < tTarget ? "1" : "0";
-    }
-
-    if (activeTipPos && dp < 1) {
-      wbChalkBusy = true;
-      wbMoveChalk(chalkEl, activeTipPos.x, activeTipPos.y, false);
-    } else if (dp >= 1) {
-      wbChalkBusy = false;
-    }
-  }
 
   function applyTextAt(p) {
     if (!segs.length) return;
@@ -2850,13 +4214,11 @@ function wbStartSyncedClock(step, activeBody, actCard, chalkEl, arenaEl, drawPla
     }
     if (active !== lastActive) {
       lastActive = active;
-      segs[active]?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      if (!wbChalkBusy) wbPointChalkToActiveSeg(chalkEl, arenaEl);
+      wbScrollWithinParent(segs[active], activeBody.closest(".wb-feed, .wb-calc-board"));
     }
   }
 
   applyTextAt(0);
-  applyDrawAt(0);
 
   function tick(now) {
     if (curView !== "board" || myToken !== wbDrawToken) return;
@@ -2866,19 +4228,17 @@ function wbStartSyncedClock(step, activeBody, actCard, chalkEl, arenaEl, drawPla
     } else if (!ENABLE_AUDIO) {
       p = Math.min(1, (now - startWall) / fallbackDurMs);
     } else {
-      // 音频刚开始加载的瞬间，先保持 0.03 让第一笔落笔并露出第一句
       p = 0.03;
     }
 
-    applyDrawAt(p);
     applyTextAt(p);
 
-    // 语音讲到尾段（>= 0.78）图形画完时，粉笔顺手画红圈与虚线连线
-    if (!ringTriggered && p >= 0.78) {
-      ringTriggered = true;
-      drawBoardAnnotations(step, actCard, null, arenaEl, chalkEl, myToken).then(() => {
-        if (myToken === wbDrawToken) wbPointChalkToActiveSeg(chalkEl, arenaEl);
-      });
+    for (const item of notePlan) {
+      if (!item.fired && p >= item.triggerP) {
+        item.fired = true;
+        noteQueue.push(item);
+        flushNoteQueue();
+      }
     }
 
     if (p < 1 || (ENABLE_AUDIO && isPlaying)) {
@@ -2888,19 +4248,14 @@ function wbStartSyncedClock(step, activeBody, actCard, chalkEl, arenaEl, drawPla
   wbTextRafId = requestAnimationFrame(tick);
 }
 
+/* 保留给子板书追问模式（subWb）调用的兼容标注函数 */
 async function drawBoardAnnotations(step, activeCardEl, customOverlayId, customStageEl, customChalkEl, token) {
   const overlay = document.getElementById(customOverlayId || "wbOverlay");
   const arena = customStageEl || document.getElementById("wbArena");
   const chalkEl = customChalkEl || document.getElementById("wbChalk");
   if (!overlay || !arena) return;
-  const defs = overlay.querySelector("defs");
-  overlay.innerHTML = "";
-  if (defs) overlay.appendChild(defs);
+  wbClearNotes(overlay);
   if (!step || !activeCardEl) return;
-
-  const arenaRect = arena.getBoundingClientRect();
-  if (!arenaRect.width || !arenaRect.height) return;
-  overlay.setAttribute("viewBox", `0 0 ${arenaRect.width} ${arenaRect.height}`);
 
   const stageBody = customStageEl && customStageEl.id === "subWbStageGrid"
     ? customStageEl.querySelector(".subwb-svg-box")
@@ -2912,10 +4267,14 @@ async function drawBoardAnnotations(step, activeCardEl, customOverlayId, customS
   if (svg) {
     const pids = step.part_hl && step.part_hl.length ? step.part_hl : (step.highlight_id ? [step.highlight_id] : []);
     for (const pid of pids) {
-      targetEl = svg.querySelector(`[data-part="${pid}"], [data-focus*="${pid}"], #${CSS.escape(pid)}`);
+      try {
+        targetEl = svg.querySelector(`[data-part="${pid}"], [data-focus*="${pid}"], #${CSS.escape(pid)}`);
+      } catch (e) {
+        targetEl = svg.querySelector(`[data-part="${pid}"]`);
+      }
       if (targetEl) break;
     }
-    if (!targetEl && (step.role === "trap" || step.role === "explain" || step.callout)) {
+    if (!targetEl) {
       const plain = stripTags(step.html || step.note || step.formula || "");
       const texts = Array.from(svg.querySelectorAll("text"));
       for (const t of texts) {
@@ -2931,43 +4290,9 @@ async function drawBoardAnnotations(step, activeCardEl, customOverlayId, customS
   }
 
   if (!targetEl) return;
-  const tr = targetEl.getBoundingClientRect();
-  const cr = activeCardEl.getBoundingClientRect();
-  if (!tr.width && !tr.height) return;
-
-  const cx = tr.left - arenaRect.left + tr.width / 2;
-  const cy = tr.top - arenaRect.top + tr.height / 2;
-  const rx = Math.max(24, Math.min(tr.width / 2 + 15, 120));
-  const ry = Math.max(16, Math.min(tr.height / 2 + 11, 72));
-
-  const ns = "http://www.w3.org/2000/svg";
-  // 1. 粉笔亲自沿椭圆轨迹画手绘红圈
-  const ringPath = document.createElementNS(ns, "path");
-  const dRing = `M ${(cx + rx).toFixed(1)} ${cy.toFixed(1)} A ${rx.toFixed(1)} ${ry.toFixed(1)} 0 1 0 ${(cx - rx).toFixed(1)} ${cy.toFixed(1)} A ${rx.toFixed(1)} ${ry.toFixed(1)} 0 1 0 ${(cx + rx).toFixed(1)} ${cy.toFixed(1)}`;
-  ringPath.setAttribute("d", dRing);
-  ringPath.setAttribute("class", "wb-red-ring");
-  ringPath.style.animation = "none";
-  overlay.appendChild(ringPath);
-
-  const ringLen = ringPath.getTotalLength ? ringPath.getTotalLength() : 280;
-  ringPath.dataset.wbLen = String(ringLen);
-  if (token === undefined || token === wbDrawToken) {
-    await wbDrawOnePathWithChalk(ringPath, chalkEl, arena, Math.max(180, Math.round(460 / Math.max(0.5, wbRate))), token === undefined ? wbDrawToken : token);
-  }
-
-  // 2. 粉笔从红圈右缘拉出虚线逻辑连线指向右侧当前板书卡
-  const endX = Math.max(cx + rx + 18, cr.left - arenaRect.left - 4);
-  const endY = Math.max(24, Math.min(arenaRect.height - 24, cr.top - arenaRect.top + Math.min(40, cr.height / 2)));
-  if (endX > cx + rx + 10 && arenaRect.width > 720) {
-    const startX = cx + rx + 2;
-    const startY = cy;
-    const midX = (startX + endX) / 2;
-    const arrowPath = document.createElementNS(ns, "path");
-    arrowPath.setAttribute("d", `M ${startX.toFixed(1)} ${startY.toFixed(1)} C ${midX.toFixed(1)} ${startY.toFixed(1)}, ${midX.toFixed(1)} ${endY.toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`);
-    arrowPath.setAttribute("class", "wb-link-arrow");
-    arrowPath.setAttribute("marker-end", `url(#${customOverlayId ? "subWbArrowHead" : "wbArrowHead"})`);
-    overlay.appendChild(arrowPath);
-  }
+  const useTok = token === undefined ? wbDrawToken : token;
+  const kind = (step.role === "trap" || step.callout) ? "excl" : "ring";
+  await wbPlayNoteAction({ el: targetEl, kind }, overlay, arena, chalkEl, useTok);
 }
 
 function renderBoardStep(idx, forceRedraw) {
@@ -2988,82 +4313,102 @@ function renderBoardStep(idx, forceRedraw) {
     b.classList.toggle("on", parseInt(b.dataset.bid, 10) === step.blockId);
   });
 
-  // 1. 右侧极简板书流：情景模式下保留本情景已写的 1~4 行精炼提纲形成一页纸板书，当前行高亮逐词显现
   const secStart = wbSectionsMeta[step.secIdx] ? wbSectionsMeta[step.secIdx].startIdx : 0;
-  const feedTitle = document.getElementById("wbFeedTitle");
-  if (feedTitle) feedTitle.textContent = `📝 ${step.secTitle}`;
-  const feed = document.getElementById("wbFeed");
-  feed.innerHTML = "";
-
-  const pastCount = idx - secStart;
-  if (step.isDirector) {
-    for (let i = secStart; i < idx; i++) {
-      const ps = wbSteps[i];
-      const line = document.createElement("div");
-      line.className = "wb-line-past";
-      line.innerHTML = ps.html;
-      line.onclick = () => wbGoToStep(i, ENABLE_AUDIO);
-      feed.appendChild(line);
-    }
-    renderMath(feed);
-  } else if (pastCount > 0) {
-    const det = document.createElement("details");
-    det.className = "wb-history-details";
-    det.innerHTML = `<summary><span>📜 本节已讲板书回顾（${pastCount} 步）</span><span>点开回看 ▾</span></summary>`;
-    for (let i = secStart; i < idx; i++) {
-      const ps = wbSteps[i];
-      const item = document.createElement("div");
-      item.className = "wb-hist-item";
-      item.textContent = `${ps.roleLabel} · ${stripTags(ps.html).slice(0, 42)}...`;
-      item.onclick = () => wbGoToStep(i, ENABLE_AUDIO);
-      det.appendChild(item);
-    }
-    feed.appendChild(det);
-  }
-
-  const roleCls = step.role === "trap" ? "wb-role-trap" : (step.role === "explain" ? "wb-role-explain" : (step.role === "quiz" ? "wb-role-quiz" : "wb-role-main"));
-  const actCard = document.createElement("div");
-  actCard.className = `wb-step-card active role-${step.role}`;
-  actCard.innerHTML = `
-    <div class="wb-step-meta">
-      <span class="wb-role-badge ${roleCls}">${step.roleLabel}</span>
-      <span style="color:var(--wb-muted)">${step.code}</span>
-    </div>
-    <div class="wb-step-body" id="wbActiveBody"></div>
-    ${step.callout ? `<div class="wb-callout-badge">🔴 ${step.callout}</div>` : ""}`;
-  feed.appendChild(actCard);
-
-  const activeBody = actCard.querySelector("#wbActiveBody");
-  const segs = wbTokenizeHtmlToSegs(step.html);
-  segs.forEach(s => activeBody.appendChild(s));
-
-  const dock = document.getElementById("wbSpeechDock");
-  if (dock) dock.textContent = "🎙️ " + (step.speech || "");
-
-  // 2. 左侧舞台：严格按当前拍分配本拍要画的线条（情景剧本按 data-beat 精准分层，旧章按跨度切片）
   const stageBody = document.getElementById("wbStageBody");
   const stageTitle = document.getElementById("wbStageTitle");
   const stageCap = document.getElementById("wbStageCap");
   const arena = document.getElementById("wbArena");
   const chalkEl = document.getElementById("wbChalk");
+  const feed = document.getElementById("wbFeed");
+  const feedTitle = document.getElementById("wbFeedTitle");
+  const dock = document.getElementById("wbSpeechDock");
+  const stageSpeech = document.getElementById("wbStageSpeech");
+
+  const speechLine = "🎙️ " + (step.speech || "");
+  if (dock) dock.textContent = speechLine;
+  if (stageSpeech) stageSpeech.textContent = speechLine;
 
   const svgSource = step.sceneSvg || (step.figId && SVG_MAP[step.figId] ? SVG_MAP[step.figId] : "");
   const figKey = step.sceneKey || step.figId || "";
-  let drawPlan = null;
+  const isSingleBoard = !svgSource;
+  if (arena) arena.classList.toggle("wb-single-board", isSingleBoard);
+  const camBar = document.getElementById("wbCamBar");
+  if (camBar) camBar.classList.toggle("show", !isSingleBoard);
 
-  if (svgSource) {
+  let activeBody = null;
+  let actCard = null;
+  let drawPlan = null;
+  let traceWires = [];
+
+  if (!isSingleBoard) {
+    // ========== 双区大画布模式（左侧 65% 大图 + 自动推拉镜头 + 电流流动；右侧保留上下文推导板书） ==========
+    if (feedTitle) feedTitle.textContent = `📝 ${step.secTitle}`;
+    feed.innerHTML = "";
+
+    const pastCount = idx - secStart;
+    // 保留本节/本题推导上下文：更早步骤折叠在顶部，最近 4 步直接紧凑呈现方便对照代入！
+    const recentStart = Math.max(secStart, idx - 4);
+    if (recentStart > secStart) {
+      const det = document.createElement("details");
+      det.className = "wb-history-details";
+      det.innerHTML = `<summary><span>📜 更早推导步骤（${recentStart - secStart} 步）</span><span>点开回看 ▾</span></summary>`;
+      for (let i = secStart; i < recentStart; i++) {
+        const ps = wbSteps[i];
+        const item = document.createElement("div");
+        item.className = "wb-hist-item";
+        item.textContent = `${ps.roleLabel} · ${stripTags(ps.html).slice(0, 42)}...`;
+        item.onclick = () => wbGoToStep(i, ENABLE_AUDIO);
+        det.appendChild(item);
+      }
+      feed.appendChild(det);
+    }
+    if (pastCount > 0) {
+      for (let i = recentStart; i < idx; i++) {
+        const ps = wbSteps[i];
+        const line = document.createElement("div");
+        line.className = "wb-line-past";
+        line.innerHTML = `<div style="font-size:11px;font-weight:800;color:var(--wb-accent);margin-bottom:2px">${ps.roleLabel}</div><div>${ps.html}</div>`;
+        line.onclick = () => wbGoToStep(i, ENABLE_AUDIO);
+        feed.appendChild(line);
+      }
+      renderMath(feed);
+    }
+
+    const roleCls = step.role === "trap" ? "wb-role-trap" : (step.role === "explain" ? "wb-role-explain" : (step.role === "quiz" ? "wb-role-quiz" : "wb-role-main"));
+    actCard = document.createElement("div");
+    actCard.className = `wb-step-card active role-${step.role}`;
+    actCard.innerHTML = `
+      <div class="wb-step-meta">
+        <span class="wb-role-badge ${roleCls}">${step.roleLabel}</span>
+        <span style="color:var(--wb-muted)">${step.code}</span>
+      </div>
+      <div class="wb-step-body" id="wbActiveBody"></div>
+      ${step.callout ? `<div class="wb-callout-badge">🔴 ${step.callout}</div>` : ""}`;
+    feed.appendChild(actCard);
+
+    activeBody = actCard.querySelector("#wbActiveBody");
+    const stepSegs = wbTokenizeHtmlToSegs(step.html);
+    stepSegs.forEach(s => activeBody.appendChild(s));
+
     const span = wbComputeFigSpan(idx);
     const meta = step.figId ? getFigMeta(step.figId) : { title: step.secTitle, cap: "" };
     stageTitle.textContent = `📊 ${meta.title || step.secTitle}（第 ${span.pos + 1}/${span.total} 拍）`;
-    stageCap.innerHTML = meta.cap || "";
-    if (stageCap.innerHTML) renderMath(stageCap);
+    // 彻底清空图下面无关的 <desc> 汇总式子，把全部垂直高度还给画图舞台！
+    stageCap.innerHTML = "";
 
-    if (forceRedraw || wbCurFigId !== figKey || wbFigCache.figId !== figKey) {
+    const isNewFig = (forceRedraw || wbCurFigId !== figKey || wbFigCache.figId !== figKey);
+    if (isNewFig) {
       wbCurFigId = figKey;
-      stageBody.innerHTML = `<div class="wb-svg-wrap">${svgSource}</div>`;
+      stageBody.innerHTML = `<div class="wb-svg-wrap"><div class="wb-cam-layer">${svgSource}</div></div>`;
+      const wrapEl = stageBody.querySelector(".wb-svg-wrap");
+      wbBindCamInteractions(wrapEl);
+      wbCamState.scale = 1; wbCamState.tx = 0; wbCamState.ty = 0; wbCamState.manualOverride = false;
+      wbApplyCam(true);
       wbFigCache = meta.states?.length
-        ? { figId: figKey, shapes: [], texts: [], drawnCount: 0, textShown: 0 }
+        ? { figId: figKey, shapes: [], fades: [], texts: [], hasBeats: false }
         : wbPrepareProgressiveSvg(stageBody.querySelector("svg"), figKey);
+    } else {
+      wbCamState.manualOverride = false;
     }
 
     const svg = stageBody.querySelector("svg");
@@ -3078,83 +4423,105 @@ function renderBoardStep(idx, forceRedraw) {
       }
     }
 
-    // 决定哪些线条属于“之前已画好”、哪些属于“本拍随语音实时画”、哪些属于“以后再画”
     if (meta.states?.length) {
+      // 多态电路/物理图：切换对应电路态 + 清晰图态徽章 + 1 行简洁变化说明 + 沿真实导线描出带方向箭头与流动电流的回路！
       const state = meta.states.find(item => item.k === step.figState) || meta.states[0];
       applyFigStateAndHighlight(stageBody, state.k, step.part_hl || [], meta);
-      stageCap.textContent = state.desc || "";
-    } else if (step.isDirector && step.drawGroup) {
+      stageTitle.innerHTML = `📊 ${meta.title || step.secTitle} <span class="wb-state-pill">⚡ ${state.label || state.k}</span>`;
+      stageCap.textContent = state.desc ? `📌 ${state.desc}` : "";
+      traceWires = wbCollectLoopWirePaths(svg, step, arena, stepSegs);
+    } else if (step.isDirector && step.drawGroup && wbFigCache.hasBeats) {
       const prevGroups = new Set();
       for (let i = span.start; i < idx; i++) {
         if (wbSteps[i].drawGroup) prevGroups.add(wbSteps[i].drawGroup);
       }
       const batchShapes = [];
+      const batchFades = [];
       const batchTexts = [];
       wbFigCache.shapes.forEach(el => {
         const bg = el.dataset.wbBeat || "";
-        if (!bg || prevGroups.has(bg)) wbInstantShowShape(el);
+        if (wbIsStaticBgBeat(bg) || prevGroups.has(bg)) wbInstantShowShape(el);
         else if (bg === step.drawGroup) { wbHideShape(el); batchShapes.push(el); }
         else wbHideShape(el);
       });
+      wbFigCache.fades.forEach(el => {
+        const bg = el.dataset.wbBeat || "";
+        if (wbIsStaticBgBeat(bg) || prevGroups.has(bg)) wbInstantShowFade(el);
+        else if (bg === step.drawGroup) { wbHideFade(el); batchFades.push(el); }
+        else wbHideFade(el);
+      });
       wbFigCache.texts.forEach(t => {
         const bg = t.dataset.wbBeat || "";
-        if (!bg || prevGroups.has(bg)) t.style.opacity = "1";
+        if (wbIsStaticBgBeat(bg) || prevGroups.has(bg)) t.style.opacity = "1";
         else if (bg === step.drawGroup) { t.style.opacity = "0"; batchTexts.push(t); }
         else t.style.opacity = "0";
       });
-      drawPlan = { batchShapes, batchTexts };
+      drawPlan = { batchShapes, batchFades, batchTexts };
+    } else if (forceRedraw) {
+      const batchShapes = wbFigCache.shapes.slice();
+      const batchFades = wbFigCache.fades.slice();
+      const batchTexts = wbFigCache.texts.slice();
+      batchShapes.forEach(wbHideShape);
+      batchFades.forEach(wbHideFade);
+      batchTexts.forEach(t => { t.style.opacity = "0"; });
+      drawPlan = { batchShapes, batchFades, batchTexts };
     } else {
-      const totalS = wbFigCache.shapes.length;
-      const totalT = wbFigCache.texts.length;
-      const prevS = Math.floor(totalS * (span.pos / span.total));
-      const nextS = Math.ceil(totalS * ((span.pos + 1) / span.total));
-      const prevT = Math.floor(totalT * (span.pos / span.total));
-      const nextT = Math.ceil(totalT * ((span.pos + 1) / span.total));
-      const batchShapes = [];
-      const batchTexts = [];
-      wbFigCache.shapes.forEach((el, si) => {
-        if (si < prevS) wbInstantShowShape(el);
-        else if (si < nextS) { wbHideShape(el); batchShapes.push(el); }
-        else wbHideShape(el);
-      });
-      wbFigCache.texts.forEach((t, ti) => {
-        if (ti < prevT) t.style.opacity = "1";
-        else if (ti < nextT) { t.style.opacity = "0"; batchTexts.push(t); }
-        else t.style.opacity = "0";
-      });
-      drawPlan = { batchShapes, batchTexts };
+      // 普通单态电路/物理图：新图首次登场时快速柔和点亮主骨架 + 自动推近镜头 + 电流方向流动！
+      wbFigCache.shapes.forEach(wbInstantShowShape);
+      wbFigCache.fades.forEach(wbInstantShowFade);
+      wbFigCache.texts.forEach(t => { t.style.opacity = "1"; });
+      traceWires = wbCollectLoopWirePaths(svg, step, arena, stepSegs);
     }
+
+    // 随当前讲解局部自动平滑推拉镜头（Auto Zoom & Pan）
+    requestAnimationFrame(() => wbAutoFocusCurrentStep(step, stepSegs));
+    feed.scrollTo({ top: feed.scrollHeight, behavior: "smooth" });
   } else {
+    // ========== 宽屏单黑板模式（无图纯算式：只写一遍，彻底消灭左右重复！） ==========
     wbCurFigId = "";
-    wbFigCache = { figId: "", shapes: [], texts: [], drawnCount: 0, textShown: 0 };
-    stageTitle.textContent = `🧮 详细计算与式子推导黑板 · ${step.code} ${stripTags(step.topic)}`;
+    wbFigCache = { figId: "", shapes: [], fades: [], texts: [], hasBeats: false };
+    feed.innerHTML = "";
+    stageTitle.textContent = `🧮 宽屏算式推演黑板 · ${step.code} ${stripTags(step.topic)}`;
     stageCap.innerHTML = "";
-    // 累计显示本小节/本题从第 1 步到当前步的全部核心算式与推导步骤（无图/纯计算课专属体验）
-    let calcHtml = `<div class="wb-calc-board">`;
+
+    const board = document.createElement("div");
+    board.className = "wb-calc-board";
     if (step.stemHtml) {
-      calcHtml += `<div class="wb-calc-stem">${step.stemHtml}</div>`;
+      const stem = document.createElement("div");
+      stem.className = "wb-calc-stem";
+      stem.innerHTML = step.stemHtml;
+      board.appendChild(stem);
     }
-    const calcStart = secStart;
-    for (let i = calcStart; i <= idx; i++) {
+
+    for (let i = secStart; i < idx; i++) {
       const cs = wbSteps[i];
-      if (cs.role === "main" || cs.role === "quiz" || i === idx) {
-        const isAct = (i === idx);
-        calcHtml += `
-          <div class="wb-calc-step ${isAct ? "active wb-formula-focus" : ""}" onclick="wbGoToStep(${i}, ENABLE_AUDIO)">
-            <div class="wb-calc-step-hd"><span>${cs.roleLabel}</span><span>${cs.code}</span></div>
-            <div>${cs.html}</div>
-          </div>`;
+      if (cs.role === "main" || cs.role === "quiz") {
+        const prevDiv = document.createElement("div");
+        prevDiv.className = "wb-calc-step";
+        prevDiv.onclick = () => wbGoToStep(i, ENABLE_AUDIO);
+        prevDiv.innerHTML = `<div class="wb-calc-step-hd"><span>${cs.roleLabel}</span><span>${cs.code}</span></div><div>${cs.html}</div>`;
+        board.appendChild(prevDiv);
       }
     }
-    calcHtml += `</div>`;
-    stageBody.innerHTML = calcHtml;
-    renderMath(stageBody);
-    const actCalc = stageBody.querySelector(".wb-calc-step.active");
-    if (actCalc) actCalc.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+    actCard = document.createElement("div");
+    actCard.className = "wb-calc-step active wb-formula-focus";
+    actCard.innerHTML = `
+      <div class="wb-calc-step-hd"><span>${step.roleLabel}</span><span>${step.code}</span></div>
+      <div id="wbCalcActiveBody"></div>
+      ${step.callout ? `<div class="wb-callout-badge">🔴 ${step.callout}</div>` : ""}`;
+    board.appendChild(actCard);
+
+    stageBody.innerHTML = "";
+    stageBody.appendChild(board);
+    renderMath(board);
+
+    activeBody = actCard.querySelector("#wbCalcActiveBody");
+    wbTokenizeHtmlToSegs(step.html).forEach(s => activeBody.appendChild(s));
+    actCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  // 3. 启动统一的「语图同拍时钟」：粉笔画图与文字高亮严格跟着音频进度同步推进！
-  wbStartSyncedClock(step, activeBody, actCard, chalkEl, arena, drawPlan);
+  wbStartSyncedClock(step, activeBody, actCard, chalkEl, arena, drawPlan, traceWires);
   updatePlayBtn();
 }
 
