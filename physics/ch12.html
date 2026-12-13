@@ -548,6 +548,31 @@ body.no-audio .wb-ask-dock{bottom:22px}
 @keyframes wbPulseReady{0%,100%{box-shadow:0 6px 20px rgba(22,163,74,.4)}50%{box-shadow:0 6px 28px rgba(74,222,128,.75)}}
 .wb-interrupt-fab{border:none;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;font:inherit;font-size:13.8px;font-weight:800;padding:10px 17px;border-radius:99px;box-shadow:0 10px 28px rgba(220,38,38,.38);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.16s}
 .wb-interrupt-fab:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(220,38,38,.48)}
+.wb-review-fab{border:1.5px solid rgba(167,139,250,.55);background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font:inherit;font-size:13.2px;font-weight:800;padding:9px 15px;border-radius:99px;box-shadow:0 10px 24px rgba(79,70,229,.34);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.16s}
+.wb-review-fab:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(79,70,229,.48)}
+.wb-review-cnt{background:rgba(255,255,255,.22);padding:1px 7px;border-radius:99px;font-size:12px;font-weight:900}
+.ar-box{background:#0d1424;color:#f1f5f9;border:1.5px solid rgba(167,139,250,.4);border-radius:16px;max-width:1080px;width:96vw;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.58)}
+.ar-hd{padding:12px 16px;background:linear-gradient(135deg,#1e1b4b,#131d33);border-bottom:1px solid rgba(148,163,184,.22);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.ar-hd h3{margin:0;font-size:16px;color:#e9d5ff}
+.ar-body{padding:14px 16px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:12px}
+.ar-list{display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto;padding-right:4px}
+.ar-item{background:#131d33;border:1px solid rgba(148,163,184,.22);border-radius:10px;padding:9px 12px;font-size:13px}
+.ar-item-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.ar-tag{display:inline-block;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.35);padding:1px 7px;border-radius:99px;font-size:11.5px;font-weight:800}
+.ar-time{font-size:11.5px;color:#94a3b8}
+.ar-del{border:none;background:none;color:#94a3b8;cursor:pointer;font-size:12px;padding:1px 6px;border-radius:6px}
+.ar-del:hover{background:rgba(239,68,68,.2);color:#fca5a5}
+.ar-q{font-weight:700;color:#fef08a;line-height:1.55}
+.ar-ans{margin-top:4px;font-size:12.2px;color:#cbd5e1;background:rgba(15,23,42,.65);padding:5px 8px;border-radius:6px;border-left:3px solid #38bdf8}
+.ar-report-wrap{background:#ffffff;color:#0f172a;border-radius:12px;padding:18px 22px;line-height:1.75;font-size:14.4px;border:1.5px solid #cbd5e1}
+.ar-report-wrap h1,.ar-report-wrap h2{color:#1e3a8a;border-bottom:1.5px solid #e2e8f0;padding-bottom:5px;margin:16px 0 10px}
+.ar-report-wrap h3{color:#4338ca;margin:13px 0 6px}
+.ar-report-wrap blockquote{margin:8px 0;padding:8px 12px;background:#eff6ff;border-left:4px solid #3b82f6;border-radius:0 8px 8px 0;color:#1e3a8a}
+.ar-report-wrap table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.2px}
+.ar-report-wrap th,.ar-report-wrap td{border:1px solid #cbd5e1;padding:7px 9px;text-align:left;vertical-align:top}
+.ar-report-wrap th{background:#f1f5f9;font-weight:800;color:#1e293b}
+.ar-report-wrap code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12.8px;color:#be123c}
+.ar-report-wrap ul,.ar-report-wrap ol{padding-left:20px;margin:6px 0}
 
 /* 追问弹窗 & 同款子板书画布 */
 .subwb-box{background:#0d1424;color:#f1f5f9;border:1.5px solid rgba(56,189,248,.35);border-radius:16px;max-width:1060px;width:96vw;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.55)}
@@ -717,9 +742,10 @@ body.no-audio .wb-ask-dock{bottom:22px}
   </section>
 </main>
 
-<!-- 全局三视图右下角常驻多窗口异步追问 Dock（支持缩小继续学习 + 并行开第 2/3 个追问） -->
+<!-- 全局三视图右下角常驻多窗口异步追问 Dock（支持缩小继续学习 + 并行开第 2/3 个追问 + 课后一键复盘） -->
 <div class="wb-ask-dock show" id="wbAskDock">
   <div id="wbTaskPills" style="display:flex;flex-wrap:wrap;gap:7px;align-items:center"></div>
+  <button class="wb-review-fab" id="wbReviewFab" onclick="openAskReviewModal()" title="汇总本章全部疑问，诊断隐藏问题并生成巩固文件">📋 课后复盘 <span class="wb-review-cnt" id="askReviewCnt">0</span></button>
   <button class="wb-interrupt-fab" id="wbInterruptFab" onclick="openWbInterrupt(null)">✋ 没听懂，开新追问</button>
 </div>
 
@@ -744,6 +770,7 @@ body.no-audio .wb-ask-dock{bottom:22px}
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:8px">
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="wb-btn primary" id="subWbSendBtn" onclick="submitSubWbQuestion()">✨ 生成同款动态子板书解答</button>
+          <button class="wb-btn" onclick="saveSubWbQuestionOnly()" title="先记进课后疑问本，下课统一总结分析">📌 仅记入疑问本</button>
           <button class="wb-btn" onclick="copySubWbPrompt()">📋 无 Key？复制板书提问发给外部 AI</button>
         </div>
         <span id="subWbStatus" style="font-size:12.5px;color:#94a3b8"></span>
@@ -800,6 +827,52 @@ body.no-audio .wb-ask-dock{bottom:22px}
           </div>
         </div>
         <div class="wb-speech-dock" id="subWbSpeechDock" style="margin-top:10px;border-radius:9px">🎙️ 子板书语音就绪</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 课后疑问复盘与巩固诊所弹窗 -->
+<div class="modal-mask" id="askReviewModal" style="z-index:99">
+  <div class="ar-box">
+    <div class="ar-hd">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h3>📋 课后疑问复盘 &amp; 隐藏问题诊断</h3>
+        <span id="arSummaryPill" style="font-size:12.5px;color:#c4b5fd;background:rgba(139,92,246,.2);padding:3px 10px;border-radius:99px">0 条疑问 · 0 道错题</span>
+      </div>
+      <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+        <button class="wb-btn" onclick="clearAskLogs()" title="清空本章已记录的疑问">🗑️ 清空记录</button>
+        <button class="wb-btn primary" onclick="closeAskReviewModal()">关闭</button>
+      </div>
+    </div>
+    <div class="ar-body">
+      <details open style="background:#131d33;border:1px solid rgba(148,163,184,.2);border-radius:10px;padding:10px 12px">
+        <summary style="cursor:pointer;font-weight:800;color:#7dd3fc;font-size:13.8px">📝 本章已记录的全部疑问（提问、复制或点「记入疑问本」都会自动收录）</summary>
+        <div class="ar-list" id="arList" style="margin-top:9px"></div>
+      </details>
+
+      <div style="background:#131d33;border:1px solid rgba(167,139,250,.3);border-radius:11px;padding:11px 13px">
+        <div style="font-size:13px;color:#cbd5e1;margin-bottom:7px">
+          <b>🎯 课后一键深度复盘</b>：自动汇总你的全部疑问、本章错题与自记见解，提炼背后隐藏的真实问题、给出可执行建议，并为你量身出 3–5 道巩固题（含详解）。
+        </div>
+        <input id="arExtraPrompt" type="text" style="width:100%;background:#0d1424;color:#f1f5f9;border:1px solid rgba(148,163,184,.3);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;margin-bottom:9px" placeholder="可选补充要求（例如：重点多出 2 道符号判断与计算变形题 / 帮我梳理前置高数漏洞）...">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <button class="wb-btn primary" id="arGenBtn" onclick="generateAskReviewReport()">✨ AI 深度诊断 &amp; 生成巩固报告</button>
+          <button class="wb-btn" onclick="copyAskReviewForExternalAI()">📋 一键打包发给 Antigravity / 外部 AI 归档</button>
+          <button class="wb-btn" onclick="downloadRawAskMd()">📥 仅下载原始疑问清单 (.md)</button>
+        </div>
+        <div id="arStatus" style="margin-top:7px;font-size:12.6px;color:#94a3b8"></div>
+      </div>
+
+      <div id="arReportSection" style="display:none">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <strong style="color:#a7f3d0;font-size:14.2px" id="arReportMeta">✅ 课后诊断与巩固报告已就绪</strong>
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            <button class="wb-btn primary" onclick="downloadAskReportMd()">📥 下载 Markdown 文件 (.md)</button>
+            <button class="wb-btn" onclick="downloadAskReportHtml()">🖨️ 下载可打印网页 (.html)</button>
+          </div>
+        </div>
+        <div class="ar-report-wrap" id="arReportPreview"></div>
       </div>
     </div>
   </div>
@@ -905,12 +978,17 @@ let viewOnlyAudio = false;
 let knownTerms = new Set();
 let probState = {}; // { anchor: "done" | "wrong" }
 let userNotes = {}; // { K_code: { card: "卡#01", text: "..." } }
+let askLogs = []; // [{ id, time, view, kind, label, ctx, question, answerTitle, answerSummary }]
+let askReportCache = null; // { generatedAt, md }
 
 try {
   const savedTerms = JSON.parse(localStorage.getItem(STORE_KEY + "_terms") || "[]");
   knownTerms = new Set(savedTerms);
   probState = JSON.parse(localStorage.getItem(STORE_KEY + "_probs") || "{}");
   userNotes = JSON.parse(localStorage.getItem(STORE_KEY + "_notes") || "{}");
+  askLogs = JSON.parse(localStorage.getItem(STORE_KEY + "_asks") || "[]");
+  if (!Array.isArray(askLogs)) askLogs = [];
+  askReportCache = JSON.parse(localStorage.getItem(STORE_KEY + "_ask_report") || "null");
 } catch (e) {}
 
 function saveState() {
@@ -918,6 +996,8 @@ function saveState() {
     localStorage.setItem(STORE_KEY + "_terms", JSON.stringify([...knownTerms]));
     localStorage.setItem(STORE_KEY + "_probs", JSON.stringify(probState));
     localStorage.setItem(STORE_KEY + "_notes", JSON.stringify(userNotes));
+    localStorage.setItem(STORE_KEY + "_asks", JSON.stringify(askLogs));
+    if (askReportCache) localStorage.setItem(STORE_KEY + "_ask_report", JSON.stringify(askReportCache));
   } catch (e) {}
 }
 
@@ -947,12 +1027,14 @@ function exportUserData() {
     exported_at: new Date().toISOString(),
     userNotes,
     probState,
-    knownTerms: [...knownTerms]
+    knownTerms: [...knownTerms],
+    askLogs,
+    askReportCache
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = (STORE_KEY || "micro_notes") + "_笔记备份.json";
+  a.download = (STORE_KEY || "micro_notes") + "_笔记与疑问备份.json";
   a.click();
   URL.revokeObjectURL(a.href);
 }
@@ -966,10 +1048,13 @@ function importUserData(file) {
       if (obj.userNotes && typeof obj.userNotes === "object") userNotes = obj.userNotes;
       if (obj.probState && typeof obj.probState === "object") probState = obj.probState;
       if (Array.isArray(obj.knownTerms)) knownTerms = new Set(obj.knownTerms);
+      if (Array.isArray(obj.askLogs)) askLogs = obj.askLogs;
+      if (obj.askReportCache && obj.askReportCache.md) askReportCache = obj.askReportCache;
       saveState();
       renderNotes();
       renderQuiz();
-      alert("✓ 笔记、实体卡号与错题记录已导入恢复！");
+      if (typeof updateAskReviewBadge === "function") updateAskReviewBadge();
+      alert("✓ 笔记、实体卡号、错题与疑问记录已导入恢复！");
     } catch (err) {
       alert("导入失败：请选择有效的笔记备份 JSON 文件。");
     }
@@ -5021,11 +5106,27 @@ function fillSubQ(q) {
 function copySubWbPrompt() {
   const q = document.getElementById("subWbInput").value.trim() || "请把这一步用最通俗的大白话和示意图重新讲一遍。";
   const cur = subWbTasks.find(x => x.id === subWbActiveTaskId);
-  const ctx = cur ? cur.ctx : getCurrentPageAskInfo().ctx;
+  const autoInfo = cur ? null : getCurrentPageAskInfo();
+  const ctx = cur ? cur.ctx : autoInfo.ctx;
+  const logTarget = cur || { label: autoInfo.label, kind: autoInfo.kind, ctx, question: q };
+  logTarget.question = q;
+  recordAskLog(logTarget, null);
   const prompt = `我正在学习微课，卡在了下面这一步，请像老师写黑板一样分 2~3 步讲清楚：\n\n${ctx}\n\n我的问题：${q}`;
   navigator.clipboard.writeText(prompt).then(() => {
-    document.getElementById("subWbStatus").textContent = "✓ 已复制完整上下文和问题，直接发给任意 AI 即可！";
+    document.getElementById("subWbStatus").textContent = "✓ 已复制完整上下文和问题，并自动记入「课后复盘」疑问本！";
   });
+}
+
+function saveSubWbQuestionOnly() {
+  const q = document.getElementById("subWbInput").value.trim();
+  const status = document.getElementById("subWbStatus");
+  if (!q) { status.textContent = "⚠️ 请先输入你的疑问再保存"; return; }
+  const cur = subWbTasks.find(x => x.id === subWbActiveTaskId);
+  const autoInfo = cur ? null : getCurrentPageAskInfo();
+  const logTarget = cur || { label: autoInfo.label, kind: autoInfo.kind, ctx: autoInfo.ctx, question: q };
+  logTarget.question = q;
+  recordAskLog(logTarget, null);
+  status.textContent = "📌 已记入「课后复盘」疑问本！下课点右下角「📋 课后复盘」即可统一诊断并出巩固题。";
 }
 
 async function submitSubWbQuestion() {
@@ -5050,6 +5151,7 @@ async function submitSubWbQuestion() {
   task.question = q;
   task.status = "loading";
   task.error = "";
+  recordAskLog(task, null);
   renderWbTaskPills();
 
   const btn = document.getElementById("subWbSendBtn");
@@ -5107,6 +5209,7 @@ async function submitSubWbQuestion() {
     }
     task.script = script;
     task.status = "ready";
+    recordAskLog(task, script);
     renderWbTaskPills();
     // 只有当前弹窗仍停在这个任务上时才自动开始播放；若用户已缩小听主课，只亮绿灯胶囊不打断主课！
     const modalOpen = document.getElementById("subWbModal")?.classList.contains("open");
@@ -5255,6 +5358,444 @@ function togglePlayerMin(min) {
   if (w) w.classList.toggle("minimized", min);
 }
 
+/* ---------- 📋 课后疑问本持久化 + AI 隐藏问题深度诊断 + 巩固文件导出 ---------- */
+function _nowTimeStr() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function _todayDateStr() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+function _viewLabelZh(v) {
+  return v === "notes" ? "知识点精讲" : (v === "quiz" ? "题目实战精讲" : "活板书模式");
+}
+
+function updateAskReviewBadge() {
+  const el = document.getElementById("askReviewCnt");
+  if (el) el.textContent = String(askLogs.length);
+}
+
+function recordAskLog(task, script) {
+  if (!task || !(task.question || "").trim()) return;
+  const q = task.question.trim();
+  let rec = task.logId ? askLogs.find(x => x.id === task.logId) : null;
+  if (!rec) {
+    rec = askLogs.find(x => x.question === q && x.label === (task.label || ""));
+  }
+  const summary = script && Array.isArray(script.steps)
+    ? script.steps.map((s, i) => `${i + 1}. ${s.heading || ""}：${s.note || ""}${s.callout ? "【避坑：" + s.callout + "】" : ""}`).join("；")
+    : "";
+  if (rec) {
+    rec.question = q;
+    if (task.ctx) rec.ctx = task.ctx;
+    if (script && script.title) rec.answerTitle = script.title;
+    if (summary) rec.answerSummary = summary;
+  } else {
+    const newId = "ask_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+    rec = {
+      id: newId,
+      time: _nowTimeStr(),
+      view: _viewLabelZh(curView),
+      kind: task.kind || curView,
+      label: task.label || _viewLabelZh(curView),
+      ctx: task.ctx || "",
+      question: q,
+      answerTitle: (script && script.title) || "",
+      answerSummary: summary
+    };
+    askLogs.push(rec);
+  }
+  task.logId = rec.id;
+  saveState();
+  updateAskReviewBadge();
+}
+
+function deleteAskLog(id) {
+  askLogs = askLogs.filter(x => x.id !== id);
+  saveState();
+  updateAskReviewBadge();
+  renderAskReviewList();
+}
+
+function clearAskLogs() {
+  if (!askLogs.length && !askReportCache) return;
+  if (!confirm("确定清空本章已记录的全部疑问与缓存复盘报告吗？（建议先下载保存 .md 文件）")) return;
+  askLogs = [];
+  askReportCache = null;
+  try { localStorage.removeItem(STORE_KEY + "_ask_report"); } catch (e) {}
+  saveState();
+  updateAskReviewBadge();
+  renderAskReviewList();
+  const sec = document.getElementById("arReportSection");
+  if (sec) sec.style.display = "none";
+}
+
+function _getWrongProblemsList() {
+  return (PAGE_DATA.problems || []).filter(p => probState[p.anchor] === "wrong");
+}
+
+function renderAskReviewList() {
+  const listEl = document.getElementById("arList");
+  const pill = document.getElementById("arSummaryPill");
+  const wrongProbs = _getWrongProblemsList();
+  if (pill) pill.textContent = `${askLogs.length} 条疑问 · ${wrongProbs.length} 道错题`;
+  if (!listEl) return;
+  if (!askLogs.length) {
+    listEl.innerHTML = `<div style="color:#94a3b8;font-size:13px;padding:12px;text-align:center">暂无已记录的疑问。在知识点精讲、活板书或题目精讲中点击「🙋 追问」并提问或保存，就会自动汇集到这里！</div>`;
+    return;
+  }
+  listEl.innerHTML = "";
+  const rev = [...askLogs].reverse();
+  for (const item of rev) {
+    const card = document.createElement("div");
+    card.className = "ar-item";
+    const top = document.createElement("div");
+    top.className = "ar-item-top";
+    const left = document.createElement("div");
+    left.style.cssText = "display:flex;align-items:center;gap:6px;flex-wrap:wrap";
+    const tag = document.createElement("span");
+    tag.className = "ar-tag";
+    tag.textContent = `${item.view} · ${item.label}`;
+    const tm = document.createElement("span");
+    tm.className = "ar-time";
+    tm.textContent = item.time || "";
+    left.appendChild(tag);
+    left.appendChild(tm);
+    const del = document.createElement("button");
+    del.className = "ar-del";
+    del.textContent = "删除";
+    del.onclick = () => deleteAskLog(item.id);
+    top.appendChild(left);
+    top.appendChild(del);
+
+    const qDiv = document.createElement("div");
+    qDiv.className = "ar-q";
+    qDiv.textContent = "❓ " + item.question;
+
+    card.appendChild(top);
+    card.appendChild(qDiv);
+    if (item.answerSummary) {
+      const aDiv = document.createElement("div");
+      aDiv.className = "ar-ans";
+      aDiv.textContent = "💡 当时解答要点：" + item.answerSummary.slice(0, 220);
+      card.appendChild(aDiv);
+    }
+    listEl.appendChild(card);
+  }
+}
+
+function openAskReviewModal() {
+  renderAskReviewList();
+  const statusEl = document.getElementById("arStatus");
+  if (statusEl) statusEl.textContent = "";
+  const sec = document.getElementById("arReportSection");
+  if (askReportCache && askReportCache.md && sec) {
+    sec.style.display = "block";
+    document.getElementById("arReportMeta").textContent = `✅ 上次生成的复盘报告（${askReportCache.generatedAt || ""}）`;
+    const prev = document.getElementById("arReportPreview");
+    prev.innerHTML = renderReviewMarkdown(askReportCache.md);
+    renderMath(prev);
+  } else if (sec) {
+    sec.style.display = "none";
+  }
+  document.getElementById("askReviewModal")?.classList.add("open");
+}
+
+function closeAskReviewModal() {
+  document.getElementById("askReviewModal")?.classList.remove("open");
+}
+
+function buildRawAskMarkdown() {
+  const wrongProbs = _getWrongProblemsList();
+  const lines = [
+    `# ${PAGE_DATA.title || "微课"} · 课后疑问原始记录`,
+    ``,
+    `- 导出时间：${_nowTimeStr()}`,
+    `- 累计疑问数：${askLogs.length} 条`,
+    `- 本章标记错题数：${wrongProbs.length} 道`,
+    ``,
+    `## 一、全部课堂疑问原记录`,
+    ``
+  ];
+  if (!askLogs.length) {
+    lines.push(`（暂无主动追问记录）`);
+  } else {
+    askLogs.forEach((it, idx) => {
+      lines.push(`### 疑问 ${idx + 1}：${it.label}（${it.view} · ${it.time}）`);
+      lines.push(`- **我的原问题**：${it.question}`);
+      if (it.ctx) {
+        lines.push(`- **当时学习上下文**：`);
+        lines.push(`> ${it.ctx.replace(/\n/g, "\n> ")}`);
+      }
+      if (it.answerSummary) {
+        lines.push(`- **随堂子板书解答要点**：${it.answerSummary}`);
+      }
+      lines.push(``);
+    });
+  }
+  if (wrongProbs.length) {
+    lines.push(`## 二、本章标记错题`);
+    lines.push(``);
+    wrongProbs.forEach((p, i) => {
+      lines.push(`${i + 1}. **${stripTags(p.title || "")}**：${stripTags(p.stem || "").replace(/\s+/g, " ").slice(0, 220)}`);
+    });
+    lines.push(``);
+  }
+  const noteEntries = Object.entries(userNotes || {}).filter(([, v]) => v && (v.text || "").trim());
+  if (noteEntries.length) {
+    lines.push(`## 三、我的随堂个人见解`);
+    lines.push(``);
+    noteEntries.forEach(([k, v]) => {
+      lines.push(`- **${k}**${v.card ? `（${v.card}）` : ""}：${v.text.trim()}`);
+    });
+    lines.push(``);
+  }
+  return lines.join("\n");
+}
+
+function buildAskReviewPromptPack() {
+  const rawMd = buildRawAskMarkdown();
+  const extra = (document.getElementById("arExtraPrompt")?.value || "").trim();
+  return `请你作为严谨的理工科学习诊断专家，阅读我刚上完《${PAGE_DATA.title || ""}》这节课后导出的全部疑问记录与错题，帮我生成一份完整的《课后疑问复盘与巩固档案》（Markdown 格式，公式使用 $...$ 或 $$...$$ LaTeX 排版，禁用不严谨的生活化比喻）：
+
+请严格按以下 4 个章节输出：
+1. **一、本章全部疑问汇总表**（Markdown 表格：序号 | 所在位置/视图 | 提问原话 | 直接卡点）
+2. **二、透过现象看本质：背后隐藏的真实问题诊断**（不要逐条流水账复述，请把零碎疑问归因到 2~4 个底层真实漏洞——标明属于「概念/物理图像混淆」「前置高数/基础缺口」「正负号与参考方向约定」「破题切入与边界条件迁移」中的哪一类，并解释为什么这些表面不同的疑问其实指向同一个根源）
+3. **三、针对性改进建议与考场避坑清单**（具体、可落地：明确指出下一步优先回看哪几条 K/Q、重刷哪几道题、做题时的固定检查步骤）
+4. **四、量身定制巩固训练题（3~5 题，含完整零跳步详解与答案）**（直接针对第 2 部分挖出的每个隐藏漏洞出针对性的辨析题、填空或计算变形题，每道题标明「针对哪个隐藏问题」，并给出完整标准解答）${extra ? "\n\n【我的补充要求】：" + extra : ""}
+
+以下是我的本章全部疑问与错题原始记录：
+---
+${rawMd}`;
+}
+
+function copyAskReviewForExternalAI() {
+  const statusEl = document.getElementById("arStatus");
+  if (!askLogs.length && !_getWrongProblemsList().length) {
+    if (statusEl) statusEl.textContent = "⚠️ 当前还没有记录任何疑问或错题，请先在课上点击「🙋 追问」或标记错题。";
+    return;
+  }
+  const pack = buildAskReviewPromptPack();
+  navigator.clipboard.writeText(pack).then(() => {
+    if (statusEl) statusEl.textContent = "✓ 已完整打包本章全部疑问、错题与复盘指令！直接粘贴发给 Antigravity 或任意 AI，即可为你生成并归档复盘文件。";
+  });
+}
+
+function _triggerDownloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function _safeFileBase() {
+  return (PAGE_DATA.title || STORE_KEY || "微课").replace(/[\\/:*?"<>|\s]+/g, "_").slice(0, 36);
+}
+
+function downloadRawAskMd() {
+  const md = buildRawAskMarkdown();
+  _triggerDownloadFile(`${_safeFileBase()}_疑问原始记录_${_todayDateStr()}.md`, md, "text/markdown;charset=utf-8");
+}
+
+function downloadAskReportMd() {
+  if (!askReportCache || !askReportCache.md) return;
+  _triggerDownloadFile(`${_safeFileBase()}_疑问复盘与巩固_${_todayDateStr()}.md`, askReportCache.md, "text/markdown;charset=utf-8");
+}
+
+function downloadAskReportHtml() {
+  if (!askReportCache || !askReportCache.md) return;
+  const bodyHtml = renderReviewMarkdown(askReportCache.md);
+  const title = `${PAGE_DATA.title || "微课"} · 课后疑问复盘与巩固报告`;
+  const htmlDoc = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escapeAttr(title)}</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"><\/script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"><\/script>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;max-width:920px;margin:24px auto;padding:0 18px 40px;color:#0f172a;line-height:1.78;background:#f8fafc}
+.paper{background:#fff;padding:28px 34px;border-radius:14px;border:1px solid #cbd5e1;box-shadow:0 6px 24px rgba(15,23,42,.06)}
+.top-act{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.p-btn{border:none;background:#2563eb;color:#fff;font:inherit;font-weight:700;padding:7px 15px;border-radius:99px;cursor:pointer}
+h1,h2{color:#1e3a8a;border-bottom:1.5px solid #e2e8f0;padding-bottom:6px;margin-top:22px}
+h3{color:#4338ca;margin-top:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:800}
+blockquote{margin:10px 0;padding:9px 14px;background:#eff6ff;border-left:4px solid #3b82f6;border-radius:0 8px 8px 0;color:#1e3a8a}
+code{background:#f1f5f9;padding:1px 5px;border-radius:4px;color:#be123c}
+@media print{body{background:#fff;margin:0;padding:0}.paper{border:none;box-shadow:none;padding:12px}.top-act{display:none}}
+</style>
+</head>
+<body>
+<div class="top-act">
+  <span style="color:#64748b;font-size:13px">生成时间：${escapeAttr(askReportCache.generatedAt || _nowTimeStr())}</span>
+  <button class="p-btn" onclick="window.print()">🖨️ 打印 / 另存为 PDF</button>
+</div>
+<article class="paper">${bodyHtml}</article>
+</body>
+</html>`;
+  _triggerDownloadFile(`${_safeFileBase()}_疑问复盘与巩固_${_todayDateStr()}.html`, htmlDoc, "text/html;charset=utf-8");
+}
+
+function renderReviewMarkdown(md) {
+  const mathSlots = [];
+  let safe = (md || "").replace(/\r\n/g, "\n");
+  safe = safe.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]+\$/g, (m) => {
+    const idx = mathSlots.length;
+    mathSlots.push(m);
+    return `@@MATH_${idx}@@`;
+  });
+  safe = safe.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  const lines = safe.split("\n");
+  let out = [];
+  let inUl = false, inOl = false, inTable = false, tableRows = [];
+
+  const flushLists = () => {
+    if (inUl) { out.push("</ul>"); inUl = false; }
+    if (inOl) { out.push("</ol>"); inOl = false; }
+  };
+  const inlineFmt = (s) => s
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  const flushTable = () => {
+    if (!inTable) return;
+    let html = "<table><thead><tr>";
+    const hdr = tableRows[0] || [];
+    html += hdr.map(c => `<th>${inlineFmt(c)}</th>`).join("") + "</tr></thead><tbody>";
+    for (let i = 1; i < tableRows.length; i++) {
+      html += "<tr>" + tableRows[i].map(c => `<td>${inlineFmt(c)}</td>`).join("") + "</tr>";
+    }
+    html += "</tbody></table>";
+    out.push(html);
+    inTable = false;
+    tableRows = [];
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (/^\|.*\|$/.test(line)) {
+      flushLists();
+      const cells = line.slice(1, -1).split("|").map(c => c.trim());
+      if (cells.every(c => /^:?-{2,}:?$/.test(c))) continue;
+      inTable = true;
+      tableRows.push(cells);
+      continue;
+    } else {
+      flushTable();
+    }
+    if (!line) { flushLists(); continue; }
+    if (/^---+$/.test(line)) { flushLists(); out.push("<hr>"); continue; }
+    const hm = line.match(/^(#{1,4})\s+(.*)$/);
+    if (hm) {
+      flushLists();
+      const lv = hm[1].length;
+      out.push(`<h${lv}>${inlineFmt(hm[2])}</h${lv}>`);
+      continue;
+    }
+    if (line.startsWith("&gt;")) {
+      flushLists();
+      out.push(`<blockquote>${inlineFmt(line.replace(/^&gt;\s?/, ""))}</blockquote>`);
+      continue;
+    }
+    const ulm = line.match(/^[-*•]\s+(.*)$/);
+    if (ulm) {
+      if (inOl) { out.push("</ol>"); inOl = false; }
+      if (!inUl) { out.push("<ul>"); inUl = true; }
+      out.push(`<li>${inlineFmt(ulm[1])}</li>`);
+      continue;
+    }
+    const olm = line.match(/^\d+\.\s+(.*)$/);
+    if (olm) {
+      if (inUl) { out.push("</ul>"); inUl = false; }
+      if (!inOl) { out.push("<ol>"); inOl = true; }
+      out.push(`<li>${inlineFmt(olm[1])}</li>`);
+      continue;
+    }
+    flushLists();
+    out.push(`<p>${inlineFmt(line)}</p>`);
+  }
+  flushLists();
+  flushTable();
+
+  return out.join("\n").replace(/@@MATH_(\d+)@@/g, (_, i) => mathSlots[Number(i)] || "");
+}
+
+async function generateAskReviewReport() {
+  const statusEl = document.getElementById("arStatus");
+  const btn = document.getElementById("arGenBtn");
+  if (!askLogs.length && !_getWrongProblemsList().length) {
+    if (statusEl) statusEl.textContent = "⚠️ 还没有记录任何疑问或错题哦！上课时点「🙋 追问」或标记错题后再来复盘。";
+    return;
+  }
+  loadWbApiCfg();
+  const cfg = saveWbApiCfg();
+  if (!cfg.key) {
+    if (statusEl) statusEl.textContent = "⚠️ 尚未配置 API Key：你可以先点「✋ 没听懂，开新追问」填好 API Key，或者直接点旁边「📋 一键打包发给 Antigravity / 外部 AI 归档」！";
+    return;
+  }
+  btn.disabled = true;
+  if (statusEl) statusEl.textContent = "⏳ 正在通盘分析你的全部疑问与错题，深挖隐藏问题并生成巩固题（约 10–25 秒）...";
+
+  const userPrompt = buildAskReviewPromptPack();
+  try {
+    const endpoint = cfg.url.replace(/\/+$/, "") + "/chat/completions";
+    const resp = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + cfg.key
+      },
+      body: JSON.stringify({
+        model: cfg.model,
+        temperature: 0.3,
+        messages: [
+          {
+            role: "system",
+            content: "你是一位极其严谨的理工科学习诊断导师。请直接输出结构清晰的中文 Markdown 报告（不要用外层 ```markdown 代码块包裹），公式全部用标准 LaTeX（行内 $...$，独立 $$...$$），严禁含糊空话和不严谨的生活化比喻，确保每道巩固题的数值与推导都严格正确。"
+          },
+          { role: "user", content: userPrompt }
+        ]
+      })
+    });
+    if (!resp.ok) {
+      const errTxt = await resp.text();
+      throw new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 140)}`);
+    }
+    const data = await resp.json();
+    let md = (data?.choices?.[0]?.message?.content || "").trim();
+    const fence = md.match(/^```(?:markdown|md)?\s*([\s\S]*?)```$/i);
+    if (fence) md = fence[1].trim();
+    if (!md) throw new Error("模型返回内容为空，请重试");
+
+    askReportCache = { generatedAt: _nowTimeStr(), md };
+    saveState();
+    const sec = document.getElementById("arReportSection");
+    if (sec) sec.style.display = "block";
+    document.getElementById("arReportMeta").textContent = `✅ 课后诊断与巩固报告已生成（${askReportCache.generatedAt}）`;
+    const prev = document.getElementById("arReportPreview");
+    prev.innerHTML = renderReviewMarkdown(md);
+    renderMath(prev);
+    if (statusEl) statusEl.textContent = "✅ 诊断完成！可点击下方按钮下载 .md 或可打印 .html 文件保存。";
+  } catch (err) {
+    if (statusEl) statusEl.textContent = "❌ 生成失败：" + (err.message || String(err));
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 /* 初始化 */
 window.addEventListener("DOMContentLoaded", () => {
   document.getElementById("chTitle").textContent = PAGE_DATA.title || "";
@@ -5273,6 +5814,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   renderNotes();
   renderQuiz();
+  updateAskReviewBadge();
 
   const rateSel = document.getElementById("pRate");
   if (rateSel) rateSel.onchange = () => { setWbRate(rateSel.value); };
