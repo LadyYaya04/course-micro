@@ -271,6 +271,12 @@ body.no-audio #float-win{bottom:20px}
 .pact-btn.ok-on{background:var(--ok);color:#fff;border-color:var(--ok)}
 .pact-btn.bad-on{background:var(--hl);color:#fff;border-color:var(--hl)}
 .pact-btn.play-p{background:#fefce8;color:#854d0e;border-color:#facc15}
+.pact-btn.ask-p{background:linear-gradient(135deg,#fff1f2,#ffe4e6);color:#be123c;border-color:#fda4af}
+.pact-btn.ask-p:hover{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border-color:#dc2626}
+.inline-ask-btn{display:inline-flex;align-items:center;gap:3px;margin-top:7px;border:1px solid #fda4af;background:#fff1f2;color:#be123c;font:inherit;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;cursor:pointer;transition:.15s}
+.inline-ask-btn:hover{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border-color:#dc2626;transform:translateY(-1px)}
+.cmp-nav button.cmp-ask-btn{border-color:#fda4af;background:#fff1f2;color:#be123c}
+.cmp-nav button.cmp-ask-btn:hover{background:#dc2626;color:#fff;border-color:#dc2626}
 .prob-stem{font-size:14.4px;color:#1e293b}
 .prob-fig-wrap{padding:10px 14px;background:#f8fafc;border-bottom:1px solid var(--rule)}
 .prob-step-row{border-bottom:1px solid #eceae2}
@@ -528,8 +534,8 @@ body.no-audio #float-win{bottom:20px}
 .wb-light .wb-chalk .chalk-body{fill:#2563eb}
 .wb-light .wb-chalk .chalk-wrap{fill:#1d4ed8}
 
-/* 右下角常驻多窗口异步追问 Dock */
-.wb-ask-dock{position:fixed;right:18px;bottom:76px;z-index:78;display:none;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;max-width:calc(100vw - 36px)}
+/* 右下角常驻多窗口异步追问 Dock（三视图全局常驻） */
+.wb-ask-dock{position:fixed;right:18px;bottom:76px;z-index:78;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;max-width:calc(100vw - 36px)}
 .wb-ask-dock.show{display:flex}
 body.no-audio .wb-ask-dock{bottom:22px}
 .wb-task-pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(56,189,248,.55);background:rgba(15,23,42,.95);color:#e2e8f0;font:inherit;font-size:12.8px;font-weight:800;padding:7px 12px;border-radius:99px;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;transition:.16s;max-width:240px}
@@ -711,8 +717,8 @@ body.no-audio .wb-ask-dock{bottom:22px}
   </section>
 </main>
 
-<!-- 活板书右下角常驻多窗口异步追问 Dock（支持缩小继续听课 + 并行开第 2/3 个追问） -->
-<div class="wb-ask-dock" id="wbAskDock">
+<!-- 全局三视图右下角常驻多窗口异步追问 Dock（支持缩小继续学习 + 并行开第 2/3 个追问） -->
+<div class="wb-ask-dock show" id="wbAskDock">
   <div id="wbTaskPills" style="display:flex;flex-wrap:wrap;gap:7px;align-items:center"></div>
   <button class="wb-interrupt-fab" id="wbInterruptFab" onclick="openWbInterrupt(null)">✋ 没听懂，开新追问</button>
 </div>
@@ -721,15 +727,15 @@ body.no-audio .wb-ask-dock{bottom:22px}
 <div class="modal-mask" id="subWbModal" style="z-index:98">
   <div class="subwb-box">
     <div class="subwb-hd">
-      <h3 id="subWbTitle">✋ 暂停主课 · 打断追问（支持缩小后台生成 + 多窗口并行）</h3>
+      <h3 id="subWbTitle">✋ 随时追问 AI（支持缩小后台生成 + 多窗口并行）</h3>
       <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
-        <button class="wb-btn" onclick="minimizeSubWb(true)" title="缩小到右下角胶囊，先继续听主课，生成完会亮绿灯">🗕 缩小继续听课</button>
-        <button class="wb-btn primary" id="subWbResumeBtn" onclick="closeSubWb(true)">✓ 听懂了，关闭并继续</button>
+        <button class="wb-btn" onclick="minimizeSubWb(true)" title="缩小到右下角胶囊，先继续看课，生成完会亮绿灯">🗕 缩小继续学习</button>
+        <button class="wb-btn primary" id="subWbResumeBtn" onclick="closeSubWb(true)">✓ 听懂了，关闭</button>
       </div>
     </div>
     <div class="subwb-body">
-      <div id="subWbCtx" style="background:#131d33;border:1px solid rgba(148,163,184,.22);border-radius:9px;padding:8px 11px;font-size:12.6px;color:#cbd5e1;margin-bottom:8px"></div>
-      <div class="subwb-chips">
+      <div id="subWbCtx" style="background:#131d33;border:1px solid rgba(148,163,184,.22);border-radius:9px;padding:8px 11px;font-size:12.6px;color:#cbd5e1;margin-bottom:8px;white-space:pre-wrap;max-height:150px;overflow:auto"></div>
+      <div class="subwb-chips" id="subWbChips">
         <button class="subwb-chip" onclick="fillSubQ('这一步的核心公式是怎么推导出来的？请一步步画给我看')">这一步公式怎么来的？</button>
         <button class="subwb-chip" onclick="fillSubQ('这里的正负号或方向规则为什么这样定？最容易搞混的点是什么？')">正负号/方向怎么判断？</button>
         <button class="subwb-chip" onclick="fillSubQ('请用最简单的具体数字带进去算一遍，并用图示帮我理解')">举个具体数字例子</button>
@@ -1594,11 +1600,13 @@ function renderNotes() {
         const backsHtml = backs.length
           ? `<div class="q-back-wrap"><div class="q-back-lbl">跳回相关正文 / 题目：</div>${backs.map(b => `<button class="q-back-btn" onclick="jumpToTarget('${b.view}','${b.anchor}')">${b.label}</button>`).join("")}</div>`
           : "";
+        const safeQCode = String(q.code || "").replace(/'/g, "\\'");
         html += `
-          <div class="row-card" id="${anchor}">
+          <div class="row-card" id="${anchor}" data-ask-type="prereq" data-ask-code="${escapeAttr(q.code)}">
             <div class="grid-4">
               <div class="cell cell-id">
                 <span class="k-tag q-tag">${q.code}</span><br>${q.topic}
+                <div><button class="inline-ask-btn" onclick="event.stopPropagation();askAboutPrereq('${safeQCode}')" title="针对这条前置知识直接向 AI 追问">🙋 追问此点</button></div>
                 <div class="q-return-slot" data-q-return="${q.code}"></div>
                 ${backsHtml}
               </div>
@@ -1625,7 +1633,10 @@ function renderNotes() {
   if (PAGE_DATA.intro) {
     html += `
       <div class="intro-card">
-        <div class="intro-title">🧭 ${PAGE_DATA.intro.title}</div>
+        <div class="intro-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span>🧭 ${PAGE_DATA.intro.title}</span>
+          <button class="inline-ask-btn" style="margin-top:0" onclick="event.stopPropagation();askAboutIntro()" title="针对本章导学向 AI 追问">🙋 追问 AI</button>
+        </div>
         ${cueDiv(PAGE_DATA.intro.cue)}
       </div>`;
   }
@@ -1665,12 +1676,14 @@ function renderNotes() {
           </div>
           <textarea class="my-note-in" placeholder="✏️ 填写我的见解 / 顿悟（搭配实体卡片整理，自动保存）..." oninput="updateUserNote('${r.code}','text',this.value)">${escapeAttr(un.text)}</textarea>
         </div>`;
+      const safeKCode = String(r.code || "").replace(/'/g, "\\'");
       html += `
-        <div class="row-card" id="${anchor}">
+        <div class="row-card" id="${anchor}" data-ask-type="knowledge" data-ask-code="${escapeAttr(r.code)}">
           <div class="grid-4">
             <div class="cell cell-id">
               <span class="k-tag">${r.code}</span><br>${r.topic}
               <div><span class="card-badge" data-card-badge="${r.code}">${cardBadgeTxt}</span></div>
+              <div><button class="inline-ask-btn" onclick="event.stopPropagation();askAboutKnowledge('${safeKCode}')" title="针对这条知识点直接向 AI 追问">🙋 追问此点</button></div>
             </div>
             <div class="cell cell-main">${cueDiv(r.main)}${fWrap}</div>
             <div class="cell cell-explain col-explain">${cueDiv(r.explain)}${myNoteHtml}</div>
@@ -1690,7 +1703,10 @@ function renderNotes() {
       <div class="review-card">
         <div class="review-head">
           <span>🚀 本章收尾：考场复习触发器 &amp; 1 分钟自检</span>
-          <span style="font-size:12px;font-weight:600;color:#9a3412">合上书默背一遍再切到「题目实战精讲」页！</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:12px;font-weight:600;color:#9a3412">合上书默背一遍再切到「题目实战精讲」页！</span>
+            <button class="inline-ask-btn" style="margin-top:0" onclick="event.stopPropagation();askAboutReview()" title="针对复习触发器向 AI 追问">🙋 追问 AI</button>
+          </div>
         </div>
         ${cueDiv(PAGE_DATA.review.cue)}
       </div>`;
@@ -1866,6 +1882,7 @@ function renderCompareTable(fam) {
           <span>母题与各题完整题干/配图已置顶对齐，荧光高亮区标出相对母题的变动与致变条件；下方独立解答卡完整保留</span>
         </div>
         <div class="cmp-nav">
+          <button class="cmp-ask-btn" onclick="askAboutFamily('${String(fam.id || "").replace(/'/g, "\\'")}')">🙋 问本家族对比</button>
           <button onclick="scrollMatrix('${fam.id}', -1)">← 左滑</button>
           <button onclick="scrollMatrix('${fam.id}', 1)">右滑 →</button>
         </div>
@@ -1983,12 +2000,14 @@ function renderQuiz() {
     const firstCue = ENABLE_AUDIO ? getProblemFirstCueId(p) : "";
     const playBtn = firstCue ? `<button class="pact-btn play-p" onclick="playCueById('${firstCue}')">🔊 听本题</button>` : "";
     const varBanner = p.variant_diff ? `<div class="var-banner"><strong>🔀 相对母题变动：</strong>${decorateTerms(p.variant_diff)}</div>` : "";
+    const safeAnchor = String(p.anchor || "").replace(/'/g, "\\'");
     html += `
-      <div class="${cardCls}" id="${p.anchor}">
+      <div class="${cardCls}" id="${p.anchor}" data-ask-type="problem" data-ask-code="${escapeAttr(p.anchor)}">
         <div class="prob-head">
           <div class="prob-top">
             <div class="prob-title">${p.title} ${tagsHtml}</div>
             <div class="prob-actions">
+              <button class="pact-btn ask-p" onclick="event.stopPropagation();askAboutProblem('${safeAnchor}')" title="带着本题完整题干与步骤向 AI 追问">🙋 追问本题</button>
               ${playBtn}
               <button class="pact-btn ${stVal === 'done' ? 'ok-on' : ''}" onclick="markProb('${p.anchor}','done')">✓ 已掌握</button>
               <button class="pact-btn ${stVal === 'wrong' ? 'bad-on' : ''}" onclick="markProb('${p.anchor}','wrong')">✗ 错题</button>
@@ -2006,13 +2025,15 @@ function renderQuiz() {
 
     const mTitle = (p.title || "").match(/【([^】]+)】/);
     const shortP = (mTitle ? mTitle[1] : stripTags(p.title).slice(0, 12)).replace(/'/g, "\\'");
-    for (const st of (p.steps || [])) {
+    const probSteps = p.steps || [];
+    for (let sIdx = 0; sIdx < probSteps.length; sIdx++) {
+      const st = probSteps[sIdx];
       const refsHtml = (st.refs || []).map(ref => {
         const code = ref.split(" ")[0];
         if (code.startsWith("Q")) {
-          return `<button class="k-link is-q" onclick="jumpToPrereq('${code}','quiz','${p.anchor}','${shortP}')">🩹 ${ref} ↗</button>`;
+          return `<button class="k-link is-q" onclick="event.stopPropagation();jumpToPrereq('${code}','quiz','${p.anchor}','${shortP}')">🩹 ${ref} ↗</button>`;
         }
-        return `<button class="k-link" onclick="openKModal('${code}')">🔗 ${ref}</button>`;
+        return `<button class="k-link" onclick="event.stopPropagation();openKModal('${code}')">🔗 ${ref}</button>`;
       }).join("");
       const stepFigBtns = renderFigLinks(st.fig_links, p);
       const localSpec = (st.fig_links || []).find(fl => typeof fl === "string" && p.fig_id && SVG_MAP[parseFigSpec(fl).fid]) || "";
@@ -2023,7 +2044,10 @@ function renderQuiz() {
       html += `
         <div class="${rowCls}"${rowAttr}>
           <div class="grid-prob">
-            <div class="cell cell-id"><span class="step-tag">${st.step}</span>${syncTag}</div>
+            <div class="cell cell-id">
+              <span class="step-tag">${st.step}</span>${syncTag}
+              <div><button class="inline-ask-btn" onclick="event.stopPropagation();askAboutProblemStep('${safeAnchor}',${sIdx})" title="针对这一步推导直接向 AI 追问">🙋 问这步</button></div>
+            </div>
             <div class="cell cell-main">${cueDiv(st.main)}</div>
             <div class="cell cell-explain col-explain">${cueDiv(st.explain)}</div>
             <div class="cell cell-ref">${refsHtml || "—"}${stepFigBtns}</div>
@@ -2063,14 +2087,12 @@ function switchView(v) {
   document.getElementById("v-board").classList.toggle("on", v === "board");
   document.getElementById("v-quiz").classList.toggle("on", v === "quiz");
   const dock = document.getElementById("wbAskDock");
-  if (dock) dock.classList.toggle("show", v === "board");
+  if (dock) dock.classList.add("show");
   if (v === "board") {
     initWhiteboardIfNeeded();
     if (isPlaying && CUE_LIST[curIdx]) {
       syncBoardToCue(CUE_LIST[curIdx].id, false);
     }
-  } else {
-    minimizeSubWb(false);
   }
   window.scrollTo({ top: 0, behavior: "instant" });
 }
@@ -2112,7 +2134,8 @@ function openKModal(code) {
     <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 12px;color:#991b1b;">
       ${info.trap}
     </div>
-    <div style="margin-top:12px;text-align:right;">
+    <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+      <button class="inline-ask-btn" style="margin-top:0;padding:5px 12px;font-size:12.5px" onclick="closeKModal();${code.startsWith("Q") ? `askAboutPrereq('${code.replace(/'/g, "\\'")}')` : `askAboutKnowledge('${code.replace(/'/g, "\\'")}')`}">🙋 追问 AI 此知识点</button>
       <button class="pill-btn" onclick="jumpToKnowledge('${anchor}')">📖 切到知识点页定位 ${code}</button>
     </div>`;
   renderMath(body);
@@ -2310,7 +2333,7 @@ function toggleAiDrawer(open) {
     d.classList.remove("open");
   }
 }
-document.getElementById("btnAskAI").onclick = () => toggleAiDrawer(true);
+document.getElementById("btnAskAI").onclick = () => openWbInterrupt(null);
 document.getElementById("btnCopyAi").onclick = () => {
   const ctx = document.getElementById("aiContext").innerText;
   const q = document.getElementById("aiInput").value.trim() || "请帮我把这一步再用更直白的大白话拆解一下。";
@@ -4606,8 +4629,17 @@ function renderWbTaskPills() {
     const pill = document.createElement("div");
     pill.className = `wb-task-pill status-${t.status}`;
     const icon = t.status === "loading" ? "⏳" : (t.status === "ready" ? "✅" : (t.status === "error" ? "❌" : "📝"));
-    const shortQ = (t.question || "新追问").slice(0, 12);
-    pill.innerHTML = `<span class="tp-txt">${icon} #${t.id} ${shortQ}</span><span class="tp-x" title="删除此追问">×</span>`;
+    const baseTxt = t.question ? (t.label ? `${t.label}·${t.question}` : t.question) : (t.label || "新追问");
+    const shortQ = baseTxt.slice(0, 15);
+    const txtSpan = document.createElement("span");
+    txtSpan.className = "tp-txt";
+    txtSpan.textContent = `${icon} #${t.id} ${shortQ}`;
+    const xSpan = document.createElement("span");
+    xSpan.className = "tp-x";
+    xSpan.title = "删除此追问";
+    xSpan.textContent = "×";
+    pill.appendChild(txtSpan);
+    pill.appendChild(xSpan);
     pill.onclick = (e) => {
       if (e.target.classList.contains("tp-x")) {
         e.stopPropagation();
@@ -4658,7 +4690,240 @@ function getCurrentBoardContext() {
   return `章节：${PAGE_DATA.title}\n当前情景：${step.secTitle}\n当前节拍：${step.code}（${step.roleLabel}）\n板书内容：${stripTags(step.html).slice(0, 260)}\n老师刚讲到：${(step.speech || "").slice(0, 220)}`;
 }
 
-function openWbInterrupt(taskId) {
+function _cuePlain(obj, maxLen = 240) {
+  if (!obj) return "";
+  const raw = typeof obj === "string" ? obj : (obj.html || obj.speech || "");
+  return stripTags(raw).replace(/\s+/g, " ").trim().slice(0, maxLen);
+}
+
+function _buildPrereqAskInfo(qCode) {
+  const q = (PAGE_DATA.prereqs || []).find(x => x.code === qCode);
+  if (!q) return null;
+  const topic = stripTags(q.topic || "").trim();
+  const lines = [
+    `章节：${PAGE_DATA.title}（知识点精讲 · 第 0 页前置速补）`,
+    `前置条目：${q.code} ${topic}`,
+    `标准公式/定义：${_cuePlain(q.main, 260)}`,
+    `大白话与例子：${_cuePlain(q.explain, 260)}`,
+    `易错与变体：${_cuePlain(q.trap, 200)}`
+  ].filter(Boolean);
+  return { label: `${q.code} ${topic.slice(0, 8)}`.trim(), ctx: lines.join("\n"), kind: "notes" };
+}
+
+function _buildKnowledgeAskInfo(kCode) {
+  let foundSec = null, foundRow = null;
+  for (const sec of getSections()) {
+    const r = (sec.rows || []).find(x => x.code === kCode);
+    if (r) { foundSec = sec; foundRow = r; break; }
+  }
+  if (!foundRow) {
+    const info = K_REG[kCode];
+    if (!info) return null;
+    const lines = [
+      `章节：${PAGE_DATA.title}（知识点精讲）`,
+      `知识点：${info.title || kCode}`,
+      `核心公式/规则：${stripTags(info.formula || "").slice(0, 260)}`,
+      `大白话理解：${stripTags(info.plain || "").slice(0, 260)}`,
+      `易错/触发点：${stripTags(info.trap || "").slice(0, 200)}`
+    ];
+    return { label: kCode, ctx: lines.join("\n"), kind: "notes" };
+  }
+  const topic = stripTags(foundRow.topic || "").trim();
+  const lines = [
+    `章节：${PAGE_DATA.title}（知识点精讲）`,
+    foundSec && foundSec.title ? `所属专题：${stripTags(foundSec.title)}` : "",
+    `知识点：${foundRow.code} ${topic}`,
+    `正文公式/硬规则：${_cuePlain(foundRow.main, 280)}`,
+    `理解蓝/前置补丁：${_cuePlain(foundRow.explain, 280)}`,
+    `触发红/避坑点：${_cuePlain(foundRow.trap, 220)}`
+  ].filter(Boolean);
+  return { label: `${foundRow.code} ${topic.slice(0, 8)}`.trim(), ctx: lines.join("\n"), kind: "notes" };
+}
+
+function _shortProbLabel(p) {
+  const m = (p.title || "").match(/【([^】]+)】/);
+  return (m ? m[1] : stripTags(p.title || "").slice(0, 12)).trim();
+}
+
+function _buildProblemAskInfo(anchor, stepIdx = -1) {
+  const p = (PAGE_DATA.problems || []).find(x => x.anchor === anchor);
+  if (!p) return null;
+  const shortLbl = _shortProbLabel(p);
+  const titleTxt = stripTags(p.title || "").trim();
+  const stemTxt = stripTags(p.stem || "").replace(/\s+/g, " ").trim().slice(0, 360);
+  const steps = p.steps || [];
+
+  if (stepIdx >= 0 && stepIdx < steps.length) {
+    const st = steps[stepIdx];
+    const stepName = stripTags(st.step || `第 ${stepIdx + 1} 步`).trim();
+    const lines = [
+      `章节：${PAGE_DATA.title}（题目实战精讲 · 单步追问）`,
+      `题目：${titleTxt}`,
+      `题干：${stemTxt}`,
+      p.variant_diff ? `相对母题变动：${stripTags(p.variant_diff).slice(0, 180)}` : "",
+      `当前聚焦步骤：${stepName}`,
+      `该步标准推导：${_cuePlain(st.main, 300)}`,
+      `该步思路理解：${_cuePlain(st.explain, 260)}`,
+      (st.refs && st.refs.length) ? `关联知识点：${st.refs.join("、")}` : ""
+    ].filter(Boolean);
+    return { label: `${shortLbl}·${stepName.slice(0, 6)}`, ctx: lines.join("\n"), kind: "step" };
+  }
+
+  const stepSummary = steps.map((st, idx) => {
+    const sn = stripTags(st.step || `步骤${idx + 1}`).trim();
+    return `${sn}：${_cuePlain(st.main, 110)}`;
+  }).join("；").slice(0, 380);
+  const lines = [
+    `章节：${PAGE_DATA.title}（题目实战精讲）`,
+    `题目：${titleTxt}`,
+    `题干：${stemTxt}`,
+    p.variant_diff ? `相对母题变动：${stripTags(p.variant_diff).slice(0, 180)}` : "",
+    stepSummary ? `解题步骤概览：${stepSummary}` : "",
+    p.swap ? `换一换变体：${stripTags(p.swap).slice(0, 140)}` : ""
+  ].filter(Boolean);
+  return { label: shortLbl, ctx: lines.join("\n"), kind: "quiz" };
+}
+
+function askAboutPrereq(qCode) {
+  const info = _buildPrereqAskInfo(qCode);
+  if (info) openWbInterrupt(null, info.ctx, info.label, info.kind);
+  else openWbInterrupt(null);
+}
+
+function askAboutKnowledge(kCode) {
+  const info = _buildKnowledgeAskInfo(kCode);
+  if (info) openWbInterrupt(null, info.ctx, info.label, info.kind);
+  else openWbInterrupt(null);
+}
+
+function askAboutIntro() {
+  const intro = PAGE_DATA.intro;
+  if (!intro) { openWbInterrupt(null); return; }
+  const ctx = `章节：${PAGE_DATA.title}（知识点精讲 · 导学）\n标题：${stripTags(intro.title || "")}\n内容：${_cuePlain(intro.cue, 380)}`;
+  openWbInterrupt(null, ctx, "本章导学", "notes");
+}
+
+function askAboutReview() {
+  const rev = PAGE_DATA.review;
+  if (!rev) { openWbInterrupt(null); return; }
+  const ctx = `章节：${PAGE_DATA.title}（知识点精讲 · 考场复习触发器）\n内容：${_cuePlain(rev.cue, 420)}`;
+  openWbInterrupt(null, ctx, "复习触发器", "notes");
+}
+
+function askAboutProblem(anchor) {
+  const info = _buildProblemAskInfo(anchor, -1);
+  if (info) openWbInterrupt(null, info.ctx, info.label, info.kind);
+  else openWbInterrupt(null);
+}
+
+function askAboutProblemStep(anchor, stepIdx) {
+  const info = _buildProblemAskInfo(anchor, stepIdx);
+  if (info) openWbInterrupt(null, info.ctx, info.label, info.kind);
+  else openWbInterrupt(null);
+}
+
+function askAboutFamily(famId) {
+  const fam = (PAGE_DATA.families || []).find(f => f.id === famId);
+  if (!fam) { openWbInterrupt(null); return; }
+  const rowsTxt = (fam.compare_rows || []).slice(0, 5).map(r => {
+    const vars = (r.variants || []).slice(0, 3).map(v => `${v.label}:${v.same ? "同母题" : stripTags(v.diff || "").slice(0, 45)}`).join(" | ");
+    return `${stripTags(r.step || "")} → 母题：${stripTags(r.mother || "").slice(0, 65)}${vars ? "；变式：" + vars : ""}`;
+  }).join("\n");
+  const ctx = `章节：${PAGE_DATA.title}（题目实战精讲 · 题型矩阵对比）\n题型家族：${stripTags(fam.title || "")}\n母题：${stripTags(fam.mother_label || "")}\n步骤求同存异摘要：\n${rowsTxt}`;
+  openWbInterrupt(null, ctx, `家族·${stripTags(fam.title || "").slice(0, 8)}`, "quiz");
+}
+
+function _findNearestVisibleCard(containerId, selector) {
+  const root = document.getElementById(containerId);
+  if (!root) return null;
+  const cards = Array.from(root.querySelectorAll(selector)).filter(el => el.offsetParent !== null);
+  if (!cards.length) return null;
+  const targetY = window.innerHeight * 0.34;
+  let best = null, bestDist = Infinity;
+  for (const el of cards) {
+    const r = el.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) continue;
+    const dist = Math.abs(r.top - targetY);
+    if (dist < bestDist) { bestDist = dist; best = el; }
+  }
+  return best || cards[0];
+}
+
+function getCurrentPageAskInfo() {
+  if (curView === "board") {
+    const step = wbSteps[wbIdx >= 0 ? wbIdx : 0];
+    return {
+      ctx: getCurrentBoardContext(),
+      label: step ? (step.code || "活板书") : "活板书",
+      kind: "board"
+    };
+  }
+  const activeCueEl = document.querySelector(`#v-${curView} .cue.active`);
+  if (curView === "notes") {
+    const card = activeCueEl?.closest(".row-card[data-ask-code]") || _findNearestVisibleCard("notesRoot", ".row-card[data-ask-code]");
+    if (card) {
+      const tp = card.getAttribute("data-ask-type");
+      const cd = card.getAttribute("data-ask-code");
+      const info = tp === "prereq" ? _buildPrereqAskInfo(cd) : _buildKnowledgeAskInfo(cd);
+      if (info) return info;
+    }
+    return { ctx: `章节：${PAGE_DATA.title}\n当前页面：知识点精讲`, label: "知识点精讲", kind: "notes" };
+  }
+  if (curView === "quiz") {
+    const card = activeCueEl?.closest(".prob-card[data-ask-code]") || _findNearestVisibleCard("quizRoot", ".prob-card[data-ask-code]");
+    if (card) {
+      const anchor = card.getAttribute("data-ask-code");
+      const stepRow = activeCueEl?.closest(".prob-step-row");
+      let stepIdx = -1;
+      if (stepRow) {
+        const allRows = Array.from(card.querySelectorAll(".prob-step-row"));
+        stepIdx = allRows.indexOf(stepRow);
+      }
+      const info = _buildProblemAskInfo(anchor, stepIdx);
+      if (info) return info;
+    }
+    return { ctx: `章节：${PAGE_DATA.title}\n当前页面：题目实战精讲`, label: "题目精讲", kind: "quiz" };
+  }
+  return { ctx: `章节：${PAGE_DATA.title}`, label: "追问", kind: "board" };
+}
+
+function renderSubWbChips(kind) {
+  const wrap = document.getElementById("subWbChips");
+  if (!wrap) return;
+  const presets = {
+    notes: [
+      ["这个公式/结论怎么来的？", "这个核心公式或结论是怎么推导出来的？请一步步画给我看"],
+      ["正负号/适用条件容易混？", "这里的正负号、方向或适用条件最容易搞混的点是什么？"],
+      ["举个最简数字例子", "请用最简单的具体数字或小例子带我算一遍，帮我直觉理解"]
+    ],
+    quiz: [
+      ["这题怎么想到破题的？", "这道题的破题切入点是什么？考场上怎么一眼想到用这个公式？"],
+      ["关键步骤和易错点串讲", "请把这道题的核心步骤和最容易踩的坑分步讲清楚"],
+      ["条件改一下会怎么变？", "如果把这道题的关键条件稍微改一下，列式和结论会怎么变化？"]
+    ],
+    step: [
+      ["这一步是怎么列出来的？", "这一步是怎么想到并列出来的？中间有没有省略代数或物理变形？"],
+      ["正负号/方向为什么这样定？", "这一步里的正负号或方向规则为什么这样定？最容易搞混在哪？"],
+      ["代入具体数字算一遍", "请用最简单的具体数字代入这一步算一遍，并用图示帮我理解"]
+    ],
+    board: [
+      ["这一步公式怎么来的？", "这一步的核心公式是怎么推导出来的？请一步步画给我看"],
+      ["正负号/方向怎么判断？", "这里的正负号或方向规则为什么这样定？最容易搞混的点是什么？"],
+      ["举个具体数字例子", "请用最简单的具体数字带进去算一遍，并用图示帮我理解"]
+    ]
+  };
+  const list = presets[kind] || presets.board;
+  wrap.innerHTML = "";
+  for (const [label, q] of list) {
+    const btn = document.createElement("button");
+    btn.className = "subwb-chip";
+    btn.textContent = label;
+    btn.onclick = () => fillSubQ(q);
+    wrap.appendChild(btn);
+  }
+}
+
+function openWbInterrupt(taskId, customCtx, customLabel, customKind) {
   wbWasPlayingBeforeAsk = isPlaying;
   if (isPlaying && audioEl && !audioEl.paused) {
     audioEl.pause();
@@ -4673,9 +4938,12 @@ function openWbInterrupt(taskId) {
   if (!task) {
     // 新建一个独立追问窗口（支持并存 #1, #2, #3...）
     subWbTaskSeq++;
+    const autoInfo = customCtx ? null : getCurrentPageAskInfo();
     task = {
       id: subWbTaskSeq,
-      ctx: getCurrentBoardContext(),
+      label: customLabel || (autoInfo ? autoInfo.label : "追问"),
+      ctx: customCtx || (autoInfo ? autoInfo.ctx : getCurrentBoardContext()),
+      kind: customKind || (autoInfo ? autoInfo.kind : "board"),
       question: "",
       status: "draft",
       error: "",
@@ -4687,15 +4955,17 @@ function openWbInterrupt(taskId) {
   }
 
   subWbActiveTaskId = task.id;
-  document.getElementById("subWbTitle").textContent = `✋ 追问 #${task.id}（可缩小后台生成，同时开多个追问）`;
+  const labelTag = task.label ? ` · ${task.label}` : "";
+  document.getElementById("subWbTitle").textContent = `✋ 追问 #${task.id}${labelTag}（可缩小后台生成，多窗口并行）`;
   document.getElementById("subWbCtx").innerText = task.ctx;
   document.getElementById("subWbInput").value = task.question || "";
+  renderSubWbChips(task.kind || "board");
   const statusEl = document.getElementById("subWbStatus");
   const sendBtn = document.getElementById("subWbSendBtn");
   sendBtn.disabled = (task.status === "loading");
 
   if (task.status === "loading") {
-    statusEl.textContent = "⏳ 后台正在生成子板书，可点右上角「🗕 缩小继续听课」，好了胶囊会亮绿灯！";
+    statusEl.textContent = "⏳ 后台正在生成子板书，可点右上角「🗕 缩小继续学习」，好了胶囊会亮绿灯！";
     document.getElementById("subWbResult").style.display = "none";
   } else if (task.status === "ready" && task.script) {
     statusEl.textContent = "✅ 已生成完毕！";
@@ -4751,7 +5021,7 @@ function fillSubQ(q) {
 function copySubWbPrompt() {
   const q = document.getElementById("subWbInput").value.trim() || "请把这一步用最通俗的大白话和示意图重新讲一遍。";
   const cur = subWbTasks.find(x => x.id === subWbActiveTaskId);
-  const ctx = cur ? cur.ctx : getCurrentBoardContext();
+  const ctx = cur ? cur.ctx : getCurrentPageAskInfo().ctx;
   const prompt = `我正在学习微课，卡在了下面这一步，请像老师写黑板一样分 2~3 步讲清楚：\n\n${ctx}\n\n我的问题：${q}`;
   navigator.clipboard.writeText(prompt).then(() => {
     document.getElementById("subWbStatus").textContent = "✓ 已复制完整上下文和问题，直接发给任意 AI 即可！";
@@ -4772,7 +5042,8 @@ async function submitSubWbQuestion() {
   let task = subWbTasks.find(x => x.id === subWbActiveTaskId);
   if (!task) {
     subWbTaskSeq++;
-    task = { id: subWbTaskSeq, ctx: getCurrentBoardContext(), question: q, status: "loading", error: "", script: null, stepIdx: 0 };
+    const autoInfo = getCurrentPageAskInfo();
+    task = { id: subWbTaskSeq, label: autoInfo.label, ctx: autoInfo.ctx, kind: autoInfo.kind, question: q, status: "loading", error: "", script: null, stepIdx: 0 };
     subWbTasks.push(task);
     subWbActiveTaskId = task.id;
   }
@@ -4783,7 +5054,7 @@ async function submitSubWbQuestion() {
 
   const btn = document.getElementById("subWbSendBtn");
   btn.disabled = true;
-  status.textContent = "⏳ 后台正在生成子板书… 你现在可以直接点右上角「🗕 缩小继续听课」，生成好后胶囊会亮绿灯！";
+  status.textContent = "⏳ 后台正在生成子板书… 你现在可以直接点右上角「🗕 缩小继续学习」，生成好后胶囊会亮绿灯！";
 
   const sysPrompt = `你是一位物理/数学极其严谨的理工科名师。学生在听微课时打断提问，请你严格只输出一个合法 JSON 对象（不要 Markdown 代码块包裹或多余文字）：
 {
