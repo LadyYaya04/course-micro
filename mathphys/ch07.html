@@ -310,6 +310,31 @@ body.no-audio #float-win{bottom:20px}
 .q-return-btn:hover{background:#15803d;color:#fff}
 .prob-card.flash{border-color:var(--pri)!important;box-shadow:0 0 0 3px rgba(29,78,216,.24)!important}
 
+/* 正式知识点 K ↔ 题目 双向链接与可缩放方框 */
+.k-prob-wrap{margin-top:7px;padding-top:6px;border-top:1px dashed #ddd6fe}
+.k-prob-toggle{display:inline-flex;align-items:center;gap:4px;border:1px solid #c4b5fd;background:#f5f3ff;color:#5b21b6;font:inherit;font-size:11.6px;font-weight:800;padding:3px 9px;border-radius:99px;cursor:pointer;transition:.15s}
+.k-prob-toggle:hover,.k-prob-toggle.open{background:#6d28d9;color:#fff;border-color:#6d28d9}
+.k-prob-toggle .kp-arr{font-size:10px;transition:transform .16s}
+.k-prob-toggle.open .kp-arr{transform:rotate(180deg)}
+.k-prob-box{display:none;margin-top:6px;background:#faf5ff;border:1.5px solid #c4b5fd;border-radius:10px;padding:7px 8px;max-height:220px;min-height:66px;overflow:auto;resize:vertical;box-shadow:inset 0 1px 4px rgba(91,33,182,.08)}
+.k-prob-box.open{display:block}
+.k-prob-box-hd{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#6d28d9;margin-bottom:5px;padding-bottom:3px;border-bottom:1px dashed #ddd6fe}
+.k-prob-list{display:flex;flex-wrap:wrap;gap:5px}
+.k-prob-item{display:inline-flex;align-items:center;gap:4px;border:1px solid #cbd5e1;background:#fff;color:#1e293b;font:inherit;font-size:11.6px;font-weight:700;padding:3px 8px;border-radius:7px;cursor:pointer;transition:.14s;text-align:left;max-width:100%}
+.k-prob-item:hover{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.k-prob-item .kp-step{font-size:10.5px;font-weight:600;color:#64748b;background:#f1f5f9;padding:0 4px;border-radius:4px}
+.k-prob-item:hover .kp-step{background:rgba(255,255,255,.22);color:#e0e7ff}
+.k-prob-item.st-done{border-color:#86efac;background:#f0fdf4;color:#166534}
+.k-prob-item.st-wrong{border-color:#fca5a5;background:#fef2f2;color:#b91c1c}
+.prob-k-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;padding-top:7px;border-top:1px dashed #bfdbfe}
+.prob-k-lbl{font-size:11.8px;font-weight:800;color:#4338ca}
+.prob-k-chip{display:inline-flex;align-items:center;border:1px solid #c4b5fd;background:#fff;border-radius:99px;overflow:hidden;font-size:11.8px;font-weight:700}
+.prob-k-chip button{border:none;background:transparent;color:#5b21b6;font:inherit;font-weight:700;padding:2px 8px;cursor:pointer;transition:.14s}
+.prob-k-chip button:hover{background:#ede9fe}
+.prob-k-chip .pk-go{border-left:1px solid #ddd6fe;padding:2px 6px;color:#4338ca;background:#f5f3ff}
+.prob-k-chip .pk-go:hover{background:#6d28d9;color:#fff}
+.p-return-slot:not(:empty){margin-top:7px}
+
 /* 正文/题目内嵌「打开图片（浮窗）」直达链接 */
 .fig-link-wrap{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .fig-link-btn{border:1px solid #67e8f9;background:#ecfeff;color:#0e7490;font:inherit;font-size:11.8px;font-weight:700;padding:2px 9px;border-radius:99px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:3px}
@@ -1655,9 +1680,78 @@ function buildPrereqBacklinks() {
   return map;
 }
 
+function buildKnowledgeBacklinks() {
+  const map = {};
+  for (const p of (PAGE_DATA.problems || [])) {
+    const m = (p.title || "").match(/【([^】]+)】/);
+    const shortP = (m ? m[1] : stripTags(p.title || "").slice(0, 14)).trim();
+    const kSteps = {};
+    for (const st of (p.steps || [])) {
+      const stepLbl = stripTags(st.step || "").trim();
+      for (const ref of (st.refs || [])) {
+        const code = (ref || "").trim().split(/\s+/)[0];
+        if (code && code.startsWith("K")) {
+          if (!kSteps[code]) kSteps[code] = [];
+          if (stepLbl && !kSteps[code].includes(stepLbl)) kSteps[code].push(stepLbl);
+        }
+      }
+    }
+    for (const [kCode, steps] of Object.entries(kSteps)) {
+      if (!map[kCode]) map[kCode] = [];
+      if (!map[kCode].some(x => x.anchor === p.anchor)) {
+        map[kCode].push({ anchor: p.anchor, label: shortP, steps });
+      }
+    }
+  }
+  return map;
+}
+
+function renderKProbBoxHtml(kCode, items, fromAnchor, fromLabel) {
+  if (!items || !items.length) return "";
+  const safeFromA = String(fromAnchor || "").replace(/'/g, "\\'");
+  const safeFromL = String(fromLabel || kCode).replace(/'/g, "\\'");
+  const listHtml = items.map(it => {
+    const st = probState[it.anchor] || "";
+    const stCls = st === "done" ? " st-done" : (st === "wrong" ? " st-wrong" : "");
+    const stDot = st === "done" ? "✓ " : (st === "wrong" ? "✗ " : "✍️ ");
+    const stepTag = (it.steps && it.steps.length) ? `<span class="kp-step">${escapeAttr(it.steps.slice(0, 2).join("/"))}</span>` : "";
+    const safePA = String(it.anchor || "").replace(/'/g, "\\'");
+    return `<button class="k-prob-item${stCls}" data-prob-anchor="${escapeAttr(it.anchor)}" onclick="event.stopPropagation();jumpToProblemFromKnowledge('${safePA}','${safeFromA}','${safeFromL}')" title="跳转到题目并生成返回此知识点的按钮">${stDot}${escapeAttr(it.label)}${stepTag}</button>`;
+  }).join("");
+  return `
+    <div class="k-prob-wrap" onclick="event.stopPropagation()">
+      <button class="k-prob-toggle" onclick="toggleKProbBox(this)" title="点击展开或收起应用到本知识点的全部题目（方框右下角可拖拽缩放）">
+        ✍️ 相关题目 (${items.length}) <span class="kp-arr">▾</span>
+      </button>
+      <div class="k-prob-box">
+        <div class="k-prob-box-hd">
+          <span>应用到 ${escapeAttr(kCode)} 的题目（共 ${items.length} 题）</span>
+          <span style="font-size:10.5px;color:#7c3aed">右下角可拉大 ⤢</span>
+        </div>
+        <div class="k-prob-list">${listHtml}</div>
+      </div>
+    </div>`;
+}
+
+function toggleKProbBox(btn) {
+  const box = btn && btn.nextElementSibling;
+  if (!box) return;
+  const open = box.classList.toggle("open");
+  btn.classList.toggle("open", open);
+  if (open) {
+    box.querySelectorAll(".k-prob-item[data-prob-anchor]").forEach(el => {
+      const a = el.getAttribute("data-prob-anchor");
+      const st = probState[a] || "";
+      el.classList.toggle("st-done", st === "done");
+      el.classList.toggle("st-wrong", st === "wrong");
+    });
+  }
+}
+
 function renderNotes() {
   const root = document.getElementById("notesRoot");
   const qBacklinks = buildPrereqBacklinks();
+  const kBacklinks = buildKnowledgeBacklinks();
   let html = "";
 
   // 1. 可折叠第 0 页：前置知识速补与同级变体（默认收起，仅手动点击或跳转链接时展开）
@@ -1683,7 +1777,9 @@ function renderNotes() {
         const anchor = q.code.replace(".", "-");
         const backs = qBacklinks[q.code] || [];
         const backsHtml = backs.length
-          ? `<div class="q-back-wrap"><div class="q-back-lbl">跳回相关正文 / 题目：</div>${backs.map(b => `<button class="q-back-btn" onclick="jumpToTarget('${b.view}','${b.anchor}')">${b.label}</button>`).join("")}</div>`
+          ? (backs.length > 4
+            ? `<div class="k-prob-wrap" onclick="event.stopPropagation()"><button class="k-prob-toggle" onclick="toggleKProbBox(this)">🔗 相关正文/题目 (${backs.length}) <span class="kp-arr">▾</span></button><div class="k-prob-box"><div class="k-prob-box-hd"><span>关联正文与题目（共 ${backs.length} 处）</span><span style="font-size:10.5px;color:#7c3aed">右下角可拉大 ⤢</span></div><div class="k-prob-list">${backs.map(b => `<button class="k-prob-item" onclick="event.stopPropagation();jumpToTarget('${b.view}','${b.anchor}')">${b.label}</button>`).join("")}</div></div></div>`
+            : `<div class="q-back-wrap"><div class="q-back-lbl">跳回相关正文 / 题目：</div>${backs.map(b => `<button class="q-back-btn" onclick="jumpToTarget('${b.view}','${b.anchor}')">${b.label}</button>`).join("")}</div>`)
           : "";
         const safeQCode = String(q.code || "").replace(/'/g, "\\'");
         html += `
@@ -1762,6 +1858,7 @@ function renderNotes() {
           <textarea class="my-note-in" placeholder="✏️ 填写我的见解 / 顿悟（搭配实体卡片整理，自动保存）..." oninput="updateUserNote('${r.code}','text',this.value)">${escapeAttr(un.text)}</textarea>
         </div>`;
       const safeKCode = String(r.code || "").replace(/'/g, "\\'");
+      const kProbsHtml = renderKProbBoxHtml(r.code, kBacklinks[r.code] || [], anchor, `${r.code} ${stripTags(r.topic).slice(0, 10)}`);
       html += `
         <div class="row-card" id="${anchor}" data-ask-type="knowledge" data-ask-code="${escapeAttr(r.code)}">
           <div class="grid-4">
@@ -1769,6 +1866,8 @@ function renderNotes() {
               <span class="k-tag">${r.code}</span><br>${r.topic}
               <div><span class="card-badge" data-card-badge="${r.code}">${cardBadgeTxt}</span></div>
               <div><button class="inline-ask-btn" onclick="event.stopPropagation();askAboutKnowledge('${safeKCode}')" title="针对这条知识点直接向 AI 追问">🙋 追问此点</button></div>
+              <div class="q-return-slot k-return-slot" data-k-return="${escapeAttr(r.code)}"></div>
+              ${kProbsHtml}
             </div>
             <div class="cell cell-main">${cueDiv(r.main)}${fWrap}</div>
             <div class="cell cell-explain col-explain">${cueDiv(r.explain)}${myNoteHtml}</div>
@@ -2086,6 +2185,25 @@ function renderQuiz() {
     const playBtn = firstCue ? `<button class="pact-btn play-p" onclick="playCueById('${firstCue}')">🔊 听本题</button>` : "";
     const varBanner = p.variant_diff ? `<div class="var-banner"><strong>🔀 相对母题变动：</strong>${decorateTerms(p.variant_diff)}</div>` : "";
     const safeAnchor = String(p.anchor || "").replace(/'/g, "\\'");
+    const mTitle = (p.title || "").match(/【([^】]+)】/);
+    const shortP = (mTitle ? mTitle[1] : stripTags(p.title).slice(0, 12)).replace(/'/g, "\\'");
+    const probKSeen = new Set();
+    const probKList = [];
+    for (const st of (p.steps || [])) {
+      for (const ref of (st.refs || [])) {
+        const code = (ref || "").trim().split(/\s+/)[0];
+        if (code && code.startsWith("K") && !probKSeen.has(code)) {
+          probKSeen.add(code);
+          probKList.push({ code, label: ref.trim() });
+        }
+      }
+    }
+    const probKBarHtml = probKList.length
+      ? `<div class="prob-k-bar"><span class="prob-k-lbl">🔗 本题对应知识点：</span>${probKList.map(k => {
+          const sc = k.code.replace(/'/g, "\\'");
+          return `<span class="prob-k-chip"><button onclick="event.stopPropagation();openKModal('${sc}','${safeAnchor}','${shortP}')" title="弹窗速查 ${escapeAttr(k.label)}">${escapeAttr(k.label)}</button><button class="pk-go" onclick="event.stopPropagation();jumpToKnowledgeFromQuiz('${sc}','${safeAnchor}','${shortP}')" title="直达知识点精讲并生成返回本题按钮">↗</button></span>`;
+        }).join("")}</div>`
+      : "";
     html += `
       <div class="${cardCls}" id="${p.anchor}" data-ask-type="problem" data-ask-code="${escapeAttr(p.anchor)}">
         <div class="prob-head">
@@ -2099,6 +2217,8 @@ function renderQuiz() {
             </div>
           </div>
           <div class="prob-stem">${decorateTerms(p.stem || "")}</div>
+          ${probKBarHtml}
+          <div class="p-return-slot" data-p-return="${escapeAttr(p.anchor)}"></div>
         </div>
         ${varBanner}`;
 
@@ -2108,8 +2228,6 @@ function renderQuiz() {
       html += `<div class="prob-fig-wrap">${figCards}</div>`;
     }
 
-    const mTitle = (p.title || "").match(/【([^】]+)】/);
-    const shortP = (mTitle ? mTitle[1] : stripTags(p.title).slice(0, 12)).replace(/'/g, "\\'");
     const probSteps = p.steps || [];
     for (let sIdx = 0; sIdx < probSteps.length; sIdx++) {
       const st = probSteps[sIdx];
@@ -2118,7 +2236,7 @@ function renderQuiz() {
         if (code.startsWith("Q")) {
           return `<button class="k-link is-q" onclick="event.stopPropagation();jumpToPrereq('${code}','quiz','${p.anchor}','${shortP}')">🩹 ${ref} ↗</button>`;
         }
-        return `<button class="k-link" onclick="event.stopPropagation();openKModal('${code}')">🔗 ${ref}</button>`;
+        return `<button class="k-link" onclick="event.stopPropagation();openKModal('${code}','${safeAnchor}','${shortP}')">🔗 ${ref}</button>`;
       }).join("");
       const stepFigBtns = renderFigLinks(st.fig_links, p);
       const localSpec = (st.fig_links || []).find(fl => typeof fl === "string" && p.fig_id && SVG_MAP[parseFigSpec(fl).fid]) || "";
@@ -2202,13 +2320,23 @@ function renderMath(el) {
   }
 }
 
-/* K / Q 速查小窗 + 一键回知识点页定位 */
-function openKModal(code) {
+/* K / Q 速查小窗 + 双向定位（带一键返回按钮 + 相关题目可缩放方框） */
+function openKModal(code, fromAnchor = "", fromLabel = "") {
   const info = K_REG[code];
   if (!info) return;
   document.getElementById("kmTitle").textContent = info.title;
   const body = document.getElementById("kmBody");
   const anchor = code.replace(".", "-");
+  const kBacks = buildKnowledgeBacklinks()[code] || [];
+  const modalProbsHtml = kBacks.length
+    ? renderKProbBoxHtml(code, kBacks, anchor, code)
+    : "";
+  const safeCode = String(code || "").replace(/'/g, "\\'");
+  const safeFA = String(fromAnchor || "").replace(/'/g, "\\'");
+  const safeFL = String(fromLabel || "").replace(/'/g, "\\'");
+  const jumpCall = (fromAnchor && fromLabel && !code.startsWith("Q"))
+    ? `jumpToKnowledgeFromQuiz('${safeCode}','${safeFA}','${safeFL}')`
+    : `jumpToKnowledge('${anchor}')`;
   body.innerHTML = `
     <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;margin-bottom:10px;">
       <strong>🦴 核心公式 / 规则：</strong><br>${info.formula}
@@ -2219,9 +2347,10 @@ function openKModal(code) {
     <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 12px;color:#991b1b;">
       ${info.trap}
     </div>
+    ${modalProbsHtml}
     <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
-      <button class="inline-ask-btn" style="margin-top:0;padding:5px 12px;font-size:12.5px" onclick="closeKModal();${code.startsWith("Q") ? `askAboutPrereq('${code.replace(/'/g, "\\'")}')` : `askAboutKnowledge('${code.replace(/'/g, "\\'")}')`}">🙋 追问 AI 此知识点</button>
-      <button class="pill-btn" onclick="jumpToKnowledge('${anchor}')">📖 切到知识点页定位 ${code}</button>
+      <button class="inline-ask-btn" style="margin-top:0;padding:5px 12px;font-size:12.5px" onclick="closeKModal();${code.startsWith("Q") ? `askAboutPrereq('${safeCode}')` : `askAboutKnowledge('${safeCode}')`}">🙋 追问 AI 此知识点</button>
+      <button class="pill-btn" onclick="${jumpCall}">📖 切到知识点页定位 ${code}</button>
     </div>`;
   renderMath(body);
   document.getElementById("kModal").classList.add("open");
@@ -2235,6 +2364,56 @@ function jumpToKnowledge(anchor) {
     return;
   }
   jumpToTarget("notes", anchor);
+}
+
+/* 题目 -> 正式知识点 K（定位高亮 + 生成一键返回刚才题目的按钮） */
+function jumpToKnowledgeFromQuiz(kCode, fromAnchor, fromLabel) {
+  closeKModal();
+  if (curView !== "notes") switchView("notes");
+  document.querySelectorAll(".k-return-slot").forEach(s => { s.innerHTML = ""; });
+  if (fromAnchor && fromLabel) {
+    const slot = document.querySelector(`.k-return-slot[data-k-return="${kCode.replace(/"/g, '\\"')}"]`);
+    if (slot) {
+      const safeA = String(fromAnchor).replace(/'/g, "\\'");
+      slot.innerHTML = `<button class="q-return-btn" onclick="jumpToTarget('quiz','${safeA}')">↩ 返回刚才：${escapeAttr(fromLabel)}</button>`;
+    }
+  }
+  const anchor = kCode.replace(".", "-");
+  setTimeout(() => {
+    const el = document.getElementById(anchor);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("flash");
+      setTimeout(() => el.classList.remove("flash"), 1800);
+    }
+  }, 80);
+}
+
+/* 正式知识点 K -> 题目（自动清除阻挡筛选 + 定位高亮 + 生成一键返回刚才知识点的按钮） */
+function jumpToProblemFromKnowledge(probAnchor, fromKAnchor, fromKLabel) {
+  closeKModal();
+  if (curFilter !== "all" || curFamily !== "all") {
+    curFilter = "all";
+    curFamily = "all";
+    renderQuiz();
+  }
+  if (curView !== "quiz") switchView("quiz");
+  document.querySelectorAll(".p-return-slot").forEach(s => { s.innerHTML = ""; });
+  if (fromKAnchor && fromKLabel) {
+    const slot = document.querySelector(`.p-return-slot[data-p-return="${probAnchor.replace(/"/g, '\\"')}"]`);
+    if (slot) {
+      const safeKA = String(fromKAnchor).replace(/'/g, "\\'");
+      slot.innerHTML = `<button class="q-return-btn" onclick="jumpToTarget('notes','${safeKA}')">↩ 返回知识点：${escapeAttr(fromKLabel)}</button>`;
+    }
+  }
+  setTimeout(() => {
+    const el = document.getElementById(probAnchor);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("flash");
+      setTimeout(() => el.classList.remove("flash"), 1800);
+    }
+  }, 80);
 }
 
 /* 正文/题目 -> 前置知识（自动展开第 0 页并定位高亮 + 生成一键返回按钮） */
