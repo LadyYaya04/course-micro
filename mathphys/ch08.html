@@ -559,6 +559,43 @@ body.no-audio #float-win{bottom:20px}
 .wb-light .wb-chalk .chalk-body{fill:#2563eb}
 .wb-light .wb-chalk .chalk-wrap{fill:#1d4ed8}
 
+/* Living Lecture v4.0：活式子黑板 + 动作原语 + 主动停顿留白条 */
+.wb-formula-stage{display:none;margin:0 12px 8px;padding:10px 13px;background:rgba(15,23,42,.92);border:1.5px solid rgba(56,189,248,.35);border-radius:11px;color:#f1f5f9;max-height:210px;overflow-y:auto}
+.wb-formula-stage.show{display:block}
+.wb-light .wb-formula-stage{background:#f8fafc;color:#0f172a;border-color:#93c5fd}
+.wb-formula-hd{font-size:11.6px;font-weight:800;color:#38bdf8;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.wb-light .wb-formula-hd{color:#1d4ed8}
+.wf-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;margin-bottom:5px;border-left:4px solid #38bdf8;background:rgba(30,41,59,.72);font-size:14.2px;transition:.25s}
+.wb-light .wf-row{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #2563eb}
+.wf-row.past{opacity:.56}
+.wf-row.active{box-shadow:0 0 0 1.5px rgba(250,204,21,.55);background:rgba(30,41,59,.98);animation:wbFadeUp .32s ease}
+.wb-light .wf-row.active{background:#eff6ff;box-shadow:0 0 0 1.5px rgba(37,99,235,.4)}
+.wf-row.c-red{border-left-color:#ef4444}
+.wf-row.c-purple{border-left-color:#a855f7}
+.wf-row.c-green{border-left-color:#22c55e}
+.wf-row.c-amber{border-left-color:#f59e0b}
+.wf-row.wf-warn{background:rgba(127,29,29,.42);border-left-color:#ef4444;color:#fecaca}
+.wb-light .wf-row.wf-warn{background:#fef2f2;color:#991b1b}
+.wf-strike{position:relative;display:inline-block;opacity:.52;padding:0 3px}
+.wf-strike::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:2.4px;background:#ef4444;transform:rotate(-8deg);animation:wfStrikeIn .42s ease forwards}
+@keyframes wfStrikeIn{from{transform:scaleX(0) rotate(-8deg)}to{transform:scaleX(1) rotate(-8deg)}}
+.wf-morph-arr{color:#facc15;font-weight:900;font-size:15px}
+.wb-light .wf-morph-arr{color:#d97706}
+.wf-note{font-size:12px;color:#94a3b8;margin-left:auto;font-weight:700}
+.wb-light .wf-note{color:#475569}
+.wb-pause-strip{display:none;align-items:center;gap:10px;padding:6px 14px;background:rgba(30,58,138,.36);border-top:1px solid rgba(56,189,248,.35);font-size:12.4px;color:#bae6fd;font-weight:700}
+.wb-pause-strip.show{display:flex}
+.wb-light .wb-pause-strip{background:#eff6ff;color:#1e40af;border-top-color:#bfdbfe}
+.wb-pause-track{flex:1;height:5px;background:rgba(148,163,184,.28);border-radius:99px;overflow:hidden}
+.wb-pause-bar{height:100%;width:100%;background:linear-gradient(90deg,#38bdf8,#facc15);transform-origin:left center}
+.wb-pause-go{border:none;background:#22c55e;color:#fff;font:inherit;font-size:12px;font-weight:800;padding:3px 11px;border-radius:99px;cursor:pointer}
+.wb-pause-go:hover{background:#16a34a}
+.wb-act-chip{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.35);margin-right:6px}
+.wb-light .wb-act-chip{background:#e0f2fe;color:#0369a1;border-color:#7dd3fc}
+@keyframes wbFxDraw{from{stroke-dashoffset:var(--fx-len,120)}to{stroke-dashoffset:0}}
+.wb-fx-stroke{stroke-dasharray:var(--fx-len,120);stroke-dashoffset:var(--fx-len,120);animation:wbFxDraw .52s ease forwards}
+.wb-fx-pop{opacity:0;animation:wbFadeUp .32s ease .22s forwards}
+
 /* 右下角常驻多窗口异步追问 Dock（三视图全局常驻） */
 .wb-ask-dock{position:fixed;right:18px;bottom:76px;z-index:78;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;max-width:calc(100vw - 36px)}
 .wb-ask-dock.show{display:flex}
@@ -697,6 +734,12 @@ body.no-audio .wb-ask-dock{bottom:22px}
             <option value="1.75">1.75x</option>
             <option value="2.0">2.0x</option>
           </select>
+          <select class="wb-select" id="wbPauseSel" style="width:auto;min-width:106px" title="画完图或讲完关键动作后的留白思考停顿时长" onchange="wbSetPauseMode(this.value)">
+            <option value="0.5">⏸ 停顿:紧凑</option>
+            <option value="1.0" selected>⏸ 停顿:标准</option>
+            <option value="1.6">⏸ 停顿:慢思</option>
+            <option value="manual">⏸ 手动继续</option>
+          </select>
           <span class="wb-prog" id="wbProg">待开始</span>
         </div>
         <div class="wb-bar-right">
@@ -725,7 +768,13 @@ body.no-audio .wb-ask-dock{bottom:22px}
               <button class="wb-btn primary" style="padding:10px 22px;font-size:15px" onclick="wbStartFromZero()">▶ 从头开始推演板书</button>
             </div>
           </div>
+          <div class="wb-formula-stage" id="wbFormulaStage"></div>
           <div class="wb-stage-cap" id="wbStageCap"></div>
+          <div class="wb-pause-strip" id="wbPauseStrip">
+            <span id="wbPauseMsg">⏸ 留白看清板书…</span>
+            <div class="wb-pause-track"><div class="wb-pause-bar" id="wbPauseBar"></div></div>
+            <button class="wb-pause-go" onclick="wbResumeAfterPause()">▶ 继续下一步</button>
+          </div>
           <div class="wb-stage-speech" id="wbStageSpeech">🎙️ 语音就绪 · 按空格键可随时暂停 / 继续</div>
         </div>
         <div class="wb-feed-wrap">
@@ -2306,17 +2355,23 @@ function toggleCompact() {
   document.getElementById("btnCompact2").classList.toggle("on", on);
 }
 
-function renderMath(el) {
+function renderMath(el, retry = 0) {
+  if (!el) return;
   if (window.renderMathInElement) {
-    renderMathInElement(el, {
-      delimiters: [
-        {left: "$$", right: "$$", display: true},
-        {left: "$", right: "$", display: false},
-        {left: "\\[", right: "\\]", display: true},
-        {left: "\\(", right: "\\)", display: false}
-      ],
-      throwOnError: false
-    });
+    try {
+      renderMathInElement(el, {
+        delimiters: [
+          {left: "$$", right: "$$", display: true},
+          {left: "$", right: "$", display: false},
+          {left: "\\[", right: "\\]", display: true},
+          {left: "\\(", right: "\\)", display: false}
+        ],
+        throwOnError: false,
+        strict: "ignore"
+      });
+    } catch (e) {}
+  } else if (retry < 12) {
+    setTimeout(() => renderMath(el, retry + 1), 250);
   }
 }
 
@@ -2667,9 +2722,13 @@ function playIndex(idx) {
   updatePlayBtn();
   const srcVal = AUDIO_MAP[cue.id];
   if (!srcVal) return;
+  if (typeof wbClearPause === "function") wbClearPause();
   if (!audioEl) {
     audioEl = new Audio();
     audioEl.onended = () => {
+      if (curView === "board" && typeof wbHandleAudioEnded === "function") {
+        if (wbHandleAudioEnded()) return;
+      }
       let nextIdx = curIdx + 1;
       if (curView !== "board" && viewOnlyAudio) {
         while (nextIdx < CUE_LIST.length && CUE_LIST[nextIdx].view !== curView) nextIdx++;
@@ -2683,7 +2742,24 @@ function playIndex(idx) {
     : ("data:audio/mp3;base64," + srcVal);
   const spd = curView === "board" ? wbRate : parseFloat(document.getElementById("pRate")?.value || "1.0");
   audioEl.playbackRate = spd;
-  audioEl.play().catch(() => {});
+  const curWbStep = (curView === "board" && wbIdx >= 0) ? wbSteps[wbIdx] : null;
+  if (curWbStep && (curWbStep.waitDraw || curWbStep._autoWaitDraw)) {
+    const rawDelay = curWbStep.waitDraw ? (curWbStep.waitDrawMs || 820) : (curWbStep._autoWaitDrawMs || 780);
+    const delayMs = Math.max(350, Math.round(rawDelay / Math.max(0.5, wbRate)));
+    const stSp = document.getElementById("wbStageSpeech");
+    const dkSp = document.getElementById("wbSpeechDock");
+    if (stSp) stSp.textContent = "✏️ 老师正在落笔作图，请看黑板…";
+    if (dkSp) dkSp.textContent = "✏️ 老师正在落笔作图，请看黑板…";
+    const expectIdx = curIdx;
+    wbWaitDrawTimer = setTimeout(() => {
+      wbWaitDrawTimer = null;
+      if (isPlaying && curIdx === expectIdx && audioEl) {
+        audioEl.play().catch(() => {});
+      }
+    }, delayMs);
+  } else {
+    audioEl.play().catch(() => {});
+  }
 }
 
 function playCueById(id) {
@@ -2789,24 +2865,55 @@ function buildBoardTimeline() {
       const secIdx = pushSec(sc.title || "情景推演", bid);
       const beats = sc.beats || [];
       beats.forEach((bt, bi) => {
-        wbSteps.push({
-          isDirector: true, blockId: bid,
-          secIdx, secTitle: sc.title || "情景推演",
-          code: `第 ${bi + 1}/${beats.length} 拍`,
-          topic: sc.title || "",
-          role: bt.callout ? "trap" : "main",
-          roleLabel: bt.tag || `🎬 第 ${bi + 1} 拍 · 边讲边画`,
-          cueId: bt.id || "",
-          html: bt.board || "",
-          speech: bt.speech || stripTags(bt.board || ""),
-          figId: sc.fig_id || "",
-          sceneSvg: sc.svg_inline || "",
-          sceneKey: sc.scene_id || ("sc_" + secIdx),
-          drawGroup: bt.draw_group || "",
-          ring: bt.ring || "",
-          callout: bt.callout || "",
-          part_hl: bt.ring ? [bt.ring] : []
-        });
+        const actions = Array.isArray(bt.actions) ? bt.actions : [];
+        if (actions.length) {
+          actions.forEach((act, ai) => {
+            wbSteps.push({
+              isDirector: true, isAction: true, blockId: bid,
+              secIdx, secTitle: sc.title || "情景推演",
+              code: `第 ${bi + 1} 拍 · 动作 ${ai + 1}/${actions.length}`,
+              topic: sc.title || "",
+              beatTag: bt.tag || `🎬 第 ${bi + 1} 拍`,
+              actionLabel: act.label || `动作 ${ai + 1}`,
+              role: act.callout ? "trap" : "main",
+              roleLabel: `${bt.tag || ("🎬 第 " + (bi + 1) + " 拍")}`,
+              cueId: act.id || "",
+              html: act.board || `<span class="wb-act-chip">动作 ${ai + 1}</span><b>${act.label || ""}</b>`,
+              speech: act.speech || "",
+              figId: sc.fig_id || "",
+              sceneSvg: sc.svg_inline || "",
+              sceneKey: sc.scene_id || ("sc_" + secIdx),
+              drawGroup: act.draw || "",
+              fx: Array.isArray(act.fx) ? act.fx : [],
+              formulaOp: act.formula_op || null,
+              waitDraw: !!act.wait_draw,
+              waitDrawMs: act.wait_draw_ms || 720,
+              pauseAfter: typeof act.pause_after === "number" ? act.pause_after : 650,
+              ring: act.ring || "",
+              callout: act.callout || "",
+              part_hl: act.ring ? [act.ring] : []
+            });
+          });
+        } else {
+          wbSteps.push({
+            isDirector: true, blockId: bid,
+            secIdx, secTitle: sc.title || "情景推演",
+            code: `第 ${bi + 1}/${beats.length} 拍`,
+            topic: sc.title || "",
+            role: bt.callout ? "trap" : "main",
+            roleLabel: bt.tag || `🎬 第 ${bi + 1} 拍 · 边讲边画`,
+            cueId: bt.id || "",
+            html: bt.board || "",
+            speech: bt.speech || stripTags(bt.board || ""),
+            figId: sc.fig_id || "",
+            sceneSvg: sc.svg_inline || "",
+            sceneKey: sc.scene_id || ("sc_" + secIdx),
+            drawGroup: bt.draw_group || "",
+            ring: bt.ring || "",
+            callout: bt.callout || "",
+            part_hl: bt.ring ? [bt.ring] : []
+          });
+        }
       });
     }
   }
@@ -4406,7 +4513,7 @@ function wbStartSyncedClock(step, activeBody, actCard, chalkEl, arenaEl, drawPla
   if (batch.length > 0 && totalLen > 0) {
     wbChalkBusy = true;
     wbSetChalkStyle(chalkEl, "");
-    const drawDurMs = Math.max(420, Math.min(1550, 360 + totalLen * 0.55)) / Math.max(0.5, wbRate);
+    const drawDurMs = Math.max(950, Math.min(2200, 720 + totalLen * 0.85)) / Math.max(0.5, wbRate);
     const drawT0 = performance.now() + 70;
     function drawTick(now) {
       if (curView !== "board" || myToken !== wbDrawToken) return;
@@ -4753,17 +4860,50 @@ function renderBoardStep(idx, forceRedraw) {
       batchTexts.forEach(t => { t.style.opacity = "0"; });
       drawPlan = { batchShapes, batchFades, batchTexts };
     } else {
-      // 普通单态电路/物理图：新图首次登场时快速柔和点亮主骨架 + 自动推近镜头 + 电流方向流动！
-      wbFigCache.shapes.forEach(wbInstantShowShape);
-      wbFigCache.fades.forEach(wbInstantShowFade);
-      wbFigCache.texts.forEach(t => { t.style.opacity = "1"; });
+      // 普通单态电路/物理图：彻底禁止一股脑全显！按本图连续步数分片逐批粉笔生长，画完再开口！
+      const totalSpanSteps = Math.max(1, span.end - span.start + 1);
+      const localStepPos = Math.max(0, idx - span.start);
+      const sliceByStep = (arr) => {
+        const n = arr.length;
+        if (!n) return { prev: [], cur: [], rest: [] };
+        if (totalSpanSteps <= 1) return { prev: [], cur: arr.slice(), rest: [] };
+        const s0 = Math.floor((localStepPos * n) / totalSpanSteps);
+        const s1 = Math.floor(((localStepPos + 1) * n) / totalSpanSteps);
+        return {
+          prev: arr.slice(0, s0),
+          cur: arr.slice(s0, Math.max(s0, s1)),
+          rest: arr.slice(Math.max(s0, s1))
+        };
+      };
+      const sh = sliceByStep(wbFigCache.shapes);
+      const fd = sliceByStep(wbFigCache.fades);
+      const tx = sliceByStep(wbFigCache.texts);
+      sh.prev.forEach(wbInstantShowShape);
+      sh.cur.forEach(wbHideShape);
+      sh.rest.forEach(wbHideShape);
+      fd.prev.forEach(wbInstantShowFade);
+      fd.cur.forEach(wbHideFade);
+      fd.rest.forEach(wbHideFade);
+      tx.prev.forEach(t => { t.style.opacity = "1"; });
+      tx.cur.forEach(t => { t.style.opacity = "0"; });
+      tx.rest.forEach(t => { t.style.opacity = "0"; });
+      if (sh.cur.length || fd.cur.length || tx.cur.length) {
+        drawPlan = { batchShapes: sh.cur, batchFades: fd.cur, batchTexts: tx.cur };
+        if (!step.waitDraw) {
+          step._autoWaitDraw = true;
+          step._autoWaitDrawMs = Math.max(680, Math.min(1500, 480 + sh.cur.length * 65));
+        }
+      }
       traceWires = wbCollectLoopWirePaths(svg, step, arena, stepSegs);
     }
 
     // 随当前讲解局部自动平滑推拉镜头（Auto Zoom & Pan）
+    wbRunDirectorFx(svg, span, idx);
+    wbRenderFormulaStage(span, idx);
     requestAnimationFrame(() => wbAutoFocusCurrentStep(step, stepSegs));
     feed.scrollTo({ top: feed.scrollHeight, behavior: "smooth" });
   } else {
+    wbRenderFormulaStage({ start: idx, end: idx }, idx);
     // ========== 宽屏单黑板模式（无图纯算式：只写一遍，彻底消灭左右重复！） ==========
     wbCurFigId = "";
     wbFigCache = { figId: "", shapes: [], fades: [], texts: [], hasBeats: false };
@@ -4821,7 +4961,6 @@ function syncBoardToCue(cueId, forceRedraw) {
 function wbGoToStep(idx, autoPlay) {
   if (!wbInited) initWhiteboardIfNeeded();
   if (idx < 0 || idx >= wbSteps.length) return;
-  renderBoardStep(idx, false);
   const step = wbSteps[idx];
   if (autoPlay && ENABLE_AUDIO && step.cueId) {
     const cIdx = CUE_LIST.findIndex(c => c.id === step.cueId);
@@ -4830,6 +4969,7 @@ function wbGoToStep(idx, autoPlay) {
       return;
     }
   }
+  renderBoardStep(idx, false);
 }
 
 function wbStartFromZero() {
@@ -4839,6 +4979,10 @@ function wbStartFromZero() {
 
 function wbTogglePlay() {
   if (!wbInited) initWhiteboardIfNeeded();
+  if (wbWaitingManual) {
+    wbResumeAfterPause();
+    return;
+  }
   if (!wbStarted) {
     wbStartFromZero();
     return;
@@ -4848,6 +4992,332 @@ function wbTogglePlay() {
   } else {
     wbStep(1);
   }
+}
+
+/* ---------- Living Lecture v4.0：留白停顿控制器 + 黑板动作原语 + 活式子黑板 ---------- */
+let wbPauseMode = "1.0";
+let wbPauseTimer = null;
+let wbWaitDrawTimer = null;
+let wbWaitingManual = false;
+let wbPendingNextIdx = -1;
+
+function wbSetPauseMode(val) {
+  wbPauseMode = val || "1.0";
+}
+
+function wbClearPause() {
+  if (wbPauseTimer) { clearTimeout(wbPauseTimer); wbPauseTimer = null; }
+  if (wbWaitDrawTimer) { clearTimeout(wbWaitDrawTimer); wbWaitDrawTimer = null; }
+  wbWaitingManual = false;
+  wbPendingNextIdx = -1;
+  const strip = document.getElementById("wbPauseStrip");
+  if (strip) strip.classList.remove("show");
+}
+
+function wbResumeAfterPause() {
+  const next = wbPendingNextIdx;
+  wbClearPause();
+  if (next >= 0 && next < CUE_LIST.length) {
+    playIndex(next);
+  } else if (wbIdx + 1 < wbSteps.length) {
+    wbGoToStep(wbIdx + 1, ENABLE_AUDIO);
+  }
+}
+
+function wbHandleAudioEnded() {
+  const step = wbSteps[wbIdx];
+  const nextIdx = curIdx + 1;
+  if (!step || nextIdx >= CUE_LIST.length) return false;
+  const baseMs = typeof step.pauseAfter === "number" ? step.pauseAfter : 750;
+  if (wbPauseMode !== "manual" && baseMs <= 0) return false;
+
+  const strip = document.getElementById("wbPauseStrip");
+  const msg = document.getElementById("wbPauseMsg");
+  const bar = document.getElementById("wbPauseBar");
+  wbPendingNextIdx = nextIdx;
+
+  if (wbPauseMode === "manual") {
+    wbWaitingManual = true;
+    if (msg) msg.textContent = "⏸ 已停住等你消化这步板书 · 按空格或点右侧按钮继续";
+    if (bar) { bar.style.transition = "none"; bar.style.transform = "scaleX(1)"; }
+    if (strip) strip.classList.add("show");
+    return true;
+  }
+
+  const scale = parseFloat(wbPauseMode) || 1.0;
+  const ms = Math.max(250, Math.round((baseMs * scale) / Math.max(0.6, wbRate)));
+  if (msg) msg.textContent = `⏸ 留白看图消化（${(ms / 1000).toFixed(1)}s）…`;
+  if (bar) {
+    bar.style.transition = "none";
+    bar.style.transform = "scaleX(1)";
+    void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`;
+    bar.style.transform = "scaleX(0)";
+  }
+  if (strip) strip.classList.add("show");
+  wbPauseTimer = setTimeout(() => {
+    wbResumeAfterPause();
+  }, ms);
+  return true;
+}
+
+function _wbGetFxTargetBox(svg, targetId) {
+  if (!svg || !targetId) return null;
+  let el = null;
+  try { el = svg.querySelector(`#${CSS.escape(targetId)}, [data-part="${targetId}"]`); } catch (e) {}
+  if (!el) return null;
+  try {
+    const bb = el.getBBox();
+    if (bb && (bb.width > 0 || bb.height > 0)) return { el, bb };
+  } catch (e) {}
+  return { el, bb: null };
+}
+
+function wbRunDirectorFx(svg, span, idx) {
+  if (!svg) return;
+  const NS = "http://www.w3.org/2000/svg";
+  svg.querySelectorAll(".wb-fx-layer").forEach(n => n.remove());
+  svg.querySelectorAll("[data-fx-dimmed]").forEach(el => {
+    el.removeAttribute("data-fx-dimmed");
+    el.style.opacity = "";
+  });
+
+  const defs = svg.querySelector("defs") || svg.insertBefore(document.createElementNS(NS, "defs"), svg.firstChild);
+  const ensureMarker = (id, color) => {
+    if (svg.querySelector("#" + id)) return;
+    const mk = document.createElementNS(NS, "marker");
+    mk.setAttribute("id", id);
+    mk.setAttribute("viewBox", "0 0 10 10");
+    mk.setAttribute("refX", "8.5");
+    mk.setAttribute("refY", "5");
+    mk.setAttribute("markerUnits", "userSpaceOnUse");
+    mk.setAttribute("markerWidth", "10");
+    mk.setAttribute("markerHeight", "10");
+    mk.setAttribute("orient", "auto-start-reverse");
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", "M 0 1.2 L 9.5 5 L 0 8.8 z");
+    p.setAttribute("fill", color);
+    mk.appendChild(p);
+    defs.appendChild(mk);
+  };
+  ensureMarker("wbFxArrRed", "#dc2626");
+  ensureMarker("wbFxArrBlue", "#2563eb");
+  ensureMarker("wbFxArrPurple", "#7c3aed");
+  ensureMarker("wbFxArrGreen", "#16a34a");
+
+  const layer = document.createElementNS(NS, "g");
+  layer.setAttribute("class", "wb-fx-layer");
+  layer.style.pointerEvents = "none";
+
+  const drawFxItem = (fx, isCurrent) => {
+    const op = fx.op || "";
+    const animCls = isCurrent ? "wb-fx-stroke" : "";
+    const popCls = isCurrent ? "wb-fx-pop" : "";
+    const makeTag = (x, y, text, bg, fg, stroke) => {
+      if (!text) return;
+      const g = document.createElementNS(NS, "g");
+      if (popCls) g.setAttribute("class", popCls);
+      const padX = 7, h = 21;
+      const estW = Math.max(46, text.length * 11.2 + padX * 2);
+      const rect = document.createElementNS(NS, "rect");
+      rect.setAttribute("x", String(x - estW / 2));
+      rect.setAttribute("y", String(y - h / 2));
+      rect.setAttribute("width", String(estW));
+      rect.setAttribute("height", String(h));
+      rect.setAttribute("rx", "5");
+      rect.setAttribute("fill", bg);
+      rect.setAttribute("stroke", stroke || bg);
+      rect.setAttribute("stroke-width", "1.2");
+      const t = document.createElementNS(NS, "text");
+      t.setAttribute("x", String(x));
+      t.setAttribute("y", String(y + 4.2));
+      t.setAttribute("text-anchor", "middle");
+      t.setAttribute("font-size", "11.5");
+      t.setAttribute("font-weight", "800");
+      t.setAttribute("fill", fg);
+      t.textContent = text;
+      g.appendChild(rect);
+      g.appendChild(t);
+      layer.appendChild(g);
+    };
+
+    if (op === "cross") {
+      const tb = _wbGetFxTargetBox(svg, fx.target);
+      const cx = typeof fx.x === "number" ? fx.x : (tb && tb.bb ? tb.bb.x + tb.bb.width / 2 : 320);
+      const cy = typeof fx.y === "number" ? fx.y : (tb && tb.bb ? tb.bb.y + tb.bb.height / 2 : 180);
+      const r = fx.size || 15;
+      if (tb && tb.el) { tb.el.setAttribute("data-fx-dimmed", "1"); tb.el.style.opacity = "0.42"; }
+      const l1 = document.createElementNS(NS, "line");
+      l1.setAttribute("x1", String(cx - r)); l1.setAttribute("y1", String(cy - r));
+      l1.setAttribute("x2", String(cx + r)); l1.setAttribute("y2", String(cy + r));
+      l1.setAttribute("stroke", "#dc2626"); l1.setAttribute("stroke-width", "3.6"); l1.setAttribute("stroke-linecap", "round");
+      if (animCls) { l1.setAttribute("class", animCls); l1.style.setProperty("--fx-len", String(Math.ceil(r * 3))); }
+      const l2 = document.createElementNS(NS, "line");
+      l2.setAttribute("x1", String(cx + r)); l2.setAttribute("y1", String(cy - r));
+      l2.setAttribute("x2", String(cx - r)); l2.setAttribute("y2", String(cy + r));
+      l2.setAttribute("stroke", "#dc2626"); l2.setAttribute("stroke-width", "3.6"); l2.setAttribute("stroke-linecap", "round");
+      if (animCls) { l2.setAttribute("class", animCls); l2.style.setProperty("--fx-len", String(Math.ceil(r * 3))); l2.style.animationDelay = "0.18s"; }
+      layer.appendChild(l1);
+      layer.appendChild(l2);
+      if (fx.label) {
+        makeTag(fx.lx ?? cx, fx.ly ?? (cy - r - 15), "✗ " + fx.label, "#dc2626", "#ffffff", "#991b1b");
+      }
+    } else if (op === "strike") {
+      const tb = _wbGetFxTargetBox(svg, fx.target);
+      const cx = typeof fx.x === "number" ? fx.x : (tb && tb.bb ? tb.bb.x + tb.bb.width / 2 : 240);
+      const cy = typeof fx.y === "number" ? fx.y : (tb && tb.bb ? tb.bb.y + tb.bb.height / 2 : 160);
+      const r = fx.size || 13;
+      if (tb && tb.el) { tb.el.setAttribute("data-fx-dimmed", "1"); tb.el.style.opacity = "0.26"; }
+      const l1 = document.createElementNS(NS, "line");
+      l1.setAttribute("x1", String(cx - r)); l1.setAttribute("y1", String(cy + r * 0.7));
+      l1.setAttribute("x2", String(cx + r)); l1.setAttribute("y2", String(cy - r * 0.7));
+      l1.setAttribute("stroke", "#ef4444"); l1.setAttribute("stroke-width", "3"); l1.setAttribute("stroke-linecap", "round");
+      if (animCls) { l1.setAttribute("class", animCls); l1.style.setProperty("--fx-len", String(Math.ceil(r * 3))); }
+      layer.appendChild(l1);
+      if (fx.label) {
+        makeTag(fx.lx ?? cx, fx.ly ?? (cy - r - 12), fx.label, "#fee2e2", "#b91c1c", "#f87171");
+      }
+    } else if (op === "arrow_formula") {
+      const colorMap = { red: ["#dc2626", "wbFxArrRed"], blue: ["#2563eb", "wbFxArrBlue"], purple: ["#7c3aed", "wbFxArrPurple"], green: ["#16a34a", "wbFxArrGreen"] };
+      const [col, mkId] = colorMap[fx.color || "purple"] || colorMap.purple;
+      const x1 = fx.x1 ?? 100, y1 = fx.y1 ?? 180, x2 = fx.x2 ?? 220, y2 = fx.y2 ?? 120;
+      const len = Math.hypot(x2 - x1, y2 - y1);
+      const ln = document.createElementNS(NS, "line");
+      ln.setAttribute("x1", String(x1)); ln.setAttribute("y1", String(y1));
+      ln.setAttribute("x2", String(x2)); ln.setAttribute("y2", String(y2));
+      ln.setAttribute("stroke", col); ln.setAttribute("stroke-width", "3.2"); ln.setAttribute("stroke-linecap", "round");
+      ln.setAttribute("marker-end", `url(#${mkId})`);
+      if (animCls) { ln.setAttribute("class", animCls); ln.style.setProperty("--fx-len", String(Math.ceil(len + 12))); }
+      layer.appendChild(ln);
+      if (fx.label) {
+        const lx = fx.lx ?? ((x1 + x2) / 2);
+        const ly = fx.ly ?? ((y1 + y2) / 2 - 18);
+        makeTag(lx, ly, fx.label, "#0f172a", "#fef08a", col);
+      }
+    } else if (op === "ring" || op === "box") {
+      const tb = _wbGetFxTargetBox(svg, fx.target);
+      if (tb && tb.bb) {
+        const pad = 7;
+        const rect = document.createElementNS(NS, "rect");
+        rect.setAttribute("x", String(tb.bb.x - pad));
+        rect.setAttribute("y", String(tb.bb.y - pad));
+        rect.setAttribute("width", String(tb.bb.width + pad * 2));
+        rect.setAttribute("height", String(tb.bb.height + pad * 2));
+        rect.setAttribute("rx", op === "ring" ? "14" : "8");
+        rect.setAttribute("fill", "none");
+        rect.setAttribute("stroke", fx.color || "#ef4444");
+        rect.setAttribute("stroke-width", "2.6");
+        if (op === "box") rect.setAttribute("stroke-dasharray", "6 4");
+        if (animCls) {
+          rect.setAttribute("class", animCls);
+          rect.style.setProperty("--fx-len", String(Math.ceil((tb.bb.width + tb.bb.height) * 2 + 40)));
+        }
+        layer.appendChild(rect);
+        if (fx.label) {
+          makeTag(fx.lx ?? (tb.bb.x + tb.bb.width / 2), fx.ly ?? (tb.bb.y - 16), fx.label, "#fef3c7", "#92400e", "#f59e0b");
+        }
+      }
+    }
+  };
+
+  for (let i = span.start; i <= idx; i++) {
+    const st = wbSteps[i];
+    if (!st) continue;
+    if (Array.isArray(st.fx) && st.fx.length) {
+      for (const fx of st.fx) {
+        if (i === idx || fx.keep !== false) {
+          drawFxItem(fx, i === idx);
+        }
+      }
+    } else if (i === idx && !st.isDirector) {
+      // 普通 K 点 / 题目步骤自动语义动作：识别禁区打红叉 × 或抵消打斜杠 /
+      const plain = stripTags((st.html || "") + " " + (st.speech || ""));
+      const isCross = /不能用来|非轴线|不能直接|严禁|切忌|绝不能|误以为|不存在|矛盾/.test(plain);
+      const isStrike = /抵消|归零|恒为零|开路|短路|忽略不计/.test(plain);
+      if (isCross || isStrike) {
+        const texts = Array.from(svg.querySelectorAll("text"));
+        let hit = null;
+        for (const t of texts) {
+          const kw = (t.textContent || "").trim();
+          if (kw.length >= 2 && kw.length <= 14 && plain.includes(kw)) { hit = t; break; }
+        }
+        if (hit) {
+          try {
+            const bb = hit.getBBox();
+            if (bb && (bb.width || bb.height)) {
+              drawFxItem({
+                op: isCross ? "cross" : "strike",
+                x: bb.x + bb.width / 2,
+                y: bb.y + bb.height / 2,
+                size: 14,
+                label: isCross ? "禁区/不可用" : "抵消=0"
+              }, true);
+            }
+          } catch (e) {}
+        }
+      }
+    }
+  }
+  if (layer.childNodes.length) svg.appendChild(layer);
+}
+
+function _extractAutoFormulaOp(step) {
+  if (!step || !step.html) return null;
+  const raw = step.html;
+  const matches = [];
+  const re = /\$\$([\s\S]+?)\$\$|\$([^$\n]{2,120})\$/g;
+  let m;
+  while ((m = re.exec(raw)) !== null) {
+    const tex = (m[1] || m[2] || "").trim();
+    if (tex && tex.length >= 2 && !matches.includes(tex)) matches.push(tex);
+    if (matches.length >= 2) break;
+  }
+  if (!matches.length) return null;
+  const plain = stripTags(raw);
+  const isTrap = step.role === "trap" || /不能|不可|严禁|切忌|易错|误区|非轴线|≠|矛盾/.test(plain);
+  return {
+    type: isTrap ? "warn" : "add",
+    color: isTrap ? "red" : (step.role === "explain" ? "purple" : "blue"),
+    tex: matches.join("\\;\\; , \\;\\; "),
+    note: plain.replace(/\s+/g, " ").slice(0, 26)
+  };
+}
+
+function wbRenderFormulaStage(span, idx) {
+  const box = document.getElementById("wbFormulaStage");
+  if (!box) return;
+  const rows = [];
+  for (let i = span.start; i <= idx; i++) {
+    const st = wbSteps[i];
+    const op = st ? (st.formulaOp || _extractAutoFormulaOp(st)) : null;
+    if (st && op) rows.push({ st, op, isCur: i === idx });
+  }
+  if (!rows.length) {
+    box.classList.remove("show");
+    box.innerHTML = "";
+    return;
+  }
+  const visible = rows.slice(-4);
+  let html = `<div class="wb-formula-hd"><span>✍️ 同步手写式子推演（与上图同步对应）</span><span>共 ${rows.length} 步</span></div>`;
+  for (const { op, isCur } of visible) {
+    const cCls = op.color ? (" c-" + op.color) : "";
+    const wCls = op.type === "warn" ? " wf-warn" : "";
+    const stateCls = isCur ? " active" : " past";
+    let body = "";
+    if (op.type === "strike_term") {
+      body = `<span>$${op.tex_before || ""}$</span><span class="wf-morph-arr">⟹</span><span class="wf-strike">$${op.strike_part || ""}$</span><span class="wf-morph-arr">⟹</span><span>$${op.tex_after || ""}$</span>`;
+    } else if (op.type === "morph") {
+      body = `<span style="opacity:.7">$${op.from || ""}$</span><span class="wf-morph-arr">⟹</span><span><b>$${op.to || ""}$</b></span>`;
+    } else {
+      body = `<span>$${op.tex || ""}$</span>`;
+    }
+    const noteHtml = op.note ? `<span class="wf-note">💡 ${escapeAttr(op.note)}</span>` : "";
+    html += `<div class="wf-row${cCls}${wCls}${stateCls}">${body}${noteHtml}</div>`;
+  }
+  box.innerHTML = html;
+  box.classList.add("show");
+  renderMath(box);
+  box.scrollTop = box.scrollHeight;
 }
 
 function wbStep(delta) {
@@ -5355,7 +5825,8 @@ async function submitSubWbQuestion() {
 【物理与几何防错铁律】
 1. 严禁心算画复杂圆弧球面（极易把顶点 O 和球心 C 画错位置！）。如画光轴/坐标/符号规则/推导图，请用**精准水平数轴、直线段、竖直主平面、直角三角形或因果框图**，标清坐标原点、左右正负方向，重点部位用 id='p1'/'p2'/'p3' 标记，文字中文 font-size='14' 不重叠不越界；如果纯公式推导不需要图，svg 可直接返回空字符串 ""。
 2. 物理符号与正负号必须严格遵守国标（光从左向右，顶点/主点为原点左负右正，顺正逆负），绝不编造错误结论。
-3. steps 共 2~3 步，逻辑递进、零跳步、直击卡点。`;
+3. steps 共 2~3 步，逻辑递进、零跳步、直击卡点。
+4. 【JSON 与 LaTeX 格式铁律】JSON 字符串里的每个 LaTeX 反斜杠必须双写（例如 \\\\frac、\\\\theta、\\\\tan、\\\\vec、\\\\int、\\\\partial、\\\\varepsilon_0、\\\\rightarrow）；formula 字段的公式务必用 $$...$$ 包裹，note 与 callout 里的行内公式务必用 $...$ 包裹，绝不裸写 LaTeX 源码。`;
 
   const userPrompt = `当前学习上下文：\n${task.ctx}\n\n学生打断提问：${q}`;
 
@@ -5409,13 +5880,112 @@ async function submitSubWbQuestion() {
   }
 }
 
+function fixJsonLatexEscapes(jsonStr) {
+  // 在 JSON 字符串字面量内，把模型误写成单反斜杠的 LaTeX 命令（如 \frac, \theta, \beta, \rho, \nabla, \lambda 等）自动修复为双反斜杠
+  let out = "";
+  let inStr = false;
+  for (let i = 0; i < jsonStr.length; i++) {
+    const ch = jsonStr[i];
+    if (!inStr) {
+      out += ch;
+      if (ch === '"') inStr = true;
+      continue;
+    }
+    if (ch === '"') {
+      out += ch;
+      inStr = false;
+      continue;
+    }
+    if (ch === '\\') {
+      const next = jsonStr[i + 1];
+      if (next === undefined) { out += '\\\\'; continue; }
+      if (next === '"' || next === '\\' || next === '/') {
+        out += ch + next;
+        i++;
+        continue;
+      }
+      if (next === 'u' && /^[0-9a-fA-F]{4}$/.test(jsonStr.slice(i + 2, i + 6))) {
+        out += jsonStr.slice(i, i + 6);
+        i += 5;
+        continue;
+      }
+      // 判断是否为 JSON 合法转义 \b \f \n \r \t，但紧跟英文字母构成常见 LaTeX 命令（如 \frac, \theta, \tan, \text, \times, \beta, \rho, \right, \nabla, \neq）
+      const tail = jsonStr.slice(i + 1, i + 14);
+      const isLatexCmd = (
+        (next === 'f' && /^(frac|forall|flat)(?![a-zA-Z])/.test(tail)) ||
+        (next === 't' && /^(theta|tan|text|textbf|textit|textrm|times|to|tau|triangle|tilde|top)(?![a-zA-Z])/.test(tail)) ||
+        (next === 'b' && /^(beta|bar|big|Big|bigg|Bigg|bm|boldsymbol|binom|bullet|bot|boxed)(?![a-zA-Z])/.test(tail)) ||
+        (next === 'r' && /^(rho|right|rightarrow|Rightarrow|mathrm|mathbf|rangle|rceil|rfloor)(?![a-zA-Z])/.test(tail)) ||
+        (next === 'n' && /^(nabla|neq|ne|nu|not|notin|ni|natural)(?![a-zA-Z])/.test(tail))
+      );
+      if (isLatexCmd) {
+        out += '\\\\' + next;
+        i++;
+        continue;
+      }
+      if (next === 'b' || next === 'f' || next === 'n' || next === 'r' || next === 't') {
+        out += ch + next;
+        i++;
+        continue;
+      }
+      // 其余所有单反斜杠（\lambda, \sigma, \int, \partial, \cos, \sin, \vec, \varepsilon, \left, \cdot, \(, \[ 等）均非合法 JSON 转义，补为双反斜杠
+      out += '\\\\' + next;
+      i++;
+      continue;
+    }
+    out += ch;
+  }
+  return out;
+}
+
+function repairLatexControlChars(s) {
+  if (!s) return "";
+  return String(s)
+    .replace(/\x0c(?=(?:rac|orall|lat)(?![a-zA-Z]))/g, "\\f")
+    .replace(/\t(?=(?:heta|an|ext|extbf|extit|extrm|imes|o|au|riangle|ilde|op)(?![a-zA-Z]))/g, "\\t")
+    .replace(/\x08(?=(?:eta|ar|ig|ig[gl]|m|oldsymbol|inom|ullet|ot|oxed)(?![a-zA-Z]))/g, "\\b")
+    .replace(/\r(?=(?:ho|ight|ightarrow|athrm|athbf|angle|ceil|floor)(?![a-zA-Z]))/g, "\\r")
+    .replace(/\n(?=(?:abla|eq|e|u|ot|otin)(?![a-zA-Z]))/g, "\\n");
+}
+
+function formatSubWbHtml(rawText, isFormula = false) {
+  let s = repairLatexControlChars(rawText || "").trim();
+  if (!s) return "";
+  // 若是公式字段且模型忘了包 $/$$/\(/\[ 定界符，自动补上 $$...$$
+  const hasDelim = /\$|\\\(|\\\[/.test(s);
+  if (isFormula && !hasDelim && /(\\[a-zA-Z]+|[_^=])/.test(s)) {
+    s = "$$" + s + "$$";
+  }
+  // 先安全转义 HTML 特殊字符，防止 r<R、x>0 等不等号被浏览器当成 HTML 标签吞掉导致乱码
+  s = s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  // 支持轻量加粗与换行（避免破坏公式内部）
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
+  return s;
+}
+
 function parseSubWbJson(raw) {
   let s = (raw || "").trim();
   const m = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
   if (m) s = m[1].trim();
   const i1 = s.indexOf("{"), i2 = s.lastIndexOf("}");
   if (i1 >= 0 && i2 > i1) s = s.slice(i1, i2 + 1);
-  return JSON.parse(s);
+  let obj;
+  try {
+    obj = JSON.parse(fixJsonLatexEscapes(s));
+  } catch (e1) {
+    obj = JSON.parse(s);
+  }
+  if (obj && Array.isArray(obj.steps)) {
+    obj.title = repairLatexControlChars(obj.title || "");
+    obj.steps = obj.steps.map(st => ({
+      ...st,
+      heading: repairLatexControlChars(st.heading || ""),
+      formula: repairLatexControlChars(st.formula || ""),
+      note: repairLatexControlChars(st.note || ""),
+      callout: repairLatexControlChars(st.callout || "")
+    }));
+  }
+  return obj;
 }
 
 function stopSubWbSpeech() {
@@ -5456,10 +6026,10 @@ function subWbGoTo(idx, autoSpeak) {
     const isAct = (i === idx);
     html += `
       <div class="subwb-step ${isAct ? "active" : "past"}" onclick="subWbGoTo(${i}, true)">
-        <div style="font-weight:800;color:#38bdf8;font-size:13.2px;margin-bottom:4px">${st.heading || ("第 " + (i + 1) + " 步")}</div>
-        ${st.formula ? `<div style="margin:4px 0;font-size:15px">${st.formula}</div>` : ""}
-        <div style="font-size:13.6px;line-height:1.65;color:#e2e8f0">${st.note || ""}</div>
-        ${st.callout ? `<div class="subwb-callout">🔴 ${st.callout}</div>` : ""}
+        <div style="font-weight:800;color:#38bdf8;font-size:13.2px;margin-bottom:4px">${formatSubWbHtml(st.heading || ("第 " + (i + 1) + " 步"), false)}</div>
+        ${st.formula ? `<div style="margin:4px 0;font-size:15px">${formatSubWbHtml(st.formula, true)}</div>` : ""}
+        <div style="font-size:13.6px;line-height:1.65;color:#e2e8f0">${formatSubWbHtml(st.note || "", false)}</div>
+        ${st.callout ? `<div class="subwb-callout">🔴 ${formatSubWbHtml(st.callout, false)}</div>` : ""}
       </div>`;
   }
   stepsEl.innerHTML = html;
@@ -5666,6 +6236,7 @@ function renderAskReviewList() {
     }
     listEl.appendChild(card);
   }
+  renderMath(listEl);
 }
 
 function openAskReviewModal() {
