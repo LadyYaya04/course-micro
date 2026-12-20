@@ -199,9 +199,11 @@ window.addEventListener("storage", (ev) => {
 });
 
 let curChap = "all";
+let curChaps = [];        // e.g. ["ch3","ch4"] from ?chs=
 let curTier = "real_all"; // tier1_core | tier2_exam | real_all | exercise | concept | variant | todo | wrong | all
 let curType = "all";      // all | obj | calc | draw | short
-let curKp = "";           // e.g. "ch4:K2.1" or "K2.1"
+let curKp = "";           // e.g. "ch4:K2.1" or "ch1:K2.1,ch2:K1.1"
+let curLabel = "";        // optional display name from ?label=
 let curSearch = "";
 let mockUids = null;      // 若启用随机10题组卷则为 uid 数组
 let shuffleUids = null;
@@ -232,11 +234,16 @@ function matchType(p, t) {
 
 function matchKp(item, kpSpec) {
   if (!kpSpec) return true;
-  const parts = kpSpec.split(":");
-  let wantCh = "", wantK = kpSpec;
-  if (parts.length === 2) { wantCh = parts[0]; wantK = parts[1]; }
-  if (wantCh && item.ch.ch_id !== wantCh && String(item.ch.ch_num) !== wantCh.replace(/^ch/i, "")) return false;
-  return (item.p.k_codes || []).includes(wantK);
+  const specs = kpSpec.split(",").map(s => s.trim()).filter(Boolean);
+  if (!specs.length) return true;
+  for (const sp of specs) {
+    const parts = sp.split(":");
+    let wantCh = "", wantK = sp;
+    if (parts.length === 2) { wantCh = parts[0].trim(); wantK = parts[1].trim(); }
+    const chOk = !wantCh || item.ch.ch_id === wantCh || String(item.ch.ch_num) === wantCh.replace(/^ch/i, "");
+    if (chOk && (item.p.k_codes || []).includes(wantK)) return true;
+  }
+  return false;
 }
 
 function getFilteredItems() {
@@ -252,6 +259,7 @@ function getFilteredItems() {
   return list.filter(it => {
     const p = it.p;
     if (curChap !== "all" && it.ch.ch_id !== curChap) return false;
+    if (curChaps.length && !curChaps.includes(it.ch.ch_id)) return false;
     if (curKp && !matchKp(it, curKp)) return false;
     if (!matchType(p, curType)) return false;
     if (curSearch) {
@@ -410,17 +418,18 @@ function renderControls() {
   const badge = document.getElementById("activeDeepLinkBadge");
   if (mockUids) {
     badge.innerHTML = `<span style="background:#e0e7ff;color:#3730a3;padding:3px 10px;border-radius:99px;font-weight:800">🎲 模拟抽卷模式（共 ${mockUids.length} 题） <button onclick="exitMock()" style="border:none;background:transparent;color:#3730a3;font-weight:800;cursor:pointer">✕ 退出</button></span>`;
-  } else if (curKp) {
-    badge.innerHTML = `<span style="background:#dbeafe;color:#1e40af;padding:3px 10px;border-radius:99px;font-weight:800">🎯 考点专项实练：${esc(curKp)} <button onclick="clearKp()" style="border:none;background:transparent;color:#1e40af;font-weight:800;cursor:pointer">✕ 显示全部</button></span>`;
+  } else if (curKp || curChaps.length) {
+    const showTxt = curLabel || (curKp ? curKp : curChaps.join(", "));
+    badge.innerHTML = `<span style="background:#dbeafe;color:#1e40af;padding:3px 10px;border-radius:99px;font-weight:800">🎯 考点专项实练：${esc(showTxt)} <button onclick="clearKp()" style="border:none;background:transparent;color:#1e40af;font-weight:800;cursor:pointer">✕ 显示全部</button></span>`;
   } else {
     badge.innerHTML = "";
   }
 }
 
-function setChap(c) { mockUids = null; curChap = c; focusIdx = 0; renderAll(); }
+function setChap(c) { mockUids = null; curChap = c; curChaps = []; focusIdx = 0; renderAll(); }
 function setTier(t) { mockUids = null; curTier = t; focusIdx = 0; renderAll(); }
 function setType(t) { mockUids = null; curType = t; focusIdx = 0; renderAll(); }
-function clearKp() { curKp = ""; focusIdx = 0; renderAll(); }
+function clearKp() { curKp = ""; curChaps = []; curLabel = ""; focusIdx = 0; renderAll(); }
 function exitMock() { mockUids = null; focusIdx = 0; renderAll(); }
 function onSearchInput(v) { mockUids = null; curSearch = v.trim(); focusIdx = 0; renderAll(); }
 function toggleFocus() { focusMode = !focusMode; focusIdx = 0; renderAll(); }
@@ -796,10 +805,18 @@ window.addEventListener("DOMContentLoaded", () => {
       const rawCh = sp.get("ch");
       curChap = rawCh.startsWith("ch") ? rawCh : ("ch" + rawCh);
     }
+    if (sp.get("chs")) {
+      curChaps = sp.get("chs").split(",").map(s => {
+        const t = s.trim();
+        return t ? (t.startsWith("ch") ? t : ("ch" + t)) : "";
+      }).filter(Boolean);
+    }
     if (sp.get("tier")) curTier = sp.get("tier");
     if (sp.get("type")) curType = sp.get("type");
     if (sp.get("mode") === "wrong") curTier = "wrong";
-    if (sp.get("kp")) { curKp = sp.get("kp"); curTier = "all"; }
+    if (sp.get("kps")) { curKp = sp.get("kps"); if (!sp.get("tier")) curTier = "real_all"; }
+    else if (sp.get("kp")) { curKp = sp.get("kp"); if (!sp.get("tier")) curTier = "real_all"; }
+    if (sp.get("label")) curLabel = sp.get("label");
     if (sp.get("q")) { curSearch = sp.get("q"); document.getElementById("qSearch").value = curSearch; curTier = "all"; }
     if (sp.get("mock")) startMockPaper(parseInt(sp.get("mock"), 10) || 10);
   } catch (e) {}
