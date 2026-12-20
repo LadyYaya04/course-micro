@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学物理方法 · 第13章 拉普拉斯方程 · 打卡表</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: A4 portrait; margin: 7mm 8mm; }
+:root { --fs: 8.5pt; --lh: 1.30; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; background: #fff; font: var(--fs)/var(--lh) "Microsoft YaHei", "PingFang SC", sans-serif; }
+.sheet { max-width: 194mm; margin: auto; }
+.toolbar { margin: 0 0 2mm; padding: 1.5mm 0; border-bottom: 0.5pt solid #888; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 2px 0; }
+.controls label { margin-right: 6px; }
+button, select { font: inherit; color: inherit; background: #fff; border: 0.5pt solid #888; border-radius: 2px; padding: 1px 5px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: #f2f2f2; font-weight: bold; border-color: #222; }
+.page-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5mm; padding-bottom: .8mm; font-variant-numeric: tabular-nums; break-after: avoid; }
+h1 { font-size: 1.17em; margin: 0; }
+h2 { font-size: 1.10em; margin: 1.5mm 0 .5mm; }
+h2, .sec-row { break-after: avoid; page-break-after: avoid; }
+.two-columns .content { column-count: 2; column-gap: 5mm; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0 0 .8mm; }
+td, th { border: 0.5pt solid #888; padding: .25mm .9mm; vertical-align: top; overflow-wrap: anywhere; }
+th { text-align: left; background: #f2f2f2; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+.tick-column { width: 5mm; }
+.tick { text-align: center; padding: .28mm 0; }
+.tick input { appearance: none; display: inline-block; position: relative; vertical-align: text-bottom; padding: 0; margin: 0; width: 10px; height: 10px; border: 1px solid #222; border-radius: 0; background: #fff; cursor: pointer; }
+.tick input:checked::after { content: ""; position: absolute; left: 2px; top: 0; width: 3px; height: 6px; border: solid #000; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); }
+.code { margin-right: .45em; white-space: nowrap; }
+code { font: inherit; }
+mark { background: #ececec; color: inherit; padding: 0 1px; }
+.note { display: none; width: 12%; }
+.show-notes .note { display: table-cell; }
+.show-notes .note-column { display: table-column-group; }
+.hide-stems .stem, .hide-page-zero #page-zero, .hide-figs #figures-section { display: none; }
+.fig-refs { margin-left: .35em; white-space: nowrap; }
+.fig-ref { text-decoration: none; color: #1d4ed8; background: #eff6ff; border: 0.5pt solid #bfdbfe; border-radius: 2px; padding: 0 2.5px; margin-right: 2px; font-size: .88em; font-weight: 700; }
+.fig-ref:hover { background: #dbeafe; }
+#figures-section { margin-top: 2mm; }
+.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2.2mm; }
+.fig-card.fig-wide { grid-column: 1 / -1; }
+.force-fig-cols .fig-card.fig-wide { grid-column: auto; }
+@media screen and (max-width: 560px) { .fig-grid { grid-template-columns: 1fr; } }
+.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.4mm 1.8mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: 1mm; }
+.fig-head { display: flex; align-items: baseline; gap: 5px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .6mm; font-size: .95em; }
+.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 4px; border-radius: 2px; }
+.fig-title { font-weight: 700; }
+.fig-svg { width: 100%; overflow: hidden; }
+.fig-svg svg { width: 100%; height: auto; display: block; max-height: 145mm; }
+.fig-svg svg text, .fig-svg svg tspan { paint-order: stroke fill; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round; stroke-linecap: round; }
+.fig-formula { font-size: .85em; color: #111; border-top: 0.5pt dotted #ccc; padding-top: .5mm; }
+.fig-meta-refs { font-size: .82em; color: #333; background: #f7f7f7; padding: .4mm 1mm; border-top: 0.5pt solid #ddd; }
+.katex { font-size: 1em; }
+.katex-display { margin: .12em 0; }
+.katex-display > .katex { max-width: 100%; }
+.katex-display .katex-html { display: inline-block; }
+@media screen {
+  .sheet { padding: 0 2mm 3mm; }
+  .controls { font-size: 9pt; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { max-width: none; }
+  .fig-ref { color: #000; background: #f2f2f2; border-color: #666; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet" data-chapter="数学物理方法 · 第13章 拉普拉斯方程">
+
+<nav class="toolbar no-print" aria-label="打印设置">
+<div class="controls" style="margin-bottom:4px"><a href="../../index.html" style="text-decoration:none;color:#1d4ed8;font-weight:700;margin-right:10px">← 返回微课总目录</a><a href="../index.html" style="text-decoration:none;color:#334155;font-weight:700">☑️ 全部打卡表</a></div>
+<div class="controls" role="group" aria-label="字号">
+<button type="button" data-size="7.5">7.5pt 超省纸</button>
+<button type="button" data-size="8.5">8.5pt 紧凑</button>
+<button type="button" data-size="9.5">9.5pt 标准</button>
+<button type="button" data-size="10.5">10.5pt 舒适</button>
+<button type="button" id="smaller" aria-label="减小字号">A−</button>
+<button type="button" id="larger" aria-label="增大字号">A+</button>
+<output id="font-size" aria-live="polite">8.5pt</output>
+</div>
+<div class="controls">
+<label>行距 <select id="line-height">
+<option value="1.20">极紧 (1.20)</option><option value="1.30" selected>紧凑 (1.30)</option>
+<option value="1.42">适中 (1.42)</option></select></label>
+<label>排版 <select id="layout">
+<option value="single">单栏</option><option value="double">双栏超省纸</option></select></label>
+<label><input type="checkbox" id="show-stems" checked> 显示完整题干</label>
+<label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
+<label><input type="checkbox" id="show-figs" checked> 显示配图集</label>
+<label>配图 <select id="fig-cols">
+<option value="smart" selected>智能大图(推荐)</option><option value="1">全1列(超大)</option><option value="2">强制2列(省纸)</option></select></label>
+<label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
+<button type="button" id="print">🖨️ 打印 / 存 PDF</button>
+<button type="button" id="clear">清空勾选</button>
+</div>
+</nav>
+
+<header class="page-header"><h1>数学物理方法 · 第13章 拉普拉斯方程</h1><span>共 41 项 ｜ 配图 6 张 ｜ 完成 <span id="done">___</span> / 41 ｜ 日期 ______</span></header>
+<div class="content">
+<section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q1" aria-label="完成 Q1调和函数"></td><td><strong class="item-title"><span class="code">Q1</span>调和函数</strong><span class="detail">　$\Delta u=0$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q2" aria-label="完成 Q2狄利克雷条件"></td><td><strong class="item-title"><span class="code">Q2</span>狄利克雷条件</strong><span class="detail">　$u=f$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q3" aria-label="完成 Q3诺伊曼条件"></td><td><strong class="item-title"><span class="code">Q3</span>诺伊曼条件</strong><span class="detail">　$\partial_nu=g$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q4" aria-label="完成 Q4正弦投影"></td><td><strong class="item-title"><span class="code">Q4</span>正弦投影</strong><span class="detail">　$b_n=(2/L)\int_0^L f(x)\sin(n\pi x/L)\,dx$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q5" aria-label="完成 Q5轴对称"></td><td><strong class="item-title"><span class="code">Q5</span>轴对称</strong><span class="detail">　$\partial_\varphi u=0$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">本章术语</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:调和函数" aria-label="完成 调和函数"></td><td><strong class="item-title">调和函数</strong><span class="detail">　无热源的均匀介质在稳态满足此式。有体源改泊松方程。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:狄利克雷条件" aria-label="完成 狄利克雷条件"></td><td><strong class="item-title">狄利克雷条件</strong><span class="detail">　接地给零势。非零值先拆分。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:诺伊曼条件" aria-label="完成 诺伊曼条件"></td><td><strong class="item-title">诺伊曼条件</strong><span class="detail">　绝热给零法向导数。内边界外法向指向半径减小处。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:正弦投影" aria-label="完成 正弦投影"></td><td><strong class="item-title">正弦投影</strong><span class="detail">　两端零值用正弦。两端绝热用余弦并查零阶。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:轴对称" aria-label="完成 轴对称"></td><td><strong class="item-title">轴对称</strong><span class="detail">　绕轴转动不改边界。有方位角时保留非零角标。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:极值原理" aria-label="完成 极值原理"></td><td><strong class="item-title">极值原理</strong><span class="detail">　无源稳态的内部值无法超过整个边界的最大值。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:球谐函数" aria-label="完成 球谐函数"></td><td><strong class="item-title">球谐函数</strong><span class="detail">　球面上同时描述极角和方位角变化的角向基底。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:电位移" aria-label="完成 电位移"></td><td><strong class="item-title">电位移</strong><span class="detail">　线性各向同性介质中，介电常数乘电场强度。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:齐次化" aria-label="完成 齐次化"></td><td><strong class="item-title">齐次化</strong><span class="detail">　减去已满足部分非零边界的函数，使剩余问题更适合分离变量。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第一部分 · 核心知识点</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">第 1 页：§13.1 直角坐标叠加<span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.1" aria-label="完成 K1.1直角坐标叠加B·3级·独做"></td><td><strong class="item-title"><span class="code">K1.1</span>直角坐标叠加B·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="detail">　$\Delta u=0,\quad u=\sum_i u_i$ · $Z''=(p^2+q^2)Z$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">第 2 页：§13.2 球内外径向幂<span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a><a class="fig-ref" href="#fig-3">[图3]</a><a class="fig-ref" href="#fig-4">[图4]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.1" aria-label="完成 K2.1球内外径向幂B·3级·独做"></td><td><strong class="item-title"><span class="code">K2.1</span>球内外径向幂B·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a><a class="fig-ref" href="#fig-3">[图3]</a><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="detail">　$t=\cos\theta,\quad P_0=1,\ P_1=t,\ P_2=(3t^2-1)/2$ · $R=Ar^l+Br^{-l-1}$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.1" aria-label="完成 K3.1球面投影与对称性B·3级·独做"></td><td><strong class="item-title"><span class="code">K3.1</span>球面投影与对称性B·3级·独做</strong><span class="detail">　$c_l=\frac{2l+1}2\int_{-1}^1 f(t)P_l(t)\,dt$ · $Y_{lm}\propto P_l^{\vert m\vert}(t)e^{im\varphi}$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.1" aria-label="完成 K4.1介质球界面B·3级·独做"></td><td><strong class="item-title"><span class="code">K4.1</span>介质球界面B·3级·独做</strong><span class="detail">　$u_i=u_e$ · $\varepsilon\partial_r u_i=\varepsilon_0\partial_r u_e$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K8.1" aria-label="完成 K8.1热流相容与唯一性B·3级·独做"></td><td><strong class="item-title"><span class="code">K8.1</span>热流相容与唯一性B·3级·独做</strong><span class="detail">　$\oint_{\partial\Omega}\partial_nu\,dS=0$ · $\int_\Omega\vert\nabla w\vert^2dV=\oint w\partial_nw\,dS$（调和差函数）</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">第 3 页：§13.3 圆域与扇形<span class="fig-refs"><a class="fig-ref" href="#fig-5">[图5]</a><a class="fig-ref" href="#fig-6">[图6]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K5.1" aria-label="完成 K5.1圆域与扇形B·3级·独做"></td><td><strong class="item-title"><span class="code">K5.1</span>圆域与扇形B·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-5">[图5]</a><a class="fig-ref" href="#fig-6">[图6]</a></span><span class="detail">　$R_0=A+B\ln\rho$ · $R_\nu=A\rho^\nu+B\rho^{-\nu}$（正阶）</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K6.1" aria-label="完成 K6.1有限柱端面驱动B·3级·独做"></td><td><strong class="item-title"><span class="code">K6.1</span>有限柱端面驱动B·3级·独做</strong><span class="detail">　$Z''=k^2Z,\quad R=J_m(k\rho)$ · $J_m(ka)=0$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K7.1" aria-label="完成 K7.1有限柱侧面驱动B·3级·独做"></td><td><strong class="item-title"><span class="code">K7.1</span>有限柱侧面驱动B·3级·独做</strong><span class="detail">　$Z''=-k^2Z,\quad R=I_m(k\rho)$ · $k=n\pi/l$（两端零值）</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第二部分 · 题目追踪</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">教材例题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-1-例13-1" aria-label="完成 【例13.1】长方体顶面给温 教材 P166"></td><td><strong class="item-title">【例13.1】长方体顶面给温 教材 P166</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="stem">　长方体 $a,b,c$，侧面、底面零温，顶面 $f(x,y)$，求稳态温度。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-2-例13-2" aria-label="完成 【例13.2】均匀场中的接地球 教材 P171"></td><td><strong class="item-title">【例13.2】均匀场中的接地球 教材 P171</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="stem">　半径 $a$ 的接地导体球置于匀强电场 $E_0$ 中，求球外电势。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-3-例13-3" aria-label="完成 【例13.3】带电金属环的轴上数据 教材 P174"></td><td><strong class="item-title">【例13.3】带电金属环的轴上数据 教材 P174</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　半径 $a$ 的圆环均匀带电 $4\pi\varepsilon_0q$，求周围电势。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-11-例13-4" aria-label="完成 【例13.4】接地无限圆柱 教材 P178"></td><td><strong class="item-title">【例13.4】接地无限圆柱 教材 P178</strong><span class="stem">　半径 $a$ 的无限长接地导体圆柱处于横向匀强电场中，求柱外电势。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-12-例13-5" aria-label="完成 【例13.5】抛物面顶温 教材 P179"></td><td><strong class="item-title">【例13.5】抛物面顶温 教材 P179</strong><span class="fig-refs"><a class="fig-ref" href="#fig-6">[图6]</a></span><span class="stem">　半径 $a$、高 $l$ 的圆柱顶面温度 $T_0(1-\rho^2/a^2)$，底面和侧面零温。求稳态温度。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-13-例13-6" aria-label="完成 【例13.6】电子透镜的缝隙场 教材 P182"></td><td><strong class="item-title">【例13.6】电子透镜的缝隙场 教材 P182</strong><span class="stem">　圆筒半径 $a$，端面 $z=\pm l$ 电势 $\pm V_0$，侧面中缝 $\lvert z\rvert\le\delta$ 为 $V_0\sin(\pi z/(2\delta))$，余段为相应的 $\pm V_0$。求内部电势。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课后习题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-6-13-3" aria-label="完成 【13-3】绝缘细环分开的两半球 教材 P186"></td><td><strong class="item-title">【13-3】绝缘细环分开的两半球 教材 P186</strong><span class="stem">　半径 $a$ 的导体球壳由绝缘薄圆环分隔，两半球分别保持电势 $V_1,V_2$，求空间电势。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-7-13-4" aria-label="完成 【13-4】均匀介质球极化 教材 P186"></td><td><strong class="item-title">【13-4】均匀介质球极化 教材 P186</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="stem">　介电常数 $\varepsilon$、半径 $a$ 的介质球置于匀强电场 $E_0$ 中，外界为 $\varepsilon_0$。求内外电势。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-8-13-5" aria-label="完成 【13-5】点电荷诱导的多极场 教材 P186"></td><td><strong class="item-title">【13-5】点电荷诱导的多极场 教材 P186</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　球外点电荷 $4\pi\varepsilon_0q$ 距球心 $d&gt;a$，半径 $a$，相对介电常数 $\varepsilon_r$。求内外电势。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-9-13-6" aria-label="完成 【13-6】日照球的能量平衡 教材 P186"></td><td><strong class="item-title">【13-6】日照球的能量平衡 教材 P186</strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="stem">　半径 $a$ 的均匀球在零摄氏度空气中受平行日光照射，正对阳光处接收热流强度 $q_0$，导热系数 $k$，求球内稳定温度。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-14-13-8" aria-label="完成 【13-8】非零端温与二次侧温 教材 P186"></td><td><strong class="item-title">【13-8】非零端温与二次侧温 教材 P186</strong><span class="fig-refs"><a class="fig-ref" href="#fig-6">[图6]</a></span><span class="stem">　圆柱半径 $a$、高 $H$，上底 $u_1$、下底 $u_2$，侧面 $\frac{2u_1}{H^2}(z-H/2)z+\frac{u_2}H(H-z)$。求稳态温度。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-15-13-9" aria-label="完成 【13-9】底面均匀入热 教材 P186"></td><td><strong class="item-title">【13-9】底面均匀入热 教材 P186</strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="stem">　半径 $a$、高 $H$ 的圆柱，下底有强度 $q_0$ 的均匀热流流入，顶部和侧面零温。求柱内稳态温度，导热系数记为 $k$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-16-13-10" aria-label="完成 【13-10】常数和抛物线侧值 教材 P186–187"></td><td><strong class="item-title">【13-10】常数和抛物线侧值 教材 P186–187</strong><span class="fig-refs"><a class="fig-ref" href="#fig-6">[图6]</a></span><span class="stem">　<b>(1)</b>圆柱 $0&lt;z&lt;l,\ \rho&lt;a$，两端零值，侧面常数 $f_0$，内部有界，求调和解。 <b>(2)</b>圆柱半径 $a$、长 $l$，两端为零、侧面为 $Az(1-z/l)$，求内部调和解。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-17-13-11" aria-label="完成 【13-11】圆外无通量与扇形弧值 教材 P187"></td><td><strong class="item-title">【13-11】圆外无通量与扇形弧值 教材 P187</strong><span class="fig-refs"><a class="fig-ref" href="#fig-5">[图5]</a></span><span class="stem">　求二维调和解。<b>(1)</b> $\rho&gt;a$，方位角周期 $2\pi$，$u_\rho(a,\varphi)=0$，远场与 $u_0\rho\cos\varphi$ 的差趋零。<b>(2)</b> $0&lt;\rho&lt;a,\ 0&lt;\varphi&lt;\beta$，两直边零值，弧上 $u=f(\varphi)$，取顶点有界解。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">作业</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-4-13-1" aria-label="完成 【13-1】平方余弦配阶 教材 P185"></td><td><strong class="item-title">【13-1】平方余弦配阶 教材 P185</strong><span class="stem">　球内 $\nabla^2u=0$，$u(a,\theta)=\cos^2\theta$，球内有界。求 $u$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-5-13-2" aria-label="完成 【13-2】球内外指定径向导数 教材 P185–186"></td><td><strong class="item-title">【13-2】球内外指定径向导数 教材 P185–186</strong><span class="stem">　球面 $u_r(a,\theta)=A\cos\theta$，分别求球内、球外有界调和解。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-10-13-7" aria-label="完成 【13-7】非轴对称边界的调和延拓 教材 P186"></td><td><strong class="item-title">【13-7】非轴对称边界的调和延拓 教材 P186</strong><span class="stem">　半径 $a$ 的介质球表面电势为 <b>(1)</b> $\sin\theta\sin\varphi$，<b>(2)</b> $\sin^2\theta\cos^2\varphi$。分别求球内电势。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">变形／变式题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-18-闭卷13A" aria-label="完成 【闭卷13A】圆环缩为圆盘"></td><td><strong class="item-title">【闭卷13A】圆环缩为圆盘</strong><span class="stem">　圆环 $a&lt;r&lt;b$ 内调和，内圈为零，外圈为 $2+3\cos2\varphi$。求解并求内圈缩至一点时固定半径处的极限。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-19-闭卷13B" aria-label="完成 【闭卷13B】相邻两边同时给温"></td><td><strong class="item-title">【闭卷13B】相邻两边同时给温</strong><span class="stem">　矩形 $0&lt;x&lt;a,0&lt;y&lt;b$ 顶边温度 $\sin(\pi x/a)$，右边温度 $2\sin(2\pi y/b)$，其余零温。求稳态温度及中心值。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+</div>
+<section id="figures-section"><h2>附录 · 本章核心配图集（共 6 图 / 6 框，单框 ≤ 4 子图）</h2><div class="fig-grid">
+<figure class="fig-card" id="fig-1"><div class="fig-head"><span class="fig-badge">图 1</span><span class="fig-title">fig_ch13_01</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="矩形四边分别给值再相加" class="micro-svg" data-svg-id="f1_fig_ch13_01" data-fig-scope="f1"><rect width="640" height="300" rx="16" fill="#f3f8fa"/><text x="320" y="32" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#16324a">矩形四边分别给值再相加</text><g id="f1_fig_ch13_01_left" data-part="left" data-focus="left" tabindex="0"><rect x="17" y="47" width="296" height="232" rx="12" fill="white"/><text x="165" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">上边与下边各解一次</text><text x="165" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">横向正弦，纵向双曲</text><g transform="translate(165 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><polyline points="-121.00,-42.00 -15.00,-42.00 -15.00,42.00 -121.00,42.00 -121.00,-42.00" stroke="#16324a" stroke-width="2.5" stroke-dasharray="none"/><polyline points="-121.00,-42.00 -15.00,-42.00" stroke="#c65322" stroke-width="5" stroke-dasharray="none"/><polyline points="15.00,-42.00 121.00,-42.00 121.00,42.00 15.00,42.00 15.00,-42.00" stroke="#16324a" stroke-width="2.5" stroke-dasharray="none"/><polyline points="15.00,42.00 121.00,42.00" stroke="#c65322" stroke-width="5" stroke-dasharray="none"/></g></g><g id="f1_fig_ch13_01_right" data-part="right" data-focus="right" tabindex="0"><rect x="327" y="47" width="296" height="232" rx="12" fill="white"/><text x="475" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">左边与右边各解一次</text><text x="475" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">纵向正弦，横向双曲</text><g transform="translate(475 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><polyline points="-121.00,-42.00 -15.00,-42.00 -15.00,42.00 -121.00,42.00 -121.00,-42.00" stroke="#16324a" stroke-width="2.5" stroke-dasharray="none"/><polyline points="-121.00,-42.00 -121.00,42.00" stroke="#c65322" stroke-width="5" stroke-dasharray="none"/><polyline points="15.00,-42.00 121.00,-42.00 121.00,42.00 15.00,42.00 15.00,-42.00" stroke="#16324a" stroke-width="2.5" stroke-dasharray="none"/><polyline points="121.00,-42.00 121.00,42.00" stroke="#c65322" stroke-width="5" stroke-dasharray="none"/></g></g></svg></div><div class="fig-meta-refs">知识点：K1.1 ｜ 题目：例13.1</div></figure>
+<figure class="fig-card" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">fig_ch13_03</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="均匀场中的球" class="micro-svg" data-svg-id="f2_fig_ch13_03" data-fig-scope="f2"><rect width="640" height="300" rx="16" fill="#f3f8fa"/><text x="320" y="32" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#16324a">均匀场中的球</text><g id="f2_fig_ch13_03_left" data-part="left" data-focus="left" tabindex="0"><rect x="17" y="47" width="296" height="232" rx="12" fill="white"/><text x="165" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">接地导体球</text><text x="165" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">内场为零，球面等势</text><g transform="translate(165 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="0" cy="0" rx="57" ry="57" fill="#e4f2f7" stroke="#096b85" stroke-dasharray="none"/><polyline points="-128.00,-40.00 -65.00,-40.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-73.00,-44.00 -65.00,-40.00 -73.00,-36.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="65.00,-40.00 128.00,-40.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="120.00,-44.00 128.00,-40.00 120.00,-36.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-128.00,0.00 -65.00,0.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-73.00,-4.00 -65.00,0.00 -73.00,4.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="65.00,0.00 128.00,0.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="120.00,-4.00 128.00,0.00 120.00,4.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-128.00,40.00 -65.00,40.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-73.00,36.00 -65.00,40.00 -73.00,44.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="65.00,40.00 128.00,40.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="120.00,36.00 128.00,40.00 120.00,44.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/></g></g><g id="f2_fig_ch13_03_right" data-part="right" data-focus="right" tabindex="0"><rect x="327" y="47" width="296" height="232" rx="12" fill="white"/><text x="475" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">均匀介质球</text><text x="475" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">内场均匀，界面匹配通量</text><g transform="translate(475 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="0" cy="0" rx="57" ry="57" fill="#e4f2f7" stroke="#096b85" stroke-dasharray="none"/><polyline points="-128.00,-40.00 -65.00,-40.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-73.00,-44.00 -65.00,-40.00 -73.00,-36.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="65.00,-40.00 128.00,-40.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="120.00,-44.00 128.00,-40.00 120.00,-36.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-32.00,-40.00 32.00,-40.00" stroke="#096b85" stroke-width="2" stroke-dasharray="none"/><polyline points="24.00,-44.00 32.00,-40.00 24.00,-36.00" stroke="#096b85" stroke-width="2" stroke-dasharray="none"/><polyline points="-128.00,0.00 -65.00,0.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-73.00,-4.00 -65.00,0.00 -73.00,4.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="65.00,0.00 128.00,0.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="120.00,-4.00 128.00,0.00 120.00,4.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-32.00,0.00 32.00,0.00" stroke="#096b85" stroke-width="2" stroke-dasharray="none"/><polyline points="24.00,-4.00 32.00,0.00 24.00,4.00" stroke="#096b85" stroke-width="2" stroke-dasharray="none"/><polyline points="-128.00,40.00 -65.00,40.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-73.00,36.00 -65.00,40.00 -73.00,44.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="65.00,40.00 128.00,40.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="120.00,36.00 128.00,40.00 120.00,44.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-32.00,40.00 32.00,40.00" stroke="#096b85" stroke-width="2" stroke-dasharray="none"/><polyline points="24.00,36.00 32.00,40.00 24.00,44.00" stroke="#096b85" stroke-width="2" stroke-dasharray="none"/></g></g></svg></div><div class="fig-meta-refs">知识点：K2.1 ｜ 题目：例13.2, 13-4</div></figure>
+<figure class="fig-card" id="fig-3"><div class="fig-head"><span class="fig-badge">图 3</span><span class="fig-title">fig_ch13_04</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="轴对称源与极轴" class="micro-svg" data-svg-id="f3_fig_ch13_04" data-fig-scope="f3"><rect width="640" height="300" rx="16" fill="#f3f8fa"/><text x="320" y="32" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#16324a">轴对称源与极轴</text><g id="f3_fig_ch13_04_left" data-part="left" data-focus="left" tabindex="0"><rect x="17" y="47" width="296" height="232" rx="12" fill="white"/><text x="165" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">赤道面带电环</text><text x="165" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">上下对称，奇阶消失</text><g transform="translate(165 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="0" cy="19" rx="91" ry="27" fill="none" stroke="#096b85" stroke-dasharray="none"/><polyline points="0.00,19.00 0.00,-69.00" stroke="#16324a" stroke-width="2" stroke-dasharray="none"/><polyline points="-4.00,-61.00 0.00,-69.00 4.00,-61.00" stroke="#16324a" stroke-width="2" stroke-dasharray="none"/><polyline points="0.00,19.00 64.00,-44.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="55.49,-41.24 64.00,-44.00 61.10,-35.54" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/></g></g><g id="f3_fig_ch13_04_right" data-part="right" data-focus="right" tabindex="0"><rect x="327" y="47" width="296" height="232" rx="12" fill="white"/><text x="475" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">球外轴上点电荷</text><text x="475" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">不具镜面对称，须逐阶配系数</text><g transform="translate(475 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="-33" cy="0" rx="55" ry="55" fill="none" stroke="#096b85" stroke-dasharray="none"/><polyline points="-33.00,0.00 111.00,0.00" stroke="#16324a" stroke-width="2" stroke-dasharray="none"/><polyline points="103.00,-4.00 111.00,0.00 103.00,4.00" stroke="#16324a" stroke-width="2" stroke-dasharray="none"/><ellipse cx="86" cy="0" rx="6" ry="6" fill="#c65322" stroke="#c65322" stroke-dasharray="none"/></g></g></svg></div><div class="fig-meta-refs">知识点：K2.1 ｜ 题目：例13.3, 13-5</div></figure>
+<figure class="fig-card" id="fig-4"><div class="fig-head"><span class="fig-badge">图 4</span><span class="fig-title">fig_ch13_06</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="通量方向与热平衡" class="micro-svg" data-svg-id="f4_fig_ch13_06" data-fig-scope="f4"><rect width="640" height="300" rx="16" fill="#f3f8fa"/><text x="320" y="32" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#16324a">通量方向与热平衡</text><g id="f4_fig_ch13_06_left" data-part="left" data-focus="left" tabindex="0"><rect x="17" y="47" width="296" height="232" rx="12" fill="white"/><text x="165" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">平行日光照射球体</text><text x="165" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">先核球面净热流是否为零</text><g transform="translate(165 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="0" cy="18" rx="48" ry="48" fill="none" stroke="#096b85" stroke-dasharray="none"/><polyline points="-36.00,-70.00 -36.00,-16.75" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-32.00,-24.75 -36.00,-16.75 -40.00,-24.75" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-18.00,-70.00 -18.00,-29.50" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-14.00,-37.50 -18.00,-29.50 -22.00,-37.50" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="0.00,-70.00 0.00,-33.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="4.00,-41.00 0.00,-33.00 -4.00,-41.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="18.00,-70.00 18.00,-29.50" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="22.00,-37.50 18.00,-29.50 14.00,-37.50" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="36.00,-70.00 36.00,-16.75" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="40.00,-24.75 36.00,-16.75 32.00,-24.75" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/></g></g><g id="f4_fig_ch13_06_right" data-part="right" data-focus="right" tabindex="0"><rect x="327" y="47" width="296" height="232" rx="12" fill="white"/><text x="475" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">热量从下底流入</text><text x="475" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">向上入热要求温度向上降低</text><g transform="translate(475 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="0" cy="49" rx="72" ry="16" fill="none" stroke="#096b85" stroke-dasharray="none"/><polyline points="-72.00,49.00 -72.00,-49.00 72.00,-49.00 72.00,49.00" stroke="#096b85" stroke-width="2.5" stroke-dasharray="none"/><ellipse cx="0" cy="-49" rx="72" ry="16" fill="#d6edf3" stroke="#096b85" stroke-dasharray="none"/><polyline points="-42.00,74.00 -42.00,40.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-46.00,48.00 -42.00,40.00 -38.00,48.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="0.00,74.00 0.00,40.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-4.00,48.00 0.00,40.00 4.00,48.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="42.00,74.00 42.00,40.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="38.00,48.00 42.00,40.00 46.00,48.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/></g></g></svg></div><div class="fig-meta-refs">知识点：K2.1 ｜ 题目：13-6, 13-9</div></figure>
+<figure class="fig-card" id="fig-5"><div class="fig-head"><span class="fig-badge">图 5</span><span class="fig-title">fig_ch13_02</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="极坐标的角区间" class="micro-svg" data-svg-id="f5_fig_ch13_02" data-fig-scope="f5"><rect width="640" height="300" rx="16" fill="#f3f8fa"/><text x="320" y="32" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#16324a">极坐标的角区间</text><g id="f5_fig_ch13_02_left" data-part="left" data-focus="left" tabindex="0"><rect x="17" y="47" width="296" height="232" rx="12" fill="white"/><text x="165" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">圆盘与同心圆环</text><text x="165" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">实线外圈，虚线为可选内圈</text><g transform="translate(165 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="0" cy="0" rx="57" ry="57" fill="none" stroke="#096b85" stroke-dasharray="none"/><ellipse cx="0" cy="0" rx="27" ry="27" fill="none" stroke="#c65322" stroke-dasharray="5 4"/><polyline points="0.00,0.00 46.00,-33.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="37.17,-31.59 46.00,-33.00 41.83,-25.09" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/></g></g><g id="f5_fig_ch13_02_right" data-part="right" data-focus="right" tabindex="0"><rect x="327" y="47" width="296" height="232" rx="12" fill="white"/><text x="475" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">扇形的两条零值边</text><text x="475" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">蓝弧给值，橙边限定角频率</text><g transform="translate(475 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><polyline points="-40.00,38.00 60.00,38.00" stroke="#c65322" stroke-width="2.5" stroke-dasharray="none"/><polyline points="-40.00,38.00 -90.00,-48.60" stroke="#c65322" stroke-width="2.5" stroke-dasharray="none"/><polyline points="60.00,38.00 59.94,34.51 59.76,31.02 59.45,27.55 59.03,24.08 58.48,20.64 57.81,17.21 57.03,13.81 56.13,10.44 55.11,7.10 53.97,3.80 52.72,0.54 51.35,-2.67 49.88,-5.84 48.29,-8.95 46.60,-12.00 44.80,-14.99 42.90,-17.92 40.90,-20.78 38.80,-23.57 36.60,-26.28 34.31,-28.91 31.93,-31.47 29.47,-33.93 26.91,-36.31 24.28,-38.60 21.57,-40.80 18.78,-42.90 15.92,-44.90 12.99,-46.80 10.00,-48.60 6.95,-50.29 3.84,-51.88 0.67,-53.35 -2.54,-54.72 -5.80,-55.97 -9.10,-57.11 -12.44,-58.13 -15.81,-59.03 -19.21,-59.81 -22.64,-60.48 -26.08,-61.03 -29.55,-61.45 -33.02,-61.76 -36.51,-61.94 -40.00,-62.00 -43.49,-61.94 -46.98,-61.76 -50.45,-61.45 -53.92,-61.03 -57.36,-60.48 -60.79,-59.81 -64.19,-59.03 -67.56,-58.13 -70.90,-57.11 -74.20,-55.97 -77.46,-54.72 -80.67,-53.35 -83.84,-51.88 -86.95,-50.29 -90.00,-48.60" stroke="#096b85" stroke-width="2.5" stroke-dasharray="none"/></g></g></svg></div><div class="fig-meta-refs">知识点：K5.1 ｜ 题目：13-11</div></figure>
+<figure class="fig-card" id="fig-6"><div class="fig-head"><span class="fig-badge">图 6</span><span class="fig-title">fig_ch13_05</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="有限圆柱的给值面" class="micro-svg" data-svg-id="f6_fig_ch13_05" data-fig-scope="f6"><rect width="640" height="300" rx="16" fill="#f3f8fa"/><text x="320" y="32" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#16324a">有限圆柱的给值面</text><g id="f6_fig_ch13_05_left" data-part="left" data-focus="left" tabindex="0"><rect x="17" y="47" width="296" height="232" rx="12" fill="white"/><text x="165" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">顶面驱动，侧面为零</text><text x="165" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">径向 J，轴向双曲正弦</text><g transform="translate(165 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="0" cy="49" rx="72" ry="16" fill="none" stroke="#096b85" stroke-dasharray="none"/><polyline points="-72.00,49.00 -72.00,-49.00 72.00,-49.00 72.00,49.00" stroke="#096b85" stroke-width="2.5" stroke-dasharray="none"/><ellipse cx="0" cy="-49" rx="72" ry="16" fill="#d6edf3" stroke="#096b85" stroke-dasharray="none"/><ellipse cx="0" cy="-49" rx="72" ry="16" fill="#fce0cd" stroke="#c65322" stroke-dasharray="none"/></g></g><g id="f6_fig_ch13_05_right" data-part="right" data-focus="right" tabindex="0"><rect x="327" y="47" width="296" height="232" rx="12" fill="white"/><text x="475" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">侧面驱动，两端为零</text><text x="475" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">径向 I，轴向正弦</text><g transform="translate(475 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="0" cy="49" rx="72" ry="16" fill="none" stroke="#096b85" stroke-dasharray="none"/><polyline points="-72.00,49.00 -72.00,-49.00 72.00,-49.00 72.00,49.00" stroke="#096b85" stroke-width="2.5" stroke-dasharray="none"/><ellipse cx="0" cy="-49" rx="72" ry="16" fill="#d6edf3" stroke="#096b85" stroke-dasharray="none"/><polyline points="-72.00,-48.00 -72.00,48.00" stroke="#c65322" stroke-width="5" stroke-dasharray="none"/><polyline points="72.00,-48.00 72.00,48.00" stroke="#c65322" stroke-width="5" stroke-dasharray="none"/></g></g></svg></div><div class="fig-meta-refs">知识点：K5.1 ｜ 题目：例13.5, 13-8, 13-10</div></figure>
+</div></section>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const root = document.documentElement;
+const sheet = document.querySelector(".sheet");
+const boxes = [...document.querySelectorAll("[data-key]")];
+const storageKey = "course-print-checklist:" + sheet.dataset.chapter;
+const sizes = [...document.querySelectorAll("[data-size]")];
+let fontSize = 8.5;
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+const checked = new Set(Array.isArray(saved) ? saved : []);
+for (const box of boxes) box.checked = checked.has(box.dataset.key);
+
+function updateCount() {
+  const count = boxes.filter(box => box.checked).length;
+  byId("done").textContent = count || "___";
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(boxes.filter(box => box.checked).map(box => box.dataset.key)));
+  } catch {}
+  updateCount();
+}
+
+function fitDisplayMath() {
+  for (const display of sheet.querySelectorAll(".katex-display")) {
+    const math = display.querySelector(".katex-html");
+    if (!math || !display.clientWidth) continue;
+    math.style.zoom = "";
+    const width = math.getBoundingClientRect().width;
+    if (width > display.clientWidth) math.style.zoom = display.clientWidth / width;
+  }
+}
+
+function setFontSize(value) {
+  fontSize = Math.max(6, Math.min(16, value));
+  root.style.setProperty("--fs", fontSize.toFixed(1) + "pt");
+  byId("font-size").textContent = fontSize.toFixed(1) + "pt";
+  for (const button of sizes) button.setAttribute("aria-pressed", Number(button.dataset.size) === fontSize);
+  fitDisplayMath();
+}
+
+for (const button of sizes) button.onclick = () => setFontSize(Number(button.dataset.size));
+byId("smaller").onclick = () => setFontSize(fontSize - 0.5);
+byId("larger").onclick = () => setFontSize(fontSize + 0.5);
+byId("line-height").onchange = (e) => root.style.setProperty("--lh", e.target.value);
+byId("layout").onchange = (e) => {
+  sheet.classList.toggle("two-columns", e.target.value === "double");
+  fitDisplayMath();
+};
+byId("fig-cols").onchange = (e) => {
+  const v = e.target.value;
+  if (v === "smart") {
+    root.style.setProperty("--fig-cols", "2");
+    sheet.classList.remove("force-fig-cols");
+  } else {
+    root.style.setProperty("--fig-cols", v);
+    sheet.classList.add("force-fig-cols");
+  }
+  fitDisplayMath();
+};
+for (const [id, className, inverse] of [
+  ["show-stems", "hide-stems", true], ["show-zero", "hide-page-zero", true],
+  ["show-figs", "hide-figs", true], ["show-notes", "show-notes", false],
+]) {
+  const control = byId(id);
+  const apply = () => {
+    sheet.classList.toggle(className, control.checked !== inverse);
+    fitDisplayMath();
+  };
+  control.addEventListener("change", apply);
+  apply();
+}
+for (const box of boxes) box.addEventListener("change", save);
+byId("clear").onclick = () => {
+  for (const box of boxes) box.checked = false;
+  save();
+};
+byId("print").onclick = () => window.print();
+window.addEventListener("resize", fitDisplayMath);
+window.addEventListener("beforeprint", fitDisplayMath);
+window.addEventListener("afterprint", fitDisplayMath);
+updateCount();
+setFontSize(fontSize);
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(sheet, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}, {left: "\\[", right: "\\]", display: true},
+      ],
+      throwOnError: false,
+    });
+    fitDisplayMath();
+    if (document.fonts) document.fonts.ready.then(fitDisplayMath);
+  }
+});
+</script>
+
+</body></html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学物理方法 · 第12章 变形贝塞尔方程 · 打卡表</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: A4 portrait; margin: 7mm 8mm; }
+:root { --fs: 8.5pt; --lh: 1.30; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; background: #fff; font: var(--fs)/var(--lh) "Microsoft YaHei", "PingFang SC", sans-serif; }
+.sheet { max-width: 194mm; margin: auto; }
+.toolbar { margin: 0 0 2mm; padding: 1.5mm 0; border-bottom: 0.5pt solid #888; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 2px 0; }
+.controls label { margin-right: 6px; }
+button, select { font: inherit; color: inherit; background: #fff; border: 0.5pt solid #888; border-radius: 2px; padding: 1px 5px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: #f2f2f2; font-weight: bold; border-color: #222; }
+.page-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5mm; padding-bottom: .8mm; font-variant-numeric: tabular-nums; break-after: avoid; }
+h1 { font-size: 1.17em; margin: 0; }
+h2 { font-size: 1.10em; margin: 1.5mm 0 .5mm; }
+h2, .sec-row { break-after: avoid; page-break-after: avoid; }
+.two-columns .content { column-count: 2; column-gap: 5mm; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0 0 .8mm; }
+td, th { border: 0.5pt solid #888; padding: .25mm .9mm; vertical-align: top; overflow-wrap: anywhere; }
+th { text-align: left; background: #f2f2f2; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+.tick-column { width: 5mm; }
+.tick { text-align: center; padding: .28mm 0; }
+.tick input { appearance: none; display: inline-block; position: relative; vertical-align: text-bottom; padding: 0; margin: 0; width: 10px; height: 10px; border: 1px solid #222; border-radius: 0; background: #fff; cursor: pointer; }
+.tick input:checked::after { content: ""; position: absolute; left: 2px; top: 0; width: 3px; height: 6px; border: solid #000; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); }
+.code { margin-right: .45em; white-space: nowrap; }
+code { font: inherit; }
+mark { background: #ececec; color: inherit; padding: 0 1px; }
+.note { display: none; width: 12%; }
+.show-notes .note { display: table-cell; }
+.show-notes .note-column { display: table-column-group; }
+.hide-stems .stem, .hide-page-zero #page-zero, .hide-figs #figures-section { display: none; }
+.fig-refs { margin-left: .35em; white-space: nowrap; }
+.fig-ref { text-decoration: none; color: #1d4ed8; background: #eff6ff; border: 0.5pt solid #bfdbfe; border-radius: 2px; padding: 0 2.5px; margin-right: 2px; font-size: .88em; font-weight: 700; }
+.fig-ref:hover { background: #dbeafe; }
+#figures-section { margin-top: 2mm; }
+.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2.2mm; }
+.fig-card.fig-wide { grid-column: 1 / -1; }
+.force-fig-cols .fig-card.fig-wide { grid-column: auto; }
+@media screen and (max-width: 560px) { .fig-grid { grid-template-columns: 1fr; } }
+.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.4mm 1.8mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: 1mm; }
+.fig-head { display: flex; align-items: baseline; gap: 5px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .6mm; font-size: .95em; }
+.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 4px; border-radius: 2px; }
+.fig-title { font-weight: 700; }
+.fig-svg { width: 100%; overflow: hidden; }
+.fig-svg svg { width: 100%; height: auto; display: block; max-height: 145mm; }
+.fig-svg svg text, .fig-svg svg tspan { paint-order: stroke fill; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round; stroke-linecap: round; }
+.fig-formula { font-size: .85em; color: #111; border-top: 0.5pt dotted #ccc; padding-top: .5mm; }
+.fig-meta-refs { font-size: .82em; color: #333; background: #f7f7f7; padding: .4mm 1mm; border-top: 0.5pt solid #ddd; }
+.katex { font-size: 1em; }
+.katex-display { margin: .12em 0; }
+.katex-display > .katex { max-width: 100%; }
+.katex-display .katex-html { display: inline-block; }
+@media screen {
+  .sheet { padding: 0 2mm 3mm; }
+  .controls { font-size: 9pt; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { max-width: none; }
+  .fig-ref { color: #000; background: #f2f2f2; border-color: #666; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet" data-chapter="数学物理方法 · 第12章 变形贝塞尔方程">
+
+<nav class="toolbar no-print" aria-label="打印设置">
+<div class="controls" style="margin-bottom:4px"><a href="../../index.html" style="text-decoration:none;color:#1d4ed8;font-weight:700;margin-right:10px">← 返回微课总目录</a><a href="../index.html" style="text-decoration:none;color:#334155;font-weight:700">☑️ 全部打卡表</a></div>
+<div class="controls" role="group" aria-label="字号">
+<button type="button" data-size="7.5">7.5pt 超省纸</button>
+<button type="button" data-size="8.5">8.5pt 紧凑</button>
+<button type="button" data-size="9.5">9.5pt 标准</button>
+<button type="button" data-size="10.5">10.5pt 舒适</button>
+<button type="button" id="smaller" aria-label="减小字号">A−</button>
+<button type="button" id="larger" aria-label="增大字号">A+</button>
+<output id="font-size" aria-live="polite">8.5pt</output>
+</div>
+<div class="controls">
+<label>行距 <select id="line-height">
+<option value="1.20">极紧 (1.20)</option><option value="1.30" selected>紧凑 (1.30)</option>
+<option value="1.42">适中 (1.42)</option></select></label>
+<label>排版 <select id="layout">
+<option value="single">单栏</option><option value="double">双栏超省纸</option></select></label>
+<label><input type="checkbox" id="show-stems" checked> 显示完整题干</label>
+<label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
+<label><input type="checkbox" id="show-figs" checked> 显示配图集</label>
+<label>配图 <select id="fig-cols">
+<option value="smart" selected>智能大图(推荐)</option><option value="1">全1列(超大)</option><option value="2">强制2列(省纸)</option></select></label>
+<label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
+<button type="button" id="print">🖨️ 打印 / 存 PDF</button>
+<button type="button" id="clear">清空勾选</button>
+</div>
+</nav>
+
+<header class="page-header"><h1>数学物理方法 · 第12章 变形贝塞尔方程</h1><span>共 24 项 ｜ 配图 4 张 ｜ 完成 <span id="done">___</span> / 24 ｜ 日期 ______</span></header>
+<div class="content">
+<section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q1" aria-label="完成 Q1链式求导"></td><td><strong class="item-title"><span class="code">Q1</span>链式求导</strong><span class="detail">　$[F(kx)]'=kF'(kx)$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q2" aria-label="完成 Q2乘积求导"></td><td><strong class="item-title"><span class="code">Q2</span>乘积求导</strong><span class="detail">　$(x^pF)'=px^{p-1}F+x^pF'$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q3" aria-label="完成 Q3线性无关"></td><td><strong class="item-title"><span class="code">Q3</span>线性无关</strong><span class="detail">　$W=fg'-gf'$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q4" aria-label="完成 Q4正交权"></td><td><strong class="item-title"><span class="code">Q4</span>正交权</strong><span class="detail">　$\langle f,g\rangle=\int wfg$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">本章术语</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:链式求导" aria-label="完成 链式求导"></td><td><strong class="item-title">链式求导</strong><span class="detail">　波数为二时，导数多乘二。换成虚数也乘内导数。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:乘积求导" aria-label="完成 乘积求导"></td><td><strong class="item-title">乘积求导</strong><span class="detail">　取负一次幂时首项为负。升降阶先看幂的正负。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:线性无关" aria-label="完成 线性无关"></td><td><strong class="item-title">线性无关</strong><span class="detail">　在普通点非零才可组成基底。整数阶不能用正负阶 I 凑两支。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:正交权" aria-label="完成 正交权"></td><td><strong class="item-title">正交权</strong><span class="detail">　球体积元给出半径平方。柱体积元改为一次半径。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:虚宗量" aria-label="完成 虚宗量"></td><td><strong class="item-title">虚宗量</strong><span class="detail">　把普通柱函数的自变量换成纯虚数后，重新选取实值解。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:麦克唐纳函数" aria-label="完成 麦克唐纳函数"></td><td><strong class="item-title">麦克唐纳函数</strong><span class="detail">　修正方程中沿正实轴在远处衰减的独立解。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:球诺依曼函数" aria-label="完成 球诺依曼函数"></td><td><strong class="item-title">球诺依曼函数</strong><span class="detail">　用半整数阶第二类柱函数构成，球心发散。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:球汉开尔函数" aria-label="完成 球汉开尔函数"></td><td><strong class="item-title">球汉开尔函数</strong><span class="detail">　把两种实球函数复合成有明确传播相位的解。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第一部分 · 核心知识点</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">第 1 页：§12.1 虚宗量代换<span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a><a class="fig-ref" href="#fig-2">[图2]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.1" aria-label="完成 K1.1虚宗量代换B·3级·独做"></td><td><strong class="item-title"><span class="code">K1.1</span>虚宗量代换B·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="detail">　$x^2y''+xy'-(x^2+\nu^2)y=0$ · $I_\nu(x)=i^{-\nu}J_\nu(ix)$ · $I_\nu=\sum_{j\ge0}\frac{(x/2)^{2j+\nu}}{j!\Gamma(j+\nu+1)}$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.1" aria-label="完成 K2.1第二支与端点B·3级·独做"></td><td><strong class="item-title"><span class="code">K2.1</span>第二支与端点B·3级·独做</strong><span class="detail">　$K_\nu=\frac{\pi(I_{-\nu}-I_\nu)}{2\sin\pi\nu}$（非整数阶） · $I_\nu\sim e^x/\sqrt{2\pi x}$，$K_\nu\sim e^{-x}\sqrt{\pi/(2x)}$（固定阶、正无穷）</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.1" aria-label="完成 K3.1带幂递推B·3级·独做"></td><td><strong class="item-title"><span class="code">K3.1</span>带幂递推B·3级·独做</strong><span class="detail">　$I_\nu'=I_{\nu-1}-\nu I_\nu/x=I_{\nu+1}+\nu I_\nu/x$ · $K_\nu'=-K_{\nu-1}-\nu K_\nu/x=-K_{\nu+1}+\nu K_\nu/x$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">第 2 页：§12.2 半整数阶与球函数<span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a><a class="fig-ref" href="#fig-4">[图4]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.1" aria-label="完成 K4.1半整数阶与球函数B·3级·独做"></td><td><strong class="item-title"><span class="code">K4.1</span>半整数阶与球函数B·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="detail">　$x^2R''+2xR'+[x^2-l(l+1)]R=0$ · $R=\sqrt{\pi/(2x)}Z_{l+1/2}(x)$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K5.1" aria-label="完成 K5.1低阶与行波B·3级·独做"></td><td><strong class="item-title"><span class="code">K5.1</span>低阶与行波B·3级·独做</strong><span class="detail">　$h_l^{(1,2)}=j_l\pm i n_l$ · $\psi_{l+1}=l\psi_l/x-\psi_l'$ · $h_l^{(1,2)}\sim e^{\pm i[x-(l+1)\pi/2]}/x$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K6.1" aria-label="完成 K6.1球径向正交B·3级·独做"></td><td><strong class="item-title"><span class="code">K6.1</span>球径向正交B·3级·独做</strong><span class="detail">　$(r^2R')'+[\mu^2r^2-l(l+1)]R=0$</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第二部分 · 题目追踪</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课后习题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-1-12-1" aria-label="完成 【12-1】虚宗量带幂求导 教材 P164"></td><td><strong class="item-title">【12-1】虚宗量带幂求导 教材 P164</strong><span class="stem">　利用普通贝塞尔函数递推证明 $(x^\nu I_\nu)'=x^\nu I_{\nu-1}$ 和 $(x^{-\nu}I_\nu)'=x^{-\nu}I_{\nu+1}$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-2-12-2" aria-label="完成 【12-2】三类球函数的递推 教材 P164"></td><td><strong class="item-title">【12-2】三类球函数的递推 教材 P164</strong><span class="stem">　证明第一、二、三类球贝塞尔函数均满足 $\psi_{l-1}+\psi_{l+1}=(2l+1)\psi_l/x$ 及 $l\psi_{l-1}-(l+1)\psi_{l+1}=(2l+1)\psi_l'$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-3-12-3" aria-label="完成 【12-3】零阶和一阶初等式 教材 P164"></td><td><strong class="item-title">【12-3】零阶和一阶初等式 教材 P164</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　用球函数递推及习题 11-5、11-6 的结果，把 $l=0,1$ 的球贝塞尔、球诺依曼和两类球汉开尔函数写成初等式。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-4-12-4" aria-label="完成 【12-4】异根的加权正交 教材 P164"></td><td><strong class="item-title">【12-4】异根的加权正交 教材 P164</strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="stem">　$\mu_k$ 为 $j_l$ 正根。证明 $j_l(\mu_k r)$ 在 $(0,1)$ 对权 $r^2$ 正交。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">变形／变式题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-5-闭卷12A" aria-label="完成 【闭卷12A】实心柱壁面斜率"></td><td><strong class="item-title">【闭卷12A】实心柱壁面斜率</strong><span class="stem">　实心柱的角向一阶模满足 $x^2R''+xR'-(1+k^2x^2)R=0$，$k&gt;0$，轴上有限且 $R(a)=3$。求径向因子和壁上斜率。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-6-闭卷12B" aria-label="完成 【闭卷12B】柱外衰减与导数"></td><td><strong class="item-title">【闭卷12B】柱外衰减与导数</strong><span class="stem">　柱外 $x\ge a$ 的一阶修正贝塞尔模，波数 $k&gt;0$，壁值为 $3$，远处衰减。求壁面向外径向变化率。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+</div>
+<section id="figures-section"><h2>附录 · 本章核心配图集（共 4 图 / 4 框，单框 ≤ 4 子图）</h2><div class="fig-grid">
+<figure class="fig-card" id="fig-1"><div class="fig-head"><span class="fig-badge">图 1</span><span class="fig-title">fig_ch12_01</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="虚宗量曲线" class="micro-svg" data-svg-id="f1_fig_ch12_01" data-fig-scope="f1"><rect width="640" height="300" rx="16" fill="#f3f8fa"/><text x="320" y="32" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#16324a">虚宗量曲线</text><g id="f1_fig_ch12_01_left" data-part="left" data-focus="left" tabindex="0"><rect x="17" y="47" width="296" height="232" rx="12" fill="white"/><text x="165" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">I₀ 从 1 起步</text><text x="165" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">正轴上函数始终为正</text><g transform="translate(165 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><polyline points="-120.00,-68.00 -120.00,59.00 124.00,59.00" stroke="#7794a1" stroke-width="1.5" stroke-dasharray="none"/><polyline points="-120.00,37.00 -118.50,37.00 -117.00,36.99 -115.50,36.98 -114.00,36.97 -112.50,36.95 -111.00,36.93 -109.50,36.91 -108.00,36.88 -106.50,36.84 -105.00,36.81 -103.50,36.77 -102.00,36.72 -100.50,36.67 -99.00,36.62 -97.50,36.56 -96.00,36.50 -94.50,36.44 -93.00,36.37 -91.50,36.30 -90.00,36.22 -88.50,36.14 -87.00,36.05 -85.50,35.97 -84.00,35.87 -82.50,35.77 -81.00,35.67 -79.50,35.57 -78.00,35.46 -76.50,35.34 -75.00,35.23 -73.50,35.10 -72.00,34.98 -70.50,34.84 -69.00,34.71 -67.50,34.57 -66.00,34.42 -64.50,34.27 -63.00,34.12 -61.50,33.96 -60.00,33.80 -58.50,33.63 -57.00,33.45 -55.50,33.28 -54.00,33.09 -52.50,32.91 -51.00,32.71 -49.50,32.52 -48.00,32.31 -46.50,32.11 -45.00,31.89 -43.50,31.68 -42.00,31.45 -40.50,31.22 -39.00,30.99 -37.50,30.75 -36.00,30.51 -34.50,30.25 -33.00,30.00 -31.50,29.74 -30.00,29.47 -28.50,29.20 -27.00,28.92 -25.50,28.63 -24.00,28.34 -22.50,28.04 -21.00,27.74 -19.50,27.43 -18.00,27.11 -16.50,26.79 -15.00,26.46 -13.50,26.12 -12.00,25.78 -10.50,25.42 -9.00,25.07 -7.50,24.70 -6.00,24.33 -4.50,23.95 -3.00,23.57 -1.50,23.17 0.00,22.77 1.50,22.36 3.00,21.95 4.50,21.52 6.00,21.09 7.50,20.65 9.00,20.20 10.50,19.74 12.00,19.28 13.50,18.80 15.00,18.32 16.50,17.83 18.00,17.33 19.50,16.82 21.00,16.30 22.50,15.77 24.00,15.23 25.50,14.68 27.00,14.12 28.50,13.56 30.00,12.98 31.50,12.39 33.00,11.79 34.50,11.18 36.00,10.56 37.50,9.93 39.00,9.28 40.50,8.63 42.00,7.96 43.50,7.29 45.00,6.60 46.50,5.90 48.00,5.18 49.50,4.46 51.00,3.72 52.50,2.96 54.00,2.20 55.50,1.42 57.00,0.63 58.50,-0.18 60.00,-1.00 61.50,-1.83 63.00,-2.68 64.50,-3.54 66.00,-4.42 67.50,-5.31 69.00,-6.22 70.50,-7.14 72.00,-8.08 73.50,-9.04 75.00,-10.01 76.50,-11.00 78.00,-12.01 79.50,-13.03 81.00,-14.07 82.50,-15.13 84.00,-16.21 85.50,-17.30 87.00,-18.42 88.50,-19.55 90.00,-20.70 91.50,-21.88 93.00,-23.07 94.50,-24.28 96.00,-25.52 97.50,-26.77 99.00,-28.05 100.50,-29.35 102.00,-30.67 103.50,-32.01 105.00,-33.37 106.50,-34.76 108.00,-36.17 109.50,-37.61 111.00,-39.07 112.50,-40.56 114.00,-42.07 115.50,-43.61 117.00,-45.17 118.50,-46.76 120.00,-48.38" stroke="#096b85" stroke-width="2.5" stroke-dasharray="none"/></g></g><g id="f1_fig_ch12_01_right" data-part="right" data-focus="right" tabindex="0"><rect x="327" y="47" width="296" height="232" rx="12" fill="white"/><text x="475" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">I₁ 从 0 起步</text><text x="475" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">两阶都增长，没有正根</text><g transform="translate(475 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><polyline points="-120.00,-68.00 -120.00,59.00 124.00,59.00" stroke="#7794a1" stroke-width="1.5" stroke-dasharray="none"/><polyline points="-120.00,59.00 -118.50,58.79 -117.00,58.59 -115.50,58.38 -114.00,58.17 -112.50,57.97 -111.00,57.76 -109.50,57.55 -108.00,57.35 -106.50,57.14 -105.00,56.93 -103.50,56.72 -102.00,56.51 -100.50,56.30 -99.00,56.09 -97.50,55.88 -96.00,55.66 -94.50,55.45 -93.00,55.23 -91.50,55.02 -90.00,54.80 -88.50,54.58 -87.00,54.37 -85.50,54.15 -84.00,53.92 -82.50,53.70 -81.00,53.48 -79.50,53.25 -78.00,53.02 -76.50,52.79 -75.00,52.56 -73.50,52.33 -72.00,52.10 -70.50,51.86 -69.00,51.63 -67.50,51.39 -66.00,51.14 -64.50,50.90 -63.00,50.65 -61.50,50.41 -60.00,50.16 -58.50,49.90 -57.00,49.65 -55.50,49.39 -54.00,49.13 -52.50,48.87 -51.00,48.60 -49.50,48.33 -48.00,48.06 -46.50,47.79 -45.00,47.51 -43.50,47.23 -42.00,46.95 -40.50,46.66 -39.00,46.37 -37.50,46.08 -36.00,45.78 -34.50,45.48 -33.00,45.18 -31.50,44.87 -30.00,44.56 -28.50,44.25 -27.00,43.93 -25.50,43.60 -24.00,43.28 -22.50,42.95 -21.00,42.61 -19.50,42.27 -18.00,41.93 -16.50,41.58 -15.00,41.22 -13.50,40.86 -12.00,40.50 -10.50,40.13 -9.00,39.76 -7.50,39.38 -6.00,38.99 -4.50,38.61 -3.00,38.21 -1.50,37.81 0.00,37.40 1.50,36.99 3.00,36.57 4.50,36.15 6.00,35.72 7.50,35.28 9.00,34.84 10.50,34.39 12.00,33.93 13.50,33.47 15.00,33.00 16.50,32.52 18.00,32.04 19.50,31.54 21.00,31.04 22.50,30.54 24.00,30.02 25.50,29.50 27.00,28.97 28.50,28.43 30.00,27.88 31.50,27.33 33.00,26.76 34.50,26.19 36.00,25.60 37.50,25.01 39.00,24.41 40.50,23.80 42.00,23.18 43.50,22.55 45.00,21.91 46.50,21.26 48.00,20.60 49.50,19.93 51.00,19.25 52.50,18.55 54.00,17.85 55.50,17.13 57.00,16.40 58.50,15.66 60.00,14.91 61.50,14.15 63.00,13.37 64.50,12.58 66.00,11.78 67.50,10.97 69.00,10.14 70.50,9.30 72.00,8.44 73.50,7.57 75.00,6.69 76.50,5.79 78.00,4.87 79.50,3.95 81.00,3.00 82.50,2.04 84.00,1.06 85.50,0.07 87.00,-0.94 88.50,-1.96 90.00,-3.01 91.50,-4.07 93.00,-5.14 94.50,-6.24 96.00,-7.35 97.50,-8.49 99.00,-9.64 100.50,-10.81 102.00,-12.00 103.50,-13.21 105.00,-14.45 106.50,-15.70 108.00,-16.97 109.50,-18.27 111.00,-19.59 112.50,-20.93 114.00,-22.29 115.50,-23.67 117.00,-25.08 118.50,-26.52 120.00,-27.97" stroke="#096b85" stroke-width="2.5" stroke-dasharray="none"/></g></g></svg></div><div class="fig-meta-refs">知识点：K1.1</div></figure>
+<figure class="fig-card" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">fig_ch12_02</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="端点筛选" class="micro-svg" data-svg-id="f2_fig_ch12_02" data-fig-scope="f2"><rect width="640" height="300" rx="16" fill="#f3f8fa"/><text x="320" y="32" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#16324a">端点筛选</text><g id="f2_fig_ch12_02_left" data-part="left" data-focus="left" tabindex="0"><rect x="17" y="47" width="296" height="232" rx="12" fill="white"/><text x="165" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">I₀ 在远处增长</text><text x="165" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">含轴内域保留第一支</text><g transform="translate(165 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><polyline points="-120.00,-68.00 -120.00,59.00 124.00,59.00" stroke="#7794a1" stroke-width="1.5" stroke-dasharray="none"/><polyline points="-120.00,37.00 -118.50,37.00 -117.00,36.99 -115.50,36.98 -114.00,36.97 -112.50,36.95 -111.00,36.93 -109.50,36.91 -108.00,36.88 -106.50,36.84 -105.00,36.81 -103.50,36.77 -102.00,36.72 -100.50,36.67 -99.00,36.62 -97.50,36.56 -96.00,36.50 -94.50,36.44 -93.00,36.37 -91.50,36.30 -90.00,36.22 -88.50,36.14 -87.00,36.05 -85.50,35.97 -84.00,35.87 -82.50,35.77 -81.00,35.67 -79.50,35.57 -78.00,35.46 -76.50,35.34 -75.00,35.23 -73.50,35.10 -72.00,34.98 -70.50,34.84 -69.00,34.71 -67.50,34.57 -66.00,34.42 -64.50,34.27 -63.00,34.12 -61.50,33.96 -60.00,33.80 -58.50,33.63 -57.00,33.45 -55.50,33.28 -54.00,33.09 -52.50,32.91 -51.00,32.71 -49.50,32.52 -48.00,32.31 -46.50,32.11 -45.00,31.89 -43.50,31.68 -42.00,31.45 -40.50,31.22 -39.00,30.99 -37.50,30.75 -36.00,30.51 -34.50,30.25 -33.00,30.00 -31.50,29.74 -30.00,29.47 -28.50,29.20 -27.00,28.92 -25.50,28.63 -24.00,28.34 -22.50,28.04 -21.00,27.74 -19.50,27.43 -18.00,27.11 -16.50,26.79 -15.00,26.46 -13.50,26.12 -12.00,25.78 -10.50,25.42 -9.00,25.07 -7.50,24.70 -6.00,24.33 -4.50,23.95 -3.00,23.57 -1.50,23.17 0.00,22.77 1.50,22.36 3.00,21.95 4.50,21.52 6.00,21.09 7.50,20.65 9.00,20.20 10.50,19.74 12.00,19.28 13.50,18.80 15.00,18.32 16.50,17.83 18.00,17.33 19.50,16.82 21.00,16.30 22.50,15.77 24.00,15.23 25.50,14.68 27.00,14.12 28.50,13.56 30.00,12.98 31.50,12.39 33.00,11.79 34.50,11.18 36.00,10.56 37.50,9.93 39.00,9.28 40.50,8.63 42.00,7.96 43.50,7.29 45.00,6.60 46.50,5.90 48.00,5.18 49.50,4.46 51.00,3.72 52.50,2.96 54.00,2.20 55.50,1.42 57.00,0.63 58.50,-0.18 60.00,-1.00 61.50,-1.83 63.00,-2.68 64.50,-3.54 66.00,-4.42 67.50,-5.31 69.00,-6.22 70.50,-7.14 72.00,-8.08 73.50,-9.04 75.00,-10.01 76.50,-11.00 78.00,-12.01 79.50,-13.03 81.00,-14.07 82.50,-15.13 84.00,-16.21 85.50,-17.30 87.00,-18.42 88.50,-19.55 90.00,-20.70 91.50,-21.88 93.00,-23.07 94.50,-24.28 96.00,-25.52 97.50,-26.77 99.00,-28.05 100.50,-29.35 102.00,-30.67 103.50,-32.01 105.00,-33.37 106.50,-34.76 108.00,-36.17 109.50,-37.61 111.00,-39.07 112.50,-40.56 114.00,-42.07 115.50,-43.61 117.00,-45.17 118.50,-46.76 120.00,-48.38" stroke="#096b85" stroke-width="2.5" stroke-dasharray="none"/></g></g><g id="f2_fig_ch12_02_right" data-part="right" data-focus="right" tabindex="0"><rect x="327" y="47" width="296" height="232" rx="12" fill="white"/><text x="475" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">K₀ 在远处衰减</text><text x="475" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">无穷外域保留第二支</text><g transform="translate(475 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><polyline points="-120.00,-68.00 -120.00,59.00 124.00,59.00" stroke="#7794a1" stroke-width="1.5" stroke-dasharray="none"/><polyline points="-120.00,-42.94 -118.50,-33.73 -117.00,-26.26 -115.50,-20.00 -114.00,-14.61 -112.50,-9.91 -111.00,-5.74 -109.50,-2.01 -108.00,1.36 -106.50,4.42 -105.00,7.23 -103.50,9.81 -102.00,12.19 -100.50,14.40 -99.00,16.46 -97.50,18.38 -96.00,20.17 -94.50,21.86 -93.00,23.44 -91.50,24.94 -90.00,26.34 -88.50,27.67 -87.00,28.93 -85.50,30.13 -84.00,31.26 -82.50,32.33 -81.00,33.36 -79.50,34.33 -78.00,35.26 -76.50,36.14 -75.00,36.98 -73.50,37.79 -72.00,38.56 -70.50,39.29 -69.00,40.00 -67.50,40.67 -66.00,41.32 -64.50,41.94 -63.00,42.53 -61.50,43.10 -60.00,43.64 -58.50,44.17 -57.00,44.67 -55.50,45.16 -54.00,45.62 -52.50,46.07 -51.00,46.50 -49.50,46.91 -48.00,47.31 -46.50,47.70 -45.00,48.07 -43.50,48.42 -42.00,48.77 -40.50,49.10 -39.00,49.42 -37.50,49.72 -36.00,50.02 -34.50,50.31 -33.00,50.58 -31.50,50.85 -30.00,51.11 -28.50,51.35 -27.00,51.59 -25.50,51.83 -24.00,52.05 -22.50,52.27 -21.00,52.47 -19.50,52.68 -18.00,52.87 -16.50,53.06 -15.00,53.24 -13.50,53.42 -12.00,53.59 -10.50,53.75 -9.00,53.91 -7.50,54.07 -6.00,54.22 -4.50,54.36 -3.00,54.50 -1.50,54.64 0.00,54.77 1.50,54.89 3.00,55.02 4.50,55.14 6.00,55.25 7.50,55.36 9.00,55.47 10.50,55.57 12.00,55.68 13.50,55.77 15.00,55.87 16.50,55.96 18.00,56.05 19.50,56.14 21.00,56.22 22.50,56.30 24.00,56.38 25.50,56.46 27.00,56.53 28.50,56.60 30.00,56.67 31.50,56.74 33.00,56.81 34.50,56.87 36.00,56.93 37.50,56.99 39.00,57.05 40.50,57.11 42.00,57.16 43.50,57.21 45.00,57.26 46.50,57.31 48.00,57.36 49.50,57.41 51.00,57.45 52.50,57.50 54.00,57.54 55.50,57.58 57.00,57.62 58.50,57.66 60.00,57.70 61.50,57.74 63.00,57.77 64.50,57.81 66.00,57.84 67.50,57.87 69.00,57.91 70.50,57.94 72.00,57.97 73.50,58.00 75.00,58.02 76.50,58.05 78.00,58.08 79.50,58.10 81.00,58.13 82.50,58.15 84.00,58.18 85.50,58.20 87.00,58.22 88.50,58.24 90.00,58.27 91.50,58.29 93.00,58.31 94.50,58.32 96.00,58.34 97.50,58.36 99.00,58.38 100.50,58.40 102.00,58.41 103.50,58.43 105.00,58.45 106.50,58.46 108.00,58.48 109.50,58.49 111.00,58.50 112.50,58.52 114.00,58.53 115.50,58.54 117.00,58.56 118.50,58.57 120.00,58.58" stroke="#096b85" stroke-width="2.5" stroke-dasharray="none"/></g></g></svg></div><div class="fig-meta-refs">知识点：K1.1</div></figure>
+<figure class="fig-card" id="fig-3"><div class="fig-head"><span class="fig-badge">图 3</span><span class="fig-title">fig_ch12_03</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="球函数的零点" class="micro-svg" data-svg-id="f3_fig_ch12_03" data-fig-scope="f3"><rect width="640" height="300" rx="16" fill="#f3f8fa"/><text x="320" y="32" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#16324a">球函数的零点</text><g id="f3_fig_ch12_03_left" data-part="left" data-focus="left" tabindex="0"><rect x="17" y="47" width="296" height="232" rx="12" fill="white"/><text x="165" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">j₀ 与 j₁</text><text x="165" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">蓝为零阶，橙为一阶</text><g transform="translate(165 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><polyline points="-120.00,-68.00 -120.00,8.00 124.00,8.00" stroke="#7794a1" stroke-width="1.5" stroke-dasharray="none"/><polyline points="-120.00,-56.98 -118.50,-56.82 -117.00,-56.50 -115.50,-56.01 -114.00,-55.36 -112.50,-54.56 -111.00,-53.60 -109.50,-52.48 -108.00,-51.23 -106.50,-49.83 -105.00,-48.30 -103.50,-46.65 -102.00,-44.87 -100.50,-42.99 -99.00,-41.00 -97.50,-38.92 -96.00,-36.75 -94.50,-34.51 -93.00,-32.21 -91.50,-29.85 -90.00,-27.44 -88.50,-25.00 -87.00,-22.54 -85.50,-20.07 -84.00,-17.58 -82.50,-15.11 -81.00,-12.65 -79.50,-10.22 -78.00,-7.83 -76.50,-5.48 -75.00,-3.19 -73.50,-0.96 -72.00,1.20 -70.50,3.28 -69.00,5.28 -67.50,7.18 -66.00,8.99 -64.50,10.69 -63.00,12.28 -61.50,13.76 -60.00,15.12 -58.50,16.37 -57.00,17.49 -55.50,18.49 -54.00,19.37 -52.50,20.12 -51.00,20.75 -49.50,21.26 -48.00,21.65 -46.50,21.92 -45.00,22.08 -43.50,22.12 -42.00,22.06 -40.50,21.89 -39.00,21.62 -37.50,21.26 -36.00,20.82 -34.50,20.29 -33.00,19.69 -31.50,19.02 -30.00,18.29 -28.50,17.51 -27.00,16.68 -25.50,15.81 -24.00,14.91 -22.50,13.99 -21.00,13.04 -19.50,12.09 -18.00,11.14 -16.50,10.18 -15.00,9.24 -13.50,8.32 -12.00,7.42 -10.50,6.55 -9.00,5.71 -7.50,4.91 -6.00,4.16 -4.50,3.45 -3.00,2.80 -1.50,2.20 0.00,1.66 1.50,1.18 3.00,0.77 4.50,0.42 6.00,0.13 7.50,-0.08 9.00,-0.24 10.50,-0.32 12.00,-0.34 13.50,-0.30 15.00,-0.20 16.50,-0.03 18.00,0.19 19.50,0.46 21.00,0.79 22.50,1.17 24.00,1.58 25.50,2.04 27.00,2.54 28.50,3.06 30.00,3.61 31.50,4.19 33.00,4.78 34.50,5.39 36.00,6.00 37.50,6.62 39.00,7.24 40.50,7.85 42.00,8.45 43.50,9.03 45.00,9.60 46.50,10.15 48.00,10.66 49.50,11.15 51.00,11.61 52.50,12.03 54.00,12.42 55.50,12.76 57.00,13.07 58.50,13.32 60.00,13.54 61.50,13.71 63.00,13.83 64.50,13.91 66.00,13.94 67.50,13.92 69.00,13.86 70.50,13.76 72.00,13.61 73.50,13.43 75.00,13.20 76.50,12.94 78.00,12.65 79.50,12.32 81.00,11.97 82.50,11.59 84.00,11.19 85.50,10.77 87.00,10.34 88.50,9.90 90.00,9.44 91.50,8.99 93.00,8.53 94.50,8.07 96.00,7.62 97.50,7.18 99.00,6.75 100.50,6.34 102.00,5.94 103.50,5.57 105.00,5.22 106.50,4.89 108.00,4.60 109.50,4.33 111.00,4.09 112.50,3.89 114.00,3.72 115.50,3.58 117.00,3.48 118.50,3.42 120.00,3.39" stroke="#096b85" stroke-width="2.5" stroke-dasharray="none"/><polyline points="-120.00,7.13 -118.50,5.24 -117.00,3.36 -115.50,1.51 -114.00,-0.32 -112.50,-2.11 -111.00,-3.86 -109.50,-5.54 -108.00,-7.17 -106.50,-8.73 -105.00,-10.21 -103.50,-11.61 -102.00,-12.93 -100.50,-14.15 -99.00,-15.27 -97.50,-16.28 -96.00,-17.19 -94.50,-17.99 -93.00,-18.68 -91.50,-19.24 -90.00,-19.70 -88.50,-20.03 -87.00,-20.25 -85.50,-20.35 -84.00,-20.33 -82.50,-20.19 -81.00,-19.94 -79.50,-19.58 -78.00,-19.11 -76.50,-18.54 -75.00,-17.87 -73.50,-17.10 -72.00,-16.25 -70.50,-15.31 -69.00,-14.29 -67.50,-13.20 -66.00,-12.04 -64.50,-10.83 -63.00,-9.56 -61.50,-8.26 -60.00,-6.91 -58.50,-5.54 -57.00,-4.14 -55.50,-2.74 -54.00,-1.32 -52.50,0.09 -51.00,1.49 -49.50,2.88 -48.00,4.24 -46.50,5.58 -45.00,6.87 -43.50,8.13 -42.00,9.33 -40.50,10.48 -39.00,11.58 -37.50,12.60 -36.00,13.56 -34.50,14.45 -33.00,15.26 -31.50,16.00 -30.00,16.66 -28.50,17.23 -27.00,17.72 -25.50,18.13 -24.00,18.45 -22.50,18.69 -21.00,18.84 -19.50,18.92 -18.00,18.91 -16.50,18.83 -15.00,18.67 -13.50,18.44 -12.00,18.14 -10.50,17.78 -9.00,17.36 -7.50,16.88 -6.00,16.35 -4.50,15.77 -3.00,15.15 -1.50,14.50 0.00,13.81 1.50,13.10 3.00,12.37 4.50,11.63 6.00,10.87 7.50,10.11 9.00,9.36 10.50,8.61 12.00,7.88 13.50,7.16 15.00,6.46 16.50,5.79 18.00,5.16 19.50,4.55 21.00,3.99 22.50,3.46 24.00,2.98 25.50,2.55 27.00,2.16 28.50,1.83 30.00,1.55 31.50,1.32 33.00,1.14 34.50,1.02 36.00,0.96 37.50,0.94 39.00,0.98 40.50,1.07 42.00,1.21 43.50,1.40 45.00,1.63 46.50,1.91 48.00,2.23 49.50,2.58 51.00,2.97 52.50,3.39 54.00,3.83 55.50,4.30 57.00,4.79 58.50,5.30 60.00,5.81 61.50,6.34 63.00,6.86 64.50,7.39 66.00,7.92 67.50,8.43 69.00,8.94 70.50,9.43 72.00,9.90 73.50,10.35 75.00,10.77 76.50,11.17 78.00,11.54 79.50,11.88 81.00,12.18 82.50,12.45 84.00,12.68 85.50,12.87 87.00,13.02 88.50,13.13 90.00,13.21 91.50,13.24 93.00,13.23 94.50,13.18 96.00,13.10 97.50,12.98 99.00,12.82 100.50,12.63 102.00,12.40 103.50,12.15 105.00,11.87 106.50,11.56 108.00,11.23 109.50,10.88 111.00,10.51 112.50,10.13 114.00,9.74 115.50,9.34 117.00,8.93 118.50,8.53 120.00,8.12" stroke="#c65322" stroke-width="2.5" stroke-dasharray="none"/></g></g><g id="f3_fig_ch12_03_right" data-part="right" data-focus="right" tabindex="0"><rect x="327" y="47" width="296" height="232" rx="12" fill="white"/><text x="475" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">n₀ 与 n₁</text><text x="475" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">两支在原点发散，图略去近零段</text><g transform="translate(475 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><polyline points="-120.00,-68.00 -120.00,8.00 124.00,8.00" stroke="#7794a1" stroke-width="1.5" stroke-dasharray="none"/><polyline points="-120.00,18.54 -118.50,14.43 -117.00,10.70 -115.50,7.33 -114.00,4.28 -112.50,1.53 -111.00,-0.94 -109.50,-3.15 -108.00,-5.12 -106.50,-6.86 -105.00,-8.38 -103.50,-9.70 -102.00,-10.81 -100.50,-11.74 -99.00,-12.49 -97.50,-13.07 -96.00,-13.49 -94.50,-13.75 -93.00,-13.87 -91.50,-13.84 -90.00,-13.69 -88.50,-13.41 -87.00,-13.01 -85.50,-12.51 -84.00,-11.90 -82.50,-11.21 -81.00,-10.42 -79.50,-9.57 -78.00,-8.64 -76.50,-7.65 -75.00,-6.61 -73.50,-5.52 -72.00,-4.39 -70.50,-3.23 -69.00,-2.05 -67.50,-0.85 -66.00,0.36 -64.50,1.56 -63.00,2.77 -61.50,3.96 -60.00,5.14 -58.50,6.29 -57.00,7.42 -55.50,8.51 -54.00,9.56 -52.50,10.57 -51.00,11.53 -49.50,12.44 -48.00,13.30 -46.50,14.09 -45.00,14.83 -43.50,15.50 -42.00,16.10 -40.50,16.64 -39.00,17.11 -37.50,17.51 -36.00,17.84 -34.50,18.10 -33.00,18.30 -31.50,18.42 -30.00,18.48 -28.50,18.47 -27.00,18.39 -25.50,18.26 -24.00,18.06 -22.50,17.81 -21.00,17.50 -19.50,17.14 -18.00,16.73 -16.50,16.28 -15.00,15.79 -13.50,15.26 -12.00,14.69 -10.50,14.10 -9.00,13.49 -7.50,12.85 -6.00,12.20 -4.50,11.53 -3.00,10.86 -1.50,10.18 0.00,9.51 1.50,8.84 3.00,8.17 4.50,7.52 6.00,6.89 7.50,6.27 9.00,5.68 10.50,5.11 12.00,4.57 13.50,4.06 15.00,3.59 16.50,3.15 18.00,2.75 19.50,2.39 21.00,2.08 22.50,1.80 24.00,1.57 25.50,1.38 27.00,1.23 28.50,1.13 30.00,1.08 31.50,1.07 33.00,1.10 34.50,1.17 36.00,1.28 37.50,1.44 39.00,1.63 40.50,1.86 42.00,2.12 43.50,2.42 45.00,2.74 46.50,3.10 48.00,3.47 49.50,3.87 51.00,4.29 52.50,4.73 54.00,5.18 55.50,5.64 57.00,6.11 58.50,6.58 60.00,7.06 61.50,7.53 63.00,8.00 64.50,8.46 66.00,8.92 67.50,9.36 69.00,9.79 70.50,10.20 72.00,10.59 73.50,10.96 75.00,11.30 76.50,11.63 78.00,11.92 79.50,12.19 81.00,12.42 82.50,12.63 84.00,12.80 85.50,12.95 87.00,13.06 88.50,13.13 90.00,13.18 91.50,13.19 93.00,13.17 94.50,13.12 96.00,13.03 97.50,12.92 99.00,12.77 100.50,12.60 102.00,12.41 103.50,12.18 105.00,11.94 106.50,11.67 108.00,11.38 109.50,11.08 111.00,10.76 112.50,10.43 114.00,10.08 115.50,9.73 117.00,9.37 118.50,9.00 120.00,8.63" stroke="#096b85" stroke-width="2.5" stroke-dasharray="none"/><polyline points="-120.00,62.79 -118.50,57.52 -117.00,52.81 -115.50,48.52 -114.00,44.60 -112.50,40.97 -111.00,37.59 -109.50,34.42 -108.00,31.43 -106.50,28.60 -105.00,25.91 -103.50,23.36 -102.00,20.93 -100.50,18.60 -99.00,16.39 -97.50,14.28 -96.00,12.28 -94.50,10.37 -93.00,8.56 -91.50,6.85 -90.00,5.23 -88.50,3.72 -87.00,2.30 -85.50,0.98 -84.00,-0.24 -82.50,-1.37 -81.00,-2.39 -79.50,-3.32 -78.00,-4.14 -76.50,-4.87 -75.00,-5.50 -73.50,-6.03 -72.00,-6.47 -70.50,-6.81 -69.00,-7.06 -67.50,-7.22 -66.00,-7.29 -64.50,-7.28 -63.00,-7.18 -61.50,-7.01 -60.00,-6.75 -58.50,-6.42 -57.00,-6.03 -55.50,-5.57 -54.00,-5.05 -52.50,-4.47 -51.00,-3.84 -49.50,-3.16 -48.00,-2.44 -46.50,-1.68 -45.00,-0.89 -43.50,-0.07 -42.00,0.77 -40.50,1.62 -39.00,2.49 -37.50,3.37 -36.00,4.25 -34.50,5.13 -33.00,6.00 -31.50,6.87 -30.00,7.71 -28.50,8.54 -27.00,9.34 -25.50,10.11 -24.00,10.85 -22.50,11.56 -21.00,12.23 -19.50,12.86 -18.00,13.44 -16.50,13.98 -15.00,14.47 -13.50,14.91 -12.00,15.30 -10.50,15.64 -9.00,15.93 -7.50,16.16 -6.00,16.34 -4.50,16.47 -3.00,16.54 -1.50,16.56 0.00,16.53 1.50,16.45 3.00,16.32 4.50,16.14 6.00,15.92 7.50,15.65 9.00,15.35 10.50,15.00 12.00,14.62 13.50,14.21 15.00,13.77 16.50,13.30 18.00,12.80 19.50,12.29 21.00,11.76 22.50,11.22 24.00,10.67 25.50,10.11 27.00,9.55 28.50,8.99 30.00,8.43 31.50,7.88 33.00,7.34 34.50,6.81 36.00,6.30 37.50,5.81 39.00,5.33 40.50,4.89 42.00,4.46 43.50,4.07 45.00,3.71 46.50,3.37 48.00,3.08 49.50,2.81 51.00,2.58 52.50,2.39 54.00,2.24 55.50,2.12 57.00,2.04 58.50,2.00 60.00,1.99 61.50,2.02 63.00,2.09 64.50,2.19 66.00,2.33 67.50,2.50 69.00,2.70 70.50,2.93 72.00,3.18 73.50,3.47 75.00,3.78 76.50,4.11 78.00,4.45 79.50,4.82 81.00,5.20 82.50,5.59 84.00,5.99 85.50,6.40 87.00,6.82 88.50,7.23 90.00,7.65 91.50,8.06 93.00,8.47 94.50,8.86 96.00,9.25 97.50,9.63 99.00,9.99 100.50,10.33 102.00,10.66 103.50,10.96 105.00,11.25 106.50,11.51 108.00,11.75 109.50,11.96 111.00,12.14 112.50,12.29 114.00,12.42 115.50,12.52 117.00,12.59 118.50,12.63 120.00,12.64" stroke="#c65322" stroke-width="2.5" stroke-dasharray="none"/></g></g></svg></div><div class="fig-meta-refs">知识点：K4.1 ｜ 题目：12-3</div></figure>
+<figure class="fig-card" id="fig-4"><div class="fig-head"><span class="fig-badge">图 4</span><span class="fig-title">fig_ch12_04</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="球壳积分权" class="micro-svg" data-svg-id="f4_fig_ch12_04" data-fig-scope="f4"><rect width="640" height="300" rx="16" fill="#f3f8fa"/><text x="320" y="32" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#16324a">球壳积分权</text><g id="f4_fig_ch12_04_left" data-part="left" data-focus="left" tabindex="0"><rect x="17" y="47" width="296" height="232" rx="12" fill="white"/><text x="165" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">柱壳的权为半径</text><text x="165" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">柱壳侧面积随半径增长</text><g transform="translate(165 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="0" cy="49" rx="72" ry="16" fill="none" stroke="#096b85" stroke-dasharray="none"/><polyline points="-72.00,49.00 -72.00,-49.00 72.00,-49.00 72.00,49.00" stroke="#096b85" stroke-width="2.5" stroke-dasharray="none"/><ellipse cx="0" cy="-49" rx="72" ry="16" fill="#d6edf3" stroke="#096b85" stroke-dasharray="none"/><polyline points="-110.00,66.00 -110.00,-58.00" stroke="#16324a" stroke-width="1" stroke-dasharray="none"/><polyline points="-110.00,66.00 -108.83,62.17 -107.67,58.33 -106.50,54.50 -105.33,50.67 -104.17,46.83 -103.00,43.00 -101.83,39.17 -100.67,35.33 -99.50,31.50 -98.33,27.67 -97.17,23.83 -96.00,20.00 -94.83,16.17 -93.67,12.33 -92.50,8.50 -91.33,4.67 -90.17,0.83 -89.00,-3.00 -87.83,-6.83 -86.67,-10.67 -85.50,-14.50 -84.33,-18.33 -83.17,-22.17 -82.00,-26.00 -80.83,-29.83 -79.67,-33.67 -78.50,-37.50 -77.33,-41.33 -76.17,-45.17 -75.00,-49.00" stroke="#c65322" stroke-width="2.5" stroke-dasharray="none"/></g></g><g id="f4_fig_ch12_04_right" data-part="right" data-focus="right" tabindex="0"><rect x="327" y="47" width="296" height="232" rx="12" fill="white"/><text x="475" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">球壳的权为半径平方</text><text x="475" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">球壳面积随半径平方增长</text><g transform="translate(475 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="0" cy="0" rx="57" ry="57" fill="none" stroke="#096b85" stroke-dasharray="none"/><ellipse cx="0" cy="0" rx="57" ry="16" fill="none" stroke="#c65322" stroke-dasharray="none"/><polyline points="-110.00,66.00 -110.00,-58.00" stroke="#16324a" stroke-width="1" stroke-dasharray="none"/><polyline points="-110.00,66.00 -108.83,65.87 -107.67,65.49 -106.50,64.85 -105.33,63.96 -104.17,62.81 -103.00,61.40 -101.83,59.74 -100.67,57.82 -99.50,55.65 -98.33,53.22 -97.17,50.54 -96.00,47.60 -94.83,44.41 -93.67,40.96 -92.50,37.25 -91.33,33.29 -90.17,29.07 -89.00,24.60 -87.83,19.87 -86.67,14.89 -85.50,9.65 -84.33,4.16 -83.17,-1.59 -82.00,-7.60 -80.83,-13.86 -79.67,-20.38 -78.50,-27.15 -77.33,-34.18 -76.17,-41.46 -75.00,-49.00" stroke="#c65322" stroke-width="2.5" stroke-dasharray="none"/></g></g></svg></div><div class="fig-meta-refs">知识点：K4.1 ｜ 题目：12-4</div></figure>
+</div></section>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const root = document.documentElement;
+const sheet = document.querySelector(".sheet");
+const boxes = [...document.querySelectorAll("[data-key]")];
+const storageKey = "course-print-checklist:" + sheet.dataset.chapter;
+const sizes = [...document.querySelectorAll("[data-size]")];
+let fontSize = 8.5;
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+const checked = new Set(Array.isArray(saved) ? saved : []);
+for (const box of boxes) box.checked = checked.has(box.dataset.key);
+
+function updateCount() {
+  const count = boxes.filter(box => box.checked).length;
+  byId("done").textContent = count || "___";
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(boxes.filter(box => box.checked).map(box => box.dataset.key)));
+  } catch {}
+  updateCount();
+}
+
+function fitDisplayMath() {
+  for (const display of sheet.querySelectorAll(".katex-display")) {
+    const math = display.querySelector(".katex-html");
+    if (!math || !display.clientWidth) continue;
+    math.style.zoom = "";
+    const width = math.getBoundingClientRect().width;
+    if (width > display.clientWidth) math.style.zoom = display.clientWidth / width;
+  }
+}
+
+function setFontSize(value) {
+  fontSize = Math.max(6, Math.min(16, value));
+  root.style.setProperty("--fs", fontSize.toFixed(1) + "pt");
+  byId("font-size").textContent = fontSize.toFixed(1) + "pt";
+  for (const button of sizes) button.setAttribute("aria-pressed", Number(button.dataset.size) === fontSize);
+  fitDisplayMath();
+}
+
+for (const button of sizes) button.onclick = () => setFontSize(Number(button.dataset.size));
+byId("smaller").onclick = () => setFontSize(fontSize - 0.5);
+byId("larger").onclick = () => setFontSize(fontSize + 0.5);
+byId("line-height").onchange = (e) => root.style.setProperty("--lh", e.target.value);
+byId("layout").onchange = (e) => {
+  sheet.classList.toggle("two-columns", e.target.value === "double");
+  fitDisplayMath();
+};
+byId("fig-cols").onchange = (e) => {
+  const v = e.target.value;
+  if (v === "smart") {
+    root.style.setProperty("--fig-cols", "2");
+    sheet.classList.remove("force-fig-cols");
+  } else {
+    root.style.setProperty("--fig-cols", v);
+    sheet.classList.add("force-fig-cols");
+  }
+  fitDisplayMath();
+};
+for (const [id, className, inverse] of [
+  ["show-stems", "hide-stems", true], ["show-zero", "hide-page-zero", true],
+  ["show-figs", "hide-figs", true], ["show-notes", "show-notes", false],
+]) {
+  const control = byId(id);
+  const apply = () => {
+    sheet.classList.toggle(className, control.checked !== inverse);
+    fitDisplayMath();
+  };
+  control.addEventListener("change", apply);
+  apply();
+}
+for (const box of boxes) box.addEventListener("change", save);
+byId("clear").onclick = () => {
+  for (const box of boxes) box.checked = false;
+  save();
+};
+byId("print").onclick = () => window.print();
+window.addEventListener("resize", fitDisplayMath);
+window.addEventListener("beforeprint", fitDisplayMath);
+window.addEventListener("afterprint", fitDisplayMath);
+updateCount();
+setFontSize(fontSize);
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(sheet, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}, {left: "\\[", right: "\\]", display: true},
+      ],
+      throwOnError: false,
+    });
+    fitDisplayMath();
+    if (document.fonts) document.fonts.ready.then(fitDisplayMath);
+  }
+});
+</script>
+
+</body></html>

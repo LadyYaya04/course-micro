@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学物理方法 · 总的出题预测与考点权重作战大盘</title>
+<style>
+:root{
+  --bg:#f6f5f0;--paper:#ffffff;--ink:#0f172a;--muted:#64748b;--rule:#e2e0d8;
+  --pri:#1d4ed8;--pri-bg:#eff6ff;--gold:#b45309;--gold-bg:#fffbeb;
+  --red:#dc2626;--red-bg:#fef2f2;--ok:#15803d;--ok-bg:#f0fdf4;--teal:#0f766e;--teal-bg:#f0fdfa;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.8px/1.66 var(--sans);padding-bottom:68px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(246,245,240,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.top-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.nav-pill{text-decoration:none;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;border:1px solid #bfdbfe;background:var(--pri-bg);color:var(--pri)}
+.nav-pill.drill{background:var(--teal-bg);color:var(--teal);border-color:#99f6e4;font-weight:800}
+.brand h1{font-size:18px;margin:0;font-weight:800}
+.main{max-width:1240px;margin:16px auto;padding:0 16px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--paper);border:1.5px solid var(--rule);border-radius:16px;padding:18px 20px;box-shadow:0 3px 12px rgba(15,23,42,.03)}
+.hero-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.h-title{font-size:20px;font-weight:800;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.meta-list{margin:0;padding-left:18px;font-size:13.5px;color:#334155;display:flex;flex-direction:column;gap:5px}
+.ev-badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.eb{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#f8fafc;border:1px solid #cbd5e1;color:#334155}
+.eb.hi{background:var(--gold-bg);border-color:#fcd34d;color:var(--gold)}
+.eb.new{background:#dcfce7;border-color:#86efac;color:#166534}
+.ch-bars{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.ch-row{display:grid;grid-template-columns:150px 1fr 56px;gap:8px;align-items:center;font-size:12.8px}
+.ch-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:#334155}
+.bar-bg{height:10px;background:#f1f5f9;border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#2563eb,#0f766e);border-radius:99px}
+.sec-hd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sec-hd h2{margin:0;font-size:17.5px;font-weight:800}
+.mock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
+.slot-card{border:1.5px solid #e2e8f0;border-radius:12px;padding:13px 15px;background:#fcfcfd;display:flex;flex-direction:column;gap:8px}
+.slot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.slot-ttl{font-size:14px;font-weight:800;color:#0f172a}
+.pts-pill{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:#fee2e2;color:#991b1b;white-space:nowrap}
+.pick-item{font-size:13px;padding:7px 10px;background:#fff;border:1px solid #e2e8f0;border-radius:9px;display:flex;flex-direction:column;gap:3px}
+.filter-bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:12px}
+.fpill{border:1.5px solid var(--rule);background:#fff;color:#334155;font:inherit;font-size:12.8px;font-weight:700;padding:4px 11px;border-radius:99px;cursor:pointer}
+.fpill.on{background:#0f172a;color:#fff;border-color:#0f172a}
+.kp-card{border:1.5px solid var(--rule);border-radius:14px;padding:15px 18px;margin-bottom:12px;background:#fff;transition:border-color .15s}
+.kp-card:hover{border-color:#94a3b8}
+.kp-card.roi-hot{border-color:#f59e0b;box-shadow:0 3px 14px rgba(245,158,11,.10)}
+.kp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.kp-title{font-size:16px;font-weight:800;color:#0f172a;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.rank-num{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:7px;background:#0f172a;color:#fff;font-size:12.5px;font-weight:800}
+.rbadge{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:6px}
+.rb-core{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+.rb-found{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.rb-draw{background:#e0e7ff;color:#3730a3;border:1px solid #c7d2fe}
+.rb-obj{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
+.metrics-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0}
+.m-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 12px}
+.m-lbl{font-size:11.5px;color:var(--muted);font-weight:700}
+.m-val{font-size:18px;font-weight:800;color:#0f172a;margin-top:2px}
+.m-sub{font-size:11.5px;color:#64748b}
+.qt-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;margin-top:5px;background:#e2e8f0}
+.qt-seg.obj{background:#3b82f6}
+.qt-seg.short{background:#eab308}
+.qt-seg.draw{background:#8b5cf6}
+.qt-seg.calc{background:#ef4444}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:10px}
+.sim-box{padding:10px 13px;border-radius:10px;font-size:13.3px;line-height:1.65}
+.sim-box.chain{background:#f0f9ff;border:1px solid #bae6fd;color:#0c4a6e}
+.sim-box.trap{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
+.sim-box.def{background:#faf5ff;border:1px solid #e9d5ff;color:#4c1d95}
+.kp-foot{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--muted)}
+.act-btn{text-decoration:none;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;padding:6px 14px;border-radius:99px;background:var(--teal);color:#fff;border:none;cursor:pointer}
+.act-btn:hover{background:#115e59}
+.act-btn.pending{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;cursor:default}
+@media print{.topbar,.filter-bar,.act-btn{display:none !important}body{background:#fff}.card,.kp-card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-in">
+    <div class="brand">
+      <a class="nav-pill" href="index.html">← 科目微课目录</a>
+      <a class="nav-pill" href="../../实战微课_总目录.html">🏠 全科总目录</a>
+      <a class="nav-pill drill" href="drill_all.html">📝 打开本科纯粹刷题总题库</a>
+      <h1>🎯 《数学物理方法》总的出题预测与考点权重作战大盘</h1>
+    </div>
+    <button class="fpill" onclick="window.print()">🖨️ 打印考前作战表</button>
+  </div>
+</header>
+
+<main class="main">
+  <section class="card hero-grid">
+    <div>
+      <h2 class="h-title">🧭 多维证据扫描与预测口径总览</h2>
+      <ul class="meta-list" id="heroMeta"></ul>
+      <div class="ev-badges" id="evBadges"></div>
+      <div style="margin-top:10px;padding:8px 12px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;font-size:12.6px;color:#92400e">
+        🔄 <strong>资料随时增补机制：</strong>你后续往《数学物理方法》文件夹新增任何 PPT、试卷、作业照片或录音后，双击根目录 <code>一键更新出题预测与刷题库.bat</code> 即可自动重扫并刷新本大盘与 Markdown 底稿（也可在 <code>数学物理方法/考试预测/考纲与补充说明.json</code> 手写补充老师口头重点）。
+      </div>
+    </div>
+    <div>
+      <div style="font-size:15px;font-weight:800;margin-bottom:6px">📊 各章节预计占分权重（合计 100.0%）</div>
+      <div class="ch-bars" id="chapBars"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sec-hd">
+      <h2>📋 100 分整卷结构与模拟押题预测卷</h2>
+      <a class="nav-pill drill" href="drill_all.html?mock=10">🎲 去纯粹刷题库随机抽 10 题闭卷自测 →</a>
+    </div>
+    <div id="paperNote" style="font-size:13px;color:#475569;margin-bottom:10px"></div>
+    <div class="mock-grid" id="mockGrid"></div>
+  </section>
+
+  <section class="card">
+    <div class="sec-hd">
+      <h2>🔥 各知识点出题概率 · 占分比例 · 基石度 · 计算与变形模拟分析</h2>
+      <span id="liveRoiSummary" style="font-size:13px;font-weight:700;color:#b45309"></span>
+    </div>
+    <div class="filter-bar" id="kpFilterBar"></div>
+    <div id="kpList"></div>
+  </section>
+</main>
+
+<script>
+const DATA = {"subject":"数学物理方法","generated_at":"2026-12-20 13:45","scope_rule":"用户划定林福民《数学物理方法简明教程（第二版）》第 1–14 章全覆盖（官方参考总学时 51 学时；第 15–17 章选读排除）","calibration_level":"实际作业 28 大题(79 卡) + 课堂实讲录音 + 林福民 51 学时官方分配 + 无作业章课本例题兜底级（本地暂无历年真题；达朗贝尔行波法/格林函数/保角变换属第 15–17 章已纠偏排除）","paper_structure":{"summary":"闭卷 100 分（按林福民教材官方 51 学时分配校准：第 1–6 章复变与积分变换 20 学时约 35–40 分 + 第 7–8 章一维方程 12 学时约 25 分 + 第 9–12 章级数与特殊函数 12 学时约 20–25 分 + 第 13–14 章拉普拉斯/亥姆霍兹 7 学时约 12–15 分）","slots":[{"title":"一、选择/填空基础题（约 25–30 分：复数区域与多值支点、解析/孤立奇点、δ 函数与拉氏/傅氏性质、常点/正则奇点判断、勒让德/贝塞尔递推与正交值、定解条件列写）","type":"obj","points":28,"count":6},{"title":"二、大题 1 · 复变计算（C-R 构造 / 柯西高阶导数 / 洛朗展开 / 留数算实积分，15 分：实际作业最密集）","type":"calc","points":15,"count":1,"prefer_chs":[2,4]},{"title":"三、大题 2 · 拉氏变换解 ODE 初值 或 傅里叶级数/积分变换（12 分：有作业支撑，亦可融入第 7–8 章）","type":"calc","points":12,"count":1,"prefer_chs":[5]},{"title":"四、大题 3 · 一维波动方程（弦/杆振动）或一维输运(热传导)分离变量法（20 分：12 学时绝对核心；含非齐次边界齐次化 §7.4 / 阻尼 §7.5 / 傅氏无界输运 §8.3）","type":"calc","points":20,"count":1,"prefer_chs":[7]},{"title":"五、大题 4 · 级数解法（常点/正则奇点 Frobenius 指标方程与递推）或勒让德/贝塞尔展开推导（12 分：录音点名重点 9-2/9-4 及大题展开技巧）","type":"calc","points":12,"count":1,"prefer_chs":[9]},{"title":"六、大题 5 · 球坐标轴对称拉普拉斯方程（第 13 章为主，作业 13-1/13-2/13-7 + P_l(cosθ) 配系数；第 14 章亥姆霍兹只考标准形式）（13 分）","type":"calc","points":13,"count":1,"prefer_chs":[13,14]}],"audit_note":"已按用户核定规则执行：① 有作业章节（第 1–6、9、13 章，共 28 个大题号/79 张题卡，同大题未点名小题同等重要）以实际作业为第一优先、课本例题降位保留；② 无作业章节（第 7–8、10、11、12、14 章）靠林福民课本例题与课堂录音兜底；③ 已纠偏排除属选读第 15–17 章的达朗贝尔行波法/格林函数/保角变换；④ 结合 4 份录音纪要原话：『考试要简单一些，不需要过于复杂的步骤计算』（11月17日）、『递推/收敛性/展开技巧为大题失分点』（勒让德与柱函数）、『贝塞尔 z=0 正则奇点为重点、作业 9-2/9-4』（级数解法）。注：12月15日与11月17日《笔记.docx》为空文件。"},"excluded_notes":["第 15 章《行波与散射问题》（含达朗贝尔行波法）、第 16 章《格林函数法》、第 17 章《保角变换及应用》：不在第 1–14 章考纲范围内，已纠偏排除（基本不考）。","第 12 章《变形贝塞尔方程》与第 14 章《亥姆霍兹方程》目前无布置作业，51 学时下通常不单独出偏难计算大题，主要作为工具/标准形式留作低权重兜底。"],"manifest":{"subject":"数学物理方法","updated_at":"2026-12-20 13:45:55","manifest_hash":"33a5ec3d5e2a","counts":{"ppt":0,"past_exam":0,"homework":1,"recording":11,"rev_recording":0,"textbook":27,"draft":14,"other":14},"ppt_chapters_detected":[],"diff_since_last":{"added":[],"modified":[],"removed":[]},"files":{"两周复习与首课练习.pdf":{"kind":"textbook","size":288184,"mtime":"2026-12-14 17:14","sha256":"42b48780a46d82f0"},"实战讲义底稿/第10章_勒让德多项式_实战讲义底稿.md":{"kind":"draft","size":30939,"mtime":"2026-12-20 12:42","sha256":"04b730578d5df45f"},"实战讲义底稿/第11章_柱函数_实战讲义底稿.md":{"kind":"draft","size":30992,"mtime":"2026-12-20 12:42","sha256":"0e467fecaca21ee8"},"实战讲义底稿/第12章_变形贝塞尔方程_实战讲义底稿.md":{"kind":"draft","size":18812,"mtime":"2026-12-20 12:42","sha256":"616c776ee108650b"},"实战讲义底稿/第13章_拉普拉斯方程_实战讲义底稿.md":{"kind":"draft","size":43223,"mtime":"2026-12-20 12:42","sha256":"b54bc95868cd9824"},"实战讲义底稿/第14章_亥姆霍兹方程_实战讲义底稿.md":{"kind":"draft","size":26123,"mtime":"2026-12-20 12:42","sha256":"b954fc823580ef15"},"实战讲义底稿/第1章_复数与复变函数_实战讲义底稿.md":{"kind":"draft","size":160472,"mtime":"2026-12-20 12:42","sha256":"3f36d99fa9cbe710"},"实战讲义底稿/第2章_复变函数微积分_实战讲义底稿.md":{"kind":"draft","size":177100,"mtime":"2026-12-20 12:42","sha256":"4b68e376f4fceecd"},"实战讲义底稿/第3章_复变函数的幂级数展开_实战讲义底稿.md":{"kind":"draft","size":169604,"mtime":"2026-12-20 12:42","sha256":"0cf801161b3ab931"},"实战讲义底稿/第4章_留数及其应用_实战讲义底稿.md":{"kind":"draft","size":162946,"mtime":"2026-12-20 12:42","sha256":"30924cc4f8a5bb52"},"实战讲义底稿/第5章_拉普拉斯变换及其应用_实战讲义底稿.md":{"kind":"draft","size":145531,"mtime":"2026-12-20 12:42","sha256":"b6a5f2da9d5aface"},"实战讲义底稿/第6章_傅里叶级数和傅里叶积分变换_实战讲义底稿.md":{"kind":"draft","size":177122,"mtime":"2026-12-20 12:42","sha256":"694c287f12b7bc1f"},"实战讲义底稿/第7章_一维有限区间中的波动方程_实战讲义底稿.md":{"kind":"draft","size":191694,"mtime":"2026-12-20 12:42","sha256":"8293c613f0188ef9"},"实战讲义底稿/第8章_一维输运问题_实战讲义底稿.md":{"kind":"draft","size":151558,"mtime":"2026-12-20 12:42","sha256":"5ec6c2d606182044"},"实战讲义底稿/第9章_二阶线性常微分方程的级数解法_实战讲义底稿.md":{"kind":"draft","size":37227,"mtime":"2026-12-20 12:42","sha256":"ccf6081f7711c237"},"录音音频、原文、纪要/11月17日 08_30 录音_原文.docx":{"kind":"recording","size":22319,"mtime":"2026-11-20 21:40","sha256":"9d5ad779320f2054"},"录音音频、原文、纪要/11月17日 08_30 录音_导读.docx":{"kind":"recording","size":510784,"mtime":"2026-11-20 21:40","sha256":"ae7a3c76723199a2"},"录音音频、原文、纪要/11月17日 08_30 录音_笔记.docx":{"kind":"recording","size":4631,"mtime":"2026-11-20 21:40","sha256":"e5fe3ba6805f80f9"},"录音音频、原文、纪要/12月15日 08_30 录音_笔记.docx":{"kind":"recording","size":4631,"mtime":"2026-12-17 15:53","sha256":"1572c859903f6db1"},"录音音频、原文、纪要/原文_一维波动方程推导与定解条件讲解.pdf":{"kind":"recording","size":194336,"mtime":"2026-10-30 19:38","sha256":"24ee06f147d85298"},"录音音频、原文、纪要/原文_数学物理方法勒让德与柱函数教学.pdf":{"kind":"recording","size":241969,"mtime":"2026-12-01 14:42","sha256":"ac7f65ecc475d119"},"录音音频、原文、纪要/原文_数学物理方法级数解法与贝塞尔方程教学.pdf":{"kind":"recording","size":218640,"mtime":"2026-11-24 16:06","sha256":"3501075d202baeea"},"录音音频、原文、纪要/数学物理方法(1).pdf":{"kind":"recording","size":50681978,"mtime":"2026-10-15 16:49","sha256":"c70883f1a0feb0ea"},"录音音频、原文、纪要/纪要_一维波动方程推导与定解条件讲解.pdf":{"kind":"recording","size":709565,"mtime":"2026-10-30 19:38","sha256":"b81815808e058c9e"},"录音音频、原文、纪要/纪要_数学物理方法勒让德与柱函数教学.pdf":{"kind":"recording","size":890061,"mtime":"2026-12-01 14:42","sha256":"2af1c180c8fc7252"},"录音音频、原文、纪要/纪要_数学物理方法级数解法与贝塞尔方程教学.pdf":{"kind":"recording","size":745212,"mtime":"2026-11-24 16:06","sha256":"7c30903d4accfc69"},"数学物理方法_整理包_2026-10-25/00_开始这里.md":{"kind":"other","size":874,"mtime":"2026-10-25 10:00","sha256":"3579ba3ecaff1ab1"},"数学物理方法_整理包_2026-10-25/数学物理方法_本地资料操作手册.md":{"kind":"other","size":5139,"mtime":"2026-10-25 10:00","sha256":"565125399cdb9b47"},"数学物理方法_整理包_2026-10-25/数学物理方法_本地资料操作手册_2026-10-25.md":{"kind":"other","size":5082,"mtime":"2026-10-31 14:38","sha256":"301a434b849ac9c7"},"数学物理方法_整理包_2026-10-25/00_原始文件/数学物理方法(1)_原件.pdf":{"kind":"textbook","size":50681978,"mtime":"2026-10-25 09:58","sha256":"c70883f1a0feb0ea"},"数学物理方法_整理包_2026-10-25/00_原始文件/数学物理方法_可检索合订版.pdf":{"kind":"textbook","size":58218949,"mtime":"2026-10-25 10:05","sha256":"63fd537f2b2ef539"},"数学物理方法_整理包_2026-10-25/01_索引/小节索引.csv":{"kind":"other","size":13823,"mtime":"2026-10-25 10:00","sha256":"1e369cb811f86cd6"},"数学物理方法_整理包_2026-10-25/01_索引/轻量总索引.md":{"kind":"other","size":4891,"mtime":"2026-10-25 10:00","sha256":"e6701a43448e8658"},"数学物理方法_整理包_2026-10-25/01_索引/页码映射.csv":{"kind":"other","size":65306,"mtime":"2026-10-25 10:05","sha256":"21787041ba3be077"},"数学物理方法_整理包_2026-10-25/02_调用规范/AI调用规范.md":{"kind":"other","size":2543,"mtime":"2026-10-25 10:00","sha256":"bf6791a588de0698"},"数学物理方法_整理包_2026-10-25/03_章节PDF/00_前置页与目录_PDF001-011.pdf":{"kind":"textbook","size":2616741,"mtime":"2026-10-25 10:05","sha256":"7154afd0fdb401fc"},"数学物理方法_整理包_2026-10-25/03_章节PDF/01_第01章_复数与复变函数_PDF012-028.pdf":{"kind":"textbook","size":3531926,"mtime":"2026-10-25 10:05","sha256":"80623c70f256e2c0"},"数学物理方法_整理包_2026-10-25/03_章节PDF/02_第02章_复变函数微积分_PDF029-045.pdf":{"kind":"textbook","size":3552759,"mtime":"2026-10-25 10:05","sha256":"1239d4c1e3bbee76"},"数学物理方法_整理包_2026-10-25/03_章节PDF/03_第03章_复变函数的幂级数展开_PDF046-057.pdf":{"kind":"textbook","size":2089462,"mtime":"2026-10-25 10:05","sha256":"8c1adeda96c8f7be"},"数学物理方法_整理包_2026-10-25/03_章节PDF/04_第04章_留数及其应用_PDF058-067.pdf":{"kind":"textbook","size":1809235,"mtime":"2026-10-25 10:05","sha256":"b2140ece96183fcb"},"数学物理方法_整理包_2026-10-25/03_章节PDF/05_第05章_拉普拉斯变换及其应用_PDF068-077.pdf":{"kind":"textbook","size":1716014,"mtime":"2026-10-25 10:05","sha256":"55dbdb4c060d08dc"},"数学物理方法_整理包_2026-10-25/03_章节PDF/06_第06章_傅里叶级数和傅里叶积分变换_PDF078-091.pdf":{"kind":"textbook","size":2847947,"mtime":"2026-10-25 10:05","sha256":"df01d11fd5202f36"},"数学物理方法_整理包_2026-10-25/03_章节PDF/07_第07章_一维有限区间中的波动方程_PDF092-120.pdf":{"kind":"textbook","size":6520757,"mtime":"2026-10-25 10:05","sha256":"fe4d395f53dcbe87"},"数学物理方法_整理包_2026-10-25/03_章节PDF/08_第08章_一维输运问题_PDF121-134.pdf":{"kind":"textbook","size":2756169,"mtime":"2026-10-25 10:05","sha256":"56b601bc972fbf6d"},"数学物理方法_整理包_2026-10-25/03_章节PDF/09_第09章_二阶线性常微分方程的级数解法_PDF135-147.pdf":{"kind":"textbook","size":2562715,"mtime":"2026-10-25 10:05","sha256":"b33f528ab41fe3b2"},"数学物理方法_整理包_2026-10-25/03_章节PDF/10_第10章_勒让德多项式_PDF148-160.pdf":{"kind":"textbook","size":2611151,"mtime":"2026-10-25 10:05","sha256":"15eba89961d7d263"},"数学物理方法_整理包_2026-10-25/03_章节PDF/11_第11章_柱函数_PDF161-169.pdf":{"kind":"textbook","size":1725582,"mtime":"2026-10-25 10:05","sha256":"015b17747084ba5c"},"数学物理方法_整理包_2026-10-25/03_章节PDF/12_第12章_变形贝塞尔方程_PDF170-175.pdf":{"kind":"textbook","size":1100760,"mtime":"2026-10-25 10:05","sha256":"b347c1aaa084b98f"},"数学物理方法_整理包_2026-10-25/03_章节PDF/13_第13章_拉普拉斯方程_PDF176-198.pdf":{"kind":"textbook","size":4811661,"mtime":"2026-10-25 10:05","sha256":"7becbfa3e31db861"},"数学物理方法_整理包_2026-10-25/03_章节PDF/14_第14章_亥姆霍兹方程_PDF199-211.pdf":{"kind":"textbook","size":2617745,"mtime":"2026-10-25 10:05","sha256":"2513986dec417e95"},"数学物理方法_整理包_2026-10-25/03_章节PDF/15_第15章_行波与散射问题_PDF212-227.pdf":{"kind":"textbook","size":2981747,"mtime":"2026-10-25 10:05","sha256":"c71c22932511a0bb"},"数学物理方法_整理包_2026-10-25/03_章节PDF/16_第16章_格林函数法_PDF228-242.pdf":{"kind":"textbook","size":3005989,"mtime":"2026-10-25 10:05","sha256":"d01de2f7cf29b902"},"数学物理方法_整理包_2026-10-25/03_章节PDF/17_第17章_保角变换及应用_PDF243-257.pdf":{"kind":"textbook","size":3339025,"mtime":"2026-10-25 10:05","sha256":"d29bb6c3310858f7"},"数学物理方法_整理包_2026-10-25/03_章节PDF/18_第1至14章部分习题参考答案_PDF258-269.pdf":{"kind":"textbook","size":1844744,"mtime":"2026-10-25 10:05","sha256":"c907401ac410a8e1"},"数学物理方法_整理包_2026-10-25/03_章节PDF/19_附录I至VIII_PDF270-288.pdf":{"kind":"textbook","size":3496606,"mtime":"2026-10-25 10:05","sha256":"b879643e0f856e87"},"数学物理方法_整理包_2026-10-25/03_章节PDF/20_主要参考书_PDF289-289.pdf":{"kind":"textbook","size":222780,"mtime":"2026-10-25 10:05","sha256":"0c6e0365f66b7e73"},"数学物理方法_整理包_2026-10-25/03_章节PDF/21_封底_PDF290-290.pdf":{"kind":"textbook","size":467433,"mtime":"2026-10-25 10:05","sha256":"3737ee66ec3f041b"},"数学物理方法_整理包_2026-10-25/06_作业档案/作业登记.csv":{"kind":"homework","size":1267,"mtime":"2026-10-25 10:32","sha256":"b63c9d631175c6c1"},"数学物理方法_整理包_2026-10-25/07_复习与错题/复习清单.md":{"kind":"other","size":8471,"mtime":"2026-12-14 21:51","sha256":"529a10b0e1f59452"},"数学物理方法_整理包_2026-10-25/08_核验记录/OCR待复核页.csv":{"kind":"other","size":63143,"mtime":"2026-10-25 10:05","sha256":"a24bc7b0e4b2d116"},"数学物理方法_整理包_2026-10-25/08_核验记录/OCR纠错登记.csv":{"kind":"other","size":83,"mtime":"2026-10-25 10:00","sha256":"c5f09d22d77e8e89"},"数学物理方法_整理包_2026-10-25/08_核验记录/质量报告.md":{"kind":"other","size":1008,"mtime":"2026-10-25 10:05","sha256":"eb1f9aad2208a540"},"数学物理方法_整理包_2026-10-25/08_核验记录/重建工具/README.md":{"kind":"other","size":1404,"mtime":"2026-10-25 10:05","sha256":"3e7f71ba0432d1c8"},"随问课堂/使用说明.md":{"kind":"other","size":1855,"mtime":"2026-12-14 16:47","sha256":"d6e1b3e2e1d28dfc"},"随问课堂/全书复习/12月15日_两页手写纸.pdf":{"kind":"textbook","size":114906,"mtime":"2026-12-14 17:41","sha256":"5ca6a7bf75691147"},"随问课堂/全书复习/使用说明.md":{"kind":"other","size":7981,"mtime":"2026-12-14 21:51","sha256":"146ecdb0739cfcca"},"随问课堂/全书复习/全书清单与明日手写纸.pdf":{"kind":"textbook","size":365242,"mtime":"2026-12-14 17:41","sha256":"a0029c886888584f"}}},"chapter_summary":[{"chapter":2,"ch_name":"第1–2章 复数、解析函数与复变积分","share":15.1,"concepts":1,"has_drill":true},{"chapter":4,"ch_name":"第3–4章 幂级数/洛朗展开与留数定理","share":17.5,"concepts":1,"has_drill":true},{"chapter":5,"ch_name":"第5–6章 拉普拉斯变换与傅里叶级数/变换","share":14.8,"concepts":1,"has_drill":true},{"chapter":7,"ch_name":"第7–8章 一维波动方程与一维输运(热传导)问题","share":13.7,"concepts":1,"has_drill":true},{"chapter":9,"ch_name":"第9章 二阶线性常微分方程的级数解法（录音重点章）","share":15.1,"concepts":1,"has_drill":true},{"chapter":13,"ch_name":"第10 & 13章 勒让德多项式与球/直角坐标拉普拉斯方程（录音重点）","share":13.7,"concepts":1,"has_drill":true},{"chapter":14,"ch_name":"第11–12 & 14章 柱函数(贝塞尔)、变形/球贝塞尔与亥姆霍兹方程","share":10.1,"concepts":1,"has_drill":true}],"concepts":[{"id":"mp.ch3_4.laurent_residue_integrals","chapter":4,"ch_name":"第3–4章 幂级数/洛朗展开与留数定理","name":"不同圆环域洛朗级数展开、孤立奇点留数速算及三类实定积分转化","k_links":["ch3:K2.1","ch3:K2.2","ch4:K1.2","ch4:K2.1","ch4:K2.2"],"prereqs":["mp.ch1_2.analytic_cr_cauchy"],"ev":{"hw":8,"ex_class":2,"ppt":0,"past_exam":0,"rev":2,"book_calc":6,"book_think":2},"qtype_fit":{"obj":0.25,"short":0.05,"draw":0.05,"calc":0.65},"evidence_cite":"实际作业最高优：3-5(3)(4), 3-6(2)(4), 4-2(1)(2)(3), 4-3(2)(4)(6)（同大题全部小题均计入 [作业]，共 22 张卡）；有作业章节课本例题降位保留","calc_chain":"① 洛朗展开（以 z0 为中心）：先部分分式拆开，把每项凑成 w = z - z0；再看给定环域 R1 < |w| < R2，令公比 |q| < 1（若 |w| < |a| 提 a 凑 w/a；若 |w| > |a| 提 w 凑 a/w！）套 1/(1-q)=∑q^n；② 留数计算：单极点若为 P(z)/Q(z) 直接用 P(z0)/Q'(z0) 最快；本性奇点（如 e^{1/z}）必须展开取 c_{-1}；③ 三类实积分：① ∫_0^{2π} R(cosθ,sinθ)dθ 令 z=e^{iθ}, dz=iz dθ 转单位圆；② ∫_{-∞}^{+∞} R(x)dx 取上半平面 Im(z)>0 极点留数和乘 2πi；③ 含 cos(mx)/sin(mx) 必须先换为 e^{imz} 满足若当引理后再取实部或虚部！","first_trap":"① 实积分 ∫_{-∞}^{+∞} f(x)cos(mx)dx 直接保留 cos(mz) 上半圆围道——错！cos(mz) 在上半平面虚部趋无穷时指数发散不满足若当引理，必须改成 e^{imz}（m>0）！② 三角有理积分换元漏掉 dz/(iz) 中的分母 i 和 z！","deform":"实轴上有单极点的主值积分（小半圆绕行挖坑贡献 πi·Res，只有整圆一半！），以及大圆围道改用无穷远留数 -2πi·Res(f, ∞) 秒杀多极点围道。","drill_stats":{"has_drill":true,"real_count":27,"tier1_count":14,"concept_count":0,"var_count":8,"primary_kp":"ch3:K2.1"},"drill_targets":[{"sk":"md_8f205b95d6","a":"prob-14-例-3-5"},{"sk":"md_8f205b95d6","a":"prob-15-例-3-6"},{"sk":"md_8f205b95d6","a":"prob-16-例-3-7"},{"sk":"md_8f205b95d6","a":"prob-17-习题-3-5-1"},{"sk":"md_8f205b95d6","a":"prob-18-习题-3-5-2"},{"sk":"md_8f205b95d6","a":"prob-19-习题-3-5-3"},{"sk":"md_8f205b95d6","a":"prob-20-习题-3-5-4"},{"sk":"md_65fa60aa65","a":"prob-1-例-4-1"},{"sk":"md_65fa60aa65","a":"prob-2-例-4-2"},{"sk":"md_65fa60aa65","a":"prob-3-例-4-3"},{"sk":"md_65fa60aa65","a":"prob-5-习题-4-1-1"},{"sk":"md_65fa60aa65","a":"prob-6-习题-4-1-2"},{"sk":"md_65fa60aa65","a":"prob-9-习题-4-1-5"},{"sk":"md_65fa60aa65","a":"prob-14-习题-4-2-3"},{"sk":"md_65fa60aa65","a":"prob-16-习题-4-2-5"},{"sk":"md_65fa60aa65","a":"prob-18-例-4-5"},{"sk":"md_65fa60aa65","a":"prob-19-习题-4-3-1"},{"sk":"md_65fa60aa65","a":"prob-20-习题-4-3-2"},{"sk":"md_65fa60aa65","a":"prob-21-习题-4-3-3"},{"sk":"md_65fa60aa65","a":"prob-27-例-4-7"},{"sk":"md_65fa60aa65","a":"prob-28-例-4-8"},{"sk":"md_65fa60aa65","a":"prob-29-习题-4-3-6"},{"sk":"md_65fa60aa65","a":"prob-30-习题-4-3-8"},{"sk":"md_65fa60aa65","a":"prob-33-习题-4-3-7"},{"sk":"md_65fa60aa65","a":"prob-23-例-4-6"},{"sk":"md_65fa60aa65","a":"prob-24-习题-4-3-4"},{"sk":"md_65fa60aa65","a":"prob-25-习题-4-3-5"}],"scores":{"tier1_teach":57.8,"tier2_exam":53.5,"tier3_book":55.7,"composite":0.562,"coverage":87},"sim":{"hit_prob":100.0,"share":17.5,"p10":9.0,"p90":23.7,"foundation_index":100,"dependent_names":["拉氏变换性质与微分方程初值问题求解、傅里叶奇偶延拓级数与 δ 函数/积分变换","常点邻域幂级数解法与正则奇点邻域广义幂级数(Frobenius指标方程与递推)","三类定解条件物理建模、齐次/非齐次分离变量法、有阻尼波动(§7.5)与无界傅氏输运(§8.3)","勒让德多项式 P_l(x) 正交性/低阶多项式改写与球内/球外轴对称拉普拉斯定解问题"],"roles":["🔴 必考高分核心","🧱 跨章必用基石"],"is_foundation":true,"qtype_share":{"obj":24,"short":0,"draw":0,"calc":76},"qtype_hit":{"obj":88.4,"short":0.0,"draw":0.0,"calc":99.7}}},{"id":"mp.ch9.ode_power_series_frobenius","chapter":9,"ch_name":"第9章 二阶线性常微分方程的级数解法（录音重点章）","name":"常点邻域幂级数解法与正则奇点邻域广义幂级数(Frobenius指标方程与递推)","k_links":[],"prereqs":["mp.ch3_4.laurent_residue_integrals"],"ev":{"hw":3,"ex_class":3,"ppt":0,"past_exam":0,"rev":4,"book_calc":5,"book_think":2},"qtype_fit":{"obj":0.2,"short":0.05,"draw":0.0,"calc":0.75},"evidence_cite":"实际作业最高优：9-2（艾里方程）, 9-4(2), 9-5（共 3 张卡）+ 课堂录音《级数解法与贝塞尔方程教学》明确点名常点/正则奇点与指标方程（例 9.1/9.2 降位保留）","calc_chain":"① 先把方程化为标准型 y'' + p(z)y' + q(z)y = 0 判点 z0 性质：p,q 在 z0 解析为【常点】，令 y = ∑_{k=0}^∞ c_k (z-z0)^k；p 有≤1阶极点且 q 有≤2阶极点为【正则奇点】，令 y = ∑_{k=0}^∞ c_k (z-z0)^{k+ρ}（要求 c_0 ≠ 0！）；② 代入求导并【平移求和哑指标对齐同幂次】，先把最低次幂系数单独提出来令其为 0：正则奇点最低次给出关于 ρ 的二次【指标方程】ρ(ρ-1) + p0·ρ + q0 = 0；③ 解出两指标根 ρ1 ≥ ρ2，写一般递推式 c_k = f(k,ρ)·c_{k-1/k-2}（注意 ρ1 - ρ2 非整数时直接得两线性无关解；为整数时大根 ρ1 必给第一解，小根 ρ2 视递推分母是否出现 0 决定是否含对数项 ln z），最后注出收敛半径（到最近邻其他奇点的距离）！","first_trap":"① 求导移指标对齐幂次时，漏把单独多出来的最低 1~2 项（k=0, k=1）拆在连加号外面，导致递推关系从 k=0 套错；② 正则奇点忘了声明 c_0 ≠ 0，或把收敛半径忘写（常点幂级数收敛半径直接等于方程系数最近奇点到展开中心的距离，1 秒拿分）！","deform":"教材必练原题直达：教材 P135 习题 9-2（常点幂级数对齐递推）、习题 9-4(2)（正则奇点指标方程求解）、习题 9-5。","drill_stats":{"has_drill":true,"real_count":10,"tier1_count":4,"concept_count":0,"var_count":2,"primary_kp":"ch9"},"drill_targets":[{"sk":"md_9e48d51ec5","a":"prob-1-9-1"},{"sk":"md_9e48d51ec5","a":"prob-2-例9-1"},{"sk":"md_9e48d51ec5","a":"prob-3-9-2"},{"sk":"md_9e48d51ec5","a":"prob-4-9-3"},{"sk":"md_9e48d51ec5","a":"prob-6-9-4"},{"sk":"md_9e48d51ec5","a":"prob-7-例9-2"},{"sk":"md_9e48d51ec5","a":"prob-8-9-5"},{"sk":"md_9e48d51ec5","a":"prob-10-9-6"},{"sk":"md_9e48d51ec5","a":"prob-11-9-7"},{"sk":"md_9e48d51ec5","a":"prob-12-9-8"}],"scores":{"tier1_teach":48.0,"tier2_exam":69.1,"tier3_book":52.0,"composite":0.5497,"coverage":87},"sim":{"hit_prob":99.9,"share":15.1,"p10":6.2,"p90":22.2,"foundation_index":51,"dependent_names":["勒让德多项式 P_l(x) 正交性/低阶多项式改写与球内/球外轴对称拉普拉斯定解问题","贝塞尔函数 J_ν/N_ν 原点有界选解、递推与正交性、圆膜/圆柱定解与亥姆霍兹方程"],"roles":["🔴 必考高分核心","🧱 跨章必用基石"],"is_foundation":true,"qtype_share":{"obj":25,"short":0,"draw":0,"calc":75},"qtype_hit":{"obj":81.9,"short":0.0,"draw":0.0,"calc":99.5}}},{"id":"mp.ch1_2.analytic_cr_cauchy","chapter":2,"ch_name":"第1–2章 复数、解析函数与复变积分","name":"柯西-黎曼(C-R)条件求共轭调和函数、多值支点与柯西积分高阶导数公式","k_links":["ch1:K2.1","ch2:K1.1","ch2:K2.2","ch2:K3.1"],"prereqs":[],"ev":{"hw":7,"ex_class":2,"ppt":0,"past_exam":0,"rev":2,"book_calc":6,"book_think":2},"qtype_fit":{"obj":0.45,"short":0.05,"draw":0.05,"calc":0.45},"evidence_cite":"实际作业最高优：1-1(4), 1-2(4), 1-6(2), 1-7(2), 2-8(2)(3), 2-10, 2-11(3)(4)(5)（同大题全部小题均计入 [作业]，共 27 张卡）；有作业章节课本例题降位保留","calc_chain":"① 判解析与求 v(x,y)：先验 u_xx + u_yy = 0，再用 v_y = u_x, v_x = -u_y 偏积分（或偏导不定积分法）求 v 并凑成 z = x+iy；② 围道积分 ∮ f(z)/(z-z0)^{n+1} dz：先画闭路 C，【只挑圈内奇点】！把圈外因子并入解析分子 g(z)，套 2πi / n! · g^{(n)}(z0)。","first_trap":"没画圆判奇点在圈内还是圈外就把所有分母零点全代进去（圈外奇点被积函数全域解析，积分为 0！）；高阶极点 (z-z0)^{n+1} 阶数 m=n+1，分母阶乘是 (m-1)! = n! 而不是 m!！","deform":"多回路复合围道分解：圈内含两个分离奇点时拆成两个互不相交小圆分别套柯西积分公式相加。","drill_stats":{"has_drill":true,"real_count":25,"tier1_count":4,"concept_count":2,"var_count":4,"primary_kp":"ch1:K2.1"},"drill_targets":[{"sk":"md_1cd64809bf","a":"prob-24-习题-1-5-1"},{"sk":"md_1cd64809bf","a":"prob-25-习题-1-5-2"},{"sk":"md_1cd64809bf","a":"prob-26-习题-1-5-3"},{"sk":"md_1cd64809bf","a":"prob-27-习题-1-5-4"},{"sk":"md_1cd64809bf","a":"prob-28-习题-1-5-5"},{"sk":"md_1cd64809bf","a":"prob-29-习题-1-5-6"},{"sk":"md_1cd64809bf","a":"prob-30-习题-1-5-7"},{"sk":"md_1cd64809bf","a":"prob-31-习题-1-5-8"},{"sk":"md_cf19839bbb","a":"prob-1-例-2-1"},{"sk":"md_cf19839bbb","a":"prob-3-例-2-3"},{"sk":"md_cf19839bbb","a":"prob-4-习题-2-1-1"},{"sk":"md_cf19839bbb","a":"prob-5-习题-2-1-2"},{"sk":"md_cf19839bbb","a":"prob-9-例-2-4"},{"sk":"md_cf19839bbb","a":"prob-12-习题-2-5"},{"sk":"md_cf19839bbb","a":"prob-13-习题-2-6"},{"sk":"md_cf19839bbb","a":"prob-14-习题-2-7"},{"sk":"md_cf19839bbb","a":"prob-15-习题-2-9-a"},{"sk":"md_cf19839bbb","a":"prob-16-习题-2-9-b"},{"sk":"md_cf19839bbb","a":"prob-17-习题-2-9-c"},{"sk":"md_cf19839bbb","a":"prob-18-习题-2-9-d"},{"sk":"md_cf19839bbb","a":"prob-24-习题-2-8-4"},{"sk":"md_cf19839bbb","a":"prob-25-习题-2-8-5"},{"sk":"md_cf19839bbb","a":"prob-28-例-2-6"},{"sk":"md_cf19839bbb","a":"prob-31-习题-2-10-2"},{"sk":"md_cf19839bbb","a":"prob-32-习题-2-10-3"}],"scores":{"tier1_teach":54.1,"tier2_exam":53.5,"tier3_book":55.7,"composite":0.5417,"coverage":87},"sim":{"hit_prob":99.8,"share":15.1,"p10":4.7,"p90":27.1,"foundation_index":100,"dependent_names":["不同圆环域洛朗级数展开、孤立奇点留数速算及三类实定积分转化","拉氏变换性质与微分方程初值问题求解、傅里叶奇偶延拓级数与 δ 函数/积分变换","常点邻域幂级数解法与正则奇点邻域广义幂级数(Frobenius指标方程与递推)","三类定解条件物理建模、齐次/非齐次分离变量法、有阻尼波动(§7.5)与无界傅氏输运(§8.3)"],"roles":["🔴 必考高分核心","🧱 跨章必用基石"],"is_foundation":true,"qtype_share":{"obj":30,"short":0,"draw":0,"calc":70},"qtype_hit":{"obj":96.5,"short":0.0,"draw":0.0,"calc":91.9}}},{"id":"mp.ch5_6.laplace_fourier_transform","chapter":5,"ch_name":"第5–6章 拉普拉斯变换与傅里叶级数/变换","name":"拉氏变换性质与微分方程初值问题求解、傅里叶奇偶延拓级数与 δ 函数/积分变换","k_links":["ch5:K1.2","ch5:K2.1","ch5:K3.1","ch6:K1.2","ch6:K2.1"],"prereqs":["mp.ch3_4.laurent_residue_integrals"],"ev":{"hw":8,"ex_class":2,"ppt":0,"past_exam":0,"rev":2,"book_calc":6,"book_think":2},"qtype_fit":{"obj":0.3,"short":0.05,"draw":0.05,"calc":0.6},"evidence_cite":"实际作业最高优：5-2(2)(4), 5-3(1)(2), 5-4(1), 6-1(2)(3), 6-4(2), 6-5(1), 6-6(3), 6-7(2)(3)（同大题全部小题均计入 [作业]，共 24 张卡）；有作业章节课本例题降位保留","calc_chain":"① 拉氏解 ODE：两边取 L[y''] = p^2·Y(p) - p·y(0) - y'(0) → 代入初值解出有理分式 Y(p) → 配方（移频 e^{-at}cos(ωt)）或留数/部分分式展开反变换回 y(t)；② 傅里叶级数：先看区间对称与奇偶性（奇函数 a_n=0，偶函数 b_n=0），注意三角积化和差遇到分母 n-k=0 的特定指标必须【单独积分】，绝不能合并写进 1/(n^2-1) 通式！③ δ 函数筛选性质及其傅里叶变换（§6.3）。","first_trap":"① 二阶导数拉氏变换把 -p·y(0) - y'(0) 的 p 乘错位置（记住 p 降幂配 y 升阶导数：p^2 Y - p y(0) - y'(0)）；② 傅里叶半区间正弦/余弦延拓时系数公式前是 2/l 而非 1/l，且间断点处级数收敛于左右极限均值 [f(x+0)+f(x-0)]/2！","deform":"利用傅里叶级数在特殊点（x=0 或 x=π）的收敛值反求数项级数和（帕塞瓦尔或点态求和）。","drill_stats":{"has_drill":true,"real_count":27,"tier1_count":10,"concept_count":0,"var_count":9,"primary_kp":"ch5:K1.2"},"drill_targets":[{"sk":"md_21f19568b8","a":"prob-1-例-5-1"},{"sk":"md_21f19568b8","a":"prob-2-例-5-2"},{"sk":"md_21f19568b8","a":"prob-3-例-5-3"},{"sk":"md_21f19568b8","a":"prob-4-例-5-4"},{"sk":"md_21f19568b8","a":"prob-5-例-5-5"},{"sk":"md_21f19568b8","a":"prob-6-习题-5-1-1"},{"sk":"md_21f19568b8","a":"prob-7-习题-5-1-2"},{"sk":"md_21f19568b8","a":"prob-8-习题-5-1-3"},{"sk":"md_21f19568b8","a":"prob-9-习题-5-1-4"},{"sk":"md_21f19568b8","a":"prob-10-习题-5-1-5"},{"sk":"md_21f19568b8","a":"prob-11-习题-5-1-6"},{"sk":"md_21f19568b8","a":"prob-13-例-5-6"},{"sk":"md_21f19568b8","a":"prob-17-习题-5-2-4"},{"sk":"md_21f19568b8","a":"prob-22-例-5-9"},{"sk":"md_21f19568b8","a":"prob-23-例-5-10"},{"sk":"md_21f19568b8","a":"prob-24-例-5-11"},{"sk":"md_21f19568b8","a":"prob-25-习题-5-3-1"},{"sk":"md_21f19568b8","a":"prob-26-习题-5-3-2"},{"sk":"md_21f19568b8","a":"prob-27-习题-5-4-1"},{"sk":"md_21f19568b8","a":"prob-28-习题-5-4-2"},{"sk":"md_21f19568b8","a":"prob-14-习题-5-2-1"},{"sk":"md_21f19568b8","a":"prob-16-习题-5-2-3"},{"sk":"md_21f19568b8","a":"prob-19-例-5-7"},{"sk":"md_96080cd9cc","a":"prob-19-例-6-4"},{"sk":"md_96080cd9cc","a":"prob-20-习题-6-6-1"},{"sk":"md_96080cd9cc","a":"prob-21-习题-6-6-2"},{"sk":"md_96080cd9cc","a":"prob-22-习题-6-6-3"}],"scores":{"tier1_teach":56.7,"tier2_exam":53.5,"tier3_book":55.7,"composite":0.5559,"coverage":87},"sim":{"hit_prob":99.6,"share":14.8,"p10":7.1,"p90":23.1,"foundation_index":69,"dependent_names":["三类定解条件物理建模、齐次/非齐次分离变量法、有阻尼波动(§7.5)与无界傅氏输运(§8.3)","勒让德多项式 P_l(x) 正交性/低阶多项式改写与球内/球外轴对称拉普拉斯定解问题","贝塞尔函数 J_ν/N_ν 原点有界选解、递推与正交性、圆膜/圆柱定解与亥姆霍兹方程"],"roles":["🔴 必考高分核心","🧱 跨章必用基石"],"is_foundation":true,"qtype_share":{"obj":29,"short":0,"draw":0,"calc":71},"qtype_hit":{"obj":91.7,"short":0.0,"draw":0.0,"calc":94.5}}},{"id":"mp.ch7_8.wave_heat_separation_dalembert","chapter":7,"ch_name":"第7–8章 一维波动方程与一维输运(热传导)问题","name":"三类定解条件物理建模、齐次/非齐次分离变量法、有阻尼波动(§7.5)与无界傅氏输运(§8.3)","k_links":["ch7:K1.2","ch7:K2.1","ch7:K2.2","ch7:K3.1","ch8:K1.1","ch8:K2.1"],"prereqs":["mp.ch5_6.laplace_fourier_transform"],"ev":{"hw":0,"ex_class":6,"ppt":0,"past_exam":0,"rev":5,"book_calc":10,"book_think":3},"qtype_fit":{"obj":0.15,"short":0.05,"draw":0.05,"calc":0.75},"evidence_cite":"无作业章节 → 课本例题(例 7.1–7.11, 8.1–8.8)兜底 + 12 学时绝对核心大题（25 分左右）+ 录音《一维波动方程》《11月17日》（考题步骤不需过繁，重点在定解条件与分离变量；注：达朗贝尔行波法属选读第 15 章已排除）","calc_chain":"① 先查边界是否齐次：若边界非齐次（如 u(0,t)=u1, u(l,t)=u2），先构造线性辅助函数 w(x,t) 把边界【齐次化】为 v = u - w（记得把原初值与原方程右端同时减去 w 的贡献！）；② 对齐次边值列本征函数系 X_n(x)：两端固定(零温) → sin(nπx/l), n=1,2,…；两端自由(绝热 u_x=0) → cos(nπx/l), **n=0,1,2,…（千万别漏 n=0 常数本征态！）**；一固一自 → sin((n+1/2)πx/l)；③ 时间因子：波动方程为 A_n cos(ω_n t) + B_n sin(ω_n t)（林福民 §7.5 有阻尼波动带 e^{-γt}），热传导方程为 C_n exp(-a^2 λ_n t)；④ 若初值本身就是有限个基函数的线性组合，【直接比对系数写出精确有限项解】；无限区间输运（§8.3）对 x 做傅氏变换。","first_trap":"① 绝热边界（∂u/∂x=0）漏掉 λ_0 = 0 对应的常数项 C_0（物理上绝热杆总热量守恒，t→∞ 稳态平均值正是 C_0，漏掉直接扣 4~5 分！）；② 波动方程时间项 sin(nπat/l) 前求 B_n 时，对 t 求导后在 t=0 处会多出因子 (nπa/l)，反解 B_n 忘了除以 (nπa/l)！","deform":"有外力源项 f(x,t) 时按齐次边值本征函数系展开 u(x,t) = ∑ T_n(t) X_n(x)（固有函数法 §7.3），化成关于 T_n(t) 的常微分方程求解。","drill_stats":{"has_drill":true,"real_count":24,"tier1_count":0,"concept_count":1,"var_count":12,"primary_kp":"ch7:K1.2"},"drill_targets":[{"sk":"md_24f9154099","a":"prob-1-D1"},{"sk":"md_24f9154099","a":"prob-2-D2"},{"sk":"md_24f9154099","a":"prob-4-例-7-1"},{"sk":"md_24f9154099","a":"prob-5-例-7-2"},{"sk":"md_24f9154099","a":"prob-9-例-7-4"},{"sk":"md_24f9154099","a":"prob-10-例-7-5"},{"sk":"md_24f9154099","a":"prob-12-习题-7-2"},{"sk":"md_24f9154099","a":"prob-13-习题-7-3"},{"sk":"md_24f9154099","a":"prob-14-习题-7-4"},{"sk":"md_24f9154099","a":"prob-15-习题-7-5"},{"sk":"md_24f9154099","a":"prob-23-例-7-9"},{"sk":"md_24f9154099","a":"prob-11-习题-7-1"},{"sk":"md_24f9154099","a":"prob-18-例-7-6"},{"sk":"md_24f9154099","a":"prob-19-例-7-7"},{"sk":"md_24f9154099","a":"prob-20-习题-7-6"},{"sk":"md_24f9154099","a":"prob-24-习题-7-8"},{"sk":"md_24f9154099","a":"prob-32-习题-7-11"},{"sk":"md_24f9154099","a":"prob-33-习题-7-12"},{"sk":"md_17d765e07f","a":"prob-1-例-8-1"},{"sk":"md_17d765e07f","a":"prob-3-例-8-3"},{"sk":"md_17d765e07f","a":"prob-9-习题-8-1"},{"sk":"md_17d765e07f","a":"prob-10-习题-8-2"},{"sk":"md_17d765e07f","a":"prob-11-习题-8-3"},{"sk":"md_17d765e07f","a":"prob-12-习题-8-4"}],"scores":{"tier1_teach":30.8,"tier2_exam":73.0,"tier3_book":72.0,"composite":0.4965,"coverage":87},"sim":{"hit_prob":99.8,"share":13.7,"p10":5.9,"p90":21.9,"foundation_index":51,"dependent_names":["勒让德多项式 P_l(x) 正交性/低阶多项式改写与球内/球外轴对称拉普拉斯定解问题","贝塞尔函数 J_ν/N_ν 原点有界选解、递推与正交性、圆膜/圆柱定解与亥姆霍兹方程"],"roles":["🔴 必考高分核心","🧱 跨章必用基石"],"is_foundation":true,"qtype_share":{"obj":22,"short":0,"draw":0,"calc":78},"qtype_hit":{"obj":65.2,"short":0.0,"draw":0.0,"calc":99.4}}},{"id":"mp.ch10_13.legendre_sphere_laplace","chapter":13,"ch_name":"第10 & 13章 勒让德多项式与球/直角坐标拉普拉斯方程（录音重点）","name":"勒让德多项式 P_l(x) 正交性/低阶多项式改写与球内/球外轴对称拉普拉斯定解问题","k_links":[],"prereqs":["mp.ch7_8.wave_heat_separation_dalembert","mp.ch9.ode_power_series_frobenius"],"ev":{"hw":3,"ex_class":4,"ppt":0,"past_exam":0,"rev":5,"book_calc":7,"book_think":2},"qtype_fit":{"obj":0.25,"short":0.05,"draw":0.0,"calc":0.7},"evidence_cite":"第 13 章实际作业最高优：13-1, 13-2, 13-7（3 张卡；例 13.1–13.6 降位保留）+ 第 10 章无作业靠课本例 10.1 兜底 + 录音《勒让德与柱函数》（强调递推/收敛性/展开技巧为大题失分点）","calc_chain":"① 熟记前四阶勒让德多项式：P_0(x)=1, P_1(x)=x, P_2(x)=(3x^2-1)/2 ⇒ **x^2 = (2/3)P_2(x) + (1/3)P_0(x)**，P_3(x)=(5x^3-3x)/2 ⇒ **x^3 = (2/5)P_3(x) + (3/5)P_1(x)**，以及正交模平方 ∫_{-1}^1 P_l(x)P_n(x)dx = 2/(2l+1)·δ_{ln}；② 轴对称（与 φ 无关）球坐标 ∇^2 u = 0 通解：u(r,θ) = ∑_{l=0}^∞ (A_l r^l + B_l r^{-(l+1)}) P_l(cosθ)；③ 看自然条件砍一半项：【球内含原点 r=0 有界 ⇒ B_l = 0】；【球外 r→∞ 有界趋零 ⇒ A_l = 0】（若有匀强外场则留 l=1 渐近项）；④ 把球面 r=a 边界条件（如 cos^2 θ 或 sin^2 θ = 1 - cos^2 θ）直接改写成 P_0(cosθ) 与 P_2(cosθ) 的线性组合，按正交性逐项比对系数瞬间解出 A_l, B_l！","first_trap":"① 球面边界给 sin^2 θ 时忘了先化成 1 - cos^2 θ = (2/3)P_0(cosθ) - (2/3)P_2(cosθ) 就去硬算积分；② 球外区域把 r^{-(l+1)} 的指数错写成 r^{-l}（导致 l=0 点电荷势 1/r 变成常数，一验 l=0 即知是 r^{-(l+1)}）！③ 非轴对称含 cos(mφ)/sin(mφ) 时需用缔合勒让德函数 P_l^m(cosθ)（例如球面上 sinθ·cosφ 对应 l=1, m=1 的 P_1^1(cosθ) = sinθ）。","deform":"教材必练原题直达：第 13 章作业 13-1, 13-2, 13-7；第 10 章例 10.1。","drill_stats":{"has_drill":true,"real_count":17,"tier1_count":3,"concept_count":0,"var_count":2,"primary_kp":"ch13"},"drill_targets":[{"sk":"md_d0d30856ff","a":"prob-1-例13-1"},{"sk":"md_d0d30856ff","a":"prob-2-例13-2"},{"sk":"md_d0d30856ff","a":"prob-3-例13-3"},{"sk":"md_d0d30856ff","a":"prob-4-13-1"},{"sk":"md_d0d30856ff","a":"prob-5-13-2"},{"sk":"md_d0d30856ff","a":"prob-6-13-3"},{"sk":"md_d0d30856ff","a":"prob-7-13-4"},{"sk":"md_d0d30856ff","a":"prob-8-13-5"},{"sk":"md_d0d30856ff","a":"prob-9-13-6"},{"sk":"md_d0d30856ff","a":"prob-10-13-7"},{"sk":"md_d0d30856ff","a":"prob-11-例13-4"},{"sk":"md_d0d30856ff","a":"prob-12-例13-5"},{"sk":"md_d0d30856ff","a":"prob-13-例13-6"},{"sk":"md_d0d30856ff","a":"prob-14-13-8"},{"sk":"md_d0d30856ff","a":"prob-15-13-9"},{"sk":"md_d0d30856ff","a":"prob-16-13-10"},{"sk":"md_d0d30856ff","a":"prob-17-13-11"}],"scores":{"tier1_teach":52.0,"tier2_exam":73.0,"tier3_book":58.8,"composite":0.5934,"coverage":87},"sim":{"hit_prob":97.8,"share":13.7,"p10":4.7,"p90":20.7,"foundation_index":0,"dependent_names":[],"roles":["🔴 必考高分核心"],"is_foundation":false,"qtype_share":{"obj":31,"short":0,"draw":0,"calc":69},"qtype_hit":{"obj":90.3,"short":0.0,"draw":0.0,"calc":77.9}}},{"id":"mp.ch11_12_14.bessel_helmholtz_cylinder","chapter":14,"ch_name":"第11–12 & 14章 柱函数(贝塞尔)、变形/球贝塞尔与亥姆霍兹方程","name":"贝塞尔函数 J_ν/N_ν 原点有界选解、递推与正交性、圆膜/圆柱定解与亥姆霍兹方程","k_links":[],"prereqs":["mp.ch7_8.wave_heat_separation_dalembert","mp.ch9.ode_power_series_frobenius"],"ev":{"hw":0,"ex_class":3,"ppt":0,"past_exam":0,"rev":3,"book_calc":6,"book_think":1},"qtype_fit":{"obj":0.35,"short":0.05,"draw":0.0,"calc":0.6},"evidence_cite":"无作业章节 → 靠课本例题(例 14.1–14.4)兜底 + 录音《级数解法与贝塞尔》明确点名贝塞尔 z=0 正则奇点为重点；第 12/14 章在 51 学时下通常不单独出偏难大题，主要作为标准解形式","calc_chain":"① 贝塞尔核心递推两式：d/dx [x^ν J_ν(x)] = x^ν J_{ν-1}(x)，d/dx [x^{-ν} J_ν(x)] = -x^{-ν} J_{ν+1}(x)（特例：[J_0(x)]' = -J_1(x)，∫ x J_0(x)dx = x J_1(x)）；② 实心圆盘/圆柱含轴线 ρ=0 有界 ⇒ 舍去诺伊曼函数 N_m(kρ)（因 N_m(0)=∞），只留第一类贝塞尔 J_m(kρ)；③ 圆边界 ρ=a 固定为 0 ⇒ J_m(k a) = 0 ⇒ 本征值 k_{mn} = μ_{mn}^{(m)} / a（μ_{mn} 为 J_m 的第 n 个正零点），带权 ρ 正交模 ∫_0^a ρ J_m(k_{mn}ρ) J_m(k_{ml}ρ) dρ = (a^2 / 2)[J_{m+1}(μ_{mn})]^2 δ_{nl}；④ 变形贝塞尔方程（x^2 y'' + x y' - (x^2 + ν^2)y = 0，符号为减！）解为 I_ν(x), K_ν(x)（无振荡零点，ρ=0 有界留 I_ν，ρ→∞ 有界留 K_ν）；球贝塞尔 j_l(x) = sqrt(π/(2x)) J_{l+1/2}(x)（j_0(x) = sin x / x）。","first_trap":"① 柱坐标贝塞尔展开算正交投影系数时，积分被积函数【漏乘权重因子 ρ】（写成 ∫ J_0(kρ)f(ρ)dρ 而忘了是 ∫ ρ·J_0(kρ)f(ρ)dρ！）——这是第11/13/14章头号致命丢分点！② 搞反普通贝塞尔 (+x^2) 与虚宗量变形贝塞尔 (-x^2) 的应用场合（圆柱侧面 ρ=a 为零、底面非零时轴向是双曲函数、径向有零点用 J_m；反之上下底 z=0,h 为零、侧面非零时 z 向有零点 sin(nπz/h)，径向无零点必须用变形贝塞尔 I_m(nπρ/h)！）。","deform":"教材必练原题直达：第 14 章例 14.1–14.4（圆膜振动本征频率与 J_n 零点）、习题 11-1、12-1。","drill_stats":{"has_drill":true,"real_count":9,"tier1_count":0,"concept_count":0,"var_count":2,"primary_kp":"ch14"},"drill_targets":[{"sk":"md_3cc8bc94f9","a":"prob-1-例14-1"},{"sk":"md_3cc8bc94f9","a":"prob-2-例14-2"},{"sk":"md_3cc8bc94f9","a":"prob-3-14-1"},{"sk":"md_3cc8bc94f9","a":"prob-4-14-2"},{"sk":"md_3cc8bc94f9","a":"prob-5-例14-3"},{"sk":"md_3cc8bc94f9","a":"prob-6-例14-4"},{"sk":"md_3cc8bc94f9","a":"prob-7-14-3"},{"sk":"md_3cc8bc94f9","a":"prob-8-14-4"},{"sk":"md_3cc8bc94f9","a":"prob-9-14-5"}],"scores":{"tier1_teach":21.5,"tier2_exam":63.1,"tier3_book":46.8,"composite":0.3777,"coverage":87},"sim":{"hit_prob":93.1,"share":10.1,"p10":4.7,"p90":16.7,"foundation_index":0,"dependent_names":[],"roles":["🔴 必考高分核心"],"is_foundation":false,"qtype_share":{"obj":40,"short":0,"draw":0,"calc":60},"qtype_hit":{"obj":85.9,"short":0.0,"draw":0.0,"calc":52.2}}}],"mock_paper":[{"slot_title":"一、选择/填空基础题（约 25–30 分：复数区域与多值支点、解析/孤立奇点、δ 函数与拉氏/傅氏性质、常点/正则奇点判断、勒让德/贝塞尔递推与正交值、定解条件列写）","type":"obj","points":28,"picks":[{"id":"mp.ch1_2.analytic_cr_cauchy","name":"柯西-黎曼(C-R)条件求共轭调和函数、多值支点与柯西积分高阶导数公式","ch_name":"第1–2章 复数、解析函数与复变积分","hit_prob":99.8,"primary_kp":"ch1:K2.1","has_drill":true,"trap_short":"没画圆判奇点在圈内还是圈外就把所有分母零点全代进去（圈外奇点被积函数全域解析，积分为 0！）；高阶极点 (z-z0)^{n+1} 阶数 …"},{"id":"mp.ch5_6.laplace_fourier_transform","name":"拉氏变换性质与微分方程初值问题求解、傅里叶奇偶延拓级数与 δ 函数/积分变换","ch_name":"第5–6章 拉普拉斯变换与傅里叶级数/变换","hit_prob":99.6,"primary_kp":"ch5:K1.2","has_drill":true,"trap_short":"① 二阶导数拉氏变换把 -p·y(0) - y'(0) 的 p 乘错位置（记住 p 降幂配 y 升阶导数：p^2 Y - p y(0) …"},{"id":"mp.ch10_13.legendre_sphere_laplace","name":"勒让德多项式 P_l(x) 正交性/低阶多项式改写与球内/球外轴对称拉普拉斯定解问题","ch_name":"第10 & 13章 勒让德多项式与球/直角坐标拉普拉斯方程（录音重点）","hit_prob":97.8,"primary_kp":"ch13","has_drill":true,"trap_short":"① 球面边界给 sin^2 θ 时忘了先化成 1 - cos^2 θ = (2/3)P_0(cosθ) - (2/3)P_2(cosθ)…"},{"id":"mp.ch3_4.laurent_residue_integrals","name":"不同圆环域洛朗级数展开、孤立奇点留数速算及三类实定积分转化","ch_name":"第3–4章 幂级数/洛朗展开与留数定理","hit_prob":100.0,"primary_kp":"ch3:K2.1","has_drill":true,"trap_short":"① 实积分 ∫_{-∞}^{+∞} f(x)cos(mx)dx 直接保留 cos(mz) 上半圆围道——错！cos(mz) 在上半平面虚…"}]},{"slot_title":"二、大题 1 · 复变计算（C-R 构造 / 柯西高阶导数 / 洛朗展开 / 留数算实积分，15 分：实际作业最密集）","type":"calc","points":15,"picks":[{"id":"mp.ch3_4.laurent_residue_integrals","name":"不同圆环域洛朗级数展开、孤立奇点留数速算及三类实定积分转化","ch_name":"第3–4章 幂级数/洛朗展开与留数定理","hit_prob":100.0,"primary_kp":"ch3:K2.1","has_drill":true,"trap_short":"① 实积分 ∫_{-∞}^{+∞} f(x)cos(mx)dx 直接保留 cos(mz) 上半圆围道——错！cos(mz) 在上半平面虚…"}]},{"slot_title":"三、大题 2 · 拉氏变换解 ODE 初值 或 傅里叶级数/积分变换（12 分：有作业支撑，亦可融入第 7–8 章）","type":"calc","points":12,"picks":[{"id":"mp.ch5_6.laplace_fourier_transform","name":"拉氏变换性质与微分方程初值问题求解、傅里叶奇偶延拓级数与 δ 函数/积分变换","ch_name":"第5–6章 拉普拉斯变换与傅里叶级数/变换","hit_prob":99.6,"primary_kp":"ch5:K1.2","has_drill":true,"trap_short":"① 二阶导数拉氏变换把 -p·y(0) - y'(0) 的 p 乘错位置（记住 p 降幂配 y 升阶导数：p^2 Y - p y(0) …"}]},{"slot_title":"四、大题 3 · 一维波动方程（弦/杆振动）或一维输运(热传导)分离变量法（20 分：12 学时绝对核心；含非齐次边界齐次化 §7.4 / 阻尼 §7.5 / 傅氏无界输运 §8.3）","type":"calc","points":20,"picks":[{"id":"mp.ch7_8.wave_heat_separation_dalembert","name":"三类定解条件物理建模、齐次/非齐次分离变量法、有阻尼波动(§7.5)与无界傅氏输运(§8.3)","ch_name":"第7–8章 一维波动方程与一维输运(热传导)问题","hit_prob":99.8,"primary_kp":"ch7:K1.2","has_drill":true,"trap_short":"① 绝热边界（∂u/∂x=0）漏掉 λ_0 = 0 对应的常数项 C_0（物理上绝热杆总热量守恒，t→∞ 稳态平均值正是 C_0，漏掉直…"}]},{"slot_title":"五、大题 4 · 级数解法（常点/正则奇点 Frobenius 指标方程与递推）或勒让德/贝塞尔展开推导（12 分：录音点名重点 9-2/9-4 及大题展开技巧）","type":"calc","points":12,"picks":[{"id":"mp.ch9.ode_power_series_frobenius","name":"常点邻域幂级数解法与正则奇点邻域广义幂级数(Frobenius指标方程与递推)","ch_name":"第9章 二阶线性常微分方程的级数解法（录音重点章）","hit_prob":99.9,"primary_kp":"ch9","has_drill":true,"trap_short":"① 求导移指标对齐幂次时，漏把单独多出来的最低 1~2 项（k=0, k=1）拆在连加号外面，导致递推关系从 k=0 套错；② 正则奇点…"}]},{"slot_title":"六、大题 5 · 球坐标轴对称拉普拉斯方程（第 13 章为主，作业 13-1/13-2/13-7 + P_l(cosθ) 配系数；第 14 章亥姆霍兹只考标准形式）（13 分）","type":"calc","points":13,"picks":[{"id":"mp.ch10_13.legendre_sphere_laplace","name":"勒让德多项式 P_l(x) 正交性/低阶多项式改写与球内/球外轴对称拉普拉斯定解问题","ch_name":"第10 & 13章 勒让德多项式与球/直角坐标拉普拉斯方程（录音重点）","hit_prob":97.8,"primary_kp":"ch13","has_drill":true,"trap_short":"① 球面边界给 sin^2 θ 时忘了先化成 1 - cos^2 θ = (2/3)P_0(cosθ) - (2/3)P_2(cosθ)…"}]}]};
+
+function esc(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function readMasteryForConcept(c) {
+  const targets = c.drill_targets || [];
+  if (!targets.length) return { total: 0, done: 0, wrong: 0 };
+  const cache = {};
+  let done = 0, wrong = 0;
+  targets.forEach(t => {
+    if (!cache[t.sk]) {
+      try { cache[t.sk] = JSON.parse(localStorage.getItem(t.sk + "_probs") || "{}") || {}; }
+      catch (e) { cache[t.sk] = {}; }
+    }
+    const st = cache[t.sk][t.a];
+    if (st === "done") done++;
+    else if (st === "wrong") wrong++;
+  });
+  return { total: targets.length, done, wrong };
+}
+
+let curRoleFilter = "all"; // all | core | foundation | obj_short | draw | weak_roi
+let curSort = "share";     // share | hit | foundation | roi
+
+function renderHero() {
+  const mf = DATA.manifest || {};
+  const cnt = mf.counts || {};
+  const diff = mf.diff_since_last || {};
+  const metaUl = document.getElementById("heroMeta");
+  let exHtml = (DATA.excluded_notes || []).map(x => `<li><strong>✂️ 明确排除/不考项：</strong>${esc(x)}</li>`).join("");
+  metaUl.innerHTML = `
+    <li><strong>📌 考纲范围：</strong>${esc(DATA.scope_rule)}</li>
+    <li><strong>⚖️ 预测校准等级：</strong>${esc(DATA.calibration_level)}</li>
+    <li><strong>🧮 多维权重模型：</strong>第一优「课堂例题+作业+PPT」(55%) + 第二优「历年真题+复习划重点」(30%) + 第三优「教材习题+思考讨论变形池」(15%) → 10,000 份 100 分约束模拟卷抽样（AI变式 0 权重绝不刷票）</li>
+    ${exHtml}`;
+
+  const badges = [
+    [`📂 老师PPT ${cnt.ppt || 0} 份`, "hi"],
+    [`📜 真题/评分标准 ${cnt.past_exam || 0} 份`, cnt.past_exam ? "hi" : ""],
+    [`✍️ 作业实证 ${cnt.homework || 0} 份`, cnt.homework ? "hi" : ""],
+    [`🎙️ 课堂/复习录音 ${(cnt.recording || 0) + (cnt.rev_recording || 0)} 份`, ""],
+    [`📘 教材PDF ${cnt.textbook || 0} 份`, ""],
+    [`📝 微课底稿 ${cnt.draft || 0} 章`, ""],
+    [`🕒 更新于 ${DATA.generated_at}`, ""]
+  ];
+  const chg = (diff.added?.length || 0) + (diff.modified?.length || 0);
+  if (chg > 0) badges.unshift([`🆕 本次新纳入变动文件 ${chg} 份`, "new"]);
+  document.getElementById("evBadges").innerHTML = badges.map(([t, c]) => `<span class="eb ${c}">${esc(t)}</span>`).join("");
+
+  const maxCh = Math.max(15, ...(DATA.chapter_summary || []).map(x => x.share));
+  document.getElementById("chapBars").innerHTML = (DATA.chapter_summary || []).map(ch => `
+    <div class="ch-row" title="${esc(ch.ch_name)}">
+      <span class="ch-name">${esc(ch.ch_name)}</span>
+      <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, (ch.share / maxCh) * 100).toFixed(1)}%"></div></div>
+      <strong style="text-align:right;color:#0f172a">${ch.share.toFixed(1)}%</strong>
+    </div>`).join("");
+}
+
+function renderMockPaper() {
+  document.getElementById("paperNote").innerHTML =
+    `<strong>卷面结构：</strong>${esc(DATA.paper_structure.summary)}<br><span style="color:#64748b">${esc(DATA.paper_structure.audit_note)}</span>`;
+  document.getElementById("mockGrid").innerHTML = (DATA.mock_paper || []).map(sl => `
+    <div class="slot-card">
+      <div class="slot-top">
+        <span class="slot-ttl">${esc(sl.slot_title)}</span>
+        <span class="pts-pill">${sl.points} 分</span>
+      </div>
+      ${(sl.picks || []).map(pk => `
+        <div class="pick-item">
+          <div style="display:flex;justify-content:space-between;gap:6px;align-items:center">
+            <strong>🎯 ${esc(pk.name)}</strong>
+            <span style="font-size:11.5px;font-weight:800;color:#1d4ed8;white-space:nowrap">命中 ${pk.hit_prob}%</span>
+          </div>
+          <div style="font-size:12px;color:#7f1d1d">⚠️ ${esc(pk.trap_short)}</div>
+          ${pk.has_drill && pk.primary_kp
+            ? `<div><a href="drill_all.html?kp=${encodeURIComponent(pk.primary_kp)}" style="font-size:12px;font-weight:800;color:#0f766e;text-decoration:none">✍️ 立即闭卷练此点原题 →</a></div>`
+            : ""}
+        </div>`).join("")}
+    </div>`).join("");
+}
+
+function roleBadgeCls(r) {
+  if (r.includes("高分核心")) return "rbadge rb-core";
+  if (r.includes("基石")) return "rbadge rb-found";
+  if (r.includes("作图")) return "rbadge rb-draw";
+  return "rbadge rb-obj";
+}
+
+function renderConcepts() {
+  const enriched = (DATA.concepts || []).map((c, idx) => {
+    const m = readMasteryForConcept(c);
+    const unmasteredRatio = m.total > 0 ? Math.max(0, (m.total - m.done + m.wrong * 0.5) / m.total) : 0.85;
+    const roi = c.sim.share * unmasteredRatio;
+    return { c, origRank: idx + 1, m, roi };
+  });
+
+  const totalWrong = enriched.reduce((a, x) => a + x.m.wrong, 0);
+  const topRoi = enriched.slice().sort((a, b) => b.roi - a.roi)[0];
+  document.getElementById("liveRoiSummary").textContent = topRoi
+    ? `🎯 当前最高提分性价比靶心：「${topRoi.c.name}」（预计占 ${topRoi.c.sim.share}% · 当前错题 ${totalWrong} 道）`
+    : "";
+
+  const filters = [
+    ["all", `全部考点 (${enriched.length})`],
+    ["core", "🔴 必考高分核心"],
+    ["foundation", "🧱 跨章必用基石"],
+    ["obj_short", "🟡 简答/选择填空高频"],
+    ["draw", "📐 作图/读图必练"],
+    ["weak_roi", "⚡ 我未掌握/有错题的考点"]
+  ];
+  const sorts = [
+    ["share", "按预计占分排序"],
+    ["hit", "按出题概率排序"],
+    ["foundation", "按基石指数排序"],
+    ["roi", "按我的提分急迫度(ROI)排序"]
+  ];
+  document.getElementById("kpFilterBar").innerHTML =
+    filters.map(([k, lbl]) => `<button class="fpill ${curRoleFilter === k ? "on" : ""}" onclick="curRoleFilter='${k}';renderConcepts()">${lbl}</button>`).join("") +
+    `<span style="flex:1"></span>` +
+    sorts.map(([k, lbl]) => `<button class="fpill ${curSort === k ? "on" : ""}" onclick="curSort='${k}';renderConcepts()">⇅ ${lbl}</button>`).join("");
+
+  let list = enriched.filter(x => {
+    const roles = x.c.sim.roles.join(" ");
+    if (curRoleFilter === "core") return roles.includes("高分核心");
+    if (curRoleFilter === "foundation") return x.c.sim.is_foundation;
+    if (curRoleFilter === "obj_short") return roles.includes("客观/简答") || (x.c.sim.qtype_share.obj + x.c.sim.qtype_share.short >= 45);
+    if (curRoleFilter === "draw") return roles.includes("作图") || x.c.sim.qtype_share.draw >= 20;
+    if (curRoleFilter === "weak_roi") return x.m.wrong > 0 || (x.m.total > 0 && x.m.done < x.m.total);
+    return true;
+  });
+
+  list.sort((a, b) => {
+    if (curSort === "hit") return b.c.sim.hit_prob - a.c.sim.hit_prob;
+    if (curSort === "foundation") return b.c.sim.foundation_index - a.c.sim.foundation_index;
+    if (curSort === "roi") return b.roi - a.roi;
+    return b.c.sim.share - a.c.sim.share;
+  });
+
+  document.getElementById("kpList").innerHTML = list.map(item => {
+    const c = item.c, s = c.sim, qs = s.qtype_share, sc = c.scores, ds = c.drill_stats, m = item.m;
+    const isHot = item.roi >= 8.5;
+    const rolesHtml = (s.roles || []).map(r => `<span class="${roleBadgeCls(r)}">${esc(r)}</span>`).join("");
+    const depTxt = (s.dependent_names && s.dependent_names.length)
+      ? `支撑下游：${s.dependent_names.slice(0, 2).join("、")}`
+      : (s.foundation_index > 0 ? "支撑后续综合推导" : "终端独立得分点");
+
+    let masteryTxt = "";
+    let actionBtn = "";
+    if (ds.has_drill && ds.primary_kp) {
+      masteryTxt = `📊 你的实练进度：已掌握 <b style="color:#15803d">${m.done}/${m.total}</b> 道原题` +
+        (m.wrong > 0 ? ` · <b style="color:#dc2626">错题 ${m.wrong} 道</b>` : "");
+      const linkUrl = ds.primary_kp.includes(":")
+        ? `drill_all.html?kp=${encodeURIComponent(ds.primary_kp)}`
+        : `drill_all.html?ch=${encodeURIComponent(ds.primary_kp)}`;
+      actionBtn = `<a class="act-btn" href="${linkUrl}">✍️ 去纯粹刷题区闭卷练此考点 (${ds.real_count}道原题) →</a>`;
+    } else {
+      masteryTxt = `📌 状态：原始资料已纳入预测（微课题库待建，请先按上方计算链刷教材/PPT必练原题）`;
+      actionBtn = `<span class="act-btn pending">📘 按出处刷课本/PPT原题（题库待建）</span>`;
+    }
+
+    return `
+      <article class="kp-card ${isHot ? "roi-hot" : ""}">
+        <div class="kp-top">
+          <div class="kp-title">
+            <span class="rank-num">${item.origRank}</span>
+            <span>${esc(c.name)}</span>
+            ${rolesHtml}
+          </div>
+          <span style="font-size:12.5px;font-weight:700;color:#475569;background:#f1f5f9;padding:2px 10px;border-radius:99px">${esc(c.ch_name)}</span>
+        </div>
+
+        <div class="metrics-row">
+          <div class="m-box">
+            <div class="m-lbl">🎯 整卷出题概率 P(hit)</div>
+            <div class="m-val" style="color:#1d4ed8">${s.hit_prob.toFixed(1)}%</div>
+            <div class="m-sub">10,000 份模拟卷出现频率</div>
+          </div>
+          <div class="m-box">
+            <div class="m-lbl">💰 预计占分比例 Share</div>
+            <div class="m-val" style="color:#dc2626">${s.share.toFixed(1)}% <span style="font-size:12.5px;font-weight:700;color:#64748b">(${s.p10}~${s.p90}分)</span></div>
+            <div class="m-sub">全卷 100 分归一化期望</div>
+          </div>
+          <div class="m-box">
+            <div class="m-lbl">🧱 基石指数 Foundation</div>
+            <div class="m-val" style="color:#b45309">${s.foundation_index} <span style="font-size:13px;color:#64748b">/ 100</span></div>
+            <div class="m-sub">${esc(depTxt)}</div>
+          </div>
+          <div class="m-box">
+            <div class="m-lbl">🧩 题型考察可能性分布</div>
+            <div style="font-size:12px;font-weight:700;margin-top:3px">
+              <span style="color:#2563eb">选填${qs.obj}%</span> ·
+              <span style="color:#ca8a04">简答${qs.short}%</span> ·
+              <span style="color:#7c3aed">作图${qs.draw}%</span> ·
+              <span style="color:#dc2626">大题${qs.calc}%</span>
+            </div>
+            <div class="qt-bar">
+              <div class="qt-seg obj" style="width:${qs.obj}%"></div>
+              <div class="qt-seg short" style="width:${qs.short}%"></div>
+              <div class="qt-seg draw" style="width:${qs.draw}%"></div>
+              <div class="qt-seg calc" style="width:${qs.calc}%"></div>
+            </div>
+            <div class="m-sub" style="margin-top:3px">证据分: 课堂${sc.tier1_teach} / 真题${sc.tier2_exam} / 教材${sc.tier3_book} (完备度${sc.coverage}%)</div>
+          </div>
+        </div>
+
+        <div style="font-size:12.8px;color:#334155;background:#f8fafc;padding:7px 11px;border-radius:8px;border:1px solid #e2e8f0">
+          <strong>🔍 真实题目与考据核验：</strong>${esc(c.evidence_cite)}
+        </div>
+
+        <div class="sim-grid">
+          <div class="sim-box chain"><strong>✍️ 实际动笔计算动作链：</strong><br>${esc(c.calc_chain)}</div>
+          <div class="sim-box trap"><strong>⚠️ 第一丢分雷区与算错对比：</strong><br>${esc(c.first_trap)}</div>
+          <div class="sim-box def"><strong>🔀 思考/讨论题潜在变形考法：</strong><br>${esc(c.deform)}</div>
+        </div>
+
+        <div class="kp-foot">
+          <span>${masteryTxt}</span>
+          ${actionBtn}
+        </div>
+      </article>`;
+  }).join("");
+}
+
+window.addEventListener("storage", (ev) => {
+  if (ev.key && ev.key.endsWith("_probs")) renderConcepts();
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  renderHero();
+  renderMockPaper();
+  renderConcepts();
+});
+</script>
+</body>
+</html>

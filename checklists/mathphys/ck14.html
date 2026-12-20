@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学物理方法 · 第14章 亥姆霍兹方程 · 打卡表</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: A4 portrait; margin: 7mm 8mm; }
+:root { --fs: 8.5pt; --lh: 1.30; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; background: #fff; font: var(--fs)/var(--lh) "Microsoft YaHei", "PingFang SC", sans-serif; }
+.sheet { max-width: 194mm; margin: auto; }
+.toolbar { margin: 0 0 2mm; padding: 1.5mm 0; border-bottom: 0.5pt solid #888; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 2px 0; }
+.controls label { margin-right: 6px; }
+button, select { font: inherit; color: inherit; background: #fff; border: 0.5pt solid #888; border-radius: 2px; padding: 1px 5px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: #f2f2f2; font-weight: bold; border-color: #222; }
+.page-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5mm; padding-bottom: .8mm; font-variant-numeric: tabular-nums; break-after: avoid; }
+h1 { font-size: 1.17em; margin: 0; }
+h2 { font-size: 1.10em; margin: 1.5mm 0 .5mm; }
+h2, .sec-row { break-after: avoid; page-break-after: avoid; }
+.two-columns .content { column-count: 2; column-gap: 5mm; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0 0 .8mm; }
+td, th { border: 0.5pt solid #888; padding: .25mm .9mm; vertical-align: top; overflow-wrap: anywhere; }
+th { text-align: left; background: #f2f2f2; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+.tick-column { width: 5mm; }
+.tick { text-align: center; padding: .28mm 0; }
+.tick input { appearance: none; display: inline-block; position: relative; vertical-align: text-bottom; padding: 0; margin: 0; width: 10px; height: 10px; border: 1px solid #222; border-radius: 0; background: #fff; cursor: pointer; }
+.tick input:checked::after { content: ""; position: absolute; left: 2px; top: 0; width: 3px; height: 6px; border: solid #000; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); }
+.code { margin-right: .45em; white-space: nowrap; }
+code { font: inherit; }
+mark { background: #ececec; color: inherit; padding: 0 1px; }
+.note { display: none; width: 12%; }
+.show-notes .note { display: table-cell; }
+.show-notes .note-column { display: table-column-group; }
+.hide-stems .stem, .hide-page-zero #page-zero, .hide-figs #figures-section { display: none; }
+.fig-refs { margin-left: .35em; white-space: nowrap; }
+.fig-ref { text-decoration: none; color: #1d4ed8; background: #eff6ff; border: 0.5pt solid #bfdbfe; border-radius: 2px; padding: 0 2.5px; margin-right: 2px; font-size: .88em; font-weight: 700; }
+.fig-ref:hover { background: #dbeafe; }
+#figures-section { margin-top: 2mm; }
+.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2.2mm; }
+.fig-card.fig-wide { grid-column: 1 / -1; }
+.force-fig-cols .fig-card.fig-wide { grid-column: auto; }
+@media screen and (max-width: 560px) { .fig-grid { grid-template-columns: 1fr; } }
+.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.4mm 1.8mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: 1mm; }
+.fig-head { display: flex; align-items: baseline; gap: 5px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .6mm; font-size: .95em; }
+.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 4px; border-radius: 2px; }
+.fig-title { font-weight: 700; }
+.fig-svg { width: 100%; overflow: hidden; }
+.fig-svg svg { width: 100%; height: auto; display: block; max-height: 145mm; }
+.fig-svg svg text, .fig-svg svg tspan { paint-order: stroke fill; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round; stroke-linecap: round; }
+.fig-formula { font-size: .85em; color: #111; border-top: 0.5pt dotted #ccc; padding-top: .5mm; }
+.fig-meta-refs { font-size: .82em; color: #333; background: #f7f7f7; padding: .4mm 1mm; border-top: 0.5pt solid #ddd; }
+.katex { font-size: 1em; }
+.katex-display { margin: .12em 0; }
+.katex-display > .katex { max-width: 100%; }
+.katex-display .katex-html { display: inline-block; }
+@media screen {
+  .sheet { padding: 0 2mm 3mm; }
+  .controls { font-size: 9pt; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { max-width: none; }
+  .fig-ref { color: #000; background: #f2f2f2; border-color: #666; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet" data-chapter="数学物理方法 · 第14章 亥姆霍兹方程">
+
+<nav class="toolbar no-print" aria-label="打印设置">
+<div class="controls" style="margin-bottom:4px"><a href="../../index.html" style="text-decoration:none;color:#1d4ed8;font-weight:700;margin-right:10px">← 返回微课总目录</a><a href="../index.html" style="text-decoration:none;color:#334155;font-weight:700">☑️ 全部打卡表</a></div>
+<div class="controls" role="group" aria-label="字号">
+<button type="button" data-size="7.5">7.5pt 超省纸</button>
+<button type="button" data-size="8.5">8.5pt 紧凑</button>
+<button type="button" data-size="9.5">9.5pt 标准</button>
+<button type="button" data-size="10.5">10.5pt 舒适</button>
+<button type="button" id="smaller" aria-label="减小字号">A−</button>
+<button type="button" id="larger" aria-label="增大字号">A+</button>
+<output id="font-size" aria-live="polite">8.5pt</output>
+</div>
+<div class="controls">
+<label>行距 <select id="line-height">
+<option value="1.20">极紧 (1.20)</option><option value="1.30" selected>紧凑 (1.30)</option>
+<option value="1.42">适中 (1.42)</option></select></label>
+<label>排版 <select id="layout">
+<option value="single">单栏</option><option value="double">双栏超省纸</option></select></label>
+<label><input type="checkbox" id="show-stems" checked> 显示完整题干</label>
+<label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
+<label><input type="checkbox" id="show-figs" checked> 显示配图集</label>
+<label>配图 <select id="fig-cols">
+<option value="smart" selected>智能大图(推荐)</option><option value="1">全1列(超大)</option><option value="2">强制2列(省纸)</option></select></label>
+<label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
+<button type="button" id="print">🖨️ 打印 / 存 PDF</button>
+<button type="button" id="clear">清空勾选</button>
+</div>
+</nav>
+
+<header class="page-header"><h1>数学物理方法 · 第14章 亥姆霍兹方程</h1><span>共 30 项 ｜ 配图 4 张 ｜ 完成 <span id="done">___</span> / 30 ｜ 日期 ______</span></header>
+<div class="content">
+<section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q1" aria-label="完成 Q1本征值"></td><td><strong class="item-title"><span class="code">Q1</span>本征值</strong><span class="detail">　$-\Delta X=\lambda X$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q2" aria-label="完成 Q2归一投影"></td><td><strong class="item-title"><span class="code">Q2</span>归一投影</strong><span class="detail">　$A=\langle f,X\rangle/\langle X,X\rangle$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q3" aria-label="完成 Q3热扩散率"></td><td><strong class="item-title"><span class="code">Q3</span>热扩散率</strong><span class="detail">　$K=\kappa/(\rho_m c_p)$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q4" aria-label="完成 Q4角频率"></td><td><strong class="item-title"><span class="code">Q4</span>角频率</strong><span class="detail">　$\omega=ck$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q5" aria-label="完成 Q5截止"></td><td><strong class="item-title"><span class="code">Q5</span>截止</strong><span class="detail">　$h^2=k^2-k_c^2$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">本章术语</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:本征值" aria-label="完成 本征值"></td><td><strong class="item-title">本征值</strong><span class="detail">　单位区间两端固定的首个本征值为圆周率平方。波数为其平方根。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:归一投影" aria-label="完成 归一投影"></td><td><strong class="item-title">归一投影</strong><span class="detail">　初形等于该模时系数为一。柱权与球权不同。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:热扩散率" aria-label="完成 热扩散率"></td><td><strong class="item-title">热扩散率</strong><span class="detail">　导热系数除以体积热容。指数中波数必须平方。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:角频率" aria-label="完成 角频率"></td><td><strong class="item-title">角频率</strong><span class="detail">　频率要再除以两倍圆周率。初速投影还需除以角频率。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:截止" aria-label="完成 截止"></td><td><strong class="item-title">截止</strong><span class="detail">　等号临界时没有轴向相位推进。低于阈值不能当行波。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:本征模" aria-label="完成 本征模"></td><td><strong class="item-title">本征模</strong><span class="detail">　给定齐次边界下允许的非零空间形状。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:简并" aria-label="完成 简并"></td><td><strong class="item-title">简并</strong><span class="detail">　多个线性无关的空间模具有同一本征值。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:节径" aria-label="完成 节径"></td><td><strong class="item-title">节径</strong><span class="detail">　圆膜振动时整条直径的位移始终为零。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:横磁模" aria-label="完成 横磁模"></td><td><strong class="item-title">横磁模</strong><span class="detail">　磁场没有轴向分量，电场可有轴向分量。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第一部分 · 核心知识点</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">第 1 页：§14.1 球域本征值<span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.1" aria-label="完成 K1.1球域本征值B·3级·独做"></td><td><strong class="item-title"><span class="code">K1.1</span>球域本征值B·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="detail">　$\Delta X+k^2X=0$ · $R=Aj_l(kr)+Bn_l(kr)$ · $j_l(ka)=0$（实心球零值壁）</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.1" aria-label="完成 K2.1球体冷却B·3级·独做"></td><td><strong class="item-title"><span class="code">K2.1</span>球体冷却B·3级·独做</strong><span class="detail">　$u_t=K\Delta u,\quad T=e^{-Kk^2t}$ · $v=r(u-u_s)$（球对称、恒定壁温）</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">第 2 页：§14.2 圆膜本征振动<span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a><a class="fig-ref" href="#fig-3">[图3]</a><a class="fig-ref" href="#fig-4">[图4]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.1" aria-label="完成 K3.1圆膜本征振动B·3级·独做"></td><td><strong class="item-title"><span class="code">K3.1</span>圆膜本征振动B·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a><a class="fig-ref" href="#fig-3">[图3]</a><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="detail">　$J_m(\mu_{mn})=0,\quad k_{mn}=\mu_{mn}/a$ · $T''+c^2k_{mn}^2T=0$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K4.1" aria-label="完成 K4.1腔模与波导截止B·3级·独做"></td><td><strong class="item-title"><span class="code">K4.1</span>腔模与波导截止B·3级·独做</strong><span class="detail">　$k^2=h^2+(\mu_{mn}/a)^2$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K5.1" aria-label="完成 K5.1空心柱行列式B·3级·独做"></td><td><strong class="item-title"><span class="code">K5.1</span>空心柱行列式B·3级·独做</strong><span class="detail">　$R=AJ_m(k\rho)+BN_m(k\rho)$ · $\det M(k)=0$</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第二部分 · 题目追踪</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">教材例题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-1-例14-1" aria-label="完成 【例14.1】恒温烘箱中的球 教材 P190"></td><td><strong class="item-title">【例14.1】恒温烘箱中的球 教材 P190</strong><span class="stem">　半径 $r_0$ 的球初温 $u_0$，表面保持 $u_1$。求球内温度，热扩散率记为 $K$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-2-例14-2" aria-label="完成 【例14.2】刚性球匣 教材 P192"></td><td><strong class="item-title">【例14.2】刚性球匣 教材 P192</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="stem">　球内 $\nabla^2\Psi+k^2\Psi=0$，半径 $a$，球面为零，球心有限，求本征值和本征函数。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-5-例14-3" aria-label="完成 【例14.3】圆柱腔 TM 驻波 教材 P194"></td><td><strong class="item-title">【例14.3】圆柱腔 TM 驻波 教材 P194</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　半径 $a$、长 $l$ 的圆柱腔，侧面零值、两端轴向导数为零。求 TM 模本征频率和本征解。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-6-例14-4" aria-label="完成 【例14.4】内固外自由的空心柱 教材 P197"></td><td><strong class="item-title">【例14.4】内固外自由的空心柱 教材 P197</strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="stem">　环域 $a&lt;\rho&lt;b$，内表面固定、外表面自由。求径向振动的本征频率和函数。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课后习题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-3-14-1" aria-label="完成 【14-1】一阶角分布冷却 教材 P198"></td><td><strong class="item-title">【14-1】一阶角分布冷却 教材 P198</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="stem">　半径 $r_0$ 的球，初温 $f(r)\cos\theta$，表面零温，求内部随时间变化的温度。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-4-14-2" aria-label="完成 【14-2】内热外冷的双层初温 教材 P198"></td><td><strong class="item-title">【14-2】内热外冷的双层初温 教材 P198</strong><span class="stem">　半径 $2r_0$ 的均匀球保持表面零温，初温在 $0\le r&lt;r_0$ 为 $u_0$，在 $r_0\le r&lt;2r_0$ 为零。求各时刻球内温度。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-7-14-3" aria-label="完成 【14-3】固定圆膜的抛物面初形 教材 P198"></td><td><strong class="item-title">【14-3】固定圆膜的抛物面初形 教材 P198</strong><span class="stem">　半径 $a$ 的圆膜固定，初形 $H(1-\rho^2/a^2)$，初速度为零，波速 $c$。求振动。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-8-14-4" aria-label="完成 【14-4】空心柱双壁恒温 教材 P199"></td><td><strong class="item-title">【14-4】空心柱双壁恒温 教材 P199</strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="stem">　空心圆柱内外半径 $a,b$，初温 $f(\rho)$，两壁保持 $U_0$。求温度。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-9-14-5" aria-label="完成 【14-5】波导的轴向传播 教材 P199"></td><td><strong class="item-title">【14-5】波导的轴向传播 教材 P199</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="stem">　圆形波导半径 $a$。横截面满足 $\nabla_\perp^2 e_z+(k^2-h^2)e_z=0$，壁上为零。求 TM 模轴向分量和截止条件。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">变形／变式题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-10-闭卷14A" aria-label="完成 【闭卷14A】由初速恢复圆膜运动"></td><td><strong class="item-title">【闭卷14A】由初速恢复圆膜运动</strong><span class="stem">　固定边圆膜半径 $a$，波速 $c$，初位移为零，初速 $VJ_1(\mu\rho/a)\cos\varphi$，$\mu$ 是 $J_1$ 首个正根。求位移和节径。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-11-闭卷14B" aria-label="完成 【闭卷14B】受迫方程的共振相容性"></td><td><strong class="item-title">【闭卷14B】受迫方程的共振相容性</strong><span class="stem">　区间 $0&lt;x&lt;a$ 两端零值，$u''+w^2u=-\sin(\pi x/a)$。求非共振解，判断 $w=\pi/a$ 时有无解。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+</div>
+<section id="figures-section"><h2>附录 · 本章核心配图集（共 4 图 / 4 框，单框 ≤ 4 子图）</h2><div class="fig-grid">
+<figure class="fig-card" id="fig-1"><div class="fig-head"><span class="fig-badge">图 1</span><span class="fig-title">fig_ch14_01</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="球内允许的径向模" class="micro-svg" data-svg-id="f1_fig_ch14_01" data-fig-scope="f1"><rect width="640" height="300" rx="16" fill="#f3f8fa"/><text x="320" y="32" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#16324a">球内允许的径向模</text><g id="f1_fig_ch14_01_left" data-part="left" data-focus="left" tabindex="0"><rect x="17" y="47" width="296" height="232" rx="12" fill="white"/><text x="165" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">零阶球函数</text><text x="165" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">第一正根为 π</text><g transform="translate(165 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><polyline points="-120.00,-68.00 -120.00,8.00 124.00,8.00" stroke="#7794a1" stroke-width="1.5" stroke-dasharray="none"/><polyline points="-120.00,-57.00 -118.50,-56.97 -117.00,-56.89 -115.50,-56.75 -114.00,-56.56 -112.50,-56.32 -111.00,-56.02 -109.50,-55.67 -108.00,-55.27 -106.50,-54.82 -105.00,-54.31 -103.50,-53.76 -102.00,-53.16 -100.50,-52.51 -99.00,-51.81 -97.50,-51.06 -96.00,-50.27 -94.50,-49.43 -93.00,-48.56 -91.50,-47.64 -90.00,-46.68 -88.50,-45.68 -87.00,-44.64 -85.50,-43.57 -84.00,-42.46 -82.50,-41.32 -81.00,-40.15 -79.50,-38.96 -78.00,-37.73 -76.50,-36.48 -75.00,-35.20 -73.50,-33.90 -72.00,-32.58 -70.50,-31.24 -69.00,-29.89 -67.50,-28.52 -66.00,-27.14 -64.50,-25.75 -63.00,-24.35 -61.50,-22.94 -60.00,-21.52 -58.50,-20.11 -57.00,-18.69 -55.50,-17.27 -54.00,-15.86 -52.50,-14.45 -51.00,-13.05 -49.50,-11.65 -48.00,-10.27 -46.50,-8.89 -45.00,-7.53 -43.50,-6.19 -42.00,-4.86 -40.50,-3.55 -39.00,-2.26 -37.50,-1.00 -36.00,0.25 -34.50,1.47 -33.00,2.66 -31.50,3.83 -30.00,4.96 -28.50,6.07 -27.00,7.15 -25.50,8.19 -24.00,9.21 -22.50,10.18 -21.00,11.13 -19.50,12.03 -18.00,12.90 -16.50,13.74 -15.00,14.53 -13.50,15.29 -12.00,16.00 -10.50,16.68 -9.00,17.32 -7.50,17.92 -6.00,18.48 -4.50,18.99 -3.00,19.47 -1.50,19.91 0.00,20.31 1.50,20.66 3.00,20.98 4.50,21.26 6.00,21.49 7.50,21.69 9.00,21.85 10.50,21.97 12.00,22.06 13.50,22.11 15.00,22.12 16.50,22.10 18.00,22.04 19.50,21.95 21.00,21.83 22.50,21.67 24.00,21.49 25.50,21.27 27.00,21.03 28.50,20.76 30.00,20.46 31.50,20.14 33.00,19.79 34.50,19.42 36.00,19.04 37.50,18.63 39.00,18.20 40.50,17.75 42.00,17.29 43.50,16.82 45.00,16.33 46.50,15.83 48.00,15.32 49.50,14.80 51.00,14.27 52.50,13.74 54.00,13.20 55.50,12.65 57.00,12.11 58.50,11.56 60.00,11.02 61.50,10.47 63.00,9.93 64.50,9.39 66.00,8.86 67.50,8.33 69.00,7.82 70.50,7.31 72.00,6.81 73.50,6.32 75.00,5.84 76.50,5.37 78.00,4.92 79.50,4.49 81.00,4.06 82.50,3.66 84.00,3.27 85.50,2.90 87.00,2.54 88.50,2.21 90.00,1.89 91.50,1.60 93.00,1.32 94.50,1.07 96.00,0.83 97.50,0.62 99.00,0.42 100.50,0.25 102.00,0.10 103.50,-0.02 105.00,-0.13 106.50,-0.22 108.00,-0.28 109.50,-0.32 111.00,-0.34 112.50,-0.34 114.00,-0.32 115.50,-0.28 117.00,-0.22 118.50,-0.14 120.00,-0.04" stroke="#096b85" stroke-width="2.5" stroke-dasharray="none"/><ellipse cx="-25.752220392306214" cy="8" rx="4" ry="4" fill="#c65322" stroke="#c65322" stroke-dasharray="none"/></g></g><g id="f1_fig_ch14_01_right" data-part="right" data-focus="right" tabindex="0"><rect x="327" y="47" width="296" height="232" rx="12" fill="white"/><text x="475" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">一阶球函数</text><text x="475" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">第一正根约为 4.493</text><g transform="translate(475 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><polyline points="-120.00,-68.00 -120.00,8.00 124.00,8.00" stroke="#7794a1" stroke-width="1.5" stroke-dasharray="none"/><polyline points="-120.00,7.98 -118.50,6.90 -117.00,5.81 -115.50,4.74 -114.00,3.66 -112.50,2.60 -111.00,1.54 -109.50,0.49 -108.00,-0.55 -106.50,-1.57 -105.00,-2.58 -103.50,-3.58 -102.00,-4.56 -100.50,-5.52 -99.00,-6.45 -97.50,-7.37 -96.00,-8.27 -94.50,-9.14 -93.00,-9.98 -91.50,-10.80 -90.00,-11.59 -88.50,-12.35 -87.00,-13.09 -85.50,-13.79 -84.00,-14.46 -82.50,-15.09 -81.00,-15.70 -79.50,-16.27 -78.00,-16.80 -76.50,-17.30 -75.00,-17.76 -73.50,-18.19 -72.00,-18.57 -70.50,-18.92 -69.00,-19.24 -67.50,-19.51 -66.00,-19.75 -64.50,-19.94 -63.00,-20.10 -61.50,-20.22 -60.00,-20.30 -58.50,-20.34 -57.00,-20.35 -55.50,-20.32 -54.00,-20.24 -52.50,-20.13 -51.00,-19.99 -49.50,-19.81 -48.00,-19.59 -46.50,-19.34 -45.00,-19.05 -43.50,-18.73 -42.00,-18.37 -40.50,-17.98 -39.00,-17.57 -37.50,-17.12 -36.00,-16.64 -34.50,-16.13 -33.00,-15.60 -31.50,-15.04 -30.00,-14.46 -28.50,-13.85 -27.00,-13.22 -25.50,-12.57 -24.00,-11.89 -22.50,-11.20 -21.00,-10.49 -19.50,-9.77 -18.00,-9.03 -16.50,-8.28 -15.00,-7.51 -13.50,-6.74 -12.00,-5.96 -10.50,-5.16 -9.00,-4.37 -7.50,-3.57 -6.00,-2.76 -4.50,-1.95 -3.00,-1.14 -1.50,-0.34 0.00,0.47 1.50,1.27 3.00,2.07 4.50,2.86 6.00,3.64 7.50,4.41 9.00,5.18 10.50,5.93 12.00,6.67 13.50,7.40 15.00,8.11 16.50,8.80 18.00,9.48 19.50,10.14 21.00,10.78 22.50,11.41 24.00,12.01 25.50,12.59 27.00,13.14 28.50,13.68 30.00,14.19 31.50,14.68 33.00,15.14 34.50,15.58 36.00,15.99 37.50,16.37 39.00,16.73 40.50,17.06 42.00,17.37 43.50,17.65 45.00,17.90 46.50,18.12 48.00,18.31 49.50,18.48 51.00,18.62 52.50,18.74 54.00,18.82 55.50,18.88 57.00,18.92 58.50,18.92 60.00,18.91 61.50,18.86 63.00,18.79 64.50,18.70 66.00,18.59 67.50,18.45 69.00,18.29 70.50,18.10 72.00,17.90 73.50,17.67 75.00,17.43 76.50,17.17 78.00,16.89 79.50,16.59 81.00,16.28 82.50,15.95 84.00,15.61 85.50,15.25 87.00,14.89 88.50,14.51 90.00,14.12 91.50,13.72 93.00,13.32 94.50,12.91 96.00,12.49 97.50,12.07 99.00,11.64 100.50,11.21 102.00,10.78 103.50,10.34 105.00,9.91 106.50,9.48 108.00,9.05 109.50,8.63 111.00,8.20 112.50,7.79 114.00,7.37 115.50,6.97 117.00,6.57 118.50,6.18 120.00,5.81" stroke="#096b85" stroke-width="2.5" stroke-dasharray="none"/><ellipse cx="14.802269999999993" cy="8" rx="4" ry="4" fill="#c65322" stroke="#c65322" stroke-dasharray="none"/></g></g></svg></div><div class="fig-meta-refs">知识点：K1.1 ｜ 题目：例14.2, 14-1</div></figure>
+<figure class="fig-card" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">fig_ch14_02</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="圆膜节线与角阶" class="micro-svg" data-svg-id="f2_fig_ch14_02" data-fig-scope="f2"><rect width="640" height="300" rx="16" fill="#f3f8fa"/><text x="320" y="32" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#16324a">圆膜节线与角阶</text><g id="f2_fig_ch14_02_left" data-part="left" data-focus="left" tabindex="0"><rect x="17" y="47" width="296" height="232" rx="12" fill="white"/><text x="165" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">轴对称第二径向模</text><text x="165" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">内部一条节圆</text><g transform="translate(165 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="0" cy="0" rx="57" ry="57" fill="#def0f5" stroke="#096b85" stroke-dasharray="none"/><ellipse cx="0" cy="0" rx="24.832086464805478" ry="24.832086464805478" fill="#ffeadc" stroke="#c65322" stroke-dasharray="none"/></g></g><g id="f2_fig_ch14_02_right" data-part="right" data-focus="right" tabindex="0"><rect x="327" y="47" width="296" height="232" rx="12" fill="white"/><text x="475" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">一阶第一径向模</text><text x="475" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">内部一条节径</text><g transform="translate(475 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="0" cy="0" rx="57" ry="57" fill="#def0f5" stroke="#096b85" stroke-dasharray="none"/><polyline points="0.00,-57.00 0.00,57.00" stroke="#c65322" stroke-width="4" stroke-dasharray="none"/></g></g></svg></div><div class="fig-meta-refs">知识点：K3.1</div></figure>
+<figure class="fig-card" id="fig-3"><div class="fig-head"><span class="fig-badge">图 3</span><span class="fig-title">fig_ch14_03</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="圆柱腔和波导" class="micro-svg" data-svg-id="f3_fig_ch14_03" data-fig-scope="f3"><rect width="640" height="300" rx="16" fill="#f3f8fa"/><text x="320" y="32" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#16324a">圆柱腔和波导</text><g id="f3_fig_ch14_03_left" data-part="left" data-focus="left" tabindex="0"><rect x="17" y="47" width="296" height="232" rx="12" fill="white"/><text x="165" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">两端封闭的驻波腔</text><text x="165" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">端面导数为零，允许常数模</text><g transform="translate(165 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><polyline points="-103.00,-47.00 103.00,-47.00" stroke="#096b85" stroke-width="2.5" stroke-dasharray="none"/><polyline points="-103.00,47.00 103.00,47.00" stroke="#096b85" stroke-width="2.5" stroke-dasharray="none"/><ellipse cx="-103" cy="0" rx="15" ry="47" fill="none" stroke="#096b85" stroke-dasharray="none"/><ellipse cx="103" cy="0" rx="15" ry="47" fill="none" stroke="#096b85" stroke-dasharray="none"/><polyline points="-103.00,30.00 -100.71,29.93 -98.42,29.71 -96.13,29.34 -93.84,28.84 -91.56,28.19 -89.27,27.41 -86.98,26.49 -84.69,25.44 -82.40,24.27 -80.11,22.98 -77.82,21.58 -75.53,20.07 -73.24,18.47 -70.96,16.78 -68.67,15.00 -66.38,13.15 -64.09,11.24 -61.80,9.27 -59.51,7.26 -57.22,5.21 -54.93,3.14 -52.64,1.05 -50.36,-1.05 -48.07,-3.14 -45.78,-5.21 -43.49,-7.26 -41.20,-9.27 -38.91,-11.24 -36.62,-13.15 -34.33,-15.00 -32.04,-16.78 -29.76,-18.47 -27.47,-20.07 -25.18,-21.58 -22.89,-22.98 -20.60,-24.27 -18.31,-25.44 -16.02,-26.49 -13.73,-27.41 -11.44,-28.19 -9.16,-28.84 -6.87,-29.34 -4.58,-29.71 -2.29,-29.93 0.00,-30.00 2.29,-29.93 4.58,-29.71 6.87,-29.34 9.16,-28.84 11.44,-28.19 13.73,-27.41 16.02,-26.49 18.31,-25.44 20.60,-24.27 22.89,-22.98 25.18,-21.58 27.47,-20.07 29.76,-18.47 32.04,-16.78 34.33,-15.00 36.62,-13.15 38.91,-11.24 41.20,-9.27 43.49,-7.26 45.78,-5.21 48.07,-3.14 50.36,-1.05 52.64,1.05 54.93,3.14 57.22,5.21 59.51,7.26 61.80,9.27 64.09,11.24 66.38,13.15 68.67,15.00 70.96,16.78 73.24,18.47 75.53,20.07 77.82,21.58 80.11,22.98 82.40,24.27 84.69,25.44 86.98,26.49 89.27,27.41 91.56,28.19 93.84,28.84 96.13,29.34 98.42,29.71 100.71,29.93 103.00,30.00" stroke="#c65322" stroke-width="2.5" stroke-dasharray="none"/></g></g><g id="f3_fig_ch14_03_right" data-part="right" data-focus="right" tabindex="0"><rect x="327" y="47" width="296" height="232" rx="12" fill="white"/><text x="475" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">沿轴开放的波导</text><text x="475" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">横截面定截止，轴向看传播</text><g transform="translate(475 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><polyline points="-103.00,-47.00 103.00,-47.00" stroke="#096b85" stroke-width="2.5" stroke-dasharray="none"/><polyline points="-103.00,47.00 103.00,47.00" stroke="#096b85" stroke-width="2.5" stroke-dasharray="none"/><ellipse cx="-103" cy="0" rx="15" ry="47" fill="none" stroke="#096b85" stroke-dasharray="4 4"/><ellipse cx="103" cy="0" rx="15" ry="47" fill="none" stroke="#096b85" stroke-dasharray="4 4"/><polyline points="-87.00,0.00 130.00,0.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="122.00,-4.00 130.00,0.00 122.00,4.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/></g></g></svg></div><div class="fig-meta-refs">知识点：K3.1 ｜ 题目：例14.3, 14-5</div></figure>
+<figure class="fig-card" id="fig-4"><div class="fig-head"><span class="fig-badge">图 4</span><span class="fig-title">fig_ch14_04</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="空心柱的两种外壁" class="micro-svg" data-svg-id="f4_fig_ch14_04" data-fig-scope="f4"><rect width="640" height="300" rx="16" fill="#f3f8fa"/><text x="320" y="32" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#16324a">空心柱的两种外壁</text><g id="f4_fig_ch14_04_left" data-part="left" data-focus="left" tabindex="0"><rect x="17" y="47" width="296" height="232" rx="12" fill="white"/><text x="165" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">内固定，外自由</text><text x="165" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">外圈约束径向导数</text><g transform="translate(165 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="0" cy="0" rx="57" ry="57" fill="#e4f2f7" stroke="#c65322" stroke-dasharray="none"/><ellipse cx="0" cy="0" rx="30" ry="30" fill="white" stroke="#096b85" stroke-dasharray="none"/><polyline points="57.00,0.00 72.00,0.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="64.00,-4.00 72.00,0.00 64.00,4.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="40.31,40.31 50.91,50.91" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="48.08,42.43 50.91,50.91 42.43,48.08" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="0.00,57.00 0.00,72.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="4.00,64.00 0.00,72.00 -4.00,64.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-40.31,40.31 -50.91,50.91" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-42.43,48.08 -50.91,50.91 -48.08,42.43" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-57.00,0.00 -72.00,0.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-64.00,4.00 -72.00,0.00 -64.00,-4.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-40.31,-40.31 -50.91,-50.91" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-48.08,-42.43 -50.91,-50.91 -42.43,-48.08" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-0.00,-57.00 -0.00,-72.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="-4.00,-64.00 -0.00,-72.00 4.00,-64.00" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="40.31,-40.31 50.91,-50.91" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/><polyline points="42.43,-48.08 50.91,-50.91 48.08,-42.43" stroke="#c65322" stroke-width="2" stroke-dasharray="none"/></g></g><g id="f4_fig_ch14_04_right" data-part="right" data-focus="right" tabindex="0"><rect x="327" y="47" width="296" height="232" rx="12" fill="white"/><text x="475" y="73" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#096b85">内外恒温后齐次化</text><text x="475" y="263" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#16324a">外圈约束函数值</text><g transform="translate(475 160)" fill="none" stroke="#096b85" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="0" cy="0" rx="57" ry="57" fill="#e4f2f7" stroke="#096b85" stroke-dasharray="none"/><ellipse cx="0" cy="0" rx="30" ry="30" fill="white" stroke="#096b85" stroke-dasharray="none"/></g></g></svg></div><div class="fig-meta-refs">知识点：K3.1 ｜ 题目：例14.4, 14-4</div></figure>
+</div></section>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const root = document.documentElement;
+const sheet = document.querySelector(".sheet");
+const boxes = [...document.querySelectorAll("[data-key]")];
+const storageKey = "course-print-checklist:" + sheet.dataset.chapter;
+const sizes = [...document.querySelectorAll("[data-size]")];
+let fontSize = 8.5;
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+const checked = new Set(Array.isArray(saved) ? saved : []);
+for (const box of boxes) box.checked = checked.has(box.dataset.key);
+
+function updateCount() {
+  const count = boxes.filter(box => box.checked).length;
+  byId("done").textContent = count || "___";
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(boxes.filter(box => box.checked).map(box => box.dataset.key)));
+  } catch {}
+  updateCount();
+}
+
+function fitDisplayMath() {
+  for (const display of sheet.querySelectorAll(".katex-display")) {
+    const math = display.querySelector(".katex-html");
+    if (!math || !display.clientWidth) continue;
+    math.style.zoom = "";
+    const width = math.getBoundingClientRect().width;
+    if (width > display.clientWidth) math.style.zoom = display.clientWidth / width;
+  }
+}
+
+function setFontSize(value) {
+  fontSize = Math.max(6, Math.min(16, value));
+  root.style.setProperty("--fs", fontSize.toFixed(1) + "pt");
+  byId("font-size").textContent = fontSize.toFixed(1) + "pt";
+  for (const button of sizes) button.setAttribute("aria-pressed", Number(button.dataset.size) === fontSize);
+  fitDisplayMath();
+}
+
+for (const button of sizes) button.onclick = () => setFontSize(Number(button.dataset.size));
+byId("smaller").onclick = () => setFontSize(fontSize - 0.5);
+byId("larger").onclick = () => setFontSize(fontSize + 0.5);
+byId("line-height").onchange = (e) => root.style.setProperty("--lh", e.target.value);
+byId("layout").onchange = (e) => {
+  sheet.classList.toggle("two-columns", e.target.value === "double");
+  fitDisplayMath();
+};
+byId("fig-cols").onchange = (e) => {
+  const v = e.target.value;
+  if (v === "smart") {
+    root.style.setProperty("--fig-cols", "2");
+    sheet.classList.remove("force-fig-cols");
+  } else {
+    root.style.setProperty("--fig-cols", v);
+    sheet.classList.add("force-fig-cols");
+  }
+  fitDisplayMath();
+};
+for (const [id, className, inverse] of [
+  ["show-stems", "hide-stems", true], ["show-zero", "hide-page-zero", true],
+  ["show-figs", "hide-figs", true], ["show-notes", "show-notes", false],
+]) {
+  const control = byId(id);
+  const apply = () => {
+    sheet.classList.toggle(className, control.checked !== inverse);
+    fitDisplayMath();
+  };
+  control.addEventListener("change", apply);
+  apply();
+}
+for (const box of boxes) box.addEventListener("change", save);
+byId("clear").onclick = () => {
+  for (const box of boxes) box.checked = false;
+  save();
+};
+byId("print").onclick = () => window.print();
+window.addEventListener("resize", fitDisplayMath);
+window.addEventListener("beforeprint", fitDisplayMath);
+window.addEventListener("afterprint", fitDisplayMath);
+updateCount();
+setFontSize(fontSize);
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(sheet, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}, {left: "\\[", right: "\\]", display: true},
+      ],
+      throwOnError: false,
+    });
+    fitDisplayMath();
+    if (document.fonts) document.fonts.ready.then(fitDisplayMath);
+  }
+});
+</script>
+
+</body></html>

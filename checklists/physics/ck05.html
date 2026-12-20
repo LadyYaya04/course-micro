@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大学物理 · 第15章 狭义相对论基础 · 打卡表</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: A4 portrait; margin: 7mm 8mm; }
+:root { --fs: 8.5pt; --lh: 1.30; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; background: #fff; font: var(--fs)/var(--lh) "Microsoft YaHei", "PingFang SC", sans-serif; }
+.sheet { max-width: 194mm; margin: auto; }
+.toolbar { margin: 0 0 2mm; padding: 1.5mm 0; border-bottom: 0.5pt solid #888; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 2px 0; }
+.controls label { margin-right: 6px; }
+button, select { font: inherit; color: inherit; background: #fff; border: 0.5pt solid #888; border-radius: 2px; padding: 1px 5px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: #f2f2f2; font-weight: bold; border-color: #222; }
+.page-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5mm; padding-bottom: .8mm; font-variant-numeric: tabular-nums; break-after: avoid; }
+h1 { font-size: 1.17em; margin: 0; }
+h2 { font-size: 1.10em; margin: 1.5mm 0 .5mm; }
+h2, .sec-row { break-after: avoid; page-break-after: avoid; }
+.two-columns .content { column-count: 2; column-gap: 5mm; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0 0 .8mm; }
+td, th { border: 0.5pt solid #888; padding: .25mm .9mm; vertical-align: top; overflow-wrap: anywhere; }
+th { text-align: left; background: #f2f2f2; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+.tick-column { width: 5mm; }
+.tick { text-align: center; padding: .28mm 0; }
+.tick input { appearance: none; display: inline-block; position: relative; vertical-align: text-bottom; padding: 0; margin: 0; width: 10px; height: 10px; border: 1px solid #222; border-radius: 0; background: #fff; cursor: pointer; }
+.tick input:checked::after { content: ""; position: absolute; left: 2px; top: 0; width: 3px; height: 6px; border: solid #000; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); }
+.code { margin-right: .45em; white-space: nowrap; }
+code { font: inherit; }
+mark { background: #ececec; color: inherit; padding: 0 1px; }
+.note { display: none; width: 12%; }
+.show-notes .note { display: table-cell; }
+.show-notes .note-column { display: table-column-group; }
+.hide-stems .stem, .hide-page-zero #page-zero, .hide-figs #figures-section { display: none; }
+.fig-refs { margin-left: .35em; white-space: nowrap; }
+.fig-ref { text-decoration: none; color: #1d4ed8; background: #eff6ff; border: 0.5pt solid #bfdbfe; border-radius: 2px; padding: 0 2.5px; margin-right: 2px; font-size: .88em; font-weight: 700; }
+.fig-ref:hover { background: #dbeafe; }
+#figures-section { margin-top: 2mm; }
+.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2.2mm; }
+.fig-card.fig-wide { grid-column: 1 / -1; }
+.force-fig-cols .fig-card.fig-wide { grid-column: auto; }
+@media screen and (max-width: 560px) { .fig-grid { grid-template-columns: 1fr; } }
+.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.4mm 1.8mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: 1mm; }
+.fig-head { display: flex; align-items: baseline; gap: 5px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .6mm; font-size: .95em; }
+.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 4px; border-radius: 2px; }
+.fig-title { font-weight: 700; }
+.fig-svg { width: 100%; overflow: hidden; }
+.fig-svg svg { width: 100%; height: auto; display: block; max-height: 145mm; }
+.fig-svg svg text, .fig-svg svg tspan { paint-order: stroke fill; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round; stroke-linecap: round; }
+.fig-formula { font-size: .85em; color: #111; border-top: 0.5pt dotted #ccc; padding-top: .5mm; }
+.fig-meta-refs { font-size: .82em; color: #333; background: #f7f7f7; padding: .4mm 1mm; border-top: 0.5pt solid #ddd; }
+.katex { font-size: 1em; }
+.katex-display { margin: .12em 0; }
+.katex-display > .katex { max-width: 100%; }
+.katex-display .katex-html { display: inline-block; }
+@media screen {
+  .sheet { padding: 0 2mm 3mm; }
+  .controls { font-size: 9pt; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { max-width: none; }
+  .fig-ref { color: #000; background: #f2f2f2; border-color: #666; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet" data-chapter="大学物理 · 第15章 狭义相对论基础">
+
+<nav class="toolbar no-print" aria-label="打印设置">
+<div class="controls" style="margin-bottom:4px"><a href="../../index.html" style="text-decoration:none;color:#1d4ed8;font-weight:700;margin-right:10px">← 返回微课总目录</a><a href="../index.html" style="text-decoration:none;color:#334155;font-weight:700">☑️ 全部打卡表</a></div>
+<div class="controls" role="group" aria-label="字号">
+<button type="button" data-size="7.5">7.5pt 超省纸</button>
+<button type="button" data-size="8.5">8.5pt 紧凑</button>
+<button type="button" data-size="9.5">9.5pt 标准</button>
+<button type="button" data-size="10.5">10.5pt 舒适</button>
+<button type="button" id="smaller" aria-label="减小字号">A−</button>
+<button type="button" id="larger" aria-label="增大字号">A+</button>
+<output id="font-size" aria-live="polite">8.5pt</output>
+</div>
+<div class="controls">
+<label>行距 <select id="line-height">
+<option value="1.20">极紧 (1.20)</option><option value="1.30" selected>紧凑 (1.30)</option>
+<option value="1.42">适中 (1.42)</option></select></label>
+<label>排版 <select id="layout">
+<option value="single">单栏</option><option value="double">双栏超省纸</option></select></label>
+<label><input type="checkbox" id="show-stems" checked> 显示完整题干</label>
+<label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
+<label><input type="checkbox" id="show-figs" checked> 显示配图集</label>
+<label>配图 <select id="fig-cols">
+<option value="smart" selected>智能大图(推荐)</option><option value="1">全1列(超大)</option><option value="2">强制2列(省纸)</option></select></label>
+<label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
+<button type="button" id="print">🖨️ 打印 / 存 PDF</button>
+<button type="button" id="clear">清空勾选</button>
+</div>
+</nav>
+
+<header class="page-header"><h1>大学物理 · 第15章 狭义相对论基础</h1><span>共 58 项 ｜ 配图 5 张 ｜ 完成 <span id="done">___</span> / 58 ｜ 日期 ______</span></header>
+<div class="content">
+<section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q1" aria-label="完成 Q1洛伦兹因子 $\gamma$ 与三大黄金勾股数"></td><td><strong class="item-title"><span class="code">Q1</span>洛伦兹因子 $\gamma$ 与三大黄金勾股数</strong><span class="detail">　$$\beta = \frac{u}{c} &lt; 1,\quad \gamma = \frac{1}{\sqrt{1-\beta^2}} \ge 1$$ · 反解速度：$$\frac{u}{c} = \sqrt{1 - \frac{1}{\gamma^2}}$$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q2" aria-label="完成 Q2固有量（本征量）的刚性识别法则"></td><td><strong class="item-title"><span class="code">Q2</span>固有量（本征量）的刚性识别法则</strong><span class="detail">　1. <strong>固有时 $\tau_0$（最短！）<strong>：</strong>同一地点<strong>先后发生两事件，由</strong>静止在该处的同一只钟<strong>测得的时间间隔。 · 2. </strong>固有长 $L_0$（最长！）<strong>：直尺</strong>相对于观测者静止</strong>时测得的长度。</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q3" aria-label="完成 Q3电子伏特 $\mathrm{eV / MeV}$ 与静能速算技巧"></td><td><strong class="item-title"><span class="code">Q3</span>电子伏特 $\mathrm{eV / MeV}$ 与静能速算技巧</strong><span class="detail">　$$1\,\mathrm{eV} = 1.60\times 10^{-19}\,\mathrm{J}$$ · $$1\,\mathrm{MeV} = 1.60\times 10^{-13}\,\mathrm{J}$$ · 电子静能：$$E_{0e} = m_e c^2 \approx \mathbf{0.511\,\mathrm{MeV}}$$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">同级变体 · 课本原形 ⇄ 考场变体</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;A. 参考系相对速度与质点速度&lt;/strong&gt;" aria-label="完成 A. 参考系相对速度与质点速度"></td><td><strong class="item-title"><strong>A. 参考系相对速度与质点速度</strong></strong><span class="detail">　系速 $u$，质点在 $S/S'$ 系速度 $\vec{v}/\vec{v}'$（<code>DW15</code> 式 15-13, 15-20） ⇄ 系速 $v$，质点速度 $\vec{u}/\vec{u}'$（其他教材或试卷常反过来标！） · ★ 动笔前先圈出<strong>“$S'$ 系相对于 $S$ 系的速度”</strong>是谁！变换分母永远是 $1 - \dfrac{v_{\text{系}}\cdot v_{\text{物}}}{c^2}$</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;B. 洛伦兹因子记号&lt;/strong&gt;" aria-label="完成 B. 洛伦兹因子记号"></td><td><strong class="item-title"><strong>B. 洛伦兹因子记号</strong></strong><span class="detail">　无独立字母，直接写 $\dfrac{1}{\sqrt{1-\beta^2}}$（<code>DW15</code> 式 15-9 称相对论因子） ⇄ $\gamma = \dfrac{1}{\sqrt{1-\beta^2}}$（老师板书与录音全程用 $\gamma$） · ★ 考试大题先写一句“记 $\gamma = 1/\sqrt{1-u^2/c^2}$”，式子清爽十倍</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:&lt;strong&gt;C. 动质量与静质量&lt;/strong&gt;" aria-label="完成 C. 动质量与静质量"></td><td><strong class="item-title"><strong>C. 动质量与静质量</strong></strong><span class="detail">　静质量 $m_0$，运动质量 $m = \gamma m_0$（<code>DW15</code> 式 15-26） ⇄ 部分现代试题只提静质量 $m$，动量写 $\gamma m v$ · ★ 看题干是否声明“静质量为 $m_0$”：本课程教材与课件统一区分 $m_0$（静）与 $m=\gamma m_0$（动）</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">本章术语</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:惯性参考系" aria-label="完成 惯性参考系"></td><td><strong class="item-title">惯性参考系</strong><span class="detail">　牛顿第一定律成立的参考系；相对于某一惯性系做匀速直线运动的一切参考系都是惯性系。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:狭义相对性原理" aria-label="完成 狭义相对性原理"></td><td><strong class="item-title">狭义相对性原理</strong><span class="detail">　一切物理定律（力学、电磁学、光学等）在所有惯性参考系中都具有完全相同的数学形式。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:光速不变原理" aria-label="完成 光速不变原理"></td><td><strong class="item-title">光速不变原理</strong><span class="detail">　在任何惯性系中，光在真空中的传播速率恒为 $c$，与光源和观测者的运动状态均无关。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:同时的相对性" aria-label="完成 同时的相对性"></td><td><strong class="item-title">同时的相对性</strong><span class="detail">　在一个惯性系中异地同时发生的两个事件，在相对运动的另一惯性系中并不同时发生（迎光后方先发生）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:固有时（本征时）" aria-label="完成 固有时（本征时）"></td><td><strong class="item-title">固有时（本征时）</strong><span class="detail">　同一地点发生的两个事件，由相对于该地点静止的单只时钟测得的时间间隔 $\tau_0$（在一切惯性系中最短）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:时间延缓" aria-label="完成 时间延缓"></td><td><strong class="item-title">时间延缓</strong><span class="detail">　运动参考系中的时钟相对于静止观测者变慢的客观时空效应，$\Delta t = \gamma\tau_0 &gt; \tau_0$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:固有长度（静长）" aria-label="完成 固有长度（静长）"></td><td><strong class="item-title">固有长度（静长）</strong><span class="detail">　物体相对于观测者静止时测得的长度 $L_0$（在一切惯性系中最长）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:长度收缩" aria-label="完成 长度收缩"></td><td><strong class="item-title">长度收缩</strong><span class="detail">　运动物体沿其相对运动方向的长度缩短为 $L = L_0\sqrt{1-u^2/c^2}$ 的效应（垂直运动方向不收缩）。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:静能与总能" aria-label="完成 静能与总能"></td><td><strong class="item-title">静能与总能</strong><span class="detail">　粒子静止时蕴含的内禀能量 $E_0=m_0c^2$ 称静能；运动时的总能 $E=mc^2=E_0+E_k$。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:质量亏损" aria-label="完成 质量亏损"></td><td><strong class="item-title">质量亏损</strong><span class="detail">　核反应或结合过程中反应前总静质量大于反应后总静质量的差值 $\Delta m_0$，对应释放能量 $\Delta E = \Delta m_0 c^2$。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第一部分 · 核心知识点</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 1：狭义相对论两大基本原理、相对论时空观与洛伦兹变换（§15.1～§15.3 ★选填+10分大题核心）<span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a><a class="fig-ref" href="#fig-2">[图2]</a><a class="fig-ref" href="#fig-3">[图3]</a><a class="fig-ref" href="#fig-4">[图4]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K15.1" aria-label="完成 K15.1狭义相对论两条基本原理、同时的相对性与钟慢尺缩效应 [作业]A·4级·迁移"></td><td><strong class="item-title"><span class="code">K15.1</span>狭义相对论两条基本原理、同时的相对性与钟慢尺缩效应 [作业]A·4级·迁移</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="detail">　1. <strong>狭义相对论两条基本原理</strong>（1905 爱因斯坦）： ① <strong>狭义相对性原理</strong>：一切物理定律（含电磁学与光学，突破仅限力学的伽利略相对性原理）在所有惯性系中形式相同； ② <strong>光速不变原理</strong>：任何惯性系中真空光速恒为 $c\approx 3.0\times 10^8\,\mathrm{m/s}$，与光源及观测者运动无关。 · 2. <strong>同时的相对性</strong>： · $S'$ 系中异地同时（$\Delta t'=0,\;\Delta x'\ne 0$）的两事件，在 $S$ 系中测得 $\Delta t = \gamma\dfrac{u\Delta x'}{c^2}\ne 0$——沿相对运动方向<strong>处于后方的事件先发生</strong>！唯有<strong>同地且同时</strong>的事件在一切惯性系中才绝对同时。 · 3. <strong>时间延缓（动钟变慢）</strong>： · $\Delta t = \dfrac{\tau_0}{\sqrt{1-u^2/c^2}} = \gamma\tau_0$（$\tau_0$ 为同地单钟测得的<strong>固有时，最短</strong>！）。 · 4. <strong>长度收缩（动尺缩短）</strong>： · $L = L_0\sqrt{1-\dfrac{u^2}{c^2}} = \dfrac{L_0}{\gamma}$（$L_0$ 为相对尺静止测得的<strong>固有长，最长</strong>！仅沿相对运动方向收缩，垂直方向 $L_y=L_{0y}$ 不变！）： • <strong>斜置静棒</strong>（在静系与 $x$ 轴成 $\theta_0$）：运动系测得 $L'_x = \frac{L_0\cos\theta_0}{\gamma},\;L'_y = L_0\sin\theta_0 \implies L'=\sqrt{L_x^{\prime 2}+L_y^{\prime 2}}$，<strong>$\tan\theta' = \gamma\tan\theta_0$<strong>； • </strong>平面图形面积与立体体积/密度</strong>（【习题 15-6】作业题、【习题 15-12】、【习题 15-19】）：任何平面图形沿运动方向一维压缩 $1/\gamma$、垂直方向不变，故<strong>运动面积 $S' = S_0\sqrt{1-\beta^2}$</strong>，运动体积 $V = V_0\sqrt{1-\beta^2}$，结合动质量 $m=\gamma m_0$ 得<strong>运动密度 $\rho = \dfrac{m}{V} = \dfrac{\gamma m_0}{V_0/\gamma} = \mathbf{\gamma^2\rho_0} = \dfrac{m_0}{V_0(1-v^2/c^2)}$</strong>！</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K15.2" aria-label="完成 K15.2洛伦兹时空坐标变换、异地异时事件间隔与速度合成法则 [作业]A·4级·迁移"></td><td><strong class="item-title"><span class="code">K15.2</span>洛伦兹时空坐标变换、异地异时事件间隔与速度合成法则 [作业]A·4级·迁移</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="detail">　1. <strong>洛伦兹坐标与间隔变换</strong>（$S'$ 相对 $S$ 以恒速 $u$ 沿 $+x$ 运动，$t=t'=0$ 原点重合）： • <strong>正变换（已知 $S$ 求 $S'$）</strong>： · $\Delta x' = \gamma(\Delta x - u\Delta t),\quad \Delta y'=\Delta y,\quad \Delta z'=\Delta z,\quad \Delta t' = \gamma\left(\Delta t - \dfrac{u\Delta x}{c^2}\right)$ • <strong>逆变换（已知 $S'$ 求 $S$，直接把 $u\to -u$）</strong>： · $\Delta x = \gamma(\Delta x' + u\Delta t'),\qquad \Delta t = \gamma\left(\Delta t' + \dfrac{u\Delta x'}{c^2}\right)$ · （四维时空间隔不变量：$(\Delta x)^2 + (\Delta y)^2 + (\Delta z)^2 - c^2(\Delta t)^2 = \text{不变量}$）。 · 2. <strong>因果律与时序保护</strong>（运动学录音重点）： · 若事件 1 是事件 2 的原因（信号传递速度 $v_{\text{信}} = \frac{\Delta x}{\Delta t} \le c$），则 $\Delta t' = \gamma\Delta t\left(1 - \frac{u v_{\text{信}}}{c^2}\right) &gt; 0$ 与 $\Delta t &gt; 0$ <strong>永远同号</strong>（因果时序在一切惯性系中绝对不可颠倒！）；仅当 $\left\vert\frac{\Delta x}{\Delta t}\right\vert &gt; c$（类空无因果关联事件，如【习题 15-1】）时，才能找到某个惯性系 $u = \dfrac{c^2\Delta t}{\Delta x} &lt; c$ 使它们变为同时甚至先后反转！ · 3. <strong>洛伦兹三维速度变换式</strong>： · $v'_x = \dfrac{v_x - u}{1 - \dfrac{u v_x}{c^2}},\qquad v'_y = \dfrac{v_y\sqrt{1-\beta^2}}{1 - \dfrac{u v_x}{c^2}},\qquad v'_z = \dfrac{v_z\sqrt{1-\beta^2}}{1 - \dfrac{u v_x}{c^2}}$ · （逆变换将 $u$ 换为 $-u$：$v_x = \dfrac{v'_x + u}{1 + \frac{u v'_x}{c^2}}$）。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 2：狭义相对论动力学——质速关系、质能方程与动量-能量三角形（§15.4 ★必拿分黄金公式区）<span class="fig-refs"><a class="fig-ref" href="#fig-5">[图5]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K15.3" aria-label="完成 K15.3相对论质速关系、动量与相对论动能（严禁混套经典动能） [课堂例题]A·4级·迁移"></td><td><strong class="item-title"><span class="code">K15.3</span>相对论质速关系、动量与相对论动能（严禁混套经典动能） [课堂例题]A·4级·迁移</strong><span class="fig-refs"><a class="fig-ref" href="#fig-5">[图5]</a></span><span class="detail">　1. <strong>相对论质速关系与动量</strong>： · $m = \dfrac{m_0}{\sqrt{1 - v^2/c^2}} = \gamma m_0,\qquad \vec{p} = m\vec{v} = \dfrac{m_0\vec{v}}{\sqrt{1 - v^2/c^2}} = \gamma m_0\vec{v}$ · （低速 $v\ll c$ 时 $m\to m_0,\;\vec{p}\to m_0\vec{v}$；光子 $v=c$ 而动质量有限，故<strong>光子静质量 $m_0 = 0$<strong>！）。 · 2. </strong>相对论动力学方程与动能定理推导</strong>： · $\vec{F} = \dfrac{\mathrm{d}\vec{p}}{\mathrm{d}t} = \dfrac{\mathrm{d}(m\vec{v})}{\mathrm{d}t} = m\dfrac{\mathrm{d}\vec{v}}{\mathrm{d}t} + \vec{v}\dfrac{\mathrm{d}m}{\mathrm{d}t} \implies \mathrm{d}E_k = \vec{F}\cdot\mathrm{d}\vec{r} = c^2\,\mathrm{d}m$ · 积分得<strong>相对论动能唯一标准式</strong>： · <strong>$E_k = m c^2 - m_0 c^2 = (\gamma - 1)m_0 c^2$</strong> · （低速二项式展开 $\gamma = (1-\beta^2)^{-1/2}\approx 1 + \frac{1}{2}\beta^2 \implies E_k\approx\frac{1}{2}m_0 v^2$ 回归牛顿动能；外力对自由粒子做功 $W = \Delta E_k = (\gamma_2 - \gamma_1)m_0 c^2$！）。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K15.4" aria-label="完成 K15.4爱因斯坦质能方程、动量-能量直角三角形与相对论碰撞守恒 [课堂例题]A·4级·迁移"></td><td><strong class="item-title"><span class="code">K15.4</span>爱因斯坦质能方程、动量-能量直角三角形与相对论碰撞守恒 [课堂例题]A·4级·迁移</strong><span class="fig-refs"><a class="fig-ref" href="#fig-5">[图5]</a></span><span class="detail">　1. <strong>静能、总能与质能关系</strong>： · 静能 $E_0 = m_0 c^2$，总能 <strong>$E = m c^2 = \gamma m_0 c^2 = E_0 + E_k$<strong>，能量变化与质量变化锁死：</strong>$\Delta E = \Delta m \cdot c^2$</strong>（核裂变/核聚变释放核能 $\Delta E = \Delta m_0 c^2$）。 · 2. <strong>动量-能量黄金直角三角形（不含速度 $v$ 的洛伦兹不变量关系）<strong>： · </strong>$E^2 = (pc)^2 + (m_0 c^2)^2$<strong> • </strong>已知动能 $E_k$ 求动量 $p$ 秒杀式</strong>：代入 $E = E_k + E_0$ 展开消去 $E_0^2$： · <strong>$pc = \sqrt{E_k^2 + 2 E_k E_0} = \sqrt{E_k(E_k + 2 m_0 c^2)}$<strong>； • </strong>光子（$m_0 = 0$）</strong>：$E = pc \implies p = \dfrac{E}{c} = \dfrac{h\nu}{c} = \dfrac{h}{\lambda}$； • <strong>动量、能量与速度直通式</strong>：<strong>$\dfrac{v}{c} = \dfrac{pc}{E}$<strong>！ · 3. </strong>高速粒子碰撞两大铁律<strong>（孤立系统无论弹性或非弹性碰撞，</strong>总动量 $\sum\vec{p}$ 与总能量 $\sum E = \sum m c^2$ 永远严格守恒<strong>，但</strong>总静质量与总动能一般不守恒</strong>！）： · 如两静质量均为 $m_0$、速率均为 $v$ 的粒子迎头对撞合为一体（【思考题 15-9】、【习题 15-10】&amp; PPT S31–32）：总动量 $\vec{P}=0$（复合粒子静止），由总能量守恒 $M_0 c^2 = \gamma m_0 c^2 + \gamma m_0 c^2 \implies$ <strong>新粒子静质量 $M_0 = 2\gamma m_0 = \dfrac{2m_0}{\sqrt{1-v^2/c^2}} &gt; 2m_0$</strong>（损失的动能全部转化为复合粒子内部新增的静质量！）！</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第二部分 · 题目追踪</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">教材例题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-1-例-15-1" aria-label="完成 【例 15-1】高速运动 π 介子在实验室系中的平均寿命（时间延缓）"></td><td><strong class="item-title">【例 15-1】高速运动 π 介子在实验室系中的平均寿命（时间延缓）</strong><span class="stem">　不稳定粒子 $\pi$ 介子相对静止时测得平均寿命为 $2.56\times 10^{-8}\,\mathrm{s}$，在实验室内测得其速度为 $0.9c$，求实验室测得的该粒子平均寿命。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-2-例-15-2" aria-label="完成 【例 15-2】常规宇航火箭低速飞行下的长度收缩量级估算"></td><td><strong class="item-title">【例 15-2】常规宇航火箭低速飞行下的长度收缩量级估算</strong><span class="stem">　原长为 $50\,\mathrm{m}$ 的火箭以 $u=9\times 10^3\,\mathrm{m/s}$ 的速率相对地面匀速直线飞行，求地面观测者测得飞行中火箭的长度。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-3-例-15-3" aria-label="完成 【例 15-3】高层大气 μ 介子到达地面的时间延缓与长度收缩双视角自洽验证"></td><td><strong class="item-title">【例 15-3】高层大气 μ 介子到达地面的时间延缓与长度收缩双视角自洽验证</strong><span class="stem">　在 $h_0=6000\,\mathrm{m}$ 高层大气中产生一个 $\mu$ 介子，以 $u=0.998c$ 向地面飞来，静止 $\mu$ 介子平均寿命为 $\tau_0=2\times 10^{-6}\,\mathrm{s}$，问它在衰变前能否到达地面？（分别从地面系与介子系验证）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-4-例-15-4" aria-label="完成 【例 15-4】静止于 S 系的斜置直棒在运动 S&#x27; 系中的长度与夹角"></td><td><strong class="item-title">【例 15-4】静止于 S 系的斜置直棒在运动 S' 系中的长度与夹角</strong><span class="stem">　长 $L_0=4\,\mathrm{m}$ 的棒静止在 $S$ 系 $Oxy$ 平面内并与 $x$ 轴成 $30^\circ$ 角，$S'$ 系以 $u=0.5c$ 沿 $+x$ 方向匀速运动，求 $S'$ 系观测者测得此棒的长度及与 $x'$ 轴的夹角。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-25-例-15-5" aria-label="完成 【例 15-5】氘氚热核聚变反应的质量亏损与释放核能计算（PPT 15-16章开篇例题）"></td><td><strong class="item-title">【例 15-5】氘氚热核聚变反应的质量亏损与释放核能计算（PPT 15-16章开篇例题）</strong><span class="stem">　计算热核反应 ${}^2_1\mathrm{D} + {}^3_1\mathrm{T} \to {}^4_2\mathrm{He} + {}^1_0\mathrm{n}$ 释放的能量及 $1\,\mathrm{kg}$ 核燃料释放的能量。已知静质量：$m_{\mathrm{D}}=3.3437\times 10^{-27}\,\mathrm{kg}$，$m_{\mathrm{T}}=5.0049\times 10^{-27}\,\mathrm{kg}$，$m_{\mathrm{He}}=6.6425\times 10^{-27}\,\mathrm{kg}$，$m_{\mathrm{n}}=1.6750\times 10^{-27}\,\mathrm{kg}$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课后习题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-9-习题-15-1" aria-label="完成 【习题 15-1】由 S 系异地异时两事件在 S&#x27; 系中变为同时发生反求相对运动速度"></td><td><strong class="item-title">【习题 15-1】由 S 系异地异时两事件在 S' 系中变为同时发生反求相对运动速度</strong><span class="stem">　惯性系 $S$ 中测得两事件空间距离 $\Delta x = 1000\,\mathrm{m}$，时间间隔 $\Delta t = 3.0\times 10^{-6}\,\mathrm{s}$。$S'$ 系相对 $S$ 系沿 $+x$ 方向匀速运动，且 $S'$ 系测得这两事件<strong>同时发生</strong>，则 $S'$ 系相对 $S$ 系的速度为（ ）。 · (A) $3.3\times 10^8\,\mathrm{m/s}$ (B) $3.0\times 10^8\,\mathrm{m/s}$ (C) $2.7\times 10^8\,\mathrm{m/s}$ (D) $2.7\times 10^6\,\mathrm{m/s}$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-10-习题-15-2" aria-label="完成 【习题 15-2】洛伦兹变换求异地异时两事件在运动系中的时间间隔（PPT明确布置作业题）"></td><td><strong class="item-title">【习题 15-2】洛伦兹变换求异地异时两事件在运动系中的时间间隔（PPT明确布置作业题）</strong><span class="stem">　（<strong>课件 S19 布置作业</strong>）惯性系 $S'$ 以速度 $u=0.6c$ 相对惯性系 $S$ 沿 $+x$ 方向匀速运动，$t=t'=0$ 时 $x=x'=0$。事件 A 在 $S$ 系空时坐标为 $x_1=50\,\mathrm{m},\;t_1=2.0\times 10^{-7}\,\mathrm{s}$；事件 B 在 $S$ 系空时坐标为 $x_2=10\,\mathrm{m},\;t_2=3.0\times 10^{-7}\,\mathrm{s}$，则 $S'$ 系测得两事件 A、B 发生的时间间隔为（ ）。 · (A) $0.8\times 10^{-7}\,\mathrm{s}$ (B) $1.0\times 10^{-7}\,\mathrm{s}$ (C) $1.25\times 10^{-7}\,\mathrm{s}$ (D) $2.25\times 10^{-7}\,\mathrm{s}$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-11-习题-15-3" aria-label="完成 【习题 15-3】由斜置刚性尺在两参考系中的夹角 30° 与 45° 反求参考系相对速度"></td><td><strong class="item-title">【习题 15-3】由斜置刚性尺在两参考系中的夹角 30° 与 45° 反求参考系相对速度</strong><span class="stem">　惯性系 $S'$ 相对惯性系 $S$ 沿 $+x$ 方向匀速运动，一刚性尺<strong>静止于 $S'$ 系</strong>且与 $x'$ 轴成 $30^\circ$ 角，今在 $S$ 系中观察到该尺与 $x$ 轴成 $45^\circ$ 角，则 $S'$ 系相对 $S$ 系的运动速度为（ ）。 · (A) $\dfrac{2}{3}c$ (B) $\sqrt{\dfrac{2}{3}}\,c$ (C) $\dfrac{1}{3}c$ (D) $\sqrt{\dfrac{1}{3}}\,c$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-12-习题-15-4" aria-label="完成 【习题 15-4】运动火箭内部发射子弹在火箭自身参考系中的飞行时间（相对性原理反套路题）"></td><td><strong class="item-title">【习题 15-4】运动火箭内部发射子弹在火箭自身参考系中的飞行时间（相对性原理反套路题）</strong><span class="stem">　一火箭固有长度为 $L$，相对地面匀速直线运动速度为 $v_1$。火箭上有一人从后端向前端靶子发射一颗<strong>相对于火箭速度为 $v_2$<strong> 的子弹，则</strong>在火箭上测得</strong>子弹从射出到击中靶的时间间隔为（ ）。 · (A) $\dfrac{L}{v_2}$ (B) $\dfrac{L}{v_1+v_2}$ (C) $\dfrac{L}{v_1\sqrt{1-v_2^2/c^2}}$ (D) $\dfrac{L\sqrt{1-v_1^2/c^2}}{v_2}$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-13-习题-15-5" aria-label="完成 【习题 15-5】高速不稳定粒子在实验室系从产生到湮没的飞行距离"></td><td><strong class="item-title">【习题 15-5】高速不稳定粒子在实验室系从产生到湮没的飞行距离</strong><span class="stem">　某不稳定粒子固有寿命为 $\tau_0 = 1.0\times 10^{-6}\,\mathrm{s}$，在实验室参考系中测得其速度为 $v = 2.0\times 10^8\,\mathrm{m/s}$，则此粒子从产生到湮没能飞行的距离为（ ）。 · (A) $149\,\mathrm{m}$ (B) $200\,\mathrm{m}$ (C) $268\,\mathrm{m}$ (D) $402\,\mathrm{m}$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-14-习题-15-6" aria-label="完成 【习题 15-6】沿棱边方向高速运动的立方体密度变化（PPT明确布置作业题）"></td><td><strong class="item-title">【习题 15-6】沿棱边方向高速运动的立方体密度变化（PPT明确布置作业题）</strong><span class="stem">　（<strong>课件 S19 布置作业</strong>）一立方体静质量和静体积分别为 $m_0$ 和 $V_0$。今设此立方体沿其一棱边方向以速度 $v$ 运动，则其密度将是（ ）。 · (A) $\dfrac{m_0}{V_0}$ (B) $\dfrac{m_0}{V_0\sqrt{1-\frac{v^2}{c^2}}}$ (C) $\dfrac{m_0}{V_0\left(1-\frac{v^2}{c^2}\right)}$ (D) $\dfrac{m_0}{V_0\left(1-\frac{v^2}{c^2}\right)^2}$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-15-习题-15-7" aria-label="完成 【习题 15-7】星际航行希望将 5 光年路程收缩为 3 光年所需的火箭速度"></td><td><strong class="item-title">【习题 15-7】星际航行希望将 5 光年路程收缩为 3 光年所需的火箭速度</strong><span class="stem">　航天员要到离地球 $5$ 光年的星球旅行，如果他希望把该路程缩短为 $3$ 光年，则所乘火箭相对地球的速度 $v$ 应为（ ）。 · (A) $\dfrac{9}{10}c$ (B) $\dfrac{1}{2}c$ (C) $\dfrac{3}{5}c$ (D) $\dfrac{4}{5}c$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-16-习题-15-11" aria-label="完成 【习题 15-11】高速 μ 介子在地球坐标系中的寿命填空"></td><td><strong class="item-title">【习题 15-11】高速 μ 介子在地球坐标系中的寿命填空</strong><span class="stem">　已知 $\mu$ 介子的固有寿命为 $2.1\times 10^{-6}\,\mathrm{s}$，若相对于地球速度为 $v=0.8c$，则在地球坐标系中测得 $\mu$ 介子的寿命为 <code>________</code>。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-17-习题-15-12" aria-label="完成 【习题 15-12】静止圆在平行高速飞行火箭观测者眼中的几何形状与面积"></td><td><strong class="item-title">【习题 15-12】静止圆在平行高速飞行火箭观测者眼中的几何形状与面积</strong><span class="stem">　观测者 A 在实验室测得相对他静止的 $Oxy$ 平面圆面积为 $100\,\mathrm{cm^2}$，另一观测者 B 乘火箭以 $0.6c$ 相对 A 平行于 $Oxy$ 平面匀速直线运动，则 B 测得此图形的形状为 <code>________</code>，其面积为 <code>________</code>。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-18-习题-15-15" aria-label="完成 【习题 15-15】由甲测同地两事件 4s、乙测 5s 求相对运动速度及乙系两事件发生地距离"></td><td><strong class="item-title">【习题 15-15】由甲测同地两事件 4s、乙测 5s 求相对运动速度及乙系两事件发生地距离</strong><span class="stem">　观测者甲和乙分别静止于惯性系 $S$ 和 $S'$ 中，甲测得在<strong>同一地点</strong>发生的两事件时间间隔为 $4\,\mathrm{s}$，而乙测得这两事件时间间隔为 $5\,\mathrm{s}$。求：<b>(1)</b> $S'$ 系相对 $S$ 系的运动速度；<b>(2)</b> 乙测得这两个事件发生地点的距离。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-19-习题-15-16" aria-label="完成 【习题 15-16】由 A 系异地两事件在飞船 B 系中同地发生求 B 测得的时间间隔（PPT明确布置作业题）"></td><td><strong class="item-title">【习题 15-16】由 A 系异地两事件在飞船 B 系中同地发生求 B 测得的时间间隔（PPT明确布置作业题）</strong><span class="stem">　（<strong>课件 S19 布置作业</strong>）在与观测者 A 相对静止的惯性系中，A 记录下两事件的空间和时间间隔分别为 $\Delta x = 3000\,\mathrm{km}$、$\Delta t = 1.5\times 10^{-2}\,\mathrm{s}$。一宇宙飞船沿 $x$ 轴匀速飞行，飞船上观测者 B 测得这两事件<strong>恰好发生在同一地点</strong>，求 B 测量到这两事件发生的时间间隔。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-20-习题-15-17" aria-label="完成 【习题 15-17】由飞船 B 船头记录飞船 A 船头船尾掠过时间反求两船相对速度"></td><td><strong class="item-title">【习题 15-17】由飞船 B 船头记录飞船 A 船头船尾掠过时间反求两船相对速度</strong><span class="stem">　两宇宙飞船 A 和 B 固有长度均为 $L_0 = 100\,\mathrm{m}$，沿同一方向匀速飞行。在飞船 B 上观测到飞船 A 的船头、船尾依次经过飞船 B 船头的时间间隔为 $\Delta t = \dfrac{5}{3}\times 10^{-7}\,\mathrm{s}$，求飞船 B 相对于飞船 A 的速度大小。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-21-习题-15-18" aria-label="完成 【习题 15-18】根据洛伦兹变换计算火箭尾端射向前端的光信号在地面系中的时间、位移和速度"></td><td><strong class="item-title">【习题 15-18】根据洛伦兹变换计算火箭尾端射向前端的光信号在地面系中的时间、位移和速度</strong><span class="stem">　固有长度为 $l_0$ 的火箭以速度 $u$ 相对地面沿 $+x$ 飞行，自其尾端向前端发射一个光信号。试<strong>根据洛伦兹变换</strong>，计算在地面参考系中观测该光信号自火箭尾端到前端所经历的时间、位移和速度。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-22-习题-15-19" aria-label="完成 【习题 15-19】沿正方形对角线以 0.8c 运动时观测到的图形面积（PPT 例5原题）"></td><td><strong class="item-title">【习题 15-19】沿正方形对角线以 0.8c 运动时观测到的图形面积（PPT 例5原题）</strong><span class="stem">　惯性系 $S$ 中有一静止正方形，面积为 $S_0 = 100\,\mathrm{cm^2}$。惯性系 $S'$ 的观测者以 $u=0.8c$ 沿正方形的对角线做匀速直线运动，求 $S'$ 系观测者测得该图形的面积。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-23-习题-15-20" aria-label="完成 【习题 15-20】静止于 S 系与 x 轴成 30° 角的 4m 直棒在 0.5c 运动系中的长度与夹角"></td><td><strong class="item-title">【习题 15-20】静止于 S 系与 x 轴成 30° 角的 4m 直棒在 0.5c 运动系中的长度与夹角</strong><span class="stem">　长为 $4\,\mathrm{m}$ 的棒静止在惯性系 $S$ 的 $Oxy$ 平面内并与 $x$ 轴成 $30^\circ$ 角，$S'$ 系相对 $S$ 系以 $u=0.5c$ 沿 $+x$ 方向匀速运动，$t=t'=0$ 时原点重合。求 $S'$ 系观测者测得此棒的长度及其与 $x'$ 轴的夹角。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-27-习题-15-8" aria-label="完成 【习题 15-8】由电子动能与静能求增加的质量与静质量之比"></td><td><strong class="item-title">【习题 15-8】由电子动能与静能求增加的质量与静质量之比</strong><span class="stem">　电子的静能为 $0.51\,\mathrm{MeV}$，当电子具有 $0.25\,\mathrm{MeV}$ 的动能时，它增加的质量 $\Delta m$ 与静质量 $m_0$ 之比的近似值为（ ）。 · (A) $0.9$ (B) $0.5$ (C) $0.2$ (D) $0.1$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-28-习题-15-9" aria-label="完成 【习题 15-9】将静质量 m0 粒子从静止加速到 0.8c 所需做的功"></td><td><strong class="item-title">【习题 15-9】将静质量 m0 粒子从静止加速到 0.8c 所需做的功</strong><span class="stem">　一粒子静质量为 $m_0$，把它从静止加速到 $v=0.8c$ 的过程中，需要对该粒子做功（ ）。 · (A) $0.67 m_0 c^2$ (B) $m_0 c^2$ (C) $1.67 m_0 c^2$ (D) $1.78 m_0 c^2$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-29-习题-15-10" aria-label="完成 【习题 15-10】两等静质量粒子以相同速率相向对撞合为一体的新静质量（PPT S31例1原题）"></td><td><strong class="item-title">【习题 15-10】两等静质量粒子以相同速率相向对撞合为一体的新静质量（PPT S31例1原题）</strong><span class="stem">　两个静质量都是 $m_0$ 的粒子 A 和 B 以相同速度 $v$ 沿同一直线相向运动，相碰后合在一起成为一个复合粒子，则其静质量 $m'_0$ 的值为（ ）。 · (A) $2m_0$ (B) $\dfrac{m_0}{2}\sqrt{1-\frac{v^2}{c^2}}$ (C) $2m_0\sqrt{1-\frac{v^2}{c^2}}$ (D) $\dfrac{2m_0}{\sqrt{1-\frac{v^2}{c^2}}}$</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-30-习题-15-13" aria-label="完成 【习题 15-13】10 MV 高压电场加速电子的相对论质量、速率与经典超光速荒谬对比"></td><td><strong class="item-title">【习题 15-13】10 MV 高压电场加速电子的相对论质量、速率与经典超光速荒谬对比</strong><span class="stem">　电子在 $U = 10\times 10^6\,\mathrm{V}$ 电压的电场中由静止加速，则加速完成后其质量为 $m =$ <code>________</code>$m_0$，速度为 $v =$ <code>________</code>$c$；若按经典理论计算，则其速度为 $v =$ <code>________</code>$c$。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-31-习题-15-14" aria-label="完成 【习题 15-14】由动量为经典动量 3 倍及动能为静能 2 倍分别反求粒子速度"></td><td><strong class="item-title">【习题 15-14】由动量为经典动量 3 倍及动能为静能 2 倍分别反求粒子速度</strong><span class="stem">　在速度 $v =$ <code>________</code> 的情况下，粒子的动量等于非相对论动量的 $3$ 倍；在速度 $v =$ <code>________</code> 的情况下，粒子的动能等于它的静能的 $2$ 倍。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-32-习题-15-21" aria-label="完成 【习题 15-21】将电子从 0.6c 加速到 0.8c 所需做的功计算"></td><td><strong class="item-title">【习题 15-21】将电子从 0.6c 加速到 0.8c 所需做的功计算</strong><span class="stem">　电子静质量 $m_0 = 9.11\times 10^{-31}\,\mathrm{kg}$，要把电子速率从 $v_1 = 0.6c$ 加速到 $v_2 = 0.8c$，必须对它做多少功？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-33-习题-15-22" aria-label="完成 【习题 15-22】1.0 MV 电场加速电子的运动质量、速率和动量（PPT 15-16章例3原题）"></td><td><strong class="item-title">【习题 15-22】1.0 MV 电场加速电子的运动质量、速率和动量（PPT 15-16章例3原题）</strong><span class="stem">　静质量 $m_0 = 9.11\times 10^{-31}\,\mathrm{kg}$ 的电子从静止通过 $U = 1.0\times 10^6\,\mathrm{V}$ 电压的电场加速后，它的质量、速率和动量各为多少？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-34-习题-15-23" aria-label="完成 【习题 15-23】由高能 μ 介子动能与静能求运动速度及实验室平均寿命（动力学+运动学综合）"></td><td><strong class="item-title">【习题 15-23】由高能 μ 介子动能与静能求运动速度及实验室平均寿命（动力学+运动学综合）</strong><span class="stem">　$\mu$ 介子的静能为 $E_0 = 105.7\,\mathrm{MeV}$，固有平均寿命为 $\tau_0 = 2.2\times 10^{-6}\,\mathrm{s}$。试求动能为 $E_k = 150\,\mathrm{MeV}$ 的 $\mu$ 介子的速度 $v$ 及实验室平均寿命 $\tau$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课堂例题／思考题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-8-思考题-15-1" aria-label="完成 【思考题 15-1】相对论基本原理、同时性、车厢射粒子误套钟慢尺缩与异地校钟辨析（思考题 15-1～15-6）"></td><td><strong class="item-title">【思考题 15-1】相对论基本原理、同时性、车厢射粒子误套钟慢尺缩与异地校钟辨析（思考题 15-1～15-6）</strong><span class="stem">　回答教材 P174 思考题：(1)【15-1, 15-2】狭义相对论两条基本原理是什么？与力学相对性原理有何不同？(2)【15-3】$S$ 系中同时发生的两事件在①不同地点、②同一地点时，对运动 $S'$ 系是否同时？(3)【15-4】静长 $l_0$ 车厢以 $v$ 行驶，后壁以对车速 $u$ 向前壁射粒子，用 $\Delta t = \frac{l_0/u}{\sqrt{1-v^2/c^2}}$ 求地面时间对吗？(4)【15-5】上题 $v=u=\frac{\sqrt{3}}{2}c$ 时用 $l=l_0\sqrt{1-v^2/c^2}=\frac{l_0}{2}$ 求地面粒子通过距离对吗？(5)【15-6】$S'$ 系相距 $L'$ 已校准的两钟在 $S$ 系看来是否校准？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-26-思考题-15-7" aria-label="完成 【思考题 15-7】反向飞船相对速度、质速与质量守恒、非弹性对撞静质量、动能误套公式与介质超光速辨析（思考题 15-7～15-11）"></td><td><strong class="item-title">【思考题 15-7】反向飞船相对速度、质速与质量守恒、非弹性对撞静质量、动能误套公式与介质超光速辨析（思考题 15-7～15-11）</strong><span class="stem">　回答教材 P174–175 思考题：(1)【15-7】两飞船各以 $0.8c$ 相反方向离开地球，彼此相对速度是 $1.6c$ 吗？应是多少？(2)【15-8】$m=\gamma m_0$ 随速度增大而增大是否违背质量守恒？(3)【15-9】两静质量 $m_0$ 粒子以 $\pm v$ 对撞合为一体，新粒子静质量 $m'_0 = 2m_0$ 对吗？(4)【15-10】$v=0.8c$ 时先算 $m=m_0/0.6$ 再算 $E_k=\frac{1}{2}mv^2=0.533m_0c^2$ 对吗？(5)【15-11】粒子在介质中的运动速度能否大于光在该介质中的传播速度？</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">真题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-36-真题-16-17A-一8" aria-label="完成 【真题 16-17A-一8】同地同时事件与异地同时事件在其它惯性系中是否同时发生的判定（2016-2017 A2卷 · 一-8 · 3分）"></td><td><strong class="item-title">【真题 16-17A-一8】同地同时事件与异地同时事件在其它惯性系中是否同时发生的判定（2016-2017 A2卷 · 一-8 · 3分）</strong><span class="stem">　<b>（1）</b>对某观察者来说，发生在某惯性系中<strong>同一地点、同一时刻</strong>的两个事件，对于相对该惯性系作匀速直线运动的其它惯性系中的观察者来说，它们是否同时发生？<b>（2）</b>在某惯性系中发生于<strong>同一时刻、不同地点</strong>的两个事件，它们在其它惯性系中是否同时发生？<code>[ ]</code> · 关于上述两个问题的正确答案是： · （A）<b>（1）</b>同时，<b>（2）</b>不同时 （B）<b>（1）</b>不同时，<b>（2）</b>同时 · （C）<b>（1）</b>同时，<b>（2）</b>同时 （D）<b>（1）</b>不同时，<b>（2）</b>不同时 [📄 原页:试卷:广东工业大学《大学物理》2016-2017学年期末试卷A卷.pdf#P2]</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-37-真题-16-17A-三24" aria-label="完成 【真题 16-17A-三24】电子从静止加速到 0.1c 与从 0.9c 加速到 0.99c 所需外力做功对比（2016-2017 A2卷 · 三-24 · 5分）"></td><td><strong class="item-title">【真题 16-17A-三24】电子从静止加速到 0.1c 与从 0.9c 加速到 0.99c 所需外力做功对比（2016-2017 A2卷 · 三-24 · 5分）</strong><span class="stem">　一个电子从静止开始加速到 $0.1c$，需对它做多少功？若速度从 $0.9c$ 增加到 $0.99c$ 又要做多少功？（电子静止质量 $m_0 = 9.11\times 10^{-31}\,\mathrm{kg}$，$c = 3.0\times 10^8\,\mathrm{m/s}$） [📄 原页:试卷:广东工业大学《大学物理》2016-2017学年期末试卷A卷.pdf#P4]</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-38-真题-17-18A-一8" aria-label="完成 【真题 17-18A-一8】沿长度方向高速运动的匀质矩形薄板的相对论面积密度（2017-2018下A / 2019B · 一-8 · 3分）"></td><td><strong class="item-title">【真题 17-18A-一8】沿长度方向高速运动的匀质矩形薄板的相对论面积密度（2017-2018下A / 2019B · 一-8 · 3分）</strong><span class="stem">　一匀质矩形薄板，在它静止时测得其长为 $a$，宽为 $b$，质量为 $m_0$。由此可算出其面积密度为 $m_0 / (ab)$。假定该薄板沿长度方向以接近光速的速度 $v$ 作匀速直线运动，此时再测算该矩形薄板的面积密度则为 <code>[ ]</code> · （A）$\dfrac{m_0\sqrt{1-(v/c)^2}}{ab}$ （B）$\dfrac{m_0}{ab\sqrt{1-(v/c)^2}}$ （C）$\dfrac{m_0}{ab[1-(v/c)^2]}$ （D）$\dfrac{m_0}{ab[1-(v/c)^2]^{3/2}}$ [📄 原页:试卷:广东工业大学《大学物理下》2017-2018学年期末试卷A卷.pdf#P3]</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-39-真题-17-18A-三24" aria-label="完成 【真题 17-18A-三24】电子经 1.0×10^6 V 高压加速后的相对论质量、速率与动量计算（2017-2018下A / 2019B · 三-24 · 8分）"></td><td><strong class="item-title">【真题 17-18A-三24】电子经 1.0×10^6 V 高压加速后的相对论质量、速率与动量计算（2017-2018下A / 2019B · 三-24 · 8分）</strong><span class="stem">　静止质量 $m_0 = 9.11\times 10^{-31}\,\mathrm{kg}$ 的电子从静止通过 $U = 1.0\times 10^6\,\mathrm{V}$ 的电势差加速后，它的质量、速率和动量各为多少？（考虑相对论，取 $e = 1.60\times 10^{-19}\,\mathrm{C},\;c = 3.00\times 10^8\,\mathrm{m/s}$） [📄 原页:试卷:广东工业大学《大学物理下》2017-2018学年期末试卷A卷.pdf#P4]</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">变形／变式题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-40-变形-15-1-作业PPT母题" aria-label="完成 【变形 15-1 作业PPT母题】基于【课堂例 15-同时异地反求速度 / 习题 15-5】飞船系测异地事件因果时序反推相对速度与固有长度（作业+录音最高优变形）"></td><td><strong class="item-title">【变形 15-1 作业PPT母题】基于【课堂例 15-同时异地反求速度 / 习题 15-5】飞船系测异地事件因果时序反推相对速度与固有长度（作业+录音最高优变形）</strong><span class="stem">　<code>[AI自拟]</code> 基于老师课堂录音核心母题【课堂例 15-京沪发车同时相对性 / 同时异地反求速度】与作业【习题 15-5】变形：地面参考系 $S$ 中沿 $x$ 轴固定一根静止长度为 $L_0 = 900\,\mathrm{m}$ 的直轨道，轨道左端 $A(x_A=0)$ 与右端 $B(x_B=L_0)$ 在地面钟同一时刻（$t_A = t_B = 0$）各发出一道闪光。一艘沿 $+x$ 方向匀速飞行的飞船 $S'$ 测得右端 $B$ 的闪光比左端 $A$ 的闪光<strong>早发生了 $\Delta t'_0 = 4.0\,\mu\mathrm{s}$</strong>。求：<b>（1）</b>飞船相对于地面的飞行速率 $v$（以光速 $c$ 表示）；<b>（2）</b>飞船上的观察者测得该地面直轨道的长度 $L'$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">其他练习</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-5-课堂例-15-半人马座航行" aria-label="完成 【课堂例 15-半人马座航行】飞往半人马座 α 星的地球时钟时间与飞船固有时对比（PPT独有例2）"></td><td><strong class="item-title">【课堂例 15-半人马座航行】飞往半人马座 α 星的地球时钟时间与飞船固有时对比（PPT独有例2）</strong><span class="stem">　（据课件 <code>15章</code> S11 例 2 &amp; 动力学录音）半人马座 $\alpha$ 星距离地球 $L_0 = 4.3\times 10^{16}\,\mathrm{m}$（约 $4.54$ 光年）。宇宙飞船以相对地球 $u=0.999c$ 的速度自地球匀速飞往该星，求：<b>(1)</b> 按地球时钟计算所需时间（年）；<b>(2)</b> 按飞船上的时钟计算所需时间（年，$1\text{ 年}\approx 3.156\times 10^7\,\mathrm{s}$）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-6-课堂例-15-京沪发车同时相对性" aria-label="完成 【课堂例 15-京沪发车同时相对性】北京与上海同时发车在掠过飞船参考系中的发车先后与时间差（PPT独有例4）"></td><td><strong class="item-title">【课堂例 15-京沪发车同时相对性】北京与上海同时发车在掠过飞船参考系中的发车先后与时间差（PPT独有例4）</strong><span class="stem">　（据课件 <code>15-16章</code> S04–S05 例 4）北京（$x_1$）和上海（$x_2$）直线相距 $1000\,\mathrm{km}$，在地面系某一时刻 $t_1=t_2$ 从两地同时各开出一列火车。一飞船沿从北京指向上海的方向（$+x$ 方向）在高空以恒定速率 $u = 9\,\mathrm{km/s}$ 掠过，求宇航员测得两列火车开出时刻的间隔，并判断哪一列先开出？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-7-课堂例-15-同时异地反求速度" aria-label="完成 【课堂例 15-同时异地反求速度】已知 S 系同时两事件空间间隔与 S&#x27; 系空间间隔反求相对速度与时间差（录音板书题）"></td><td><strong class="item-title">【课堂例 15-同时异地反求速度】已知 S 系同时两事件空间间隔与 S' 系空间间隔反求相对速度与时间差（录音板书题）</strong><span class="stem">　（据《狭义相对论时空观与洛伦兹变换推导》录音课堂演示题）在 $S$ 系中同时发生（$\Delta t=0$）的两个事件空间间隔为 $\Delta x = 1000\,\mathrm{m}$；在沿 $+x$ 轴运动的 $S'$ 系中测得这两事件的空间间隔为 $\Delta x' = 2000\,\mathrm{m}$。求 $S'$ 系相对于 $S$ 系的速率 $u$ 及 $S'$ 系测得两事件的时间间隔 $\Delta t'$。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+</div>
+<section id="figures-section"><h2>附录 · 本章核心配图集（共 5 图 / 5 框，单框 ≤ 4 子图）</h2><div class="fig-grid">
+<figure class="fig-card" id="fig-1"><div class="fig-head"><span class="fig-badge">图 1</span><span class="fig-title">同时的相对性与横向光子钟时间延缓</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Microsoft YaHei, SimHei, sans-serif" class="micro-svg" data-svg-id="f1_simultaneity_light_clock" data-fig-scope="f1">
+  <title>同时的相对性与横向光子钟时间延缓几何推导图</title>
+  <rect x="0" y="0" width="640" height="300" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g id="f1_simultaneity_light_clock_train_signals" data-part="train_signals" data-focus="train_signals" tabindex="0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="42" y="88" width="236" height="84" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.6"/>
+    <circle cx="160" cy="130" r="5" fill="#dc2626"/>
+    <line x1="160" y1="130" x2="62" y2="130" stroke="#dc2626" stroke-dasharray="5,3"/>
+    <line x1="160" y1="130" x2="258" y2="130" stroke="#dc2626" stroke-dasharray="5,3"/>
+    <line x1="190" y1="64" x2="265" y2="64" stroke="#047857" stroke-width="3"/>
+    <polygon points="275,64 262,58 262,70" fill="#047857"/>
+    <text x="160" y="26" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">同时的相对性 (光速 c 恒定不叠加)</text>
+    <text x="222" y="52" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">车厢速度 u →</text>
+    <text x="62" y="112" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">后壁 A'</text>
+    <text x="160" y="112" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">光源 C'</text>
+    <text x="254" y="112" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">前壁 B'</text>
+    <text x="160" y="212" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">S'系: A'与B'等距同时收光</text>
+    <text x="160" y="244" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">地面S系: A'迎光先到，B'逃光后到!</text>
+  </g>
+  <g id="f1_simultaneity_light_clock_light_clock" data-part="light_clock" data-focus="light_clock" tabindex="0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="365" y1="205" x2="585" y2="205" stroke="#334155"/>
+    <line x1="385" y1="80" x2="565" y2="80" stroke="#1d4ed8" stroke-width="3"/>
+    <polyline points="395,205 475,80 555,205" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+    <line x1="475" y1="80" x2="475" y2="205" stroke="#047857" stroke-dasharray="5,4"/>
+    <text x="480" y="26" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">时间延缓 (运动时钟变慢)</text>
+    <text x="475" y="66" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">反射镜 M'</text>
+    <text x="496" y="146" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">d</text>
+    <text x="418" y="138" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">c·Δt/2</text>
+    <text x="475" y="226" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">u·Δt</text>
+    <text x="480" y="254" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">同地单钟固有时 τ0 最短!</text>
+    <text x="480" y="280" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">测量时 Δt = γ·τ0 = τ0/√(1-β²)</text>
+  </g>
+</svg></div><div class="fig-meta-refs">知识点：K15.1</div></figure>
+<figure class="fig-card" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">长度收缩效应与斜置棒面积变形规律</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Microsoft YaHei, SimHei, sans-serif" class="micro-svg" data-svg-id="f2_length_contraction_rod" data-fig-scope="f2">
+  <title>长度收缩效应与斜置刚性棒二维正方形运动变形图</title>
+  <rect x="0" y="0" width="640" height="300" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g id="f2_length_contraction_rod_rod_parallel" data-part="rod_parallel" data-focus="rod_parallel" tabindex="0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="52" y="82" width="215" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+    <rect x="78" y="152" width="145" height="26" rx="4" fill="#fde68a" stroke="#b45309"/>
+    <line x1="232" y1="165" x2="282" y2="165" stroke="#dc2626" stroke-width="2.8"/>
+    <polygon points="290,165 278,159 278,171" fill="#dc2626"/>
+    <text x="165" y="26" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">纵向长度收缩 (固有长 L0 最长)</text>
+    <text x="160" y="72" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">静止系固有长度 L0</text>
+    <text x="150" y="142" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">运动长度 L = L0·√(1-β²)</text>
+    <text x="260" y="146" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">u</text>
+    <text x="165" y="224" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">仅沿运动方向收缩，垂直方向不变!</text>
+    <text x="165" y="258" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">运动立方体密度 ρ = γ²·ρ0 !</text>
+  </g>
+  <g id="f2_length_contraction_rod_tilted_rod" data-part="tilted_rod" data-focus="tilted_rod" tabindex="0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="355" y1="205" x2="595" y2="205" stroke="#334155"/>
+    <line x1="375" y1="225" x2="375" y2="65" stroke="#334155"/>
+    <line x1="375" y1="205" x2="555" y2="105" stroke="#94a3b8" stroke-dasharray="6,4" stroke-width="2.6"/>
+    <line x1="375" y1="205" x2="495" y2="105" stroke="#dc2626" stroke-width="3.2"/>
+    <text x="480" y="26" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">斜棒与二维面积收缩规律</text>
+    <text x="568" y="96" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">静棒 L0</text>
+    <text x="478" y="92" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">动棒 L'</text>
+    <text x="480" y="232" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">Ly'=Ly 不变, Lx'=Lx/γ 缩短</text>
+    <text x="480" y="258" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">tanθ' = γ·tanθ (倾角变陡!)</text>
+    <text x="480" y="282" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">运动图形面积 S' = S0·√(1-β²)</text>
+  </g>
+</svg></div><div class="fig-meta-refs">知识点：K15.1</div></figure>
+<figure class="fig-card" id="fig-3"><div class="fig-head"><span class="fig-badge">图 3</span><span class="fig-title">洛伦兹时空变换与因果律时序保护</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Microsoft YaHei, SimHei, sans-serif" class="micro-svg" data-svg-id="f3_lorentz_spacetime_causality" data-fig-scope="f3">
+  <title>洛伦兹时空坐标变换矩阵与因果律时序保护图</title>
+  <rect x="0" y="0" width="640" height="300" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g id="f3_lorentz_spacetime_causality_coord_frames" data-part="coord_frames" data-focus="coord_frames" tabindex="0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="36" y="58" width="265" height="205" rx="10" fill="#eff6ff" stroke="#1d4ed8"/>
+    <text x="168" y="26" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">洛伦兹时空变换 (γ=1/√(1-u²/c²))</text>
+    <text x="168" y="88" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">正变换: Δx' = γ(Δx - u·Δt)</text>
+    <text x="168" y="122" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">Δt' = γ(Δt - u·Δx / c²)</text>
+    <text x="168" y="158" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">逆变换 (u 换 -u): Δx = γ(Δx'+uΔt')</text>
+    <text x="168" y="192" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">Δt = γ(Δt' + u·Δx' / c²)</text>
+    <text x="168" y="236" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">不变量: x² - c²t² = x'² - c'²t'²</text>
+  </g>
+  <g id="f3_lorentz_spacetime_causality_causality_cone" data-part="causality_cone" data-focus="causality_cone" tabindex="0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="332" y="58" width="275" height="205" rx="10" fill="#ecfdf5" stroke="#047857"/>
+    <text x="470" y="26" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">因果事件绝对时序 vs 类空颠倒</text>
+    <text x="470" y="92" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">有因果关联: 信号速率 |Δx/Δt| ≤ c</text>
+    <text x="470" y="126" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">1-u(Δx/Δt)/c²&gt;0 ⇒ Δt'与Δt同号!</text>
+    <text x="470" y="162" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">任何惯性系绝不出现果先于因!</text>
+    <text x="470" y="200" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">无因果异地事件 (|Δx/Δt| &gt; c):</text>
+    <text x="470" y="234" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">不同惯性系观测次序可以反转!</text>
+  </g>
+</svg></div><div class="fig-meta-refs">知识点：K15.2</div></figure>
+<figure class="fig-card" id="fig-4"><div class="fig-head"><span class="fig-badge">图 4</span><span class="fig-title">洛伦兹三维速度变换与横向速度辨析</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Microsoft YaHei, SimHei, sans-serif" class="micro-svg" data-svg-id="f4_velocity_addition_frame" data-fig-scope="f4">
+  <title>洛伦兹三维速度变换与横向速度非不变性示意图</title>
+  <rect x="0" y="0" width="640" height="300" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g id="f4_velocity_addition_frame_vel_transform" data-part="vel_transform" data-focus="vel_transform" tabindex="0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="38" y="60" width="260" height="198" rx="10" fill="#fefce8" stroke="#ca8a04"/>
+    <text x="168" y="26" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">洛伦兹纵向速度合成法则</text>
+    <text x="168" y="95" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">vx' = (vx - u) / (1 - u·vx/c²)</text>
+    <text x="168" y="135" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">逆变换: vx = (vx'+u)/(1+u·vx'/c²)</text>
+    <text x="168" y="175" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">当 vx = c 时 ⇒ vx' ≡ c (光速不变)</text>
+    <text x="168" y="215" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">两船各以0.8c背离: 相对速度=0.976c!</text>
+  </g>
+  <g id="f4_velocity_addition_frame_transverse_vy" data-part="transverse_vy" data-focus="transverse_vy" tabindex="0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="330" y="60" width="275" height="198" rx="10" fill="#eff6ff" stroke="#1d4ed8"/>
+    <text x="468" y="26" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">课堂高频辨析: y=y' 但 vy≠vy'!</text>
+    <text x="468" y="95" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">横向 dy'=dy, 但时间 dt'≠dt !</text>
+    <text x="468" y="135" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">vy'=vy·√(1-β²)/(1-u·vx/c²)</text>
+    <text x="468" y="175" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">vz'=vz·√(1-β²)/(1-u·vx/c²)</text>
+    <text x="468" y="215" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">低速 u≪c 时回归伽利略变换</text>
+  </g>
+</svg></div><div class="fig-meta-refs">知识点：K15.2</div></figure>
+<figure class="fig-card" id="fig-5"><div class="fig-head"><span class="fig-badge">图 5</span><span class="fig-title">相对论质速曲线与动量-能量黄金直角三角形</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Microsoft YaHei, SimHei, sans-serif" class="micro-svg" data-svg-id="f5_relativistic_energy_triangle" data-fig-scope="f5">
+  <title>相对论质速曲线与能量-动量黄金直角三角形图</title>
+  <rect x="0" y="0" width="640" height="300" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g id="f5_relativistic_energy_triangle_mass_vel_curve" data-part="mass_vel_curve" data-focus="mass_vel_curve" tabindex="0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="58" y1="228" x2="275" y2="228" stroke="#334155"/>
+    <line x1="58" y1="228" x2="58" y2="62" stroke="#334155"/>
+    <line x1="252" y1="62" x2="252" y2="228" stroke="#dc2626" stroke-dasharray="5,4"/>
+    <path d="M 58 195 Q 185 192 225 140 T 247 68" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+    <text x="165" y="26" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">质速关系与相对论动能公式</text>
+    <text x="98" y="82" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">m = γ·m0</text>
+    <text x="98" y="112" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">p = γ·m0·v</text>
+    <text x="252" y="248" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">v → c</text>
+    <text x="165" y="274" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">Ek=mc²-m0c²=(γ-1)m0c²(禁套½mv²)</text>
+  </g>
+  <g id="f5_relativistic_energy_triangle_energy_triangle" data-part="energy_triangle" data-focus="energy_triangle" tabindex="0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="365,208 555,208 555,88" fill="#ecfdf5" stroke="#047857" stroke-width="3"/>
+    <rect x="541" y="194" width="14" height="14" fill="none" stroke="#047857"/>
+    <text x="480" y="26" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">动量-能量黄金直角三角形</text>
+    <text x="442" y="134" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">总能 E = mc²</text>
+    <text x="460" y="230" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">p·c = √(Ek²+2Ek·E0)</text>
+    <text x="592" y="152" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">E0=m0c²</text>
+    <text x="465" y="274" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">E²=(pc)²+(m0c²)²; 光子m0=0⇒E=pc</text>
+  </g>
+</svg></div><div class="fig-meta-refs">知识点：K15.3, K15.4</div></figure>
+</div></section>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const root = document.documentElement;
+const sheet = document.querySelector(".sheet");
+const boxes = [...document.querySelectorAll("[data-key]")];
+const storageKey = "course-print-checklist:" + sheet.dataset.chapter;
+const sizes = [...document.querySelectorAll("[data-size]")];
+let fontSize = 8.5;
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+const checked = new Set(Array.isArray(saved) ? saved : []);
+for (const box of boxes) box.checked = checked.has(box.dataset.key);
+
+function updateCount() {
+  const count = boxes.filter(box => box.checked).length;
+  byId("done").textContent = count || "___";
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(boxes.filter(box => box.checked).map(box => box.dataset.key)));
+  } catch {}
+  updateCount();
+}
+
+function fitDisplayMath() {
+  for (const display of sheet.querySelectorAll(".katex-display")) {
+    const math = display.querySelector(".katex-html");
+    if (!math || !display.clientWidth) continue;
+    math.style.zoom = "";
+    const width = math.getBoundingClientRect().width;
+    if (width > display.clientWidth) math.style.zoom = display.clientWidth / width;
+  }
+}
+
+function setFontSize(value) {
+  fontSize = Math.max(6, Math.min(16, value));
+  root.style.setProperty("--fs", fontSize.toFixed(1) + "pt");
+  byId("font-size").textContent = fontSize.toFixed(1) + "pt";
+  for (const button of sizes) button.setAttribute("aria-pressed", Number(button.dataset.size) === fontSize);
+  fitDisplayMath();
+}
+
+for (const button of sizes) button.onclick = () => setFontSize(Number(button.dataset.size));
+byId("smaller").onclick = () => setFontSize(fontSize - 0.5);
+byId("larger").onclick = () => setFontSize(fontSize + 0.5);
+byId("line-height").onchange = (e) => root.style.setProperty("--lh", e.target.value);
+byId("layout").onchange = (e) => {
+  sheet.classList.toggle("two-columns", e.target.value === "double");
+  fitDisplayMath();
+};
+byId("fig-cols").onchange = (e) => {
+  const v = e.target.value;
+  if (v === "smart") {
+    root.style.setProperty("--fig-cols", "2");
+    sheet.classList.remove("force-fig-cols");
+  } else {
+    root.style.setProperty("--fig-cols", v);
+    sheet.classList.add("force-fig-cols");
+  }
+  fitDisplayMath();
+};
+for (const [id, className, inverse] of [
+  ["show-stems", "hide-stems", true], ["show-zero", "hide-page-zero", true],
+  ["show-figs", "hide-figs", true], ["show-notes", "show-notes", false],
+]) {
+  const control = byId(id);
+  const apply = () => {
+    sheet.classList.toggle(className, control.checked !== inverse);
+    fitDisplayMath();
+  };
+  control.addEventListener("change", apply);
+  apply();
+}
+for (const box of boxes) box.addEventListener("change", save);
+byId("clear").onclick = () => {
+  for (const box of boxes) box.checked = false;
+  save();
+};
+byId("print").onclick = () => window.print();
+window.addEventListener("resize", fitDisplayMath);
+window.addEventListener("beforeprint", fitDisplayMath);
+window.addEventListener("afterprint", fitDisplayMath);
+updateCount();
+setFontSize(fontSize);
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(sheet, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}, {left: "\\[", right: "\\]", display: true},
+      ],
+      throwOnError: false,
+    });
+    fitDisplayMath();
+    if (document.fonts) document.fonts.ready.then(fitDisplayMath);
+  }
+});
+</script>
+
+</body></html>
