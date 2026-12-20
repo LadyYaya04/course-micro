@@ -82,8 +82,22 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);pa
 .drill-ref-stage{max-height:540px;overflow:auto;padding:10px;text-align:center;background:#fff}
 .drill-ref-stage img{max-width:100%;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .drill-curtain{padding:20px 16px;text-align:center;background:#fffbeb;color:#92400e;font-size:13.2px;border-radius:8px;border:1px dashed #f59e0b}
-.fig-box{margin:10px 18px;border:1px solid var(--rule);border-radius:12px;background:#fff;padding:10px 12px;overflow:auto}
-.fig-box svg{width:100%;height:auto;max-height:460px;display:block;margin:0 auto}
+.fig-box{margin:10px 18px;border:1px solid var(--rule);border-radius:12px;background:#fff;padding:8px 12px 12px;overflow:auto}
+.fig-tools{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;padding-bottom:5px;border-bottom:1px dashed #e2e8f0;font-size:11.5px;color:#64748b}
+.fig-tools-btns{display:inline-flex;align-items:center;gap:4px}
+.fig-viewport{width:100%;overflow:auto;text-align:center;-webkit-overflow-scrolling:touch;border-radius:8px;background:#fff}
+.fig-viewport svg{width:100%;height:auto;max-height:none;display:block;margin:0 auto;cursor:zoom-in;transition:width .12s ease}
+.fig-lightbox{position:fixed;inset:0;z-index:120;background:rgba(15,23,42,.86);backdrop-filter:blur(4px);display:none;flex-direction:column}
+.fig-lightbox.open{display:flex}
+.flb-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:rgba(15,23,42,.95);color:#fff;border-bottom:1px solid rgba(255,255,255,.12);font-size:13px}
+.flb-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.flb-btn{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:8px;cursor:pointer}
+.flb-btn:hover{background:rgba(255,255,255,.2)}
+.flb-btn.close{background:#dc2626;border-color:#dc2626}
+.flb-stage{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px;display:flex;align-items:flex-start;justify-content:center;cursor:grab}
+.flb-stage:active{cursor:grabbing}
+.flb-inner{background:#fff;border-radius:12px;padding:12px;box-shadow:0 20px 60px rgba(0,0,0,.45);display:inline-block;max-width:none}
+.flb-inner svg,.flb-inner img{display:block;height:auto;max-width:none}
 .fig-st-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .st-chip{border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font:inherit;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;cursor:pointer}
 .st-chip.on{background:#0f172a;color:#fff;border-color:#0f172a}
@@ -159,6 +173,22 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);pa
 <div class="k-modal-bg" id="kModalBg" onclick="if(event.target===this)closeKModal()">
   <div class="k-modal" id="kModalBody"></div>
 </div>
+<div class="fig-lightbox" id="figLightbox" onclick="if(event.target===this)closeFigLightbox()">
+  <div class="flb-bar">
+    <span id="flbTitle" style="font-weight:800">🔍 配图全屏放大查看</span>
+    <div class="flb-acts">
+      <button class="flb-btn" onclick="stepLightboxZoom(-25)">－</button>
+      <input type="range" id="flbRange" min="60" max="400" step="10" value="100" oninput="setLightboxZoom(Number(this.value))" style="width:110px;accent-color:#38bdf8">
+      <button class="flb-btn" onclick="setLightboxZoom(100)" id="flbPct">100%</button>
+      <button class="flb-btn" onclick="stepLightboxZoom(25)">＋</button>
+      <button class="flb-btn" onclick="setLightboxZoom(180)">180%</button>
+      <button class="flb-btn close" onclick="closeFigLightbox()">关闭 ✕</button>
+    </div>
+  </div>
+  <div class="flb-stage" id="flbStage" onclick="if(event.target===this)closeFigLightbox()">
+    <div class="flb-inner" id="flbInner"></div>
+  </div>
+</div>
 
 <script>
 const SUBJ_NAME = "模拟电子技术基础";
@@ -212,6 +242,9 @@ let focusIdx = 0;
 let revealMap = {};       // uid -> 0 | 1 | 2
 let refOpenMap = {};      // uid -> { open, idx, mode, zoom, uncurtain }
 let figStateMap = {};     // uid -> stateKey
+let figZoomMap = {};      // uid -> percent (60..350)
+let flbZoom = 100;
+let flbKind = "svg";      // "svg" | "img"
 
 function esc(s) {
   return String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -532,6 +565,7 @@ function renderRefDrawer(item, stage) {
         <button class="ref-zoom-btn" onclick="patchRef('${su}',{zoom:Math.max(50,${zoom}-25)})">－</button>
         <button class="ref-zoom-btn" onclick="patchRef('${su}',{zoom:100})">${zoom}%</button>
         <button class="ref-zoom-btn" onclick="patchRef('${su}',{zoom:Math.min(250,${zoom}+25)})">＋</button>
+        <button class="ref-zoom-btn" onclick="openImgLightbox('${esc(src)}','${esc(cur.label)}')">⤢ 全屏</button>
         <button class="ref-zoom-btn" onclick="toggleRef('${su}')">收起 ✕</button>
       </div>
       <div class="drill-ref-stage">
@@ -540,7 +574,7 @@ function renderRefDrawer(item, stage) {
                <div style="font-weight:800;margin-bottom:6px">⚠️ 防剧透保护：该页为教材例题或课件原页，页面下方印有原书解答</div>
                <button class="dbtn" onclick="patchRef('${su}',{uncurtain:true})">我已知晓，仍展开查看整页</button>
              </div>`
-          : `<img src="${esc(src)}" alt="${esc(cur.label)}" style="width:${zoom}%;max-width:none" onerror="this.outerHTML='<div style=\\'padding:18px;color:#64748b\\'>原页扫描图仅在电脑本机或局域网微课下可查看</div>'">`
+          : `<img src="${esc(src)}" alt="${esc(cur.label)}" style="width:${zoom}%;max-width:none;cursor:zoom-in" onclick="openImgLightbox('${esc(src)}','${esc(cur.label)}')" onerror="this.outerHTML='<div style=\\'padding:18px;color:#64748b\\'>原页扫描图仅在电脑本机或局域网微课下可查看</div>'">`
         }
         <div style="margin-top:6px;font-size:11.5px;color:#64748b">出处核验：${esc(cur.source_desc || cur.label)}</div>
       </div>
@@ -554,15 +588,99 @@ function renderSvgBox(item, stage) {
   const rawSvg = item.ch.svg_map[fid];
   const meta = (item.ch.fig_meta && item.ch.fig_meta[fid]) || {};
   const states = meta.states || [];
+  const su = item.uid.replace(/'/g, "\\'");
+  const zm = figZoomMap[item.uid] || 100;
   let stBar = "";
   if (stage >= 2 && states.length > 1) {
     const activeSt = figStateMap[item.uid] || states[0].k;
-    const su = item.uid.replace(/'/g, "\\'");
     stBar = `<div class="fig-st-row">` + states.map(s =>
       `<button class="st-chip ${s.k === activeSt ? "on" : ""}" onclick="switchSvgState('${su}','${esc(s.k)}')">⚡ ${esc(s.label)}</button>`
     ).join("") + `</div>`;
   }
-  return `<div class="fig-box" data-fig-uid="${esc(item.uid)}" data-fid="${esc(fid)}">${stBar}${rawSvg}</div>`;
+  const svgStyle = zm !== 100 ? `style="width:${zm}%;max-width:none"` : "";
+  const patchedSvg = svgStyle ? rawSvg.replace("<svg ", `<svg ${svgStyle} `) : rawSvg;
+  return `<div class="fig-box" data-fig-uid="${esc(item.uid)}" data-fid="${esc(fid)}">
+    <div class="fig-tools">
+      <span>📊 题图（点击图片或右侧按钮可全屏无损放大）</span>
+      <span class="fig-tools-btns">
+        <button class="ref-zoom-btn" onclick="stepFigZoom('${su}',-25)">－</button>
+        <button class="ref-zoom-btn" onclick="setFigZoom('${su}',100)">${zm}%</button>
+        <button class="ref-zoom-btn" onclick="stepFigZoom('${su}',25)">＋</button>
+        <button class="ref-zoom-btn" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe" onclick="openFigLightbox('${su}')">⤢ 全屏放大</button>
+      </span>
+    </div>
+    ${stBar}
+    <div class="fig-viewport" onclick="if(event.target.closest('svg'))openFigLightbox('${su}')">${patchedSvg}</div>
+  </div>`;
+}
+
+function stepFigZoom(uid, delta) {
+  setFigZoom(uid, Math.max(60, Math.min(350, (figZoomMap[uid] || 100) + delta)));
+}
+
+function setFigZoom(uid, val) {
+  figZoomMap[uid] = val;
+  renderList();
+}
+
+function openFigLightbox(uid) {
+  const it = ALL_ITEMS.find(x => x.uid === uid);
+  if (!it || !it.p.fig_id || !it.ch.svg_map) return;
+  const rawSvg = it.ch.svg_map[it.p.fig_id];
+  if (!rawSvg) return;
+  flbKind = "svg";
+  const inner = document.getElementById("flbInner");
+  inner.innerHTML = rawSvg;
+  if ((revealMap[uid] || 0) < 2) {
+    inner.setAttribute("data-stage", String(revealMap[uid] || 0));
+    const wrap = document.createElement("div");
+    wrap.className = "drill-card";
+    wrap.dataset.stage = String(revealMap[uid] || 0);
+    const fbox = document.createElement("div");
+    fbox.className = "fig-box";
+    fbox.dataset.figUid = uid;
+    fbox.innerHTML = rawSvg;
+    wrap.appendChild(fbox);
+    applyClosedBookSvgProtection(wrap);
+    inner.innerHTML = fbox.innerHTML;
+  }
+  document.getElementById("flbTitle").textContent = "🔍 " + (it.p.clean_title || it.p.title || "配图全屏放大");
+  setLightboxZoom(Math.max(120, figZoomMap[uid] || 120));
+  document.getElementById("figLightbox").classList.add("open");
+}
+
+function openImgLightbox(src, label) {
+  flbKind = "img";
+  const inner = document.getElementById("flbInner");
+  inner.innerHTML = `<img src="${esc(src)}" alt="${esc(label || '')}">`;
+  document.getElementById("flbTitle").textContent = "🔍 " + (label || "原页大图查看");
+  setLightboxZoom(120);
+  document.getElementById("figLightbox").classList.add("open");
+}
+
+function stepLightboxZoom(delta) {
+  setLightboxZoom(Math.max(60, Math.min(400, flbZoom + delta)));
+}
+
+function setLightboxZoom(val) {
+  flbZoom = Math.max(60, Math.min(400, val));
+  const pct = document.getElementById("flbPct");
+  const rng = document.getElementById("flbRange");
+  if (pct) pct.textContent = flbZoom + "%";
+  if (rng) rng.value = flbZoom;
+  const inner = document.getElementById("flbInner");
+  const target = inner && inner.querySelector(flbKind === "img" ? "img" : "svg");
+  const baseW = Math.min(window.innerWidth - 64, 980);
+  const wPx = Math.round(baseW * (flbZoom / 100));
+  if (target) {
+    target.style.width = wPx + "px";
+    target.style.height = "auto";
+    target.style.maxWidth = "none";
+  }
+}
+
+function closeFigLightbox() {
+  document.getElementById("figLightbox").classList.remove("open");
 }
 
 function switchSvgState(uid, stKey) {
@@ -792,6 +910,7 @@ function renderAll() {
 }
 
 window.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape") { closeFigLightbox(); closeKModal(); return; }
   if (!focusMode) return;
   if (ev.target && /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) return;
   if (ev.key === "ArrowLeft") { ev.preventDefault(); stepFocus(-1); }
