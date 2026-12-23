@@ -180,6 +180,7 @@ body.has-audio .cue:hover{background:rgba(254,240,138,.45)}
 .fig-qa-title{font-weight:800;color:#b45309;margin-bottom:4px;font-size:13px}
 .fig-qa ul{margin:0;padding-left:18px}
 .fig-qa li{margin-bottom:4px}
+.fig-qa .katex{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
 .fig-qa li:last-child{margin-bottom:0}
 .pop-btn{border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;font:inherit;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;cursor:pointer;white-space:nowrap}
 .pop-btn:hover{background:#1d4ed8;color:#fff}
@@ -729,6 +730,25 @@ body.no-audio .wb-ask-dock{bottom:22px}
 .subwb-step.active{border-color:#facc15;box-shadow:0 0 0 2px rgba(250,204,21,.22)}
 .subwb-step.past{opacity:.6}
 .subwb-callout{display:inline-block;margin-top:6px;background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid rgba(239,68,68,.4);padding:2px 8px;border-radius:6px;font-size:12.2px;font-weight:700}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.media-panel{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:18px;min-width:0}
+.media-panel h2{margin:0 0 12px;font-size:20px}
+.media-form{display:grid;gap:9px;margin:12px 0}
+.media-form input,.media-form textarea{width:100%;min-width:0;padding:9px 11px;border:1px solid var(--rule);border-radius:8px;font:inherit;background:var(--paper);color:var(--ink)}
+.media-drop{padding:22px 12px;border:2px dashed var(--rule);border-radius:12px;text-align:center;cursor:pointer;color:var(--muted);background:var(--paper)}
+.media-drop.drag{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.media-list{display:grid;gap:10px;margin-top:14px}
+.media-card{border:1px solid var(--rule);border-radius:10px;padding:12px;overflow-wrap:anywhere}
+.media-card.active{border-color:#2563eb}
+.media-card strong{display:block;font-size:15px}
+.media-meta{font-size:13px;color:var(--muted);white-space:pre-wrap;margin:4px 0 8px}
+.media-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.media-actions a{text-decoration:none}
+.media-player{margin-top:12px}
+.media-player video,.media-player audio{display:block;width:100%;max-height:60vh}
+.media-player video{background:#0f172a;border-radius:8px}
+.media-player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;display:block}
+#mediaStatus{min-height:1.5em;margin:0 0 12px;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body class="has-audio">
@@ -747,6 +767,7 @@ body.no-audio .wb-ask-dock{bottom:22px}
       <button class="tab-btn" data-view="board">🎬 活板书模式</button>
       <button class="tab-btn" data-view="quiz">✍️ 题目实战精讲</button>
       <button class="tab-btn" data-view="drill">📝 纯粹刷题</button>
+      <button class="tab-btn" data-view="media">📺 视频与网课</button>
       <span class="stat-pill" id="statPill">已掌握 <b>0</b> · 错题 <b class="bad">0</b></span>
       <span class="mode-badge" id="audioBadge">🎧 有声同步版</span>
       <button class="ask-btn" id="btnAskAI">🤖 问 AI</button>
@@ -806,6 +827,35 @@ body.no-audio .wb-ask-dock{bottom:22px}
     </div>
     <div id="drillFocusNav" style="display:none"></div>
     <div id="drillRoot"></div>
+  </section>
+
+  <section class="view" id="v-media">
+    <p id="mediaStatus" role="status" aria-live="polite"></p>
+    <div class="media-grid">
+      <div class="media-panel">
+        <h2>NotebookLM 视频 / 音频</h2>
+        <form class="media-form" id="mediaUploadForm">
+          <label class="media-drop" id="mediaDrop" for="mediaFile">点击选择或拖入音视频<br>MP4 / WebM / MP3 / M4A / WAV</label>
+          <input type="file" id="mediaFile" accept=".mp4,.webm,.mp3,.m4a,.wav" aria-label="选择音视频">
+          <input id="mediaTitle" placeholder="自定义标题（选填）" aria-label="视频标题">
+          <textarea id="mediaNote" rows="2" placeholder="备注（选填）" aria-label="视频备注"></textarea>
+          <button class="pill-btn" type="submit" id="mediaUploadBtn">添加音视频</button>
+        </form>
+        <div class="media-player" id="mediaLocalPlayer"></div>
+        <div class="media-list" id="mediaLocalList"></div>
+      </div>
+      <div class="media-panel">
+        <h2>B 站网课</h2>
+        <form class="media-form" id="mediaBiliForm">
+          <input id="mediaBiliInput" required placeholder="B 站视频链接或 BV 号（支持分 P）" aria-label="B 站视频链接">
+          <input id="mediaBiliTitle" placeholder="自定义标题（选填）" aria-label="网课标题">
+          <textarea id="mediaBiliNote" rows="2" placeholder="备注（选填）" aria-label="网课备注"></textarea>
+          <button class="pill-btn" type="submit">添加网课</button>
+        </form>
+        <div class="media-player" id="mediaBiliPlayer"></div>
+        <div class="media-list" id="mediaBiliList"></div>
+      </div>
+    </div>
   </section>
 
   <!-- 页面 3：🎬 活板书模式（时间轴驱动 SVG 描边 + 红圈连线 + 随时打断追问子板书） -->
@@ -1662,10 +1712,249 @@ const SVG_MAP = {"nucleus": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\
 const CUE_LIST = [{"id": "Q1.main", "speech": "核反应前后分别配平质量数与电荷数。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q1.explain", "speech": "氦核带走 4 个核子和 2 个正电荷。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q1.trap", "speech": "K18点1、K18点4，电子质量数取零。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q2.main", "speech": "球体积 V等于4派 R的立方除以3，静能 E等于mc的平方。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q2.explain", "speech": "半径翻倍，体积八倍。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q2.trap", "speech": "K18点1、K18点3，区分质量与能量。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q3.main", "speech": "2的负x次方等于r 时 x等于-自然对数 r除以自然对数2。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q3.explain", "speech": "剩四分之一即两次减半。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q3.trap", "speech": "K18点5、K18点6，先分清剩余和损失。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "K18.1.main", "speech": "核素 AZ X 的质量数为 A，质子数为 Z。中子数 Nn等于A-Z，核电荷为 Ze。经验半径 R R0 A的1除以3次方，半径系数约 1点2 fm。球模型平均密度 柔3 u除以(4派 R0的立方)。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K18.1.explain", "speech": "散射探测到正电荷集中在很小的核内。半径随质量数的立方根增长，球体积就与质量数成正比。每添一个核子，质量也约增加一个原子质量单位，两者相除后质量数约掉，所以平均密度近似相同。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K18.1.trap", "speech": "不要把原子半径代入核体积。依据【例 18-1】第1步。自拟练习：变式 18-1。过关：写出氢核密度并解释质量数为何消去。记忆取舍：背半径标度，密度现推。Q1,。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K18.2.main", "speech": "质子、中子统称核子，核内电子并非预存的组成粒子。核力短程，有效作用距离 r 约在 2 fm 以内，近似电荷无关。相邻核子交换虚介子，传递能量与动量。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K18.2.explain", "speech": "图中只把中心和近邻相连。核变大时，新增核子大多在中心作用范围以外，单个核子的有效近邻数不会与总数同步增长，这就是饱和性的直观来源。质子间还另有库仑斥力，不能将它混入核力。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K18.2.trap", "speech": "交换带电介子时要同时核算两端电荷。依据【思考题 18-1】第1步。过关：用一次带电介子交换解释质子中子的变化。记忆取舍：记短程、饱和、近似电荷无关。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K18.3.main", "speech": "以核质量 M 计算质量亏损 德尔塔 m等于Zmp+(A-Z)mn-M。结合能 B等于德尔塔 m c的平方 是拆散原子核所需的能量。比结合能 B除以A 衡量平均每个核子的结合程度。反应能 Q等于(M 初负M 末)c的平方，质量取各方静质量总和。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K18.3.explain", "speech": "先读纵轴，铁镍附近每个核子结合得较紧。轻核聚变或重核裂变若使总结合能增加，就有静能转为动能或辐射。读图得到的是平均值，须乘回各核的质量数再加总。放能也不意味着反应必然自行发生。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K18.3.trap", "speech": "原子质量表要配氢原子质量，不能混用裸质子质量。依据：教材 P267，缺本章课件和习题页，暂按基础选填训练。自拟练习：变式 18-2、变式 18-3、变式 18-4。过关：由质量差算平均值，再由曲线判放能方向。记忆取舍：记初减末，曲线记峰区即可。Q1,。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K18.4.main", "speech": "发射氦核 阿尔法，质量数减四，电荷数减二。发射电子 贝塔-，质量数不变，电荷数加一。发射正电子 贝塔+，电荷数减一，质量数不变。发射 伽马 光子，核素不变。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K18.4.explain", "speech": "先只看质量数，因为这几种过程中只有氦核带走核子。由质量数差除以四确定 α 次数，再看剩余电荷差。中子转成质子时还放出电子和反中微子，子核的电荷数因此增加一。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K18.4.trap", "speech": "混有两类 β 时，端点只能确定净次数。依据【思考题 18-2】第1步。自拟练习：变式 18-5。过关：从铀铅两端配平并反代。记忆取舍：背每次位移，衰变系按质量数除四的余数识别。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K18.5.main", "speech": "衰变常量 拉姆达 是单个母核的瞬时衰变率，dN除以dt等于-拉姆达 N。初始母核数 N0，剩余数 N等于N0e的-拉姆达 t次方等于N0(1除以2)的t除以T次方。半衰期 T等于自然对数2除以拉姆达。放射性活度 A等于拉姆达 N，单位 Bq。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K18.5.explain", "speech": "把时间分成相等小段，每段损失的比例近似相同，但母核越来越少，所以每段减少的个数越来越少。分离变量积分得到指数律，再令剩余比为一半就得到半衰期。固定核素的活度与母核数同步减半。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K18.5.trap", "speech": "已衰变数用初始数减剩余数。依据：教材 P271，缺本章课件和习题页，暂按基础选填训练。自拟练习：变式 18-6、变式 18-7。过关：从任意两次净活度反求半衰期。记忆取舍：记剩余比，衰变常量由半衰期换算。Q1,。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K18.6.main", "speech": "碳 14 经 β⁻ 衰变成氮 14，半衰期约 5730 年。同量碳的净活度比 r等于 A除以A0。模型年龄 t等于T自然对数(1除以r)除以自然对数2。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K18.6.explain", "speech": "生前碳交换不断补充碳 14，死亡后才开始按封闭样品估算。取同量碳并扣除本底，衰变常量在比值中消掉，剩下的是母核比例。比例越小，经历的半衰期越多。加速器质谱可直接测同位素比。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K18.6.trap", "speech": "不同质量样品要先折算比活度。依据：教材 P271，缺本章课件和习题页，暂按基础选填训练。自拟练习：变式 18-8。过关：把四分之一换成两个半衰期并判断污染偏差。记忆取舍：记封闭假设与对数反演，考古年代不背。Q1,。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "ch_review", "speech": "核素、半径和密度 ｜ 动作：写出氢核密度并解释质量数为何消去。核力与介子交换 ｜ 动作：用一次带电介子交换解释质子中子的变化。结合能与核反应能 ｜ 动作：由质量差算平均值，再由曲线判放能方向。衰变位移定则 ｜ 动作：从铀铅两端配平并反代。母核数、活度与半衰期 ｜ 动作：从任意两次净活度反求半衰期。碳 14 测年 ｜ 动作：把四分之一换成两个半衰期并判断污染偏差。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-1-例-18-1.s1.main", "speech": "近似为球，m A u，R等于R0A的1除以3次方，故 V等于4派 R0的立方A除以3。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-1-例-18-1.s1.explain", "speech": "氢核取 A等于1。先约去质量数，就能看出各核密度量级相近。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-1-例-18-1.s2.main", "speech": "柔3(1点66053886乘以十的负27次方)/[4派(1点2乘以十的负15次方)的立方]约等于2点3乘以十的17次方,kg除以m的立方。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-1-例-18-1.s2.explain", "speech": "与 P265 原解一致。飞米换米后还要立方。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-2-思考题-18-1.s1.main", "speech": "按教材介子交换模型，一个核子发射虚介子，另一个核子吸收，传递能量和动量。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-2-思考题-18-1.s1.explain", "speech": "中性介子交换可保持各自电荷，带电介子则能改变各自电荷。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-2-思考题-18-1.s2.main", "speech": "质子发出虚 派+ 变中子，另一中子吸收后变质子。总电荷守恒，表现为核子间相互作用。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-2-思考题-18-1.s2.explain", "speech": "虚介子不能当成自由飞出的实粒子。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-7-思考题-18-2.s1.main", "speech": "(1) 记两类次数为 a,b。由 235-4a等于207 得 a等于7。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-7-思考题-18-2.s1.explain", "speech": "β 衰变不改质量数，先看上标。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-7-思考题-18-2.s2.main", "speech": "(2) 只计 α 后电荷数为 92-2乘以7等于78。由 78+b等于82 得 4 次 β⁻，合计 7 次 α、4 次 β⁻。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-7-思考题-18-2.s2.explain", "speech": "β⁻ 使中子转为质子。这里只算总数，实际顺序可交错。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-12-变形-18-作业母题.s1.main", "speech": "（1）反应前总质量：m 前 等于 2点014102 + 3点016049 等于 5点030151,u。反应后总质量：m 后 等于 4点002603 + 1点008665 等于 5点011268,u。质量亏损：德尔塔 m 等于 m 前 - m 后 等于 0点018883,u 大于 0。单次聚变释放核能。德尔塔 E 等于 0点018883 乘以 931点5,MeV 约等于 17点59,MeV。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-12-变形-18-作业母题.s1.explain", "speech": "核物理质量亏损必须保留到小数点后第 5～6 位再相减，切忌提前四舍五入成整数 2+3等于4+1 得 德尔塔 m 等于 0。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-12-变形-18-作业母题.s2.main", "speech": "（2） 贝塔- 衰变释放电子 负1的0次方e（与反中微子 纽e），电荷数 +1、质量数不变，生成氦负3。1的立方H 2的立方He + 负1的0次方e + 纽e。经历半衰期个数 n 等于 T 1除以2分之t 等于 12点3分之36点9 等于 3，剩余未衰变比例为 (2分之1)的立方 等于 8分之1 等于 12点5%。故已发生衰变的原子核百分比为。1 - (2分之1)的立方 等于 8分之7 等于 87点5%。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-12-变形-18-作业母题.s2.explain", "speech": "半衰期头号文字看清问的是“剩余多少”（12点5%）还是“已衰变除以损失多少”（87点5%）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}];
 const AUDIO_MAP = {"Q1.main":"audio/ch18/Q1.main.mp3","Q1.explain":"audio/ch18/Q1.explain.mp3","Q1.trap":"audio/ch18/Q1.trap.mp3","Q2.main":"audio/ch18/Q2.main.mp3","Q2.explain":"audio/ch18/Q2.explain.mp3","Q2.trap":"audio/ch18/Q2.trap.mp3","Q3.main":"audio/ch18/Q3.main.mp3","Q3.explain":"audio/ch18/Q3.explain.mp3","Q3.trap":"audio/ch18/Q3.trap.mp3","K18.1.main":"audio/ch18/K18.1.main.mp3","K18.1.explain":"audio/ch18/K18.1.explain.mp3","K18.1.trap":"audio/ch18/K18.1.trap.mp3","K18.2.main":"audio/ch18/K18.2.main.mp3","K18.2.explain":"audio/ch18/K18.2.explain.mp3","K18.2.trap":"audio/ch18/K18.2.trap.mp3","K18.3.main":"audio/ch18/K18.3.main.mp3","K18.3.explain":"audio/ch18/K18.3.explain.mp3","K18.3.trap":"audio/ch18/K18.3.trap.mp3","K18.4.main":"audio/ch18/K18.4.main.mp3","K18.4.explain":"audio/ch18/K18.4.explain.mp3","K18.4.trap":"audio/ch18/K18.4.trap.mp3","K18.5.main":"audio/ch18/K18.5.main.mp3","K18.5.explain":"audio/ch18/K18.5.explain.mp3","K18.5.trap":"audio/ch18/K18.5.trap.mp3","K18.6.main":"audio/ch18/K18.6.main.mp3","K18.6.explain":"audio/ch18/K18.6.explain.mp3","K18.6.trap":"audio/ch18/K18.6.trap.mp3","ch_review":"audio/ch18/ch_review.mp3","prob-1-例-18-1.s1.main":"audio/ch18/prob-1-_-18-1.s1.main.mp3","prob-1-例-18-1.s1.explain":"audio/ch18/prob-1-_-18-1.s1.explain.mp3","prob-1-例-18-1.s2.main":"audio/ch18/prob-1-_-18-1.s2.main.mp3","prob-1-例-18-1.s2.explain":"audio/ch18/prob-1-_-18-1.s2.explain.mp3","prob-2-思考题-18-1.s1.main":"audio/ch18/prob-2-_-18-1.s1.main.mp3","prob-2-思考题-18-1.s1.explain":"audio/ch18/prob-2-_-18-1.s1.explain.mp3","prob-2-思考题-18-1.s2.main":"audio/ch18/prob-2-_-18-1.s2.main.mp3","prob-2-思考题-18-1.s2.explain":"audio/ch18/prob-2-_-18-1.s2.explain.mp3","prob-7-思考题-18-2.s1.main":"audio/ch18/prob-7-_-18-2.s1.main.mp3","prob-7-思考题-18-2.s1.explain":"audio/ch18/prob-7-_-18-2.s1.explain.mp3","prob-7-思考题-18-2.s2.main":"audio/ch18/prob-7-_-18-2.s2.main.mp3","prob-7-思考题-18-2.s2.explain":"audio/ch18/prob-7-_-18-2.s2.explain.mp3","prob-12-变形-18-作业母题.s1.main":"audio/ch18/prob-12-_-18-_.s1.main.mp3","prob-12-变形-18-作业母题.s1.explain":"audio/ch18/prob-12-_-18-_.s1.explain.mp3","prob-12-变形-18-作业母题.s2.main":"audio/ch18/prob-12-_-18-_.s2.main.mp3","prob-12-变形-18-作业母题.s2.explain":"audio/ch18/prob-12-_-18-_.s2.explain.mp3","studio.K18.1.main":"audio/ch18/studio.K18.1.main.mp3","studio.K18.2.main":"audio/ch18/studio.K18.2.main.mp3","studio.K18.3.main":"audio/ch18/studio.K18.3.main.mp3","studio.K18.4.main":"audio/ch18/studio.K18.4.main.mp3","studio.K18.5.main":"audio/ch18/studio.K18.5.main.mp3","studio.K18.6.main":"audio/ch18/studio.K18.6.main.mp3"};
 const STORE_KEY = "md_2bee62d887";
+const MEDIA_KEY = STORE_KEY + "_media";
+const MEDIA_EXTS = /\.(mp4|webm|mp3|m4a|wav)$/i;
+const MEDIA_BVID = /^BV[A-Za-z0-9]{10}$/;
+let mediaItems = [];
+let mediaSelected = { local: null, bili: null };
+let mediaObjectURL = null;
+let mediaPlaybackVersion = 0;
+let mediaPendingFile = null;
+let mediaBusy = false;
+
+function mediaChapterDir() {
+  if (!/^https?:$/.test(location.protocol)) return "";
+  try {
+    const parts = decodeURIComponent(location.pathname).split("/").filter(Boolean);
+    return parts.length === 3 && parts[1] === "实战微课" ? parts.slice(0, 2).join("/") : "";
+  } catch (_) { return ""; }
+}
+
+function mediaServerPath(url) {
+  try {
+    const directory = mediaChapterDir();
+    if (!directory || typeof url !== "string" || !url.startsWith("/") || url.startsWith("//")) return false;
+    const prefix = "/" + directory + "/_media/" + STORE_KEY + "/";
+    const decoded = decodeURIComponent(url);
+    return decoded.startsWith(prefix) && /^[a-f0-9]{32}\.(mp4|webm|mp3|m4a|wav)$/i.test(decoded.slice(prefix.length));
+  } catch (_) { return false; }
+}
+
+function mediaValidate(items) {
+  if (!Array.isArray(items)) return [];
+  const valid = new Map();
+  for (const item of items) {
+    if (!item || typeof item.id !== "string" || !/^[a-f0-9]{32}$/.test(item.id)) continue;
+    const base = { id: item.id, title: String(item.title || ""), note: String(item.note || "") };
+    if (item.kind === "bili" && MEDIA_BVID.test(item.bvid) && Number.isSafeInteger(item.page) && item.page > 0) {
+      valid.set(item.id, { ...base, kind: "bili", bvid: item.bvid, page: item.page });
+    } else if (item.kind === "local" && typeof item.filename === "string" && MEDIA_EXTS.test(item.filename) && (item.storage === "idb" || item.storage === "server")) {
+      valid.set(item.id, { ...base, kind: "local", storage: item.storage, filename: item.filename, size: Number(item.size) || 0, url: typeof item.url === "string" ? item.url : "" });
+    }
+  }
+  return [...valid.values()];
+}
+
+try { mediaItems = mediaValidate(JSON.parse(localStorage.getItem(MEDIA_KEY) || "[]")); } catch (_) {}
+
+function mediaSave(items) {
+  localStorage.setItem(MEDIA_KEY, JSON.stringify(items));
+  mediaItems = items;
+}
+
+function mediaStatus(message) { document.getElementById("mediaStatus").textContent = message; }
+
+function mediaID() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function mediaPing() {
+  if (!/^https?:$/.test(location.protocol)) return false;
+  try {
+    const response = await fetch("/api/media/ping", { cache: "no-store", signal: AbortSignal.timeout(2500) });
+    return response.ok && (await response.json()).ok === true && Boolean(mediaChapterDir());
+  } catch (_) { return false; }
+}
+
+function mediaDB(mode, action) {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("StudyMediaHubDB", 1);
+    request.onupgradeneeded = () => request.result.createObjectStore("files");
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      const tx = db.transaction("files", mode);
+      const result = action(tx.objectStore("files"));
+      tx.oncomplete = () => { db.close(); resolve(result.result); };
+      tx.onabort = tx.onerror = () => { db.close(); reject(tx.error || result.error); };
+    };
+  });
+}
+
+function mediaBlobKey(id) { return STORE_KEY + ":" + id; }
+
+async function mediaRequest(route, options) {
+  const response = await fetch("/api/media/" + route, options);
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw new Error(result.error || "媒体请求失败");
+  return result;
+}
+
+async function mediaDeleteBinary(item) {
+  if (item.storage === "idb") {
+    await mediaDB("readwrite", store => store.delete(mediaBlobKey(item.id)));
+  } else {
+    if (!mediaServerPath(item.url) || !await mediaPing()) throw new Error("请在原本地服务中删除此文件");
+    await mediaRequest("delete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: item.url }) });
+  }
+}
+
+function mediaStop(kind) {
+  const player = document.getElementById(kind === "local" ? "mediaLocalPlayer" : "mediaBiliPlayer");
+  player.querySelectorAll("video, audio").forEach(element => element.pause());
+  player.replaceChildren();
+  if (kind === "local") {
+    mediaPlaybackVersion++;
+    if (mediaObjectURL) URL.revokeObjectURL(mediaObjectURL);
+    mediaObjectURL = null;
+  }
+  mediaSelected[kind] = null;
+}
+
+function mediaParseBili(text) {
+  text = text.trim();
+  if (MEDIA_BVID.test(text)) return { bvid: text, page: 1 };
+  let url;
+  try { url = new URL(text); } catch (_) { throw new Error("请输入有效的 B 站视频链接或 BV 号"); }
+  if (!/^https?:$/.test(url.protocol) || !/(^|\.)bilibili\.com$/i.test(url.hostname)) throw new Error("请输入 B 站视频原页链接");
+  const match = url.pathname.match(/\/video\/(BV[A-Za-z0-9]{10})(?:\/|$)/);
+  const page = Number(url.searchParams.get("p") || "1");
+  if (!match || !Number.isSafeInteger(page) || page < 1) throw new Error("无法识别 BV 号或分 P");
+  return { bvid: match[1], page };
+}
+
+function mediaOriginal(item) { return `https://www.bilibili.com/video/${item.bvid}/?p=${item.page}`; }
+
+async function mediaPlay(item) {
+  mediaStop(item.kind);
+  const version = mediaPlaybackVersion;
+  if (item.kind === "bili") {
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://player.bilibili.com/player.html?bvid=${item.bvid}&page=${item.page}&high_quality=1&autoplay=0`;
+    iframe.title = item.title || item.bvid;
+    iframe.allow = "fullscreen; autoplay; encrypted-media; picture-in-picture";
+    iframe.allowFullscreen = true;
+    document.getElementById("mediaBiliPlayer").append(iframe);
+  } else {
+    let url;
+    if (item.storage === "server") {
+      if (!mediaServerPath(item.url) || !await mediaPing()) throw new Error("此文件位于原本地服务，请在电脑启动网站后使用");
+      url = item.url;
+    } else {
+      const blob = await mediaDB("readonly", store => store.get(mediaBlobKey(item.id)));
+      if (!blob) throw new Error("此设备没有备份对应的媒体文件，请重新上传");
+      if (version !== mediaPlaybackVersion) return;
+      url = mediaObjectURL = URL.createObjectURL(blob);
+    }
+    if (version !== mediaPlaybackVersion) return;
+    const player = document.createElement(/\.(mp4|webm)$/i.test(item.filename) ? "video" : "audio");
+    player.controls = true;
+    player.preload = "metadata";
+    player.src = url;
+    player.addEventListener("error", () => mediaStatus("无法播放此媒体，请检查文件是否存在以及浏览器是否支持其编码。"));
+    document.getElementById("mediaLocalPlayer").append(player);
+  }
+  mediaSelected[item.kind] = item.id;
+  mediaRender();
+}
+
+function mediaRender() {
+  for (const kind of ["local", "bili"]) {
+    const list = document.getElementById(kind === "local" ? "mediaLocalList" : "mediaBiliList");
+    list.replaceChildren();
+    const items = mediaItems.filter(item => item.kind === kind);
+    if (!items.length) list.textContent = kind === "local" ? "暂无音视频" : "暂无网课";
+    for (const item of items) {
+      const card = document.createElement("article");
+      card.className = "media-card" + (mediaSelected[kind] === item.id ? " active" : "");
+      const heading = document.createElement("strong");
+      heading.textContent = item.title || item.filename || item.bvid;
+      const meta = document.createElement("p");
+      meta.className = "media-meta";
+      meta.textContent = (kind === "local" ? `${item.filename} · ${(item.size / 1048576).toFixed(2)} MB · ${item.storage === "server" ? "电脑文件" : "浏览器存储"}` : `${item.bvid} · P${item.page}`) + (item.note ? "\n" + item.note : "");
+      const actions = document.createElement("div");
+      actions.className = "media-actions";
+      const button = (label, fn) => {
+        const b = document.createElement("button"); b.className = "pill-btn"; b.textContent = label;
+        b.onclick = async () => { try { await fn(); } catch (error) { mediaStatus(error.message); } };
+        actions.append(b);
+      };
+      button("切换播放", () => mediaPlay(item));
+      if (kind === "bili") {
+        const link = document.createElement("a"); link.className = "pill-btn"; link.href = mediaOriginal(item);
+        link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "↗ 去 B 站原页打开"; actions.append(link);
+      }
+      button("删除", async () => {
+        if (!confirm(`删除「${heading.textContent}」？${kind === "local" ? "对应的音视频文件也将删除。" : ""}`)) return;
+        if (kind === "local") await mediaDeleteBinary(item);
+        if (mediaSelected[kind] === item.id) mediaStop(kind);
+        mediaSave(mediaItems.filter(other => other.id !== item.id));
+        mediaRender(); mediaStatus("已删除");
+      });
+      card.append(heading, meta, actions); list.append(card);
+    }
+  }
+}
+
+function mediaInit() {
+  const fileInput = document.getElementById("mediaFile");
+  const drop = document.getElementById("mediaDrop");
+  const selectFile = file => {
+    mediaPendingFile = file;
+    drop.textContent = file ? file.name : "点击选择或拖入音视频（MP4 / WebM / MP3 / M4A / WAV）";
+  };
+  fileInput.addEventListener("change", () => selectFile(fileInput.files[0]));
+  drop.addEventListener("dragover", event => { event.preventDefault(); drop.classList.add("drag"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+  drop.addEventListener("drop", event => { event.preventDefault(); drop.classList.remove("drag"); selectFile(event.dataTransfer.files[0]); });
+  document.getElementById("mediaUploadForm").onsubmit = async event => {
+    event.preventDefault();
+    if (mediaBusy) return;
+    const file = mediaPendingFile;
+    if (!file || !file.size || !MEDIA_EXTS.test(file.name)) { mediaStatus("请选择有效的音视频文件"); return; }
+    mediaBusy = true;
+    const button = document.getElementById("mediaUploadBtn"); button.disabled = true;
+    const item = { id: mediaID(), kind: "local", filename: file.name, size: file.size,
+      title: document.getElementById("mediaTitle").value.trim() || file.name, note: document.getElementById("mediaNote").value.trim() };
+    try {
+      mediaStatus("正在保存音视频…");
+      if (await mediaPing()) {
+        const result = await mediaRequest("upload", { method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Chapter-Dir": encodeURIComponent(mediaChapterDir()), "X-Chapter-Key": STORE_KEY, "X-Filename": encodeURIComponent(file.name) }, body: file });
+        item.storage = "server"; item.url = result.url;
+      } else {
+        await mediaDB("readwrite", store => store.put(file, mediaBlobKey(item.id)));
+        item.storage = "idb";
+      }
+      try { mediaSave([...mediaItems, item]); } catch (error) { await mediaDeleteBinary(item); throw error; }
+      event.target.reset(); selectFile(null); mediaRender(); mediaStatus("音视频已保存");
+    } catch (error) { mediaStatus("保存失败：" + error.message); }
+    finally { mediaBusy = false; button.disabled = false; }
+  };
+  document.getElementById("mediaBiliForm").onsubmit = event => {
+    event.preventDefault();
+    try {
+      const info = mediaParseBili(document.getElementById("mediaBiliInput").value);
+      const item = { id: mediaID(), kind: "bili", ...info, title: document.getElementById("mediaBiliTitle").value.trim() || info.bvid, note: document.getElementById("mediaBiliNote").value.trim() };
+      mediaSave([...mediaItems, item]); event.target.reset(); mediaRender(); mediaStatus("网课已添加");
+    } catch (error) { mediaStatus(error.message); }
+  };
+  mediaRender();
+}
 
 let curView = "notes";
 let curFamily = "all";
 let curFilter = "all";
+let curWebSource = "all";
 let curIdx = 0;
 let isPlaying = false;
 let audioEl = null;
@@ -1725,7 +2014,8 @@ function exportUserData() {
     probState,
     knownTerms: [...knownTerms],
     askLogs,
-    askReportCache
+    askReportCache,
+    media: mediaItems
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
   const a = document.createElement("a");
@@ -1741,6 +2031,10 @@ function importUserData(file) {
   reader.onload = () => {
     try {
       const obj = JSON.parse(reader.result);
+      if (Array.isArray(obj.media) && obj.store_key === STORE_KEY) {
+        mediaSave(mediaValidate(obj.media));
+        mediaStop("local"); mediaStop("bili"); mediaRender();
+      }
       if (obj.userNotes && typeof obj.userNotes === "object") userNotes = obj.userNotes;
       if (obj.probState && typeof obj.probState === "object") probState = obj.probState;
       if (Array.isArray(obj.knownTerms)) knownTerms = new Set(obj.knownTerms);
@@ -2358,7 +2652,9 @@ function buildKnowledgeBacklinks() {
     const shortP = (m ? m[1] : stripTags(p.title || "").slice(0, 14)).trim();
     const kSteps = {};
     for (const st of (p.steps || [])) {
-      const stepLbl = stripTags(st.step || "").trim();
+      // 标签已由 Markdown 层转义。先还原比较符，再交给 escapeAttr 统一转义。
+      const stepLbl = stripTags(st.step || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+        .replace(/&amp;/g, "&").replace(/\*\*/g, "").trim();
       for (const ref of (st.refs || [])) {
         const code = (ref || "").trim().split(/\s+/)[0];
         if (code && code.startsWith("K")) {
@@ -2535,6 +2831,7 @@ function renderNotes() {
           <div class="grid-4">
             <div class="cell cell-id">
               <span class="k-tag">${r.code}</span><br>${r.topic}
+              ${PAGE_DATA.study_k_priority?.[r.code]?.level ? (()=>{const p=PAGE_DATA.study_k_priority[r.code];return `<div style="margin-top:6px;color:#9a3412;font-size:12px;font-weight:700">${p.level==="S"?"🔥 重中之重":"优先练"} · ${p.syllabus?"考纲关联 · ":""}网课 ${p.web.length} · 课堂题 ${p.classroom.length} · 作业 ${p.homework.length}${p.ppt_knowledge?" · PPT/课堂知识点":""}${p.reuse?`<br>🔁 ${p.real_count} 道真实题 · ${p.families} 个家族`:""}</div>`;})():""}
               <div><span class="card-badge" data-card-badge="${r.code}">${cardBadgeTxt}</span></div>
               <div><button class="inline-ask-btn" onclick="event.stopPropagation();askAboutKnowledge('${safeKCode}')" title="针对这条知识点直接向 AI 追问">🙋 追问此点</button></div>
               ${(r.ref_ids && r.ref_ids.length) ? `<div><button class="ref-page-btn" onclick="event.stopPropagation();openRefPageWin(${JSON.stringify(r.ref_ids).replace(/"/g, '&quot;')},'${safeKCode}')" title="点击查看课本原页/PPT核验图（含电路图局部裁剪）">📄 原书/PPT (${r.ref_ids.length})</button></div>` : ""}
@@ -2766,15 +3063,22 @@ function renderCompareTable(fam) {
 }
 
 function _probCats(p) {
-  if (Array.isArray(p.categories) && p.categories.length) return p.categories;
-  return [p.category || "example"];
+  const cats = Array.isArray(p.categories) && p.categories.length ? [...p.categories] : [p.category || "example"];
+  if (_isRealProb(p) && (p.tags || []).some(t => t === "网课" || t === "网课补充")) cats.push("web_original");
+  if ((p.tags || []).includes("网课变形")) cats.push("web_variant");
+  if (p.study_priority?.level === "S") cats.push("key_web");
+  if (p.study_priority?.reuse) cats.push("reuse_core");
+  return [...new Set(cats)];
 }
 
 function renderFilterBar() {
   renderFamilyBar();
-  const probs = (PAGE_DATA.problems || []).filter(p => curFamily === "all" || p.family === curFamily);
+  const familyProbs = (PAGE_DATA.problems || []).filter(p => curFamily === "all" || p.family === curFamily);
+  const probs = familyProbs.filter(p => curWebSource === "all" || _probCats(p).includes(curWebSource));
   const counts = { all: probs.length, wrong: 0 };
   const catOrder = [
+    ["key_web", "重中之重"],
+    ["reuse_core", "高频复用"],
     ["fill", "填空题"],
     ["mcq", "选择题"],
     ["short", "简答/证明题"],
@@ -2796,7 +3100,11 @@ function renderFilterBar() {
     if (probState[p.anchor] === "wrong") counts.wrong++;
   }
 
-  let html = `<button class="fbtn ${curFilter === 'all' ? 'on' : ''}" onclick="setFilter('all')">全部 (${counts.all})</button>`;
+  let html = "";
+  if ((PAGE_DATA.problems || []).some(p=>_probCats(p).includes("web_original") || _probCats(p).includes("web_variant"))) {
+    html += [["all","全部来源"],["web_original","网课原题"],["web_variant","网课变形"]].map(([id,label])=>`<button class="fbtn ${curWebSource===id?"on":""}" onclick="curWebSource='${id}';renderQuiz()">${label}</button>`).join("") + "<br>";
+  }
+  html += `<button class="fbtn ${curFilter === 'all' ? 'on' : ''}" onclick="setFilter('all')">全部题型 (${counts.all})</button>`;
   for (const [k, label] of catOrder) {
     if (counts[k] > 0) {
       html += `<button class="fbtn ${curFilter === k ? 'on' : ''}" onclick="setFilter('${k}')">${label} (${counts[k]})</button>`;
@@ -2824,13 +3132,14 @@ function renderQuiz() {
   const fams = (PAGE_DATA.families || []).filter(f => curFamily === "all" || f.id === curFamily);
   const probs = (PAGE_DATA.problems || []).filter(p => {
     if (curFamily !== "all" && p.family !== curFamily) return false;
+    if (curWebSource !== "all" && !_probCats(p).includes(curWebSource)) return false;
     if (curFilter === "all") return true;
     if (curFilter === "wrong") return probState[p.anchor] === "wrong";
     return _probCats(p).includes(curFilter);
   });
 
   let html = "";
-  if (curFilter === "all" && fams.length) {
+  if (curFilter === "all" && curWebSource === "all" && fams.length) {
     for (const f of fams) html += renderCompareTable(f);
   }
 
@@ -2852,7 +3161,7 @@ function renderQuiz() {
     const stVal = probState[p.anchor] || "";
     const isVar = p.is_variant || p.category === "variant";
     const cardCls = "prob-card" + (isVar ? " is-variant" : "") + (stVal === "wrong" ? " is-wrong" : (stVal === "done" ? " is-done" : ""));
-    const tagsHtml = (p.tags || []).map(renderTag).join(" ");
+    const tagsHtml = (p.study_priority?.level === "S" ? renderTag(p.study_priority.label)+" " : "") + (p.tags || []).map(renderTag).join(" ");
     const firstCue = ENABLE_AUDIO ? getProblemFirstCueId(p) : "";
     const playBtn = firstCue ? `<button class="pact-btn play-p" onclick="playCueById('${firstCue}')">🔊 听本题</button>` : "";
     const varBanner = p.variant_diff ? `<div class="var-banner"><strong>🔀 相对母题变动：</strong>${decorateTerms(p.variant_diff)}</div>` : "";
@@ -3020,6 +3329,7 @@ function _getDrillFilteredProbs() {
   return list.filter(p => {
     const st = probState[p.anchor] || "";
     const tier = p.priority_tier || (_isRealProb(p) ? "tier3_book" : "tier4_var");
+    if (["web_original","web_variant","key_web","reuse_core"].includes(drillFilter)) return _probCats(p).includes(drillFilter);
     if (drillFilter === "real_all") return tier !== "tier4_var";
     if (drillFilter === "tier1_core") return tier === "tier1_core" || tier === "tier2_exam";
     if (drillFilter === "all") return true;
@@ -3035,6 +3345,10 @@ function _getDrillFilteredProbs() {
 function renderDrillFilterBar() {
   const all = PAGE_DATA.problems || [];
   const cnt = {
+    key_web: all.filter(p => _probCats(p).includes("key_web")).length,
+    reuse_core: all.filter(p => _probCats(p).includes("reuse_core")).length,
+    web_original: all.filter(p => _probCats(p).includes("web_original")).length,
+    web_variant: all.filter(p => _probCats(p).includes("web_variant")).length,
     tier1_core: all.filter(p => p.priority_tier === "tier1_core" || p.priority_tier === "tier2_exam").length,
     real_all: all.filter(p => _isRealProb(p)).length,
     exercise: all.filter(p => (p.priority_tier || "tier3_book") === "tier3_book" && !p.is_concept_q && _isRealProb(p)).length,
@@ -3045,6 +3359,10 @@ function renderDrillFilterBar() {
     all: all.length,
   };
   const items = [
+    ["key_web", `🔥 重中之重 (${cnt.key_web})`, "tier1"],
+    ["reuse_core", `🔁 高频复用 (${cnt.reuse_core})`, "tier1"],
+    ["web_original", `网课原题 (${cnt.web_original})`, ""],
+    ["web_variant", `网课变形 (${cnt.web_variant})`, ""],
     ["tier1_core", `🔥 课堂例题+作业+真题 (${cnt.tier1_core})`, "tier1"],
     ["real_all", `📘 全部原题 (${cnt.real_all})`, ""],
     ["exercise", `✍️ 课本计算/作图题 (${cnt.exercise})`, ""],
@@ -3277,9 +3595,9 @@ function renderDrill() {
     const cardCls = "drill-card" + (stVal === "wrong" ? " is-wrong" : (stVal === "done" ? " is-done" : ""));
     const displayTitle = (stage >= 2) ? p.title : (p.clean_title || p.title);
     const cleanTags = p.clean_tags || ["练习题"];
-    const dTagsHtml = (stage >= 2)
+    const dTagsHtml = (p.study_priority?.level === "S" ? `<span class="dtag t-core">${escapeAttr(p.study_priority.label)}</span> ` : "") + ((stage >= 2)
       ? (p.tags || []).map(renderTag).join(" ")
-      : cleanTags.map(t => `<span class="${_drillTagClass(t)}">${escapeAttr(t)}</span>`).join(" ");
+      : cleanTags.map(t => `<span class="${_drillTagClass(t)}">${escapeAttr(t)}</span>`).join(" "));
     const hasRefs = p.ref_ids && p.ref_ids.length && (p.ref_ids.some(id => (PAGE_DATA.ref_pages || {})[id]));
     const refOpen = !!(drillRefOpenMap[p.anchor] && drillRefOpenMap[p.anchor].open);
     const hasOwnSvg = !!(p.fig_id && !p.is_concept_fig && SVG_MAP[p.fig_id]);
@@ -3403,6 +3721,7 @@ window.addEventListener("keydown", (ev) => {
 
 function switchView(v) {
   if (v !== "board") studio.leave();
+  if (curView === "media" && v !== "media") { mediaStop("local"); mediaStop("bili"); mediaRender(); }
   curView = v;
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("on", b.dataset.view === v));
   document.getElementById("v-notes").classList.toggle("on", v === "notes");
@@ -3410,6 +3729,12 @@ function switchView(v) {
   document.getElementById("v-quiz").classList.toggle("on", v === "quiz");
   const vDrill = document.getElementById("v-drill");
   if (vDrill) vDrill.classList.toggle("on", v === "drill");
+  document.getElementById("v-media").classList.toggle("on", v === "media");
+  if (v === "media") {
+    if (isPlaying && audioEl) { audioEl.pause(); isPlaying = false; updatePlayBtn(); }
+    mediaRender();
+    mediaPing().then(online => { if (curView === "media") mediaStatus(online ? "本地服务已连接 · 上传到电脑" : "静态网页 · 音视频保存在当前浏览器，笔记备份仅包含媒体列表"); });
+  }
   if (v === "drill") {
     if (isPlaying && audioEl) { try { audioEl.pause(); isPlaying = false; updatePlayBtn(); } catch (e) {} }
     renderDrill();
@@ -3434,6 +3759,8 @@ function toggleCompact() {
 
 function _renderMathOffline(el) {
   if (!el || !window.katex || typeof window.katex.renderToString !== "function") return;
+  // 断网时没有 KaTeX 样式表，浏览器原生 MathML 可避免重复公式和根号 SVG 溢出。
+  const nativeMath = "MathMLElement" in window && !document.querySelector('link[href*="katex.min.css"]')?.sheet;
   const skipTags = new Set(["SCRIPT", "STYLE", "TEXTAREA", "CODE", "PRE", "NOSCRIPT", "OPTION"]);
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
   const nodes = [];
@@ -3464,6 +3791,7 @@ function _renderMathOffline(el) {
         try {
           const holder = document.createElement("span");
           holder.innerHTML = window.katex.renderToString(tex, {
+            output: nativeMath ? "mathml" : "htmlAndMathml",
             displayMode: isDisplay,
             throwOnError: false,
             strict: "ignore"
@@ -10295,6 +10623,7 @@ const studio = (() => {
 
 /* 初始化 */
 window.addEventListener("DOMContentLoaded", () => {
+  mediaInit();
   document.getElementById("chTitle").textContent = PAGE_DATA.title || "";
   document.getElementById("chSub").textContent = PAGE_DATA.subtitle || "";
   document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));

@@ -254,11 +254,22 @@ function esc(s) {
 function isReal(p) {
   return (p.priority_tier || "tier3_book") !== "tier4_var";
 }
+function isWebOriginal(p) {
+  return isReal(p) && (p.tags || []).some(t => t === "网课" || t === "网课补充");
+}
+function priorityRank(p) {
+  if (p.study_priority?.direct) return 4;
+  if (p.study_priority?.level === "S") return 3;
+  if (p.study_priority?.reuse) return 2;
+  return p.study_priority?.level === "A" ? 1 : 0;
+}
 
 function matchType(p, t) {
   if (t === "all") return true;
   const cats = p.categories || [p.category || "calc"];
   const tags = (p.tags || []).join(" ") + " " + (p.clean_tags || []).join(" ");
+  if (t === "mcq") return cats.includes("mcq") || /选择|判断/.test(tags);
+  if (t === "fill") return cats.includes("fill") || /填空/.test(tags);
   if (t === "obj") return cats.includes("mcq") || cats.includes("fill") || /选择|填空|判断/.test(tags);
   if (t === "draw") return cats.includes("draw") || /作图|读图|波形|波特/.test(tags);
   if (t === "short") return p.is_concept_q || cats.includes("short") || /简答|思考|讨论|证明/.test(tags);
@@ -289,6 +300,8 @@ function getFilteredItems() {
   if (shuffleUids && shuffleUids.length) {
     const pos = new Map(shuffleUids.map((id, i) => [id, i]));
     list.sort((a, b) => (pos.get(a.uid) ?? 9999) - (pos.get(b.uid) ?? 9999));
+  } else if (["key_web","web_original","reuse_core"].includes(curTier)) {
+    list.sort((a,b) => priorityRank(b.p)-priorityRank(a.p));
   }
   return list.filter(it => {
     const p = it.p;
@@ -303,6 +316,10 @@ function getFilteredItems() {
     }
     const st = getItemState(it);
     const tier = p.priority_tier || "tier3_book";
+    if (curTier === "key_web") return p.study_priority?.level === "S";
+    if (curTier === "reuse_core") return !!p.study_priority?.reuse && isReal(p);
+    if (curTier === "web_original") return isWebOriginal(p);
+    if (curTier === "web_variant") return (p.tags || []).includes("网课变形");
     if (curTier === "tier1_core") return tier === "tier1_core";
     if (curTier === "tier2_exam") return tier === "tier2_exam";
     if (curTier === "real_all") return tier !== "tier4_var";
@@ -409,6 +426,10 @@ function renderControls() {
   // 优先级行
   const scope = curChap === "all" ? ALL_ITEMS : ALL_ITEMS.filter(x => x.ch.ch_id === curChap);
   const cnt = {
+    key_web: scope.filter(x => x.p.study_priority?.level === "S").length,
+    reuse_core: scope.filter(x => x.p.study_priority?.reuse && isReal(x.p)).length,
+    web_original: scope.filter(x => isWebOriginal(x.p)).length,
+    web_variant: scope.filter(x => (x.p.tags || []).includes("网课变形")).length,
     tier1_core: scope.filter(x => x.p.priority_tier === "tier1_core").length,
     tier2_exam: scope.filter(x => x.p.priority_tier === "tier2_exam").length,
     real_all: scope.filter(x => isReal(x.p)).length,
@@ -420,6 +441,10 @@ function renderControls() {
     all: scope.length
   };
   const tiers = [
+    ["key_web", `🔥 重中之重 (${cnt.key_web})`, "tier1"],
+    ["reuse_core", `🔁 高频复用 (${cnt.reuse_core})`, "tier1"],
+    ["web_original", `网课原题 (${cnt.web_original})`, ""],
+    ["web_variant", `网课变形 (${cnt.web_variant})`, ""],
     ["tier1_core", `🔥 第一优·课堂例题+作业 (${cnt.tier1_core})`, "tier1"],
     ["tier2_exam", `📜 第二优·历年真题 (${cnt.tier2_exam})`, "tier1"],
     ["real_all", `📘 全部真实原题 (${cnt.real_all})`, ""],
@@ -440,6 +465,8 @@ function renderControls() {
     ["all", "全部题型"],
     ["calc", "综合计算·推导"],
     ["obj", "选择·填空"],
+    ["mcq", "选择题"],
+    ["fill", "填空题"],
     ["draw", "作图·读图"],
     ["short", "简答·思考·证明"]
   ];
@@ -831,7 +858,8 @@ function renderList() {
     const cls = "drill-card" + (stVal === "done" ? " is-done" : (stVal === "wrong" ? " is-wrong" : ""));
     const titleShow = (stage >= 2) ? p.title : (p.clean_title || p.title);
     const tagsArr = (stage >= 2) ? (p.clean_tags || []) : (p.clean_tags || []);
-    const tagsHtml = tagsArr.map(t => `<span class="${tagCls(t)}">${esc(t)}</span>`).join(" ");
+    const priorityBadge = p.study_priority?.level === "S" ? `<span class="dtag t-core">${esc(p.study_priority.label)}</span>` : "";
+    const tagsHtml = priorityBadge + tagsArr.map(t => `<span class="${tagCls(t)}">${esc(t)}</span>`).join(" ");
     const hasRef = (p.ref_ids || []).some(id => (ch.ref_pages || {})[id]);
     const refOpen = !!(refOpenMap[it.uid] && refOpenMap[it.uid].open);
     const hasOwnSvg = !!(p.fig_id && !p.is_concept_fig && ch.svg_map && ch.svg_map[p.fig_id]);

@@ -180,6 +180,7 @@ body.has-audio .cue:hover{background:rgba(254,240,138,.45)}
 .fig-qa-title{font-weight:800;color:#b45309;margin-bottom:4px;font-size:13px}
 .fig-qa ul{margin:0;padding-left:18px}
 .fig-qa li{margin-bottom:4px}
+.fig-qa .katex{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
 .fig-qa li:last-child{margin-bottom:0}
 .pop-btn{border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;font:inherit;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;cursor:pointer;white-space:nowrap}
 .pop-btn:hover{background:#1d4ed8;color:#fff}
@@ -729,6 +730,25 @@ body.no-audio .wb-ask-dock{bottom:22px}
 .subwb-step.active{border-color:#facc15;box-shadow:0 0 0 2px rgba(250,204,21,.22)}
 .subwb-step.past{opacity:.6}
 .subwb-callout{display:inline-block;margin-top:6px;background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid rgba(239,68,68,.4);padding:2px 8px;border-radius:6px;font-size:12.2px;font-weight:700}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.media-panel{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:18px;min-width:0}
+.media-panel h2{margin:0 0 12px;font-size:20px}
+.media-form{display:grid;gap:9px;margin:12px 0}
+.media-form input,.media-form textarea{width:100%;min-width:0;padding:9px 11px;border:1px solid var(--rule);border-radius:8px;font:inherit;background:var(--paper);color:var(--ink)}
+.media-drop{padding:22px 12px;border:2px dashed var(--rule);border-radius:12px;text-align:center;cursor:pointer;color:var(--muted);background:var(--paper)}
+.media-drop.drag{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.media-list{display:grid;gap:10px;margin-top:14px}
+.media-card{border:1px solid var(--rule);border-radius:10px;padding:12px;overflow-wrap:anywhere}
+.media-card.active{border-color:#2563eb}
+.media-card strong{display:block;font-size:15px}
+.media-meta{font-size:13px;color:var(--muted);white-space:pre-wrap;margin:4px 0 8px}
+.media-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.media-actions a{text-decoration:none}
+.media-player{margin-top:12px}
+.media-player video,.media-player audio{display:block;width:100%;max-height:60vh}
+.media-player video{background:#0f172a;border-radius:8px}
+.media-player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;display:block}
+#mediaStatus{min-height:1.5em;margin:0 0 12px;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body class="has-audio">
@@ -747,6 +767,7 @@ body.no-audio .wb-ask-dock{bottom:22px}
       <button class="tab-btn" data-view="board">🎬 活板书模式</button>
       <button class="tab-btn" data-view="quiz">✍️ 题目实战精讲</button>
       <button class="tab-btn" data-view="drill">📝 纯粹刷题</button>
+      <button class="tab-btn" data-view="media">📺 视频与网课</button>
       <span class="stat-pill" id="statPill">已掌握 <b>0</b> · 错题 <b class="bad">0</b></span>
       <span class="mode-badge" id="audioBadge">🎧 有声同步版</span>
       <button class="ask-btn" id="btnAskAI">🤖 问 AI</button>
@@ -806,6 +827,35 @@ body.no-audio .wb-ask-dock{bottom:22px}
     </div>
     <div id="drillFocusNav" style="display:none"></div>
     <div id="drillRoot"></div>
+  </section>
+
+  <section class="view" id="v-media">
+    <p id="mediaStatus" role="status" aria-live="polite"></p>
+    <div class="media-grid">
+      <div class="media-panel">
+        <h2>NotebookLM 视频 / 音频</h2>
+        <form class="media-form" id="mediaUploadForm">
+          <label class="media-drop" id="mediaDrop" for="mediaFile">点击选择或拖入音视频<br>MP4 / WebM / MP3 / M4A / WAV</label>
+          <input type="file" id="mediaFile" accept=".mp4,.webm,.mp3,.m4a,.wav" aria-label="选择音视频">
+          <input id="mediaTitle" placeholder="自定义标题（选填）" aria-label="视频标题">
+          <textarea id="mediaNote" rows="2" placeholder="备注（选填）" aria-label="视频备注"></textarea>
+          <button class="pill-btn" type="submit" id="mediaUploadBtn">添加音视频</button>
+        </form>
+        <div class="media-player" id="mediaLocalPlayer"></div>
+        <div class="media-list" id="mediaLocalList"></div>
+      </div>
+      <div class="media-panel">
+        <h2>B 站网课</h2>
+        <form class="media-form" id="mediaBiliForm">
+          <input id="mediaBiliInput" required placeholder="B 站视频链接或 BV 号（支持分 P）" aria-label="B 站视频链接">
+          <input id="mediaBiliTitle" placeholder="自定义标题（选填）" aria-label="网课标题">
+          <textarea id="mediaBiliNote" rows="2" placeholder="备注（选填）" aria-label="网课备注"></textarea>
+          <button class="pill-btn" type="submit">添加网课</button>
+        </form>
+        <div class="media-player" id="mediaBiliPlayer"></div>
+        <div class="media-list" id="mediaBiliList"></div>
+      </div>
+    </div>
   </section>
 
   <!-- 页面 3：🎬 活板书模式（时间轴驱动 SVG 描边 + 红圈连线 + 随时打断追问子板书） -->
@@ -1662,10 +1712,249 @@ const SVG_MAP = {"chromatic_axial_lat": "<svg xmlns=\"http://www.w3.org/2000/svg
 const CUE_LIST = [{"id": "Q1.main", "speech": "夫琅禾费（Fraunhofer）特征谱线代号 C,d(D),e,F 与波长红蓝大小背反。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q1.explain", "speech": "波长从长（红，折射率 n 小）到短（蓝紫，折射率 n 大）。C 光（氢红线）：拉姆达C等于656点28,nm。D除以d 光（钠黄 589点3,nm除以氦黄 587点56,nm） 与 e 光（汞绿线 546点07,nm）：靠近人眼最灵敏波长 555,nm，作为目视光学系统校正单色像差的基准光（19B 真题填 5）。F 光（氢蓝青线）：拉姆达F等于486点13,nm。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q1.trap", "speech": "正常色散铁律：波长越短，介质中光速越慢，折射率 n 越大（nF 大于 nd 大于 nC），单正透镜光焦度 (n-1)(r1分之1-r2分之1) 越大、焦距越短（f撇F 小于 f撇d 小于 f撇C）。所以单正透镜轴向位置色差 德尔塔 l撇 FC等于l撇F-l撇C 小于 0 恒为负值。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q2.main", "speech": "“轴上点有哪些像差”与“全对称系统 贝塔等于负1 消除哪些像差”总选错。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q2.explain", "speech": "7 种几何像差（5 单色 + 2 色差）按空间维度一刀切。轴上点存在的像差（仅 2 种。）：球差 德尔塔 L撇 与 轴向（位置）色差 德尔塔 l撇 FC（其余 5 种在轴上 欧米伽等于0 时全部恒等于 0。）。垂轴（横向除以奇对称）像差（共 3 种）：彗差、畸变、垂轴（倍率）色差。当结构和光阑全对称的系统工作在 贝塔等于负1 时，这 3 种垂轴像差全部自动抵消为 0（而球差、像散、场曲、位置色差这 4 种轴向像差并不自动消除）。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q2.trap", "speech": "广工 7 套真题在这两条规律上反复出了 9 道选填判断题。背死两句话。“轴上只有球差和位置色差，且轴上球差只与孔径有关、与视场无关”。“全对称 贝塔等于负1 自动全消三大垂轴像差（彗、畸、倍色），不消四大轴向像差”。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q3.main", "speech": "读球差-色差曲线图（18A除以18B 真题）时分不清 L撇 FC、l撇 FC 与色球差。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q3.explain", "speech": "纵轴为相对孔径带 h除以hm[0,1]（常见 0,0点707,1点0），横轴为相对基准光（d 光）近轴像点的轴向偏移 德尔塔 L撇等于L撇负l撇d。0点707 带球差 德尔塔 L撇 0点707：在纵轴 0点707 高度读基准 d 光曲线的横坐标。近轴位置色差 德尔塔 l撇 FC：在纵轴底端 h等于0 处算 F 光横坐标减 C 光横坐标（德尔塔 L撇F(0)-德尔塔 L撇C(0)）。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q3.trap", "speech": "永远是 F 光减 C 光（不是绝对值，必须带正负号。若 F 曲线与 C 曲线在 0点707 带相交，则 德尔塔 L撇 FC,0点707等于0，代表该双胶合物镜专门在 0点707 带消除了位置色差。）。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q4.main", "speech": "望远镜、照相机、显微镜三大衍射分辨率公式单位代错。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q4.explain", "speech": "目视波长统一取 拉姆达等于555,nm等于0点555等于0点000555,mm。望远镜（最小分辨角 阿尔法）：阿尔法 等于 D分之1点22拉姆达 (rad) 等于 D(mm)分之140''（D 必须是入瞳毫米数。给 D撇 和 伽马 时先算 D等于伽马 D撇。）。照相物镜（像面空间频率 N）：N 等于 1点22拉姆达 F分之1 约等于 F分之1500(lp除以mm)（F等于f撇除以D 为光圈数）。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q4.trap", "speech": "【习题 8-1】和【习题 8-3】是教材最经典的两道跨章连环题：8-1 先用 D等于3点7乘以 4等于14点8,mm 再代 140''/D。8-3 先用 NA等于2乘以 45除以500等于0点18 再代 0点61拉姆达除以NA，一步跳错全题皆输。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "K8.1.main", "speech": "像质评价两大阶段方法（【习题 8-4, 8-5】）。制造完成后实测阶段：分辨率检验（鉴别标准图案最小线距 德尔塔 或空间频率 缪等于1除以德尔塔,lp除以mm）、星点检验（观察点光源实测衍射弥散斑形状与能量分布）及实测传递函数。制造前设计计算阶段：几何光学法（几何像差、波像差、点列图、几何传递函数）与物理光学法（点扩散函数 PSF、中心点亮度 Strehl 比、物理光学传递函数 OTF除以MTF）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.1.explain", "speech": "单块正透镜对蓝紫光（F 光）弯折得狠、焦距短，对红光（C 光）弯折得弱、焦距长：于是在轴上不同位置接屏，先看到“紫心红边”，中间看到“黄心绛紫边”，后面看到“红心紫边”，在任何位置都得不到纯白清晰像点。把一块强正冕牌透镜和一块弱负火石透镜贴合在一起，火石玻璃虽然光焦度弱但色散率大，正好把冕牌正透镜拉开的红蓝焦点差距反向扳回重合，同时保留净正光焦度。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.1.trap", "speech": "三卷连考填空（17A 填 3 并且 19A 填 5）：色差包括 位置（或轴向除以纵向）色差 和 倍率（或垂轴除以横向）色差。19B 填 5 谱线题：目视系统一般选靠近 555,nm 的 e 光（546点1,nm）或 d除以D 光（587点6除以589点3,nm）（看清卷面附表给了哪个符号就填哪个，优先填表内离 555,nm 最近的 e 或标准 D除以d。）校正单色像差。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.2.main", "speech": "球差定义与唯一依赖变量：轴上点发出的不同孔径高度 h（或孔径角 U）的圆锥光束经球面系统后交光轴于不同距离 L撇，与近轴理想像距 l撇 之差称为轴上球差。德尔塔 L撇 等于 L撇 - l撇（L撇 在 A撇0 右侧为正过校正，在 A撇0 左侧为负欠校正。常取 1点0,0点85,0点7071,0点5,0点3 五个孔径带表征）。三大高频考点性质。轴上点仅存在两种像差：球差 德尔塔 L撇 与 轴向（位置）色差 德尔塔 l撇 FC。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.2.explain", "speech": "球面越往边缘弯曲斜率越陡，单凸透镜边缘折光太猛把光线提前摁在近轴焦点左边（德尔塔 L撇小于0 欠校正）。配一块凹透镜用边缘发散力把 1点0 边缘光线正好拉回近轴焦点（德尔塔 L撇 1点0等于0），但中间 0点707 带（面积正好平分圆光瞳。）因为高次球差和初级球差幂次不同（a h的平方 + b h4），弯出一道弓形肚子留下约 负0点03,mm 的二级残余球差。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.2.trap", "speech": "18A 判 5 必防错：“单正透镜和单负透镜都可能完全消除球差”。错误（乘以）（单球面透镜仅对特殊齐明虚物点无球差，对一般实物绝不能自消球差）。18A除以18B 读图题正负号必准：近轴处 F 在左（负0点03）、C 在右（+0点03），故近轴色差 l撇 FC等于l撇F-l撇C等于负0点03-0点03等于负0点06。边缘处 F 在右（+0点03）、C 在左（负0点03），边缘色差 L撇 FC等于+0点06。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.3.main", "speech": "轴外斜光束失去旋转对称轴，仅保留过主光线与光轴的对称面（子午面）及与之正交过主光线的弧矢面。五种单色像差完整总表（【真题 16B-简3】7 分模板）。球差（德尔塔 L撇）：球面不同孔径带聚光能力不同使同心光束不再同心。轴上与轴外均存在（轴上球差只与孔径有关、与视场无关），形成圆形对称弥散斑。彗差（K撇T,K撇S，K撇S约等于 K撇T除以3）：轴外宽光束相对主光线失去对称性（交点偏离主光线），形成拖尾彗星状不对称弥散斑，与孔径角及视场角都有关（16B 选 4。）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.3.explain", "speech": "用一句话串起 5 种单色像差的物理分工。前 4 种（球差、彗差、像散、场曲）统统破坏像平面的“清晰度”（让一个点散成斑或焦线），其中球差和彗差是宽光束像差（缩光圈能显著减轻），像散和场曲是细光束像差（就算光圈缩成针孔也照样存在焦线分离和像面弯曲）。第 5 种（畸变）丝毫不影响清晰度（每个点依然聚得针尖般锐利），只是放大率越往边上越跑偏，把方格子拍成鼓肚子的木桶或凹腰的枕头。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.3.trap", "speech": "17A 选 5 易错单选：“七种像差中和孔径有关的是”。在四选项中选 A（球差、彗差、位置色差）（像散、场曲、畸变、倍率色差均按细光束除以主光线定义，初级量取决于视场而不直接取决于孔径宽度）。18B 填 5：平面物经过消像散系统后，由于还有 场曲（及球差、彗差） 等像差存在，在高斯像平面上像仍然是不清晰的。依据【真题 16B-简3】第1步【真题 16A-选4】第2步。教师据：教材 §8-4 P191到195。过关：默写五种单色像差名称、成因、光斑形状及哪几种关乎孔径除以视场除以清晰度。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.4.main", "speech": "阿贝正弦条件与正弦差 SC撇（16A 填 5除以18A 选 4除以19A 填 4）。小视场大孔径系统（如显微物镜）用彗差与像高比值的极限。正弦差 SC撇 度量近轴彗差。当轴上点已消球差（德尔塔 L撇等于0）时，靠近光轴的近轴外物点也能同时消除彗差成理想像（即轴上点与近轴点同时理想成像，称“齐明除以不晕系统”）的充要条件是阿贝正弦条件。有限远物：n y 正弦 U 等于 n撇 y撇 正弦 U撇（或等价写成 n撇正弦 U撇分之n正弦 U等于贝塔等于常数）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.4.explain", "speech": "为什么全对称镜头在 1:1 等大翻拍（贝塔等于负1）时三大垂轴像差会奇迹般归零？因为物方和像方几何光路一模一样：前半组镜头如果把主光线往上掰偏产生了正畸变，后半组一模一样的倒置镜头按光路可逆对称性恰好产生等大反向的偏折把它扳回理想高度。复印机、制版翻拍物镜（记得第 4 章 19A 真题那个 贝塔等于负1 的 450,mm 翻拍物镜吗？）全都设计成严格对称的双高斯结构，正是为了白捡“零彗差、零畸变、零倍率色差”这份对称性大礼。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.4.trap", "speech": "默写正弦条件公式（16A 填 5 并且 19A 填 4）：直接填 n y sinU 等于 n撇 y撇 sinU撇（括号附注无穷远物 h除以sinU撇 等于 f撇），有限远无穷远通吃满分。18A 选 5 原题秒锁：“结构和孔径光阑对称的全对称光学系统，当以 贝塔等于负1 成像时”。必选 A（没有垂轴像差），千万别贪心误选 D（垂轴和轴向都没有）。19A 判 10除以18B 判 5：“对称式系统当 贝塔等于负1 时，所有垂轴像差自动校正”。正确（√）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.5.main", "speech": "波像差与瑞利 拉姆达除以4 准则（了解级）：出瞳处实际波面与以理想像点为球心的理想球面波面之间的光程差称为波像差 W。当整个光瞳面内最大波像差 W小于等于 4分之拉姆达 时，系统实际成像质量与理想光学系统无显著差别，称为瑞利（Rayleigh）波像差准则。爱里斑（Airy Disk）与理想光学系统衍射分辨率（【习题 8-6】掌握级）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.5.explain", "speech": "在焦点附近光束高度汇聚，把光当几何直线的假设彻底失效，必须回到波动光学圆孔衍射。孔径光阑越小，衍射越剧烈，爱里斑反而膨胀得越大、分辨率越差。这正好跟几何像差“孔径越小球差越小”唱反调。所以大口径天文望远镜拼命把镜面做到 5,m、10,m，除了收集微弱星光，核心就是为了压小衍射爱里斑、看清遥远双星。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.5.trap", "speech": "注意两个“瑞利”别弄混： 瑞利波像差准则是 W小于等于 拉姆达除以4（评判像差够不够小）。瑞利衍射分辨判据是两点像间距等于爱里斑半径 R等于0点61拉姆达除以(n撇正弦 U撇)（评判无像差衍射极限能分多细）。依据【习题 8-6】第1步。教师据：20261209 PPT P27 并且 教材 §8-6, §8-7 P198到202。过关：流畅回答【习题 8-6】三小问，默写 R等于0点61拉姆达除以(n撇正弦 U撇) 与 W小于等于拉姆达除以4。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.6.main", "speech": "取人眼最敏谱线波长 拉姆达等于555,nm等于0点000555,mm（空气 n撇等于1，1,rad约等于 206000''）。望远镜（无限远物，用物方最小分辨张角 阿尔法 表示）。由 y撇等于f撇阿尔法等于R等于D除以(2f撇)分之0点61拉姆达 消去 f撇 得。阿尔法 等于 D分之1点22拉姆达(rad) 等于 D(mm)分之140''（D等于伽马 D撇 为入瞳除以物镜通光直径，单位 mm。提高望远镜分辨率唯一途径是增大物镜口径 D。）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.6.explain", "speech": "三个公式其实全是从同一个母式 R等于0点61拉姆达除以正弦 U撇 长出来的三兄弟。望远镜折回物方张角 阿尔法等于R除以f撇（代入 正弦 U撇等于D除以(2f撇) 变成 1点22拉姆达除以D等于140''/D）。照相机直接算像面线对密度 N等于1除以R（代入 正弦 U撇等于1除以(2F) 变成 1除以(1点22拉姆达 F)约等于 1500除以F）。显微镜折回物面线间距 西格玛等于R除以贝塔（代入阿贝正弦条件变成 0点61拉姆达除以NA）。一脉相承，永远不会记串。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.6.trap", "speech": "考场防坑两道关。题给周视瞄准镜出瞳 D撇等于4,mm,伽马等于3点7乘以（【习题 8-1】），绝不能直接拿 140''/4，必须先算入瞳 D等于3点7乘以 4等于14点8,mm 再算 140''/14点8等于9点46''。照相物镜【习题 8-2】把经验整式 1500除以F等于750,lp除以mm 与精确式 1除以(1点22乘以 0点000555乘以 2)等于738点4,lp除以mm 一起写上，阅卷万无一失。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.7.main", "speech": "物理思想与定义（理解级）：在线性与空间不变假设（非相干光照明局部等晕区）下，把物面光强图形按傅里叶分析分解为不同空间频率 缪(lp除以mm) 的余弦基元 I(y)等于1+a余弦(2派缪 y)。经光学系统成像后仍为余弦分布 I(y撇)等于1+a撇余弦(2派缪' y撇+西塔)（像方与物方空间频率比 缪除以缪'等于贝塔）。调制（振幅除以对比）传递函数：像面与物面对比度之比 MTF(缪)等于K分之K撇等于a分之a撇[0,1]（决定成像质量的主导指标）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.7.explain", "speech": "用点光源弥散斑研究两级串联镜头时，已知第 1 级的弥散斑和第 2 级的弥散斑，几乎没法手算合起来的弥散斑（空间域是复杂的二维卷积）。可一旦换到傅里叶空间频率域，两级系统串联的总对比度衰减率直接等于两个 MTF 相乘（0点8乘以 0点7等于0点56）。这就是光学传递函数成为现代一切相机镜头、光刻机和手机模组国际通用质检硬指标的根本原因。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K8.7.trap", "speech": "简答“光学传递函数的物理含义与优越性”三句踩满分。不同空间频率余弦基元经系统传输后的对比度衰减比（MTF等于K撇除以K）与相移（PTF）。光学系统是具有截止频率的低通空间滤波器，串联系统满足乘积律 MTF等于MTF12。既可设计阶段计算又可成品仪器实测，与接收器阈值曲线交点直接给出实用分辨率。依据【例 8-1 摄像管特征频率与MTF】第1步。教师据：20261209 PPT P27 并且 教材 §8-9, §8-10 P204到210。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "ch_review", "speech": "实测 vs 设计评价方法除以轴上像差除以球差色差曲线读图 ｜ 动作：实测分辨率+星点，设计几何像差+波差+OTF。轴上仅球差（只关孔径）与位置色差。读图色差必用 F 减 C（对照 K8点1、K8点2）。单色像差简答除以正弦条件与齐明透镜除以对称系统 贝塔等于负1 ｜ 动作：五单色等于球差+彗差+像散+场曲+畸变（唯畸变不降清晰）。正弦条件 n y正弦 U等于n撇 y撇正弦 U撇。全对称 贝塔等于负1 自动消彗差、畸变、垂轴色差（对照 K8点3、K8点4）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-1-习题-8-4.s1.main", "speech": "光学系统实际制造装配完成以后，常用的实测像质检验方法主要有。分辨率检验：以标准分辨率鉴别率板图案为物，通过被检系统成像后，在像面上测定所能分辨开的最小线对间隔 德尔塔(mm) 或最高空间频率 缪等于1除以德尔塔(lp除以mm) 来评定清晰度（成像变形则通过测量像的几何尺寸评定）。星点检验：用极微小的点光源（星点）通过被检系统成像，直接用高倍显微镜观察像面附近实测衍射弥散斑的大小、对称性及能量分布花纹，定性诊断残留像差与装配偏心。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-1-习题-8-4.s1.explain", "speech": "与下一题【习题 8-5】（设计阶段评价法）严格区分：分辨率板检验和星点检验只能在产品造出来以后做。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-2-习题-8-5.s1.main", "speech": "在光学系统尚未投产的设计阶段，利用光学设计软件通过光线追迹和衍射积分计算评定像质的方法分为两大类。几何光学评价方法： 几何像差（球差、彗差、像散、场曲、畸变、位置色差、倍率色差及像差曲线，适用于小像差或大像差初步优化）。波像差（出瞳波面光程差，高质量系统用瑞利 W小于等于拉姆达除以4 准则）。点列图（大量光线在像面交点分布密集度，适用于大像差系统）。几何光学传递函数。物理光学评价方法（考虑孔径衍射效应，适用于接近衍射极限系统）： 点扩散函数（PSF）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-2-习题-8-5.s1.explain", "speech": "按教材 §8-1 P188 原文“几何光学四项 + 物理光学三项”条理分点，阅卷老师一眼给满分。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-3-真题-17A-填3.s1.main", "speech": "光学系统的色差包括 轴向（或位置除以纵向） 色差（德尔塔 l撇 FC等于l撇F-l撇C）和 垂轴（或倍率除以横向） 色差（德尔塔 y撇 FC等于y撇F-y撇C）。因此 19A 卷已知“位置色差”时，另一空对应填 倍率（填“垂轴”亦完全等价）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-3-真题-17A-填3.s1.explain", "speech": "小贴士：前空若填“轴向”后空就配对填“垂轴”。前空题干若给“位置”后空就配对填“倍率”，工整对仗。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-4-真题-19B-填5.s1.main", "speech": "在夫琅禾费特征谱线表中，汞绿线 e 光（拉姆达e等于546点07,nm，距 555,nm 仅差 8点9,nm） 与氦除以钠黄线 d 光（587点56,nm）除以D 光（589点3,nm） 均紧邻 555,nm 峰值区。若卷面附表列出了 e 线（546点1,nm），因题干强调“最灵敏波长 555,nm，选靠近 555,nm 的……”，标准首选填 e（或常规工程教材习惯基准 D除以d。若附表未列 e 线仅列 C,D(d),F,g，则唯一填 D［或 d］）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-4-真题-19B-填5.s1.explain", "speech": "记住口诀：“目视中间 e 或 d 校单色，两翼红 C 蓝 F 消色差”（照相感光早期对蓝紫敏选 F除以g 与 d，近红外选 C 与 s）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-5-真题-17A-判1.s1.main", "speech": "(1) 正确（√）：教材第 2 章与第 8 章贯通核心定论。近轴高斯像既是实际成像位置大小的近似值，更是计算一切几何像差（实际像减理想像）的零点标尺。(2) 正确（√）：对有限大立体空间与任意宽光束严格处处零像差理想成像的唯有平面反射镜。(3) 错误（乘以）：折射率恒大于 1 的单正球面透镜对实物恒产生负球差（欠校正），单负球面透镜恒产生正球差（过校正），单透镜无法自消实物球差，必须靠正负透镜组合或非球面才能消除。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-5-真题-17A-判1.s1.explain", "speech": "这 4 道判断题在广工期末卷里几乎年年轮番登场，前两道和第四道全 √，唯独“单透镜能完全消除球差”必打 乘以。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-6-真题-18A-读图3.s1.main", "speech": "0点707 带球差（看基准 d 光曲线在纵轴 0点707 处的横坐标）。L撇 0点707(即 德尔塔 L撇 0点707) 等于 负0点03;mm。边缘带色差（看纵轴 1点0 顶端：F 光横坐标 +0点03 减 C 光横坐标 负0点03）。L撇 FC 等于 德尔塔 L撇F(1点0) - 德尔塔 L撇C(1点0) 等于 (+0点03) - (负0点03) 等于 +0点06;mm。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-6-真题-18A-读图3.s1.explain", "speech": "前四项与 2018A、2018B 官方评分标准（L0点707'等于负0点03。LFC撇等于0点06。lFC撇等于负0点06。LFC0点707'等于0）百分之百完全吻合。特别注意近轴色差是 负0点06（负号绝不能丢），边缘色差是 +0点06，两者相减色球差为 +0点12。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-7-变形-8-1.s1.main", "speech": "由 斐2等于-纽1分之纽2斐1等于负60分之36斐1等于负0点6斐1 代入 斐1+斐2等于大写斐。0点4斐1 等于 大写斐 ，推出 斐1 等于 2点5大写斐 等于 0点025;mm的负一次方。斐2 等于 负1点5大写斐 等于 负0点015;mm的负一次方。故两分透镜焦距分别为。f撇1 等于 0点025分之1 等于 +40;mm(冕牌正透镜)。f撇2 等于 负0点015分之1 约等于 负66点67;mm(火石负透镜)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-7-变形-8-1.s1.explain", "speech": "一眼看懂教材 P190“用不同玻璃做成正透镜和负透镜胶合消除色差”背后的定量物理公式。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-8-真题-16B-简3.s1.main", "speech": "光学系统的单色像差共有五种：球差、彗差、像散、场曲和畸变（2 分）。各自产生原因如下（每项 1 分，共 5 分）。球差：由于透镜球面上不同孔径高度各点的聚光（折光）能力不同，使轴上（或轴外）同心宽光束经系统后不同孔径带光线不再交于同一点而引起的轴向离散像差。彗差：由球面固有宽光束折光差异在斜入射下的延伸所致，使轴外物点发出的宽光束经系统后相对主光线失去对称性，不同孔径光线对交点偏离主光线形成彗星状光斑。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-8-真题-16B-简3.s1.explain", "speech": "完全贴合 16B 官方评分标准逐字给分点（2 分总述五种名称 + 5乘以1 分逐个成因），7 分一分不丢。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-9-真题-16A-选4.s1.main", "speech": "(1) 选 B：轴上点 欧米伽等于0 固定在光轴上，故轴上球差只与孔径角（或入射高 h）有关，与视场无关。(2) 选 A：彗差既是轴外像差又属宽光束像差（初级子午彗差 h的平方 y），故与孔径角以及视场都有关。(3) 填：球差 和 轴向色差（或位置色差）。(4) 选 A：球差、彗差、位置色差（含色球差随孔径变化）直接依赖于光束孔径大小。像散、场曲、畸变、倍率色差均按无限细光束或单根主光线定义。(5) 填：场曲（或像面弯曲，亦可并写球差、彗差）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-9-真题-16A-选4.s1.explain", "speech": "把这 5 小题放在一起对比做一遍，考场上任何关于像差依赖关系的选填题全部 5 秒钟秒杀。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-10-真题-16A-填5.s1.main", "speech": "(1) 正弦条件公式：n y 正弦 U 等于 n撇 y撇 正弦 U撇（等价式 n撇正弦 U撇分之n正弦 U等于贝塔。对无限远物为 正弦 U撇分之h等于f撇）。(2) 选 B：满足轴上消球差与阿贝正弦条件的齐明系统，轴上点和靠近光轴的近轴外点都能成无球差、无彗差的理想像。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-10-真题-16A-填5.s1.explain", "speech": "19A 选 4 和 19B 选 4 同年 A、B 卷双双考到“显微齐明透镜增大（n 倍）入射光束孔径角”，务必牢记选 A。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-11-真题-16A-填4.s1.main", "speech": "(1) 填：负1。垂轴（或横向：彗差、畸变、倍率色差）。(2) 选 A（18A 官方评分标准 5、[A]：没有垂轴像差，但仍有球差、像散、场曲、位置色差等轴向像差。）。(3) 正确（√）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-11-真题-16A-填4.s1.explain", "speech": "18A 官方答案 5、[A] 铁证如山：只自动消除垂轴像差（彗差、畸变、垂轴色差），绝不自动消除轴向像差。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-12-变形-8-2.s1.main", "speech": "实际像高幅值小于理想像高幅值：德尔塔 y撇z 等于 10点86 - 11点55 等于 负0点69,mm。相对畸变 q 等于 11点55分之负0点69乘以 100% 约等于 负5点97%（约 负6%）。因越往边缘放大率越小、正方形四角向内收缩，呈现典型的 桶形 畸变（对照教材表 8-2 双高斯镜头 德尔塔 y撇z等于负0点1112小于0 同为桶形畸变）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-12-变形-8-2.s1.explain", "speech": "记住：“实像比理想小（小于0）向内缩成桶形。实像比理想大（大于0）四角外拉成枕（鞍）形”。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-13-习题-8-6.s1.main", "speech": "定义：完全没有几何像差、成像符合理想的光学系统，仅受孔径光阑圆孔衍射限制所能分辨开的两个物点（或像点）之间的最小间隔，称为理想光学系统的（衍射）分辨率。实际意义：理想光学系统的分辨率给出了该口径除以数值孔径系统在物理原理上能达到的最高分辨率极限标准。实际光学系统由于存在残余像差以及加工、装配误差，实测分辨率必然低于理想分辨率。通过比较实际系统分辨率与理想衍射分辨率之间的差距，即可客观衡量该系统设计与制造质量的优劣。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-13-习题-8-6.s1.explain", "speech": "教材 §8-7 的灵魂总结题，同时也是老师 PPT P27 点名要求掌握的基本概念核心。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-14-习题-8-1.s1.main", "speech": "周视瞄准镜属于无焦望远系统，其物方入射光束口径（入瞳直径）为。D 等于 伽马 D撇 等于 3点7乘以 4 等于 14点8;mm。对目视最敏波长 拉姆达等于555,nm，代入望远系统衍射极限最小分辨角公式（式 8-10）。阿尔法 等于 D分之140'' 等于 14点8分之140'' 约等于 9点46''(按精确 1点22乘以14点8分之0点000555乘以 206265'' 约等于 9点44'')。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-14-习题-8-1.s1.explain", "speech": "自检验证：经 3点7乘以 瞄准镜放大后，像方张角为 3点7乘以 9点46''等于35''（若出瞳缩小至 2点3,mm、倍率升至 6点4乘以 才完全匹配人眼 60'' 极限。此处问仪器物镜本身的光学衍射极限分辨角，必答 9点46''）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-15-习题-8-2.s1.main", "speech": "已知相对孔径 f撇分之D等于2分之1，故物镜光圈数 F 等于 D分之f撇 等于 2。按教材式（8-11）目视分辨率标准公式（取 拉姆达等于0点000555,mm，1除以(1点22乘以 0点000555)约等于 1477约等于 1500）。N 等于 F分之1500 等于 2分之1500 等于 750;lp除以mm。（附精确计算值）：N 精确 等于 1点22拉姆达 F分之1 等于 1点22乘以 0点000555乘以 2分之1 约等于 738点4;lp除以mm。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-15-习题-8-2.s1.explain", "speech": "把教材近似整式 750 lp除以mm 和精确式 738点4 lp除以mm 一并列出，无论参考答案按哪个口径给分都 100% 满分。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-16-习题-8-3.s1.main", "speech": "由教材第五章式（5-3）显微物镜数值孔径与总视放大率、出瞳直径的关系。NA 等于 n正弦 U 约等于 500分之D撇乘以伽马 等于 500分之2乘以 45 等于 0点18。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-16-习题-8-3.s1.explain", "speech": "这一步是全题成败关键。题目没直接给 NA，靠第 5 章公式 NA等于D撇伽马除以500 一桥飞架。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-16-习题-8-3.s2.main", "speech": "取 拉姆达等于555,nm等于0点555等于0点000555,mm，代入教材式（8-12）。西格玛 等于 NA分之0点61拉姆达 等于 0点18分之0点61乘以 0点555 约等于 1点88(即 0点00188;mm)。（若以每毫米能分辨的线对数表示，则为 1除以西格玛 约等于 531点7;lp除以mm）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-16-习题-8-3.s2.explain", "speech": "单位换算最稳技巧：把 拉姆达 用微米 0点555 代入，算出来的最小分辨间距 西格玛 直接就是微米 1点88，不容易数错小数点后的零。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-17-习题-8-7.s1.main", "speech": "双星最小分辨夹角：通光口径 D等于5,m等于5000,mm，代入式（8-10）。阿尔法 等于 D分之140'' 等于 5000分之140'' 等于 0点028''(精确式 5分之1点22乘以 555乘以 十的负9次方乘以 206265'' 约等于 0点0279'')。与人眼相比提高的倍数。按教材第 3 章标准人眼极限分辨角 阿尔法 眼等于1'等于60'' 计，分辨率提高了。M 等于 阿尔法分之阿尔法 眼 等于 0点028''分之60'' 约等于 2143倍。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-17-习题-8-7.s1.explain", "speech": "0点028 角秒相当于看清 100,km 外一枚硬币边缘上的两粒灰尘。注意写明“人眼视角分辨率取 1'等于60''”，阅卷逻辑滴水不漏。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-18-例-8-1-摄像管特征频率与MTF.s1.main", "speech": "(1) 600 条亮暗扫描线构成 300 个线对（lp），分布在 15,mm 像高上，故截止空间频率为。缪c 等于 15分之300 等于 20;lp除以mm。因此配套摄像镜头无须追求超越 20,lp除以mm 的超高频响应，一般直接取 20,lp除以mm 和 10,lp除以mm 作为评价该镜头的特征频率（优化该频段内的 MTF 最高即可）。(2) 由光学传递函数级联乘积定理（式 8-17）。MTF(缪) 等于 MTF1(缪)2(缪) 等于 0点75乘以 0点60 等于 0点45。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-18-例-8-1-摄像管特征频率与MTF.s1.explain", "speech": "这道课本实例直观展示了为什么评价镜头不能盲目只看极限高分辨率，而必须看接收器工作特征频段（如 10除以25,lp除以mm）内的 MTF 高低。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-19-变形-8-3.s1.main", "speech": "(1) 初始最小分辨距离：西格玛1 等于 0点65分之0点61乘以 0点555 约等于 0点521。(2) 升级油浸（NA 增为 2 倍）+ 紫外短波（拉姆达 缩为 1除以2）后。西格玛2 等于 1点30分之0点61乘以 0点2775 等于 4分之西格玛1 约等于 0点130(即 130;nm)。最小分辨间距缩小为 1除以4，故分辨率整整提高了 4 倍。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-19-变形-8-3.s1.explain", "speech": "第 8 章全部 7 个 K 节点、8 张矢量互动 SVG、教材全部 7 道课后习题与广工 7 套真题像差除以分辨率全题库 100% 零遗漏收官。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-20-真题-2020B-判4.s1.main", "speech": "答案：错误（✕）。恰恰说反了。球差严格定义为边缘实际光线像方截距 L撇 减去近轴理想像方截距 l撇：德尔塔 L撇 等于 L撇 - l撇。单正（会聚）透镜：边缘大孔径光线折本领比近轴光线更强，提前在近轴焦点前方（左侧）交光轴，即 L撇 小于 l撇 ，推出 德尔塔 L撇 小于 0，故单正透镜（对实物）总是产生负球差（欠校正）。单负（发散）透镜：边缘光线发散更剧烈，反向延长交点更靠近透镜，L撇 大于 l撇 ，推出 德尔塔 L撇 大于 0，产生正球差（过校正）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-20-真题-2020B-判4.s1.explain", "speech": "考场十拿九错的反直觉命门：“正透镜产负球差，负透镜产正球差”。正因为一负一正符号相反，工程上才必须用正负双胶合透镜组相互抵消校正球差。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}];
 const AUDIO_MAP = {"Q1.main":"audio/ch08/Q1.main.mp3","Q1.explain":"audio/ch08/Q1.explain.mp3","Q1.trap":"audio/ch08/Q1.trap.mp3","Q2.main":"audio/ch08/Q2.main.mp3","Q2.explain":"audio/ch08/Q2.explain.mp3","Q2.trap":"audio/ch08/Q2.trap.mp3","Q3.main":"audio/ch08/Q3.main.mp3","Q3.explain":"audio/ch08/Q3.explain.mp3","Q3.trap":"audio/ch08/Q3.trap.mp3","Q4.main":"audio/ch08/Q4.main.mp3","Q4.explain":"audio/ch08/Q4.explain.mp3","Q4.trap":"audio/ch08/Q4.trap.mp3","K8.1.main":"audio/ch08/K8.1.main.mp3","K8.1.explain":"audio/ch08/K8.1.explain.mp3","K8.1.trap":"audio/ch08/K8.1.trap.mp3","K8.2.main":"audio/ch08/K8.2.main.mp3","K8.2.explain":"audio/ch08/K8.2.explain.mp3","K8.2.trap":"audio/ch08/K8.2.trap.mp3","K8.3.main":"audio/ch08/K8.3.main.mp3","K8.3.explain":"audio/ch08/K8.3.explain.mp3","K8.3.trap":"audio/ch08/K8.3.trap.mp3","K8.4.main":"audio/ch08/K8.4.main.mp3","K8.4.explain":"audio/ch08/K8.4.explain.mp3","K8.4.trap":"audio/ch08/K8.4.trap.mp3","K8.5.main":"audio/ch08/K8.5.main.mp3","K8.5.explain":"audio/ch08/K8.5.explain.mp3","K8.5.trap":"audio/ch08/K8.5.trap.mp3","K8.6.main":"audio/ch08/K8.6.main.mp3","K8.6.explain":"audio/ch08/K8.6.explain.mp3","K8.6.trap":"audio/ch08/K8.6.trap.mp3","K8.7.main":"audio/ch08/K8.7.main.mp3","K8.7.explain":"audio/ch08/K8.7.explain.mp3","K8.7.trap":"audio/ch08/K8.7.trap.mp3","ch_review":"audio/ch08/ch_review.mp3","prob-1-习题-8-4.s1.main":"audio/ch08/prob-1-_-8-4.s1.main.mp3","prob-1-习题-8-4.s1.explain":"audio/ch08/prob-1-_-8-4.s1.explain.mp3","prob-2-习题-8-5.s1.main":"audio/ch08/prob-2-_-8-5.s1.main.mp3","prob-2-习题-8-5.s1.explain":"audio/ch08/prob-2-_-8-5.s1.explain.mp3","prob-3-真题-17A-填3.s1.main":"audio/ch08/prob-3-_-17A-_3.s1.main.mp3","prob-3-真题-17A-填3.s1.explain":"audio/ch08/prob-3-_-17A-_3.s1.explain.mp3","prob-4-真题-19B-填5.s1.main":"audio/ch08/prob-4-_-19B-_5.s1.main.mp3","prob-4-真题-19B-填5.s1.explain":"audio/ch08/prob-4-_-19B-_5.s1.explain.mp3","prob-5-真题-17A-判1.s1.main":"audio/ch08/prob-5-_-17A-_1.s1.main.mp3","prob-5-真题-17A-判1.s1.explain":"audio/ch08/prob-5-_-17A-_1.s1.explain.mp3","prob-6-真题-18A-读图3.s1.main":"audio/ch08/prob-6-_-18A-_3.s1.main.mp3","prob-6-真题-18A-读图3.s1.explain":"audio/ch08/prob-6-_-18A-_3.s1.explain.mp3","prob-7-变形-8-1.s1.main":"audio/ch08/prob-7-_-8-1.s1.main.mp3","prob-7-变形-8-1.s1.explain":"audio/ch08/prob-7-_-8-1.s1.explain.mp3","prob-8-真题-16B-简3.s1.main":"audio/ch08/prob-8-_-16B-_3.s1.main.mp3","prob-8-真题-16B-简3.s1.explain":"audio/ch08/prob-8-_-16B-_3.s1.explain.mp3","prob-9-真题-16A-选4.s1.main":"audio/ch08/prob-9-_-16A-_4.s1.main.mp3","prob-9-真题-16A-选4.s1.explain":"audio/ch08/prob-9-_-16A-_4.s1.explain.mp3","prob-10-真题-16A-填5.s1.main":"audio/ch08/prob-10-_-16A-_5.s1.main.mp3","prob-10-真题-16A-填5.s1.explain":"audio/ch08/prob-10-_-16A-_5.s1.explain.mp3","prob-11-真题-16A-填4.s1.main":"audio/ch08/prob-11-_-16A-_4.s1.main.mp3","prob-11-真题-16A-填4.s1.explain":"audio/ch08/prob-11-_-16A-_4.s1.explain.mp3","prob-12-变形-8-2.s1.main":"audio/ch08/prob-12-_-8-2.s1.main.mp3","prob-12-变形-8-2.s1.explain":"audio/ch08/prob-12-_-8-2.s1.explain.mp3","prob-13-习题-8-6.s1.main":"audio/ch08/prob-13-_-8-6.s1.main.mp3","prob-13-习题-8-6.s1.explain":"audio/ch08/prob-13-_-8-6.s1.explain.mp3","prob-14-习题-8-1.s1.main":"audio/ch08/prob-14-_-8-1.s1.main.mp3","prob-14-习题-8-1.s1.explain":"audio/ch08/prob-14-_-8-1.s1.explain.mp3","prob-15-习题-8-2.s1.main":"audio/ch08/prob-15-_-8-2.s1.main.mp3","prob-15-习题-8-2.s1.explain":"audio/ch08/prob-15-_-8-2.s1.explain.mp3","prob-16-习题-8-3.s1.main":"audio/ch08/prob-16-_-8-3.s1.main.mp3","prob-16-习题-8-3.s1.explain":"audio/ch08/prob-16-_-8-3.s1.explain.mp3","prob-16-习题-8-3.s2.main":"audio/ch08/prob-16-_-8-3.s2.main.mp3","prob-16-习题-8-3.s2.explain":"audio/ch08/prob-16-_-8-3.s2.explain.mp3","prob-17-习题-8-7.s1.main":"audio/ch08/prob-17-_-8-7.s1.main.mp3","prob-17-习题-8-7.s1.explain":"audio/ch08/prob-17-_-8-7.s1.explain.mp3","prob-18-例-8-1-摄像管特征频率与MTF.s1.main":"audio/ch08/prob-18-_-8-1-_MTF.s1.main.mp3","prob-18-例-8-1-摄像管特征频率与MTF.s1.explain":"audio/ch08/prob-18-_-8-1-_MTF.s1.explain.mp3","prob-19-变形-8-3.s1.main":"audio/ch08/prob-19-_-8-3.s1.main.mp3","prob-19-变形-8-3.s1.explain":"audio/ch08/prob-19-_-8-3.s1.explain.mp3","prob-20-真题-2020B-判4.s1.main":"audio/ch08/prob-20-_-2020B-_4.s1.main.mp3","prob-20-真题-2020B-判4.s1.explain":"audio/ch08/prob-20-_-2020B-_4.s1.explain.mp3","studio.K8.1.main":"audio/ch08/studio.K8.1.main.mp3","studio.K8.2.main":"audio/ch08/studio.K8.2.main.mp3","studio.K8.3.main":"audio/ch08/studio.K8.3.main.mp3","studio.K8.4.main":"audio/ch08/studio.K8.4.main.mp3","studio.K8.5.main":"audio/ch08/studio.K8.5.main.mp3","studio.K8.6.main":"audio/ch08/studio.K8.6.main.mp3","studio.K8.7.main":"audio/ch08/studio.K8.7.main.mp3"};
 const STORE_KEY = "md_2221399ab2";
+const MEDIA_KEY = STORE_KEY + "_media";
+const MEDIA_EXTS = /\.(mp4|webm|mp3|m4a|wav)$/i;
+const MEDIA_BVID = /^BV[A-Za-z0-9]{10}$/;
+let mediaItems = [];
+let mediaSelected = { local: null, bili: null };
+let mediaObjectURL = null;
+let mediaPlaybackVersion = 0;
+let mediaPendingFile = null;
+let mediaBusy = false;
+
+function mediaChapterDir() {
+  if (!/^https?:$/.test(location.protocol)) return "";
+  try {
+    const parts = decodeURIComponent(location.pathname).split("/").filter(Boolean);
+    return parts.length === 3 && parts[1] === "实战微课" ? parts.slice(0, 2).join("/") : "";
+  } catch (_) { return ""; }
+}
+
+function mediaServerPath(url) {
+  try {
+    const directory = mediaChapterDir();
+    if (!directory || typeof url !== "string" || !url.startsWith("/") || url.startsWith("//")) return false;
+    const prefix = "/" + directory + "/_media/" + STORE_KEY + "/";
+    const decoded = decodeURIComponent(url);
+    return decoded.startsWith(prefix) && /^[a-f0-9]{32}\.(mp4|webm|mp3|m4a|wav)$/i.test(decoded.slice(prefix.length));
+  } catch (_) { return false; }
+}
+
+function mediaValidate(items) {
+  if (!Array.isArray(items)) return [];
+  const valid = new Map();
+  for (const item of items) {
+    if (!item || typeof item.id !== "string" || !/^[a-f0-9]{32}$/.test(item.id)) continue;
+    const base = { id: item.id, title: String(item.title || ""), note: String(item.note || "") };
+    if (item.kind === "bili" && MEDIA_BVID.test(item.bvid) && Number.isSafeInteger(item.page) && item.page > 0) {
+      valid.set(item.id, { ...base, kind: "bili", bvid: item.bvid, page: item.page });
+    } else if (item.kind === "local" && typeof item.filename === "string" && MEDIA_EXTS.test(item.filename) && (item.storage === "idb" || item.storage === "server")) {
+      valid.set(item.id, { ...base, kind: "local", storage: item.storage, filename: item.filename, size: Number(item.size) || 0, url: typeof item.url === "string" ? item.url : "" });
+    }
+  }
+  return [...valid.values()];
+}
+
+try { mediaItems = mediaValidate(JSON.parse(localStorage.getItem(MEDIA_KEY) || "[]")); } catch (_) {}
+
+function mediaSave(items) {
+  localStorage.setItem(MEDIA_KEY, JSON.stringify(items));
+  mediaItems = items;
+}
+
+function mediaStatus(message) { document.getElementById("mediaStatus").textContent = message; }
+
+function mediaID() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function mediaPing() {
+  if (!/^https?:$/.test(location.protocol)) return false;
+  try {
+    const response = await fetch("/api/media/ping", { cache: "no-store", signal: AbortSignal.timeout(2500) });
+    return response.ok && (await response.json()).ok === true && Boolean(mediaChapterDir());
+  } catch (_) { return false; }
+}
+
+function mediaDB(mode, action) {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("StudyMediaHubDB", 1);
+    request.onupgradeneeded = () => request.result.createObjectStore("files");
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      const tx = db.transaction("files", mode);
+      const result = action(tx.objectStore("files"));
+      tx.oncomplete = () => { db.close(); resolve(result.result); };
+      tx.onabort = tx.onerror = () => { db.close(); reject(tx.error || result.error); };
+    };
+  });
+}
+
+function mediaBlobKey(id) { return STORE_KEY + ":" + id; }
+
+async function mediaRequest(route, options) {
+  const response = await fetch("/api/media/" + route, options);
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw new Error(result.error || "媒体请求失败");
+  return result;
+}
+
+async function mediaDeleteBinary(item) {
+  if (item.storage === "idb") {
+    await mediaDB("readwrite", store => store.delete(mediaBlobKey(item.id)));
+  } else {
+    if (!mediaServerPath(item.url) || !await mediaPing()) throw new Error("请在原本地服务中删除此文件");
+    await mediaRequest("delete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: item.url }) });
+  }
+}
+
+function mediaStop(kind) {
+  const player = document.getElementById(kind === "local" ? "mediaLocalPlayer" : "mediaBiliPlayer");
+  player.querySelectorAll("video, audio").forEach(element => element.pause());
+  player.replaceChildren();
+  if (kind === "local") {
+    mediaPlaybackVersion++;
+    if (mediaObjectURL) URL.revokeObjectURL(mediaObjectURL);
+    mediaObjectURL = null;
+  }
+  mediaSelected[kind] = null;
+}
+
+function mediaParseBili(text) {
+  text = text.trim();
+  if (MEDIA_BVID.test(text)) return { bvid: text, page: 1 };
+  let url;
+  try { url = new URL(text); } catch (_) { throw new Error("请输入有效的 B 站视频链接或 BV 号"); }
+  if (!/^https?:$/.test(url.protocol) || !/(^|\.)bilibili\.com$/i.test(url.hostname)) throw new Error("请输入 B 站视频原页链接");
+  const match = url.pathname.match(/\/video\/(BV[A-Za-z0-9]{10})(?:\/|$)/);
+  const page = Number(url.searchParams.get("p") || "1");
+  if (!match || !Number.isSafeInteger(page) || page < 1) throw new Error("无法识别 BV 号或分 P");
+  return { bvid: match[1], page };
+}
+
+function mediaOriginal(item) { return `https://www.bilibili.com/video/${item.bvid}/?p=${item.page}`; }
+
+async function mediaPlay(item) {
+  mediaStop(item.kind);
+  const version = mediaPlaybackVersion;
+  if (item.kind === "bili") {
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://player.bilibili.com/player.html?bvid=${item.bvid}&page=${item.page}&high_quality=1&autoplay=0`;
+    iframe.title = item.title || item.bvid;
+    iframe.allow = "fullscreen; autoplay; encrypted-media; picture-in-picture";
+    iframe.allowFullscreen = true;
+    document.getElementById("mediaBiliPlayer").append(iframe);
+  } else {
+    let url;
+    if (item.storage === "server") {
+      if (!mediaServerPath(item.url) || !await mediaPing()) throw new Error("此文件位于原本地服务，请在电脑启动网站后使用");
+      url = item.url;
+    } else {
+      const blob = await mediaDB("readonly", store => store.get(mediaBlobKey(item.id)));
+      if (!blob) throw new Error("此设备没有备份对应的媒体文件，请重新上传");
+      if (version !== mediaPlaybackVersion) return;
+      url = mediaObjectURL = URL.createObjectURL(blob);
+    }
+    if (version !== mediaPlaybackVersion) return;
+    const player = document.createElement(/\.(mp4|webm)$/i.test(item.filename) ? "video" : "audio");
+    player.controls = true;
+    player.preload = "metadata";
+    player.src = url;
+    player.addEventListener("error", () => mediaStatus("无法播放此媒体，请检查文件是否存在以及浏览器是否支持其编码。"));
+    document.getElementById("mediaLocalPlayer").append(player);
+  }
+  mediaSelected[item.kind] = item.id;
+  mediaRender();
+}
+
+function mediaRender() {
+  for (const kind of ["local", "bili"]) {
+    const list = document.getElementById(kind === "local" ? "mediaLocalList" : "mediaBiliList");
+    list.replaceChildren();
+    const items = mediaItems.filter(item => item.kind === kind);
+    if (!items.length) list.textContent = kind === "local" ? "暂无音视频" : "暂无网课";
+    for (const item of items) {
+      const card = document.createElement("article");
+      card.className = "media-card" + (mediaSelected[kind] === item.id ? " active" : "");
+      const heading = document.createElement("strong");
+      heading.textContent = item.title || item.filename || item.bvid;
+      const meta = document.createElement("p");
+      meta.className = "media-meta";
+      meta.textContent = (kind === "local" ? `${item.filename} · ${(item.size / 1048576).toFixed(2)} MB · ${item.storage === "server" ? "电脑文件" : "浏览器存储"}` : `${item.bvid} · P${item.page}`) + (item.note ? "\n" + item.note : "");
+      const actions = document.createElement("div");
+      actions.className = "media-actions";
+      const button = (label, fn) => {
+        const b = document.createElement("button"); b.className = "pill-btn"; b.textContent = label;
+        b.onclick = async () => { try { await fn(); } catch (error) { mediaStatus(error.message); } };
+        actions.append(b);
+      };
+      button("切换播放", () => mediaPlay(item));
+      if (kind === "bili") {
+        const link = document.createElement("a"); link.className = "pill-btn"; link.href = mediaOriginal(item);
+        link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "↗ 去 B 站原页打开"; actions.append(link);
+      }
+      button("删除", async () => {
+        if (!confirm(`删除「${heading.textContent}」？${kind === "local" ? "对应的音视频文件也将删除。" : ""}`)) return;
+        if (kind === "local") await mediaDeleteBinary(item);
+        if (mediaSelected[kind] === item.id) mediaStop(kind);
+        mediaSave(mediaItems.filter(other => other.id !== item.id));
+        mediaRender(); mediaStatus("已删除");
+      });
+      card.append(heading, meta, actions); list.append(card);
+    }
+  }
+}
+
+function mediaInit() {
+  const fileInput = document.getElementById("mediaFile");
+  const drop = document.getElementById("mediaDrop");
+  const selectFile = file => {
+    mediaPendingFile = file;
+    drop.textContent = file ? file.name : "点击选择或拖入音视频（MP4 / WebM / MP3 / M4A / WAV）";
+  };
+  fileInput.addEventListener("change", () => selectFile(fileInput.files[0]));
+  drop.addEventListener("dragover", event => { event.preventDefault(); drop.classList.add("drag"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+  drop.addEventListener("drop", event => { event.preventDefault(); drop.classList.remove("drag"); selectFile(event.dataTransfer.files[0]); });
+  document.getElementById("mediaUploadForm").onsubmit = async event => {
+    event.preventDefault();
+    if (mediaBusy) return;
+    const file = mediaPendingFile;
+    if (!file || !file.size || !MEDIA_EXTS.test(file.name)) { mediaStatus("请选择有效的音视频文件"); return; }
+    mediaBusy = true;
+    const button = document.getElementById("mediaUploadBtn"); button.disabled = true;
+    const item = { id: mediaID(), kind: "local", filename: file.name, size: file.size,
+      title: document.getElementById("mediaTitle").value.trim() || file.name, note: document.getElementById("mediaNote").value.trim() };
+    try {
+      mediaStatus("正在保存音视频…");
+      if (await mediaPing()) {
+        const result = await mediaRequest("upload", { method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Chapter-Dir": encodeURIComponent(mediaChapterDir()), "X-Chapter-Key": STORE_KEY, "X-Filename": encodeURIComponent(file.name) }, body: file });
+        item.storage = "server"; item.url = result.url;
+      } else {
+        await mediaDB("readwrite", store => store.put(file, mediaBlobKey(item.id)));
+        item.storage = "idb";
+      }
+      try { mediaSave([...mediaItems, item]); } catch (error) { await mediaDeleteBinary(item); throw error; }
+      event.target.reset(); selectFile(null); mediaRender(); mediaStatus("音视频已保存");
+    } catch (error) { mediaStatus("保存失败：" + error.message); }
+    finally { mediaBusy = false; button.disabled = false; }
+  };
+  document.getElementById("mediaBiliForm").onsubmit = event => {
+    event.preventDefault();
+    try {
+      const info = mediaParseBili(document.getElementById("mediaBiliInput").value);
+      const item = { id: mediaID(), kind: "bili", ...info, title: document.getElementById("mediaBiliTitle").value.trim() || info.bvid, note: document.getElementById("mediaBiliNote").value.trim() };
+      mediaSave([...mediaItems, item]); event.target.reset(); mediaRender(); mediaStatus("网课已添加");
+    } catch (error) { mediaStatus(error.message); }
+  };
+  mediaRender();
+}
 
 let curView = "notes";
 let curFamily = "all";
 let curFilter = "all";
+let curWebSource = "all";
 let curIdx = 0;
 let isPlaying = false;
 let audioEl = null;
@@ -1725,7 +2014,8 @@ function exportUserData() {
     probState,
     knownTerms: [...knownTerms],
     askLogs,
-    askReportCache
+    askReportCache,
+    media: mediaItems
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
   const a = document.createElement("a");
@@ -1741,6 +2031,10 @@ function importUserData(file) {
   reader.onload = () => {
     try {
       const obj = JSON.parse(reader.result);
+      if (Array.isArray(obj.media) && obj.store_key === STORE_KEY) {
+        mediaSave(mediaValidate(obj.media));
+        mediaStop("local"); mediaStop("bili"); mediaRender();
+      }
       if (obj.userNotes && typeof obj.userNotes === "object") userNotes = obj.userNotes;
       if (obj.probState && typeof obj.probState === "object") probState = obj.probState;
       if (Array.isArray(obj.knownTerms)) knownTerms = new Set(obj.knownTerms);
@@ -2358,7 +2652,9 @@ function buildKnowledgeBacklinks() {
     const shortP = (m ? m[1] : stripTags(p.title || "").slice(0, 14)).trim();
     const kSteps = {};
     for (const st of (p.steps || [])) {
-      const stepLbl = stripTags(st.step || "").trim();
+      // 标签已由 Markdown 层转义。先还原比较符，再交给 escapeAttr 统一转义。
+      const stepLbl = stripTags(st.step || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+        .replace(/&amp;/g, "&").replace(/\*\*/g, "").trim();
       for (const ref of (st.refs || [])) {
         const code = (ref || "").trim().split(/\s+/)[0];
         if (code && code.startsWith("K")) {
@@ -2535,6 +2831,7 @@ function renderNotes() {
           <div class="grid-4">
             <div class="cell cell-id">
               <span class="k-tag">${r.code}</span><br>${r.topic}
+              ${PAGE_DATA.study_k_priority?.[r.code]?.level ? (()=>{const p=PAGE_DATA.study_k_priority[r.code];return `<div style="margin-top:6px;color:#9a3412;font-size:12px;font-weight:700">${p.level==="S"?"🔥 重中之重":"优先练"} · ${p.syllabus?"考纲关联 · ":""}网课 ${p.web.length} · 课堂题 ${p.classroom.length} · 作业 ${p.homework.length}${p.ppt_knowledge?" · PPT/课堂知识点":""}${p.reuse?`<br>🔁 ${p.real_count} 道真实题 · ${p.families} 个家族`:""}</div>`;})():""}
               <div><span class="card-badge" data-card-badge="${r.code}">${cardBadgeTxt}</span></div>
               <div><button class="inline-ask-btn" onclick="event.stopPropagation();askAboutKnowledge('${safeKCode}')" title="针对这条知识点直接向 AI 追问">🙋 追问此点</button></div>
               ${(r.ref_ids && r.ref_ids.length) ? `<div><button class="ref-page-btn" onclick="event.stopPropagation();openRefPageWin(${JSON.stringify(r.ref_ids).replace(/"/g, '&quot;')},'${safeKCode}')" title="点击查看课本原页/PPT核验图（含电路图局部裁剪）">📄 原书/PPT (${r.ref_ids.length})</button></div>` : ""}
@@ -2766,15 +3063,22 @@ function renderCompareTable(fam) {
 }
 
 function _probCats(p) {
-  if (Array.isArray(p.categories) && p.categories.length) return p.categories;
-  return [p.category || "example"];
+  const cats = Array.isArray(p.categories) && p.categories.length ? [...p.categories] : [p.category || "example"];
+  if (_isRealProb(p) && (p.tags || []).some(t => t === "网课" || t === "网课补充")) cats.push("web_original");
+  if ((p.tags || []).includes("网课变形")) cats.push("web_variant");
+  if (p.study_priority?.level === "S") cats.push("key_web");
+  if (p.study_priority?.reuse) cats.push("reuse_core");
+  return [...new Set(cats)];
 }
 
 function renderFilterBar() {
   renderFamilyBar();
-  const probs = (PAGE_DATA.problems || []).filter(p => curFamily === "all" || p.family === curFamily);
+  const familyProbs = (PAGE_DATA.problems || []).filter(p => curFamily === "all" || p.family === curFamily);
+  const probs = familyProbs.filter(p => curWebSource === "all" || _probCats(p).includes(curWebSource));
   const counts = { all: probs.length, wrong: 0 };
   const catOrder = [
+    ["key_web", "重中之重"],
+    ["reuse_core", "高频复用"],
     ["fill", "填空题"],
     ["mcq", "选择题"],
     ["short", "简答/证明题"],
@@ -2796,7 +3100,11 @@ function renderFilterBar() {
     if (probState[p.anchor] === "wrong") counts.wrong++;
   }
 
-  let html = `<button class="fbtn ${curFilter === 'all' ? 'on' : ''}" onclick="setFilter('all')">全部 (${counts.all})</button>`;
+  let html = "";
+  if ((PAGE_DATA.problems || []).some(p=>_probCats(p).includes("web_original") || _probCats(p).includes("web_variant"))) {
+    html += [["all","全部来源"],["web_original","网课原题"],["web_variant","网课变形"]].map(([id,label])=>`<button class="fbtn ${curWebSource===id?"on":""}" onclick="curWebSource='${id}';renderQuiz()">${label}</button>`).join("") + "<br>";
+  }
+  html += `<button class="fbtn ${curFilter === 'all' ? 'on' : ''}" onclick="setFilter('all')">全部题型 (${counts.all})</button>`;
   for (const [k, label] of catOrder) {
     if (counts[k] > 0) {
       html += `<button class="fbtn ${curFilter === k ? 'on' : ''}" onclick="setFilter('${k}')">${label} (${counts[k]})</button>`;
@@ -2824,13 +3132,14 @@ function renderQuiz() {
   const fams = (PAGE_DATA.families || []).filter(f => curFamily === "all" || f.id === curFamily);
   const probs = (PAGE_DATA.problems || []).filter(p => {
     if (curFamily !== "all" && p.family !== curFamily) return false;
+    if (curWebSource !== "all" && !_probCats(p).includes(curWebSource)) return false;
     if (curFilter === "all") return true;
     if (curFilter === "wrong") return probState[p.anchor] === "wrong";
     return _probCats(p).includes(curFilter);
   });
 
   let html = "";
-  if (curFilter === "all" && fams.length) {
+  if (curFilter === "all" && curWebSource === "all" && fams.length) {
     for (const f of fams) html += renderCompareTable(f);
   }
 
@@ -2852,7 +3161,7 @@ function renderQuiz() {
     const stVal = probState[p.anchor] || "";
     const isVar = p.is_variant || p.category === "variant";
     const cardCls = "prob-card" + (isVar ? " is-variant" : "") + (stVal === "wrong" ? " is-wrong" : (stVal === "done" ? " is-done" : ""));
-    const tagsHtml = (p.tags || []).map(renderTag).join(" ");
+    const tagsHtml = (p.study_priority?.level === "S" ? renderTag(p.study_priority.label)+" " : "") + (p.tags || []).map(renderTag).join(" ");
     const firstCue = ENABLE_AUDIO ? getProblemFirstCueId(p) : "";
     const playBtn = firstCue ? `<button class="pact-btn play-p" onclick="playCueById('${firstCue}')">🔊 听本题</button>` : "";
     const varBanner = p.variant_diff ? `<div class="var-banner"><strong>🔀 相对母题变动：</strong>${decorateTerms(p.variant_diff)}</div>` : "";
@@ -3020,6 +3329,7 @@ function _getDrillFilteredProbs() {
   return list.filter(p => {
     const st = probState[p.anchor] || "";
     const tier = p.priority_tier || (_isRealProb(p) ? "tier3_book" : "tier4_var");
+    if (["web_original","web_variant","key_web","reuse_core"].includes(drillFilter)) return _probCats(p).includes(drillFilter);
     if (drillFilter === "real_all") return tier !== "tier4_var";
     if (drillFilter === "tier1_core") return tier === "tier1_core" || tier === "tier2_exam";
     if (drillFilter === "all") return true;
@@ -3035,6 +3345,10 @@ function _getDrillFilteredProbs() {
 function renderDrillFilterBar() {
   const all = PAGE_DATA.problems || [];
   const cnt = {
+    key_web: all.filter(p => _probCats(p).includes("key_web")).length,
+    reuse_core: all.filter(p => _probCats(p).includes("reuse_core")).length,
+    web_original: all.filter(p => _probCats(p).includes("web_original")).length,
+    web_variant: all.filter(p => _probCats(p).includes("web_variant")).length,
     tier1_core: all.filter(p => p.priority_tier === "tier1_core" || p.priority_tier === "tier2_exam").length,
     real_all: all.filter(p => _isRealProb(p)).length,
     exercise: all.filter(p => (p.priority_tier || "tier3_book") === "tier3_book" && !p.is_concept_q && _isRealProb(p)).length,
@@ -3045,6 +3359,10 @@ function renderDrillFilterBar() {
     all: all.length,
   };
   const items = [
+    ["key_web", `🔥 重中之重 (${cnt.key_web})`, "tier1"],
+    ["reuse_core", `🔁 高频复用 (${cnt.reuse_core})`, "tier1"],
+    ["web_original", `网课原题 (${cnt.web_original})`, ""],
+    ["web_variant", `网课变形 (${cnt.web_variant})`, ""],
     ["tier1_core", `🔥 课堂例题+作业+真题 (${cnt.tier1_core})`, "tier1"],
     ["real_all", `📘 全部原题 (${cnt.real_all})`, ""],
     ["exercise", `✍️ 课本计算/作图题 (${cnt.exercise})`, ""],
@@ -3277,9 +3595,9 @@ function renderDrill() {
     const cardCls = "drill-card" + (stVal === "wrong" ? " is-wrong" : (stVal === "done" ? " is-done" : ""));
     const displayTitle = (stage >= 2) ? p.title : (p.clean_title || p.title);
     const cleanTags = p.clean_tags || ["练习题"];
-    const dTagsHtml = (stage >= 2)
+    const dTagsHtml = (p.study_priority?.level === "S" ? `<span class="dtag t-core">${escapeAttr(p.study_priority.label)}</span> ` : "") + ((stage >= 2)
       ? (p.tags || []).map(renderTag).join(" ")
-      : cleanTags.map(t => `<span class="${_drillTagClass(t)}">${escapeAttr(t)}</span>`).join(" ");
+      : cleanTags.map(t => `<span class="${_drillTagClass(t)}">${escapeAttr(t)}</span>`).join(" "));
     const hasRefs = p.ref_ids && p.ref_ids.length && (p.ref_ids.some(id => (PAGE_DATA.ref_pages || {})[id]));
     const refOpen = !!(drillRefOpenMap[p.anchor] && drillRefOpenMap[p.anchor].open);
     const hasOwnSvg = !!(p.fig_id && !p.is_concept_fig && SVG_MAP[p.fig_id]);
@@ -3403,6 +3721,7 @@ window.addEventListener("keydown", (ev) => {
 
 function switchView(v) {
   if (v !== "board") studio.leave();
+  if (curView === "media" && v !== "media") { mediaStop("local"); mediaStop("bili"); mediaRender(); }
   curView = v;
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("on", b.dataset.view === v));
   document.getElementById("v-notes").classList.toggle("on", v === "notes");
@@ -3410,6 +3729,12 @@ function switchView(v) {
   document.getElementById("v-quiz").classList.toggle("on", v === "quiz");
   const vDrill = document.getElementById("v-drill");
   if (vDrill) vDrill.classList.toggle("on", v === "drill");
+  document.getElementById("v-media").classList.toggle("on", v === "media");
+  if (v === "media") {
+    if (isPlaying && audioEl) { audioEl.pause(); isPlaying = false; updatePlayBtn(); }
+    mediaRender();
+    mediaPing().then(online => { if (curView === "media") mediaStatus(online ? "本地服务已连接 · 上传到电脑" : "静态网页 · 音视频保存在当前浏览器，笔记备份仅包含媒体列表"); });
+  }
   if (v === "drill") {
     if (isPlaying && audioEl) { try { audioEl.pause(); isPlaying = false; updatePlayBtn(); } catch (e) {} }
     renderDrill();
@@ -3434,6 +3759,8 @@ function toggleCompact() {
 
 function _renderMathOffline(el) {
   if (!el || !window.katex || typeof window.katex.renderToString !== "function") return;
+  // 断网时没有 KaTeX 样式表，浏览器原生 MathML 可避免重复公式和根号 SVG 溢出。
+  const nativeMath = "MathMLElement" in window && !document.querySelector('link[href*="katex.min.css"]')?.sheet;
   const skipTags = new Set(["SCRIPT", "STYLE", "TEXTAREA", "CODE", "PRE", "NOSCRIPT", "OPTION"]);
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
   const nodes = [];
@@ -3464,6 +3791,7 @@ function _renderMathOffline(el) {
         try {
           const holder = document.createElement("span");
           holder.innerHTML = window.katex.renderToString(tex, {
+            output: nativeMath ? "mathml" : "htmlAndMathml",
             displayMode: isDisplay,
             throwOnError: false,
             strict: "ignore"
@@ -10295,6 +10623,7 @@ const studio = (() => {
 
 /* 初始化 */
 window.addEventListener("DOMContentLoaded", () => {
+  mediaInit();
   document.getElementById("chTitle").textContent = PAGE_DATA.title || "";
   document.getElementById("chSub").textContent = PAGE_DATA.subtitle || "";
   document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));

@@ -180,6 +180,7 @@ body.has-audio .cue:hover{background:rgba(254,240,138,.45)}
 .fig-qa-title{font-weight:800;color:#b45309;margin-bottom:4px;font-size:13px}
 .fig-qa ul{margin:0;padding-left:18px}
 .fig-qa li{margin-bottom:4px}
+.fig-qa .katex{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
 .fig-qa li:last-child{margin-bottom:0}
 .pop-btn{border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;font:inherit;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;cursor:pointer;white-space:nowrap}
 .pop-btn:hover{background:#1d4ed8;color:#fff}
@@ -729,6 +730,25 @@ body.no-audio .wb-ask-dock{bottom:22px}
 .subwb-step.active{border-color:#facc15;box-shadow:0 0 0 2px rgba(250,204,21,.22)}
 .subwb-step.past{opacity:.6}
 .subwb-callout{display:inline-block;margin-top:6px;background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid rgba(239,68,68,.4);padding:2px 8px;border-radius:6px;font-size:12.2px;font-weight:700}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.media-panel{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:18px;min-width:0}
+.media-panel h2{margin:0 0 12px;font-size:20px}
+.media-form{display:grid;gap:9px;margin:12px 0}
+.media-form input,.media-form textarea{width:100%;min-width:0;padding:9px 11px;border:1px solid var(--rule);border-radius:8px;font:inherit;background:var(--paper);color:var(--ink)}
+.media-drop{padding:22px 12px;border:2px dashed var(--rule);border-radius:12px;text-align:center;cursor:pointer;color:var(--muted);background:var(--paper)}
+.media-drop.drag{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.media-list{display:grid;gap:10px;margin-top:14px}
+.media-card{border:1px solid var(--rule);border-radius:10px;padding:12px;overflow-wrap:anywhere}
+.media-card.active{border-color:#2563eb}
+.media-card strong{display:block;font-size:15px}
+.media-meta{font-size:13px;color:var(--muted);white-space:pre-wrap;margin:4px 0 8px}
+.media-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.media-actions a{text-decoration:none}
+.media-player{margin-top:12px}
+.media-player video,.media-player audio{display:block;width:100%;max-height:60vh}
+.media-player video{background:#0f172a;border-radius:8px}
+.media-player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;display:block}
+#mediaStatus{min-height:1.5em;margin:0 0 12px;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body class="has-audio">
@@ -747,6 +767,7 @@ body.no-audio .wb-ask-dock{bottom:22px}
       <button class="tab-btn" data-view="board">🎬 活板书模式</button>
       <button class="tab-btn" data-view="quiz">✍️ 题目实战精讲</button>
       <button class="tab-btn" data-view="drill">📝 纯粹刷题</button>
+      <button class="tab-btn" data-view="media">📺 视频与网课</button>
       <span class="stat-pill" id="statPill">已掌握 <b>0</b> · 错题 <b class="bad">0</b></span>
       <span class="mode-badge" id="audioBadge">🎧 有声同步版</span>
       <button class="ask-btn" id="btnAskAI">🤖 问 AI</button>
@@ -806,6 +827,35 @@ body.no-audio .wb-ask-dock{bottom:22px}
     </div>
     <div id="drillFocusNav" style="display:none"></div>
     <div id="drillRoot"></div>
+  </section>
+
+  <section class="view" id="v-media">
+    <p id="mediaStatus" role="status" aria-live="polite"></p>
+    <div class="media-grid">
+      <div class="media-panel">
+        <h2>NotebookLM 视频 / 音频</h2>
+        <form class="media-form" id="mediaUploadForm">
+          <label class="media-drop" id="mediaDrop" for="mediaFile">点击选择或拖入音视频<br>MP4 / WebM / MP3 / M4A / WAV</label>
+          <input type="file" id="mediaFile" accept=".mp4,.webm,.mp3,.m4a,.wav" aria-label="选择音视频">
+          <input id="mediaTitle" placeholder="自定义标题（选填）" aria-label="视频标题">
+          <textarea id="mediaNote" rows="2" placeholder="备注（选填）" aria-label="视频备注"></textarea>
+          <button class="pill-btn" type="submit" id="mediaUploadBtn">添加音视频</button>
+        </form>
+        <div class="media-player" id="mediaLocalPlayer"></div>
+        <div class="media-list" id="mediaLocalList"></div>
+      </div>
+      <div class="media-panel">
+        <h2>B 站网课</h2>
+        <form class="media-form" id="mediaBiliForm">
+          <input id="mediaBiliInput" required placeholder="B 站视频链接或 BV 号（支持分 P）" aria-label="B 站视频链接">
+          <input id="mediaBiliTitle" placeholder="自定义标题（选填）" aria-label="网课标题">
+          <textarea id="mediaBiliNote" rows="2" placeholder="备注（选填）" aria-label="网课备注"></textarea>
+          <button class="pill-btn" type="submit">添加网课</button>
+        </form>
+        <div class="media-player" id="mediaBiliPlayer"></div>
+        <div class="media-list" id="mediaBiliList"></div>
+      </div>
+    </div>
   </section>
 
   <!-- 页面 3：🎬 活板书模式（时间轴驱动 SVG 描边 + 红圈连线 + 随时打断追问子板书） -->
@@ -1662,10 +1712,249 @@ const SVG_MAP = {"dc_psu_block": "<svg xmlns=\"http://www.w3.org/2000/svg\" view
 const CUE_LIST = [{"id": "Q1.main", "speech": "单相半波、中心抽头全波、桥式整流与电容滤波的系数 0点45除以0点9除以1点2除以1点414 背混。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q1.explain", "speech": "设变压器副边交流有效值为 U2（峰值 根号下2U2约等于 1点414 U2）。半波整流（无滤波）：U O(AV)等于0点45 U2，ID等于IL，U RM等于根号下2U2。桥式整流（无滤波）：U O(AV)等于0点9 U2，ID等于2分之1IL，U RM等于根号下2U2（注意中心抽头全波单管耐压翻倍为 U RM等于2根号下2U2。）。桥式整流 + 电容滤波（RL C大于等于 (3约等于 5)2分之T）：正常带载 U O(AV)约等于 1点2 U2。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q1.trap", "speech": "自测题二除以选填王炸五态速查（以 U2等于10,V 桥式电容滤波为例）。正常带载：1点2 U2等于12,V。负载 RL 开路（空载）：根号下2U2约等于14点1,V。滤波电容 C 虚焊开路：0点9 U2等于9,V。一只整流管开路（电容仍在。）：变为半波电容滤波 约等于 1点0 U2等于10,V（绝不是 6,V。）。一只整流管与电容同时开路：0点45 U2等于4点5,V。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q2.main", "speech": "桥式整流二极管“开路”与“接反除以短路”后果搞混。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q2.explain", "speech": "一只二极管开路：退化为单相半波整流（无电容时 0点45 U2，有电容时约 1点0 U2），不会烧毁电路。一只二极管接反（或击穿短路）：在半个周期内两只串联导通的二极管把变压器副边绕组直接短路，产生极大短路电流烧毁整流管及电源变压器（【习题 9点3(2)】必选 C）。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q2.trap", "speech": "电解电容极性也绝不能接反，且电网波动 正负 10% 时二极管耐压与滤波电容耐压均须留余量：大于 1点1根号下2U2。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q3.main", "speech": "稳压管稳压电路求限流电阻 R 上下限时分子分母最高除以最低配对错。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q3.explain", "speech": "死抓两条物理极端边界（由 IR 等于 IZ + IL 等于 R分之UI - UZ）。最怕脱稳（电网最低 U I 且负载最重 I L）：此时 IZ 最小，须 大于等于 I Z，推出 限制电阻上限 R等于I Z+I L分之U I-UZ。最怕烧管（电网最高 U I 且负载最轻 I L，空载时 I L等于0。）：此时 IZ 最大，须 小于等于 I Z，推出 限制电阻下限 R等于I Z+I L分之U I-UZ。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q3.trap", "speech": "算完自检：必须有 R 小于 R 才有解（若算出来 R大于R，说明所选稳压管动态电流范围 I Z-I Z 太窄扛不住输入与负载波动，需换更大功率稳压管或加调整管扩流。思考题 9点4点2）。在允许区间内优选偏大的 R 以减小稳压系数 Sr 并省电。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q4.main", "speech": "串联型稳压电路电位器滑到上端除以下端时算反 U O 和 U O。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q4.explain", "speech": "运放引入深度电压串联负反馈，虚短虚断令采样点电位恒等于基准电压 UN 等于 UP 等于 U REF（分立管比较放大时采样点电位 等于UZ+U BE2。）。UO 等于 R 下分之R1 + R2 + R3乘以 U REF。滑片滑到最上端：分母 R 下等于R2+R3 最大 ，推出 输出电压最小 U O。滑片滑到最下端：分母 R 下等于R3 最小 ，推出 输出电压最大 U O。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q4.trap", "speech": "同时牢记调整管不饱和失调的最低输入电压条件：在电网跌到最低 U I 且输出调到最高 U O 时，管压降仍须大于最小压差 U CES（三端稳压器为 3,V）：U I 大于等于 U O + U CES。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "K9.1.main", "speech": "四级能量转换功能（直流电源是交直流能量转换电路而非小信号波形变换电路，自测题一）。电源变压器（降压至所需交流有效值 U2）到 整流电路（利用二极管单向导电变为单向脉动直流）到 滤波电路（无源低通滤波器滤除交流脉动成分）到 稳压电路（克服电网电压波动与负载变化保持 UO 恒定）。三类单相整流电路纯阻负载指标对比（设 u2等于根号下2U2正弦欧米伽 t）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K9.1.explain", "speech": "仔细体会自测题一(3)那个绝妙脑筋急转弯：“相同 U2 和 RL 下，桥式整流的输出电流是半波整流的 2 倍（0点9U2除以RL vs 0点45U2除以RL，√），因此它们每只整流管的平均电流比值也是 2:1（乘以。其实是 1:1 相等。）”。因为桥式总负载电流虽翻了 2 倍，但有两对管子轮流各分担半个周期，分到每只二极管头上的平均电流恰好都是 0点45 U2除以RL。而且桥式每只管耐压也只要 根号下2U2（比中心抽头全波省一半耐压），这就是桥式整流一统天下的原因。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K9.1.trap", "speech": "桥式整流画法与正负双电源（图 9点2点7除以习题 9点8）：桥堆四个角口诀“全负接输出正极，全正接输出负极，一正一负两腰接交流 u2”。若将副边中心抽头接地，桥堆正端和负端就同时对地输出 +0点9U 2半 与 负0点9U 2半 正负对称双电源。桥式故障必背：一只管开路 ，推出 变半波整流 0点45 U2。一只管反接或短路 ，推出 半周副边直接短路烧毁整流管和变压器。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K9.2.main", "speech": "桥式整流电容滤波工作原理与工程设计式（PPT 17 P11到19）。滤波电容与负载并联：充电时间常数 r 内C 极小，放电时间常数 RL C 很大。当满足滤波优良条件 RL C 等于 (3约等于 5)2分之T（工频 f等于50,Hz，推出 T除以2等于0点01,s）时。U O(AV) 约等于 1点2 U2（半波电容滤波约为 1点0 U2）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K9.2.explain", "speech": "为什么滤波电容必须跟负载并联、而滤波电感必须跟负载串联（思考题 9点3点2 并且 习题 9点9）？从阻抗分压一眼看穿：我们要让直流毫无阻碍地送到负载上，而把高频交流脉动拦在负载外面。电容是“隔直通交”，并联在负载两端正好把交流纹波旁路短路回地而绝不分流直流。电感是“通直阻交”，串联在干路上正好放行直流而用高感抗 欧米伽 L远大于 RL 卡死交流纹波。反过来要是把电容串进干路（图 P9点9c），直流直接被电容彻底隔断，输出直流电压直接变成 0,V。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K9.2.trap", "speech": "PPT 17 P18到19 课堂精讲例题标准步骤：已知 f等于50,Hz。RL等于200欧姆，要求直流输出 UO等于30,V。反推副边有效值：U2等于1点2分之UO等于1点2分之30等于25,V。算二极管指标：ID等于2分之1200分之30等于75,mA（留余量选 I OM大于等于 100约等于 200,mA），U RM等于根号下2乘以 25等于35点4,V（选耐压 大于等于 50,V）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K9.3.main", "speech": "电路方程与稳压补偿机理（图 9点4点1）。UI 等于 UR + UO。IR 等于 IZ + IL。UO 等于 UZ(I Z小于等于 IZ小于等于 I Z)。电网波动（RL 不变）：UI，推出 UZ微升，推出 IZ急剧，推出 IR，推出 德尔塔 UR约等于 德尔塔 UI（靠限流电阻压降变化吃掉输入波动）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K9.3.explain", "speech": "把稳压管 DZ 想象成并联在负载旁边的一座“自动蓄水泄洪闸”，限流电阻 R 是上游固定口径的引水渠。负载多喝水（IL），稳压管就少喝等量的水（IZ），保持引水渠总流量 IR 不变、水位 UO等于UZ 不变。一旦负载突然拔掉（空载 IL等于0。自测题四 并且 思考题 9点4点4），原本流向负载的所有水流瞬间全灌进稳压管嘴里（IZ等于IR）。如果 I Z 小于 (U I-UZ)除以R，稳压管当场过热烧毁。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K9.3.trap", "speech": "绝对不能省掉或短路限流电阻 R：若 R 短路，UI 直接硬加在稳压管两端使电流猛增瞬间烧毁稳压管。题目没直接给 I Z 而给稳压管最大耗散功率 P ZM（如【习题 9点11】UZ等于6,V。P ZM等于240,mW）时，第一步先算 I Z等于UZ分之P ZM等于6分之240等于40,mA。依据【例 9点4点1】第1步【例 9点4点2】第1步【思考题 9点4点1】第1步【自测题 9-四】第1步【习题 9点11】第1步【习题 9点12】第1步。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K9.4.main", "speech": "四大基本组成部分（加保护电路为五部分，PPT 18 P10 并且 自测题三 并且 习题 9点15）。调整管 T（或复合管）：与负载串联，工作在线性放大区调节 U CE等于UI-UO 以稳定 UO。基准电压电路（R 与 DZ）：提供稳定参考电位 UZ。采样电路（R1,R2,R3 分压网）：取出与 UO 成比例的采样电压 Uf。比较放大电路（运放 A 或分立管 T2）：放大基准电压与采样电压之差（习题 9点4(2) 选 C。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K9.4.explain", "speech": "一招看穿串联稳压电路中运放的正负输入端标法（【习题 9点15】第(2)问高频考题。）：假设 UO ，推出 采样滑片电位 Uf。如果调整管是 NPN 射极跟随器，为了把 UO 压回去，必须让调整管基极（即运放输出 u OA）下降 。输入采样升 而要求运放输出降 ，所以采样端必须标反相输入端 (-)，基准稳压管端必须标同相输入端 (+)。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K9.4.trap", "speech": "分压网开路故障秒判（思考题 9点5点1 并且 习题 9点14）。下采样电阻 R3（或滑片以下支路）开路：采样点未被拉低直连 UO（100% 反馈），UO 跌至最低值 U REF（如 UZ 或 UZ+U BE）且不可调。上采样电阻 R1 开路：采样点掉到 0,V，比较放大命令调整管全速导通进入饱和，UO 约等于 UI - U CES 冲到最高失控。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K9.5.main", "speech": "固定式三端稳压器 W78XX（正压）除以W79XX（负压）（PPT 18 P12到14）。型号尾数 XX 即标称输出电压 U撇O（如 W7805 输出 +5,V除以1点5,A，M 为 0点5,A，L 为 0点1,A。输入端与输出端压差需 大于等于 2约等于 3,V）。悬浮公共端升压可调电路：芯片输出端（2脚）与公共端（3脚）间恒为 U撇O（跨在 R1 上），公共端静态电流 IW（几 mA）与 I R1 合流经 R2 入地。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K9.5.explain", "speech": "不管【习题 9点18】把 W7812 或 W117 画得多么花哨（加稳压管垫高、加分压器、加运放），破解一切三端稳压器变形电路只有一条万能铁律：“死死盯住芯片的『输出端（Out）』与『公共除以调整端（GND除以ADJ）』这两根引脚。它们之间的电位差永远被芯片内部死锁在 U撇O（对 78XX）或 1点25,V（对 W117），从而把跨在这两脚之间的电阻 R1 变成了一只精准的恒流源 I R1等于U 锁除以R1。” 顺着这股恒流往地线一路把各段电压加起来，任何电路 20 秒直接写出 UO 精确表达式。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K9.5.trap", "speech": "为什么做宽范围可调稳压电源优选 W117 而不选 W7800 垫高电路（思考题 9点5点4）： W117 基准仅 1点25,V，可从 1点25,V 起调（W7805 最低也只能从 5,V 起调）。W117 调整端电流仅 50 且极稳定，无需像 W7800（IW 达几 mA 且随输入负载波动）那样额外加运放隔离。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K9.6.main", "speech": "（服务自测题一(6)、习题 9点2(2)、习题 9点4(3)(4) 核心概念题）。效率根本差异：线性稳压电源的调整管始终工作在放大（线性）状态，纹波极小但管耗大、效率低（约 30%约等于 40%）。开关型稳压电源的调整管工作在开关状态（截止时 I约等于 0、饱和导通时 U CE约等于 U CES 极小），自身管耗极低，转换效率高达 70%约等于 95%，体积轻巧。PWM 脉宽调制串联（Buck 降压）开关稳压输出关系。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K9.6.explain", "speech": "一句话区分线性和开关稳压：线性电源就像靠半踩刹车（消耗热量）来控制车速。PWM 开关电源就像极高速点按油门（全通除以全断切换）再用飞轮（LC 储能滤波）平滑成稳定车速，既几乎不发热又效率超高。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K9.6.trap", "speech": "本点仅考定性选择与判断（老师 PPT 未要求开关电源详细电路设计），记住“线性调整管在放大区效率低纹波小。开关调整管在开关状态效率高。串联 PWM 降压 UO等于q UI”三句话足矣。依据【习题 9点2】第1步【习题 9点4】第1步。教师据：教材 §9点6 P468到471 基础概念。过关：10 秒全对【习题 9点2】第(2)问与【习题 9点4】第(3)(4)问。记忆取舍：只记“线性放大区，开关开关态，PWM 降压 UO等于q UI”。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "ch_review", "speech": "求整流滤波输出电压除以故障读数除以选二极管与滤波电容 ｜ 动作：纯阻桥式 0点9U2（半波 0点45U2）。加电容带载 1点2U2、空载 根号下2U2、断容 0点9U2、断管 1点0U2。C等于(3约等于 5)RL分之T除以2，耐压 大于1点1根号下2U2（对照 K9点1、K9点2）。稳压管限流电阻范围除以串联稳压调压范围除以W78XX与W117 ｜ 动作：稳压管：R[I Z+I L分之U I-UZ。I Z+I L分之U I-UZ]。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-1-自测题-9-一.s1.main", "speech": "(1) 乘以。(2) √：直流电源传输的是功率和能量（能量转换电路），不是处理毫伏级信息的小信号波形变换电路。(3) 第一空 √，第二空 乘以：负载总输出平均电流确实是 2 倍（0点9U2除以RL vs 0点45U2除以RL），但桥式由两对管交替各导通半周，每只整流管分担一半负载电流 I D(AV)等于0点45U2除以RL，与半波整流管的平均电流相等（比值为 1:1 而非 2:1）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-1-自测题-9-一.s1.explain", "speech": "第 (3) 题两空一正一反，是历年模电判断错误率最高的一道神题。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-2-习题-9-1.s1.main", "speech": "(1) √。(2) √：电容滤波在大电流下放电快脉动大且冲击电流大，适用小负载电流。电感滤波电流越大（RL远小于 欧米伽 L）纹波越小且无冲击电流，适用大负载电流。(3) 乘以：正常桥式电容滤波带载约为 1点2U2。断一只整流管后退化为半波整流电容滤波，因滤波电容仍在维持放电，输出电压平均值仅下降至约 1点0U2（约为原来的 1除以1点2约等于 83%），绝不是降为原来的一半（0点6U2）。（只有在没有滤波电容的纯电阻桥式整流中，断一只管才从 0点9U2 降为一半 0点45U2。）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-2-习题-9-1.s1.explain", "speech": "第 (3) 空直接对应教材 P446【思考题 9点3点1】，考场一旦遇到必拿分。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-3-思考题-9-2-1.s1.main", "speech": "(1) 半波整流二极管接反：不会烧坏器件，改为在 u2 负半周导通、正半周截止，输出脉动直流电压与电流的极性反向（U O(AV)等于负0点45 U2。若后面接有极性电解电容则会因反向加压损坏电解电容）。(2) 桥式整流有一只二极管接反：例如将 D1 接反，则在 u2 负半周（下正上负）时，电流经导通的 D2 与接反后同样正向导通的 D1 直接将变压器副边绕组短路。产生极大的短路电流，使该两只整流管及电源变压器因过流过热而迅速烧毁。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-3-思考题-9-2-1.s1.explain", "speech": "立刻锁定【习题 9点3(2)】标准选项 C。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-4-思考题-9-3-1.s1.main", "speech": "(1) 不是正常时的一半：正常桥式电容滤波每隔半周期 T除以2 充电一次，U O(AV)约等于 1点2 U2。断一只管后变为半波电容滤波，每隔一整周期 T 仍将电容充至峰值 根号下2U2，因时间常数 RL C远大于 T 放电缓慢，电容在缺失的半周内继续向 RL 供电维持高电压（不会像纯阻半波那样掉到 0,V），输出平均值约为 (0点9约等于 1点0)U2，远高于正常值的一半（0点6 U2）。(2) 并联与串联原因：滤波目的是“保留直流、滤除交流”。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-4-思考题-9-3-1.s1.explain", "speech": "把电容的“隔直通交（宜并）”与电感的“通直阻交（宜串）”讲得透彻漂亮。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-5-习题-9-3.s1.main", "speech": "(1) 选 A。(2) 选 C（半周副边被两只同向串联二极管直接短路烧毁。注意若问“一只整流管开路”才选 B）。(3) 选 C。(4) 选 B（直流频率为 0，滤除交流纹波必用低通滤波电路）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-5-习题-9-3.s1.explain", "speech": "零失误必拿基础分。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-6-自测题-9-二.s1.main", "speech": "(1) 正常带载：1点2 U2 等于 1点2乘以 10 等于 12,V ，推出 选 B。(2) 电容虚焊开路（退化为纯阻桥式整流）：0点9 U2 等于 9,V ，推出 选 C。(3) 负载电阻开路（空载充至峰值不放电）：根号下2U2 约等于 14点14,V ，推出 选 A。(4) 一只整流管与电容同时开路（退化为纯阻半波整流）：0点45 U2 等于 4点5,V ，推出 选 D。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-6-自测题-9-二.s1.explain", "speech": "实验室焊电路排障神表：万用表一量输出是 14,V 就知道负载没接上，量出 9,V 就知道滤波电容虚焊了，量出 4点5,V 就知道电容和一只二极管都断了。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-7-习题-9-9.s1.main", "speech": "(a) 可以作为滤波电路（RC 低通滤波）：直流分量可通过 R 到达负载，交流纹波被串联 R 与并联低容抗 C 大幅衰减（适用于负载电流较小场合，因 R 上有直流压降损耗）。(b) 可以作为滤波电路（LC 复式低通滤波）：并联电容 C 先滤平大部分脉动，串联电感 L 对直流低阻放行、对残余交流呈高感抗 欧米伽 L 进一步阻隔，滤波效果优良。(c) 不能作为直流电源滤波电路。因为该图是高通滤波器结构。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-7-习题-9-9.s1.explain", "speech": "一眼看干路：只要干路串了电容，直流就被彻底卡死（高通），直接判死刑。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-8-例-9-2-1.s1.main", "speech": "(1) 额定输出平均值：U O(AV)等于0点45 U2等于0点45乘以 30等于13点5,V，I L(AV)等于100分之13点5等于0点135,A。(2) 计入 +10% 电网正波动时二极管极限承受值。U RM 等于 1点1根号下2 U2 约等于 1点1乘以 1点414乘以 30 约等于 46点7;V。I D(AV) 等于 1点1 I L(AV) 等于 1点1乘以 0点135 约等于 0点149;A。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-8-例-9-2-1.s1.explain", "speech": "紧接着与同参数桥式整流【例 9点2点2】做 1:1 对比。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-9-例-9-2-2.s1.main", "speech": "(1) 输出平均值：U O(AV)等于0点9 U2等于0点9乘以 30等于27,V，I L(AV)等于100分之27等于0点27,A（均为半波的 2 倍。）。(2) 选管下限（计入 +10% 波动余量）。IF 大于 1点1乘以2分之1I L(AV) 等于 1点1乘以 0点135 约等于 0点149;A。UR 大于 1点1根号下2U2 等于 1点1根号下2乘以 30 约等于 46点7;V。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-9-例-9-2-2.s1.explain", "speech": "用真实数字再次印证：桥式输出功率涨了 4 倍（27乘以 0点27 vs 13点5乘以 0点135），每只二极管要求的 IF大于0点149,A 和 UR大于46点7,V 却分毫未增。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-10-习题-9-5.s1.main", "speech": "(1) 副边交流有效值（精确用 派分之2根号下2约等于 0点9003）。U2 约等于 0点9分之U O(AV) 等于 0点9分之15 约等于 16点7;V(精确 16点67;V)。(2) 二极管参数下限（计 +10% 电网正波动）。IF 大于 1点1乘以2分之1I L(AV) 等于 1点1乘以 50;mA 等于 55;mA。UR 大于 1点1根号下2U2 等于 1点1乘以 1点414乘以 16点67 约等于 25点9;V。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-10-习题-9-5.s1.explain", "speech": "看清题干引用的是“图 9点2点5(a)”（纯桥式无电容，除以 0点9），而下面课堂例题和例 9点3点1 引用的是“加电容滤波”（除以 1点2）。审题看清有无滤波电容是生命线。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-11-课堂例-9-桥式整流电容滤波选型.s1.main", "speech": "负载平均电流 IO 等于 RL分之UO 等于 200分之30 等于 150,mA，每只二极管平均电流：ID 等于 2分之1IO 等于 75,mA。由桥式电容滤波 UO约等于 1点2 U2 反求变压器二次侧有效值。U2 等于 1点2分之UO 等于 1点2分之30 等于 25;V。二极管承受最高反向电压：U DRM 等于 根号下2 U2 等于 根号下2乘以 25 约等于 35点4;V（课件取 35,V）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-11-课堂例-9-桥式整流电容滤波选型.s1.explain", "speech": "有滤波电容时第一步永远是 U2 等于 UO除以1点2。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-11-课堂例-9-桥式整流电容滤波选型.s2.main", "speech": "工频周期 T等于50分之1等于0点02,s，推出 2分之T等于0点01,s。课件选取 RL C 等于 5乘以2分之T 等于 0点05,s。C 等于 RL分之0点05 等于 200分之0点05 等于 250乘以 十的负6次方;F 等于 250(按 3约等于 5 倍范围为 150约等于 250)。电容最高工作电压 大于等于 根号下2U2约等于 35点4,V（计 1点1 倍波动为 38点9,V），故选用标称容量 C等于250（或标准系列 220除以330）、耐压为 50,V 的电解电容器。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-11-课堂例-9-桥式整流电容滤波选型.s2.explain", "speech": "与老师 PPT 17 P18到19 板书步骤和最终选型数字 100% 对齐。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-12-例-9-3-1.s1.main", "speech": "等效负载电阻 RL等于0点1分之15等于150欧姆。由 RL C等于(3约等于 5)2分之T（T等于20,ms）。C 等于 (3约等于 5)乘以150分之0点01 等于 200 约等于 333。副边有效值 U2等于1点2分之15等于12点5,V，电容耐压 U C耐大于1点1根号下2乘以 12点5约等于 19点5,V。实际可选取标称 C等于300（或 330）、耐压 25,V 的电解电容。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-12-例-9-3-1.s1.explain", "speech": "记住电解电容标准耐压档位（16,V,25,V,35,V,50,V），大于 19点5,V 就向上靠档选 25,V。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-13-习题-9-6.s1.main", "speech": "(1) 波形关系：设 u2等于根号下2U2正弦欧米伽 t。正半周上端为 +u2、下端为 负u2，D1 导通（u D1等于0）、D2 截止，uO等于u2。负半周下端变为 +u2的绝对值、上端变为 负u2的绝对值，D2 导通、D1 截止，uO等于u2的绝对值，此时 D1 阳极为 负u2（负峰值 -根号下2U2）而阴极被 D2 钳在 +uO（正峰值 +根号下2U2），故 u D1等于2u2（负半周承受双倍峰值 负2根号下2U2 反压）。(2) 输出电压与电流平均值（全波脉动正弦）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-13-习题-9-6.s1.explain", "speech": "这道题最重要的结论就是 U R等于2根号下2U2（比桥式的 根号下2U2 大一倍）。下一题【习题 9点7】马上就要直接用它。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-14-习题-9-7.s1.main", "speech": "下路 u O2：D2,D3 对 正负 u 22（U 22等于20,V）构成标准中心抽头全波整流，正负半周恒有 u O2等于根号下2乘以 20正弦欧米伽 t，故。U O2(AV) 等于 0点9 U 22 等于 0点9乘以 20 等于 18;V。上路 u O1（抓住 R L1 下端接在 u O2 而非接地。）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-14-习题-9-7.s1.explain", "speech": "核对原图 R L1 下端丁字黑点接在 u O2 线上立大功：负半周 u O1 并不是 0,V，而是垫在了 +20根号下2正弦欧米伽 t 上。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-14-习题-9-7.s2.main", "speech": "D1（在负半周峰值最严酷）：阳极为 负70根号下2,V，阴极（u O1等于u O2）为 +20根号下2,V，故。U RM1 等于 (70 + 20)根号下2 等于 90根号下2 约等于 127点3;V。D2 与 D3（标准中心抽头全波双倍反压）。U RM2 等于 U RM3 等于 2根号下2 U 22 等于 40根号下2 约等于 56点6;V。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-14-习题-9-7.s2.explain", "speech": "无论 R L1 怎么取值，负半周 D1 阴极都被 R L1 拉到 +20根号下2,V，反压恒为 90根号下2约等于 127点3,V。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-15-习题-9-8.s1.main", "speech": "(1) 对地极性：D1,D2（图上右臂两阴极汇合点）只允许电流流向 R L1 入地，故 u O1 对地为上正下负（正电源 +U O1）。左臂两阳极汇合点只允许电流从地经 R L2 抽回桥内，故 u O2 对地为上地（正）下负（即输出端对地为负电源 负U O2。）。(2) 整流类型：正半周上端经右上一管向 R L1 供电、下端经左下一管从 R L2 抽流。负半周下端经右下一管向 R L1 供电、上端经左上一管从 R L2 抽流。故 u O1 和 u O2 均为全波整流。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-15-习题-9-8.s1.explain", "speech": "看第 (4) 问多有意思：虽然一高一低两个半波峰值不等（会引入 50,Hz 基波纹波。），但算平均值 0点45(18+22) 依然恰好等于 正负 18,V。做第 8 章 OCL 功放所需的 正负 V CC 双电源就是这么造出来的。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-16-习题-9-10.s1.main", "speech": "图 (a) 。三倍压整流电路（输出 3根号下2U2）。负半周（下正上负）经 D1（阴极朝上）给 C1 充电：U C1等于根号下2U2（上正下负）。正半周（上正下负）u2 与 C1 串联经 D2 给上方跨接电容 C2 充电：U C2等于2根号下2U2（右正左负）。下一负半周 C2(2根号下2U2) 与 u2、C1 回路经 D3 给右端 C3 充电：U C3等于2根号下2U2（上正下负）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-16-习题-9-10.s1.explain", "speech": "数倍压最快验算铁律：数电路里一共有几只二极管（和几只电容）。图 (a) 有 3 只二极管 3 只电容 ，推出 最高就是 三倍压 3根号下2U2。图 (b) 有 4 只二极管 4 只电容 ，推出 最高就是 四倍压 4根号下2U2。一眼验准绝不跑偏。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-17-变形-9-1.s1.main", "speech": "当 RL C 等于 32分之T（即 4 RL C 等于 6 T）时。U2分之U O(AV) 等于 根号下2(1 - 6分之1) 等于 6分之5根号下2 约等于 1点18。S 约等于 6 - 1分之1 等于 0点20。当 RL C 等于 52分之T（即 4 RL C 等于 10 T）时。U2分之U O(AV) 等于 根号下2(1 - 10分之1) 等于 0点9根号下2 约等于 1点27。S 约等于 10 - 1分之1 约等于 0点11。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-17-变形-9-1.s1.explain", "speech": "从此 1点2 U2 不再是死记硬背的黑箱系数，而是物理透明的锯齿均值。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-18-思考题-9-4-1.s1.main", "speech": "(1) 限流电阻 R 的双重作用：既限制流过稳压管的电流使其安全工作在反向击穿稳压区，又利用自身端电压变化 德尔塔 UR约等于 德尔塔 UI 吸收输入波动实现稳压。若 R 过小：流过稳压管电流 IZ 大于 I Z，稳压管因过热烧坏。若 R 过大：IZ 小于 I Z，稳压管退出击穿区而失去稳压作用（输出电压跌落至电阻分压值）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-18-思考题-9-4-1.s1.explain", "speech": "这 4 个思考题把下面 5 道计算题的所有物理陷阱全提前排干净了。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-19-例-9-4-1.s1.main", "speech": "(1) 限流电阻取值范围（U I等于U I等于15,V）。R 等于 (5 + 20)乘以 十的负3次方分之15 - 6 等于 0点025分之9 等于 360欧姆。R 等于 (40 + 10)乘以 十的负3次方分之15 - 6 等于 0点050分之9 等于 180欧姆。故 R 的取值范围是 180约等于 360欧姆。(2) R等于250欧姆 时的稳压系数与输出电阻。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-19-例-9-4-1.s1.explain", "speech": "看 Sr约等于 0点14（输入波动 10% 时输出仍波动 1点4%）和 Ro约等于 15欧姆。相比之下后面加了运放的串联型稳压电路 Sr小于0点001。Ro小于0点05欧姆，性能提升上百倍。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-20-例-9-4-2.s1.main", "speech": "输入电压范围：U I等于0点9乘以 12等于10点8,V，U I等于1点1乘以 12等于13点2,V。负载电流范围：I L等于350分之5约等于 14点3,mA，I L等于250分之5等于20,mA。(1) 限流电阻上下限。R 等于 I Z + I L分之U I - UZ 等于 (5 + 20)乘以 十的负3次方分之10点8 - 5 等于 0点025分之5点8 等于 232欧姆。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-20-例-9-4-2.s1.explain", "speech": "注意加上 正负 10% 电网波动后，R 的可选窗口立刻从上一题的 [180,360]欧姆 收窄成了 [185,232]欧姆。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-21-习题-9-11.s1.main", "speech": "最大稳定电流：I Z 等于 UZ分之P ZM 等于 6,V分之240,mW 等于 40,mA。负载电流范围：I L等于600分之6等于10,mA，I L等于200分之6等于30,mA。(1) 限流电阻范围。R 等于 (5 + 30)乘以 十的负3次方分之20 - 6 等于 0点035分之14 等于 400欧姆。R 等于 (40 + 10)乘以 十的负3次方分之24 - 6 等于 0点050分之18 等于 360欧姆。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-21-习题-9-11.s1.explain", "speech": "数字极其整洁漂亮：14除以0点035等于400欧姆，18除以0点05等于360欧姆，一眼就知道算对了。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-22-自测题-9-四.s1.main", "speech": "输入电压变化范围：U I等于0点9乘以 15等于13点5,V，U I等于1点1乘以 15等于16点5,V。(1) 能否空载判定：当空载（IL等于0）且电网处于最高电压 U I等于16点5,V 时，流过稳压管的电流将达到。IZ 等于 I R 等于 200分之16点5 - 6 等于 52点5;mA 大于 I Z(40;mA)。故电路不能空载，否则在电网偏高时稳压管会因过流过热而烧坏。（即使在额定 15,V 下空载 IZ等于9除以200等于45,mA 也已超过 40,mA。）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-22-自测题-9-四.s1.explain", "speech": "正反双向互逆自如。那如果用户非要求这台电源“拔掉负载空载也绝不烧管”怎么办？立刻看下一题【习题 9点12】。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-23-习题-9-12.s1.main", "speech": "由 P ZM等于240,mW。UZ等于6,V 得 I Z等于40,mA。(1) 求泄放电阻 R2：当外负载断开（IL等于0）且 U I等于24,V 时，干路最大电流为 I R1等于360分之24-6等于50,mA。为使 IZ小于等于 40,mA，R2 至少必须分流 I R2大于等于 50-40等于10,mA，故 R2小于等于 10,mA分之6,V等于600欧姆。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-23-习题-9-12.s1.explain", "speech": "工程智慧结晶：只加一颗 600欧姆 假负载电阻兜底吃掉 10,mA，电源从此随便拔插空载永不烧管。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-24-变形-9-2.s1.main", "speech": "两管均正向导通：0点7 + 0点7 等于 1点4,V。D Z1 反向击穿 + D Z2 正向导通：6 + 0点7 等于 6点7,V。D Z2 反向击穿 + D Z1 正向导通：8 + 0点7 等于 8点7,V。两管均反向击穿：6 + 8 等于 14点0,V。故共可获得 4 种稳定电压，依次为 1点4,6点7,8点7,14点0,V。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-24-变形-9-2.s1.explain", "speech": "跨第 1 章与第 9 章的模电经典高频选填小题。千万别忘了“稳压管正偏时就是一只 0点7,V 二极管”。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-25-习题-9-2.s1.main", "speech": "(1) √：理想稳压源完全不受电网波动影响（Sr等于0）且内阻为零（输出电阻等于0）。(2) √。(3) √：多级深度负反馈环路在高频附加相移达 180度 时可能发生自激，故输出端常接消振电容。(4) 第一空 乘以，第二空 √：如果不要求空载（例如 IL 在 100约等于 110,mA 窄幅变化），只须 德尔塔 IZ 能吞吐 10,mA 的变化量（即 I Z-I Z 大于 I L-I L），稳压管 I Z 取 30,mA 小于 110,mA 完全能正常工作，无须大于最大负载电流。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-25-习题-9-2.s1.explain", "speech": "第 (4) 题又是一道“前错后对”的精细辨析题。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-26-习题-9-4.s1.main", "speech": "(1) 选 D（3,A 大电流滤波选电感滤波，电压可调且大电流稳压选串联型稳压电路）。(2) 选 C（比较放大器专门放大 UZ - Uf 的误差差值信号。）。(3) 选 A。(4) 选 A（串联降压开关电源 UO等于q UI等于T分之T onUI，PWM 保持周期 T 不变、增大占空比 q 即增大 UO。C 项周期增大反而使占空比减小。）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-26-习题-9-4.s1.explain", "speech": "四道题把稳压电源的架构精髓考得明明白白。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-27-思考题-9-5-1.s1.main", "speech": "(1) 四种故障后果： 运放正负端接反：负反馈变正反馈，无法稳压（运放正饱和使调整管饱和输出近 UI，或负饱和使调整管截止输出为 0）。DZ 开路：电阻 R 把运放同相基准端直接拉到高电位 UI，调整管饱和，输出高达约 UI-U CES 且不稳压。上采样支路开路：反相采样端掉为 0,V 小于 UZ，运放输出最高使调整管饱和，UO约等于 UI-U CES 失控。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-27-思考题-9-5-1.s1.explain", "speech": "第 (3) 问“500,mA vs 450,mA vs (1+50)乘以 8等于408,mA 取最小短板”是极经典的工程综合思维题。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-28-例-9-5-1.s1.main", "speech": "(1) 反求 R2 与 UZ：滑片在最上端得 U O，在最下端得 U O。U O 等于 R2 + 200分之200 + R2 + 200 UZ 等于 5。U O 等于 200分之400 + R2 UZ 等于 20。两式相除消去 (400+R2)UZ 得 200分之R2+200等于5分之20等于4 ，推出 R2 等于 600欧姆。代回第二式得 200分之1000UZ等于20 ，推出 UZ 等于 4,V。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-28-例-9-5-1.s1.explain", "speech": "两式相除直接消掉分子总电阻和 UZ，10 秒钟解出二元非线性方程组。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-29-例-9-5-2.s1.main", "speech": "(1) 单调整管最大负载电流：I L约等于 I E等于(1+贝塔1)I OA约等于 贝塔1 I OA等于30乘以 2,mA等于60,mA（精确 62,mA）。(2) 扩流方案：将单只调整管更换为由小功率驱动管 T2 与大功率管 T1 组成的同型复合管（达林顿管），等效放大倍数 贝塔约等于 贝塔1贝塔2。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-29-例-9-5-2.s1.explain", "speech": "这正是下面【习题 9点14】和【习题 9点15】电路里全都采用两只 NPN 达林顿复合管做调整管的直接原因。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-30-习题-9-15.s1.main", "speech": "(1) 各模块组成。整流电路：整流桥 D1约等于 D4。滤波电路：电容 C1（主整流滤波）及输出电容 C2（进一步平滑纹波并消振）。调整管：由 T1 和 T2 组成的复合管（达林顿 NPN 管）。基准电压电路：稳压管 DZ 与限流电阻 R（及为其提供预稳压供电的辅助稳压支路 R撇,D撇Z，显著提高了基准电压抗输入纹波的能力。）。比较放大电路：集成运放 A。采样电路：分压电阻 R1、电位器 R2 和电阻 R3。(2) 运放输入端极性：假设 UO，推出 滑片采样电位 Uf。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-30-习题-9-15.s1.explain", "speech": "特别欣赏图 P9点15 中 R撇 + D撇Z 给运放和主基准 R + DZ 做二级预稳压的精妙工程设计：把输入端 UI 的残余百赫兹纹波彻底隔绝在运放电源和基准之外。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-31-自测题-9-三.s1.main", "speech": "五大模块填空：调整管为 T1。采样电路由 R1,R2,R3 组成。基准电压电路由 R,DZ 组成。比较放大电路由 T2,Rc 组成。过流保护电路由 T3,R0 组成。输出电压极值表达式（比较放大管 T2 发射极电位为 UZ，故其基极采样点稳定电位为 U B2等于UZ+U BE2。）。U O 等于 R2 + R3分之R1 + R2 + R3(UZ + U BE2)。U O 等于 R3分之R1 + R2 + R3(UZ + U BE2)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-31-自测题-9-三.s1.explain", "speech": "分立管串联稳压头号易漏项：千万别漏加比较放大管 T2 的发射结压降 +U BE2（0点7,V）。下一题【习题 9点13】马上代入数字验算。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-32-习题-9-13.s1.main", "speech": "(1) 输出电压可调范围：比较管 T2 基极电位 U B2等于UZ+U BE2等于4点3+0点7等于5点0,V。滑至最上端：U O等于300+300分之300+300+300乘以 5点0 等于 1点5乘以 5点0 等于 7点5,V。滑至最下端：U O等于300分之900乘以 5点0 等于 3乘以 5点0 等于 15点0,V。故可调范围为 7点5 约等于 15点0,V。(2) 调整管发射极最大允许电流（R0 上压降达 U BE3等于0点7,V 时 T3 导通限流）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-32-习题-9-13.s1.explain", "speech": "出题老师故意给 UZ等于4点3,V，就是为了凑 4点3 + 0点7 等于 5点0,V 这个超整数字。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-33-习题-9-14.s1.main", "speech": "先核正常状态：在图 P9点14 差动比较放大结构中（左管 T2 基极接基准 UZ等于6,V，右管 T3 基极接采样滑片，共发射极电阻 Re 使两管对称工作 U B3约等于 U B2等于UZ等于6,V。）：正常可调范围为 [600分之900乘以 6,300分之900乘以 6]等于9约等于 18,V。对照异常读数瞬间破案。(1) UO约等于 24,V等于UI：调整管 T1 的集电极与发射极之间击穿短路，输入 24,V 直接连通输出端。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-33-习题-9-14.s1.explain", "speech": "太神了。第 (4) 问和第 (5) 问互相印证：(5) 是 R1 短路（6约等于 12,V 可调），(4) 是 R3 开路（采样支路断流，任何滑片位置都无压降，UO恒等于 6,V 不可调），(3) 是 R2 短路（12,V 不可调），(2) 是 R1 开路或放大管断路（23点3,V），(1) 是 T1 的 C-E 短路（24,V）。五道侦探谜题严丝合缝全破。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-34-自测题-9-六.s1.main", "speech": "核对原图 T9点6 四只二极管朝向。顶点 （左）：汇合了两只二极管的阳极（全正底边 ，推出 整流桥直流负极输出端。）。顶点 （右）：汇合了两只二极管的阴极（全负横杠 ，推出 整流桥直流正极输出端。）。顶点 （上） 与 （下）：各为一阴一阳相连 ，推出 整流桥两个交流输入端。因此标准连线组合为。交流输入连接： 连 ， 连 。整流滤波正母线（进 W7805 输入端）： 连 连 。稳压 +5 V 输出正母线： 连 ⑫。公共负地母线： 连 连 ⑪ 连 ⑬（并接公共参考地）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-34-自测题-9-六.s1.explain", "speech": "这道题专门惩罚不看二极管三角箭头就闭眼背“上下出直流、左右进交流”的人。出题老师故意把整流桥旋转了 90度（ 一阴一阳在上下接交流， 全阴在右出正极， 全阳在左出负极）。用我们的“全阴出正、全阳出负、一阴一阳接交流”口诀一秒识破陷阱。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-35-自测题-9-五.s1.main", "speech": "(1) 输出电压最小值（当 R2 调至 0欧姆 时）：U O 等于 UR 等于 1点25,V。(2) R2 的最大阻值：由 U O等于1点25(1+240分之R2)等于25,V，推出 1+240分之R2等于20 ，推出 R2等于19乘以 240等于4560欧姆 等于 4点56,k欧姆。(3) 额定输入电压 UI 的上下限（计入 正负 10% 波动）。最低输入限制（电网跌至 0点9 UI 且输出最高 25,V 时压差仍 大于等于 3,V）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-35-自测题-9-五.s1.explain", "speech": "同时卡死下限防失稳（+3,V）和上限防过压击穿（+40,V），严谨满分。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-36-习题-9-17.s1.main", "speech": "(1) 输出电压调节范围（忽略微安级调整端电流）。R2等于0 时 U O等于1点25,V。R2等于3000欧姆 时 U O等于1点25乘以(1+240分之3000)等于1点25乘以 13点5等于16点875,V（即 1点25约等于 16点88,V）。(2) 保证在全调节范围内均正常安全工作的输入电压 UI 范围。U I 等于 U O + 3 等于 16点875 + 3 等于 19点88;V。U I 等于 U O + 40 等于 1点25 + 40 等于 41点25;V。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-36-习题-9-17.s1.explain", "speech": "熟练后 30 秒必拿满分的基础计算题。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-37-习题-9-16.s1.main", "speech": "对上路 R1 + T(发射结) 与下路 R2 + D 组成的并联输入回路列 KVL 方程。IE R1 + U EB 等于 ID R2 + UD。因 U EB约等于 UD（二极管 D 恰用于抵消晶体管 T 的开启死区压降 U EB。）且 ID约等于 I撇I等于1点5,A、IC约等于 IE，立即化简为等压降比例分流。IC R1 约等于 I撇I R2 ，推出 IC 约等于 R1分之R2 I撇I 等于 1欧姆分之2欧姆乘以 1点5;A 等于 3点0;A。故电路能提供的最大总负载电流为。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-37-习题-9-16.s1.explain", "speech": "二极管 D 一举消掉了 U EB，让外扩管 T 和 W7805 严格按电阻反比 R2:R1等于2:1 平滑同步分担电流，而且一旦 W7805 内部过流限流把 I撇I 压下来，外管 IC等于2I撇I 也自动跟着同步限流保护。精妙绝伦。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-38-习题-9-18.s1.main", "speech": "图 (a)（W7812 输出与公共端间恒为 12,V，被 R1,R2 分压送入运放 + 端）。W7812 输出端电位为 UO，公共端（运放输出）电位为 UO - 12,V。因此 R1,R2 分压点（运放同相端 +）对地电位为。UP 等于 UO - R1 + R2分之R2乘以 12;V。同时采样支路滑片（设滑片以下总阻值为 R 4下+R5）送入反相端 - 的电位为 UN 等于 R3+R4+R5分之R 4下+R5UO。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-38-习题-9-18.s1.explain", "speech": "三道变形题把运放虚短、稳压管钳位判断与三端稳压器内部压差锁死考到了天花板级别，逐图看懂终身难忘。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-39-习题-9-19.s1.main", "speech": "(1a) 表达式：稳压管将 PNP 管基极锁在 UI - UZ，故 R1 两端电压恒为 U R1等于UZ-U BE的绝对值，负载电流。IO 等于 IC 约等于 IE 等于 R1分之UZ - U BE的绝对值。(2a) 数值与最大负载电阻：IO 等于 50分之5 - 0点7 等于 50分之4点3 等于 0点086,A 等于 86,mA。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-39-习题-9-19.s1.explain", "speech": "注意恒流源与稳压源正好相反：稳压源怕负载电阻太小（过流），而恒流源怕负载电阻太大（把电流源顶进饱和区失去恒流能力）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-39-习题-9-19.s2.main", "speech": "(1b) 表达式：W7805 输出端与公共端间恒为 U撇O等于5,V 加在电阻 R 上，负载电流。IO 等于 R分之U撇O + IW 约等于 R分之5;V(当 IW 忽略时)。(2b) 数值与最大负载电阻：IO 等于 50分之5 等于 0点10,A 等于 100,mA。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-39-习题-9-19.s2.explain", "speech": "一步步扣压降：20,V - 3,V(芯片压差) - 5,V(采样电阻) 等于 12,V 留给负载，逻辑清清楚楚。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-41-真题-2020开卷-一4.s1.main", "speech": "桥式全波整流（无滤波电容）输出电压平均值：UO 等于 0点9 U2 等于 0点9 乘以 20,V 等于 18,V。负载电流平均值：IO 等于 RL分之UO 等于 90欧姆分之18,V 等于 0点2,A。四管两两轮流导通半个周期，流过每个二极管的平均电流。ID 等于 2分之1 IO 等于 2分之1乘以 0点2,A 等于 0点1,A(或 100,mA)。每个二极管截止时承受的最大反向峰值电压（等于副边峰值，桥式无 乘以 2。）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-41-真题-2020开卷-一4.s1.explain", "speech": "两大经典防错： 别忘把 IO等于0点2,A 除以 2 得单管 ID等于0点1,A。桥式整流的耐压是 根号下2U2（只有中心抽头双半波和电容滤波倍压电路才是 2根号下2U2）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-42-真题-2020闭卷A-八.s1.main", "speech": "（1）该电路是一个直流稳压电源（或具有放大环节的串联型直流稳压）电路。大容量电容 C1（2000）的作用是滤波（滤除桥式整流后的脉动交流成分，平滑输出直流电压）。（2）稳压管 DZ（与 R3 配合）的作用是提供稳定的基准电压 UZ 等于 6,V。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-42-真题-2020闭卷A-八.s1.explain", "speech": "注意看清图中 R3 是从稳定后的输出端 B（而非脉动的输入端 A）取电供给稳压管 DZ，这能进一步削弱电网波动对基准电压的影响（提高稳压系数）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-42-真题-2020闭卷A-八.s2.main", "speech": "（3） A 点电压（桥式整流电容滤波正常带载输出）。UA 约等于 1点2 V2 等于 1点2 乘以 15,V 等于 18,V。D 点与 C 点电压：稳压管稳定工作在 6,V，故 UD 等于 UZ 等于 6,V。运放经调整管 T1 构成深度电压串联负反馈，由虚短得：UC 等于 UD 等于 6,V。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-42-真题-2020闭卷A-八.s2.explain", "speech": "考场最稳四步顺序：先锁死最铁的 UD 等于 6,V ，推出 UC 等于 6,V，反推 UB 等于 9点6,V，再由 UA 等于 1点2 V2 等于 18,V 一减得 V CE1 等于 8点4,V。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-42-真题-2020闭卷A-八.s3.main", "speech": "（4）总取样电阻 R1 + RP + R2 等于 1 + 1 + 2 等于 4千欧 恒定。当 RP 滑臂移至最上端（下分压电阻最大为 RP + R2 等于 3千欧，取样比最大，输出电压最小）。V o 等于 3分之4乘以 6,V 等于 8,V。当 RP 滑臂移至最下端（下分压电阻最小为 R2 等于 2千欧，取样比最小，输出电压最大）。V o 等于 2分之4乘以 6,V 等于 12,V。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-42-真题-2020闭卷A-八.s3.explain", "speech": "千万别把滑臂上下方向背反。口诀：“滑片往上走，采样吃得多，输出反而小（8,V）。滑片往下走，采样吃得少，输出往上涨（12,V）。”。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-43-变形-9-4-作业PPT母题.s1.main", "speech": "（1）C1 虚焊开路后，A 点退化为纯桥式全波整流脉动电压，其平均值由 1点2 V2 等于 18,V 跌落至。U A(AV) 等于 0点9 V2 等于 0点9 乘以 15,V 等于 13点5,V。能否继续稳定输出 9点6,V？不能。致命陷阱不在于平均值 13点5,V 大于 9点6,V，而在于无滤波电容时全波整流瞬时电压 uA(t) 等于 15根号下2正弦欧米伽 t 每半个周期都会跌落到 0,V。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-43-变形-9-4-作业PPT母题.s1.explain", "speech": "一针见血破除只比平均值的思维盲区：线性串联稳压正常工作要求输入电压的“瞬时最低波谷值”恒大于 UO + U CES1。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-43-变形-9-4-作业PPT母题.s2.main", "speech": "（2）C1 完好但一只整流管开路时，桥式整流退化为单相半波整流电容滤波，正常带载下 A 点平均电压由 1点2 V2 等于 18,V 下降至。U撇A 约等于 1点0 V2 等于 15,V。且放电间隔由 T除以2 等于 10,ms 加倍为 T 等于 20,ms，波谷跌落加深一倍。当输出调至上限 12,V 挡且带大负载时，A 点波谷极易跌破 12,V + U CES1(约等于 13约等于 14,V)，导致高输出电压挡位下调整管进入饱和区，输出混入 50,Hz 工频纹波、带载稳压能力下降。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-43-变形-9-4-作业PPT母题.s2.explain", "speech": "老师 PPT 17 必背五系数串珠：空载 根号下2V2(1点41)、全波滤波带载 1点2V2、半波滤波带载 1点0V2、纯全波无滤波 0点9V2、纯半波无滤波 0点45V2。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}];
 const AUDIO_MAP = {"Q1.main":"audio/ch09/Q1.main.mp3","Q1.explain":"audio/ch09/Q1.explain.mp3","Q1.trap":"audio/ch09/Q1.trap.mp3","Q2.main":"audio/ch09/Q2.main.mp3","Q2.explain":"audio/ch09/Q2.explain.mp3","Q2.trap":"audio/ch09/Q2.trap.mp3","Q3.main":"audio/ch09/Q3.main.mp3","Q3.explain":"audio/ch09/Q3.explain.mp3","Q3.trap":"audio/ch09/Q3.trap.mp3","Q4.main":"audio/ch09/Q4.main.mp3","Q4.explain":"audio/ch09/Q4.explain.mp3","Q4.trap":"audio/ch09/Q4.trap.mp3","K9.1.main":"audio/ch09/K9.1.main.mp3","K9.1.explain":"audio/ch09/K9.1.explain.mp3","K9.1.trap":"audio/ch09/K9.1.trap.mp3","K9.2.main":"audio/ch09/K9.2.main.mp3","K9.2.explain":"audio/ch09/K9.2.explain.mp3","K9.2.trap":"audio/ch09/K9.2.trap.mp3","K9.3.main":"audio/ch09/K9.3.main.mp3","K9.3.explain":"audio/ch09/K9.3.explain.mp3","K9.3.trap":"audio/ch09/K9.3.trap.mp3","K9.4.main":"audio/ch09/K9.4.main.mp3","K9.4.explain":"audio/ch09/K9.4.explain.mp3","K9.4.trap":"audio/ch09/K9.4.trap.mp3","K9.5.main":"audio/ch09/K9.5.main.mp3","K9.5.explain":"audio/ch09/K9.5.explain.mp3","K9.5.trap":"audio/ch09/K9.5.trap.mp3","K9.6.main":"audio/ch09/K9.6.main.mp3","K9.6.explain":"audio/ch09/K9.6.explain.mp3","K9.6.trap":"audio/ch09/K9.6.trap.mp3","ch_review":"audio/ch09/ch_review.mp3","prob-1-自测题-9-一.s1.main":"audio/ch09/prob-1-_-9-_.s1.main.mp3","prob-1-自测题-9-一.s1.explain":"audio/ch09/prob-1-_-9-_.s1.explain.mp3","prob-2-习题-9-1.s1.main":"audio/ch09/prob-2-_-9-1.s1.main.mp3","prob-2-习题-9-1.s1.explain":"audio/ch09/prob-2-_-9-1.s1.explain.mp3","prob-3-思考题-9-2-1.s1.main":"audio/ch09/prob-3-_-9-2-1.s1.main.mp3","prob-3-思考题-9-2-1.s1.explain":"audio/ch09/prob-3-_-9-2-1.s1.explain.mp3","prob-4-思考题-9-3-1.s1.main":"audio/ch09/prob-4-_-9-3-1.s1.main.mp3","prob-4-思考题-9-3-1.s1.explain":"audio/ch09/prob-4-_-9-3-1.s1.explain.mp3","prob-5-习题-9-3.s1.main":"audio/ch09/prob-5-_-9-3.s1.main.mp3","prob-5-习题-9-3.s1.explain":"audio/ch09/prob-5-_-9-3.s1.explain.mp3","prob-6-自测题-9-二.s1.main":"audio/ch09/prob-6-_-9-_.s1.main.mp3","prob-6-自测题-9-二.s1.explain":"audio/ch09/prob-6-_-9-_.s1.explain.mp3","prob-7-习题-9-9.s1.main":"audio/ch09/prob-7-_-9-9.s1.main.mp3","prob-7-习题-9-9.s1.explain":"audio/ch09/prob-7-_-9-9.s1.explain.mp3","prob-8-例-9-2-1.s1.main":"audio/ch09/prob-8-_-9-2-1.s1.main.mp3","prob-8-例-9-2-1.s1.explain":"audio/ch09/prob-8-_-9-2-1.s1.explain.mp3","prob-9-例-9-2-2.s1.main":"audio/ch09/prob-9-_-9-2-2.s1.main.mp3","prob-9-例-9-2-2.s1.explain":"audio/ch09/prob-9-_-9-2-2.s1.explain.mp3","prob-10-习题-9-5.s1.main":"audio/ch09/prob-10-_-9-5.s1.main.mp3","prob-10-习题-9-5.s1.explain":"audio/ch09/prob-10-_-9-5.s1.explain.mp3","prob-11-课堂例-9-桥式整流电容滤波选型.s1.main":"audio/ch09/prob-11-_-9-_.s1.main.mp3","prob-11-课堂例-9-桥式整流电容滤波选型.s1.explain":"audio/ch09/prob-11-_-9-_.s1.explain.mp3","prob-11-课堂例-9-桥式整流电容滤波选型.s2.main":"audio/ch09/prob-11-_-9-_.s2.main.mp3","prob-11-课堂例-9-桥式整流电容滤波选型.s2.explain":"audio/ch09/prob-11-_-9-_.s2.explain.mp3","prob-12-例-9-3-1.s1.main":"audio/ch09/prob-12-_-9-3-1.s1.main.mp3","prob-12-例-9-3-1.s1.explain":"audio/ch09/prob-12-_-9-3-1.s1.explain.mp3","prob-13-习题-9-6.s1.main":"audio/ch09/prob-13-_-9-6.s1.main.mp3","prob-13-习题-9-6.s1.explain":"audio/ch09/prob-13-_-9-6.s1.explain.mp3","prob-14-习题-9-7.s1.main":"audio/ch09/prob-14-_-9-7.s1.main.mp3","prob-14-习题-9-7.s1.explain":"audio/ch09/prob-14-_-9-7.s1.explain.mp3","prob-14-习题-9-7.s2.main":"audio/ch09/prob-14-_-9-7.s2.main.mp3","prob-14-习题-9-7.s2.explain":"audio/ch09/prob-14-_-9-7.s2.explain.mp3","prob-15-习题-9-8.s1.main":"audio/ch09/prob-15-_-9-8.s1.main.mp3","prob-15-习题-9-8.s1.explain":"audio/ch09/prob-15-_-9-8.s1.explain.mp3","prob-16-习题-9-10.s1.main":"audio/ch09/prob-16-_-9-10.s1.main.mp3","prob-16-习题-9-10.s1.explain":"audio/ch09/prob-16-_-9-10.s1.explain.mp3","prob-17-变形-9-1.s1.main":"audio/ch09/prob-17-_-9-1.s1.main.mp3","prob-17-变形-9-1.s1.explain":"audio/ch09/prob-17-_-9-1.s1.explain.mp3","prob-18-思考题-9-4-1.s1.main":"audio/ch09/prob-18-_-9-4-1.s1.main.mp3","prob-18-思考题-9-4-1.s1.explain":"audio/ch09/prob-18-_-9-4-1.s1.explain.mp3","prob-19-例-9-4-1.s1.main":"audio/ch09/prob-19-_-9-4-1.s1.main.mp3","prob-19-例-9-4-1.s1.explain":"audio/ch09/prob-19-_-9-4-1.s1.explain.mp3","prob-20-例-9-4-2.s1.main":"audio/ch09/prob-20-_-9-4-2.s1.main.mp3","prob-20-例-9-4-2.s1.explain":"audio/ch09/prob-20-_-9-4-2.s1.explain.mp3","prob-21-习题-9-11.s1.main":"audio/ch09/prob-21-_-9-11.s1.main.mp3","prob-21-习题-9-11.s1.explain":"audio/ch09/prob-21-_-9-11.s1.explain.mp3","prob-22-自测题-9-四.s1.main":"audio/ch09/prob-22-_-9-_.s1.main.mp3","prob-22-自测题-9-四.s1.explain":"audio/ch09/prob-22-_-9-_.s1.explain.mp3","prob-23-习题-9-12.s1.main":"audio/ch09/prob-23-_-9-12.s1.main.mp3","prob-23-习题-9-12.s1.explain":"audio/ch09/prob-23-_-9-12.s1.explain.mp3","prob-24-变形-9-2.s1.main":"audio/ch09/prob-24-_-9-2.s1.main.mp3","prob-24-变形-9-2.s1.explain":"audio/ch09/prob-24-_-9-2.s1.explain.mp3","prob-25-习题-9-2.s1.main":"audio/ch09/prob-25-_-9-2.s1.main.mp3","prob-25-习题-9-2.s1.explain":"audio/ch09/prob-25-_-9-2.s1.explain.mp3","prob-26-习题-9-4.s1.main":"audio/ch09/prob-26-_-9-4.s1.main.mp3","prob-26-习题-9-4.s1.explain":"audio/ch09/prob-26-_-9-4.s1.explain.mp3","prob-27-思考题-9-5-1.s1.main":"audio/ch09/prob-27-_-9-5-1.s1.main.mp3","prob-27-思考题-9-5-1.s1.explain":"audio/ch09/prob-27-_-9-5-1.s1.explain.mp3","prob-28-例-9-5-1.s1.main":"audio/ch09/prob-28-_-9-5-1.s1.main.mp3","prob-28-例-9-5-1.s1.explain":"audio/ch09/prob-28-_-9-5-1.s1.explain.mp3","prob-29-例-9-5-2.s1.main":"audio/ch09/prob-29-_-9-5-2.s1.main.mp3","prob-29-例-9-5-2.s1.explain":"audio/ch09/prob-29-_-9-5-2.s1.explain.mp3","prob-30-习题-9-15.s1.main":"audio/ch09/prob-30-_-9-15.s1.main.mp3","prob-30-习题-9-15.s1.explain":"audio/ch09/prob-30-_-9-15.s1.explain.mp3","prob-31-自测题-9-三.s1.main":"audio/ch09/prob-31-_-9-_.s1.main.mp3","prob-31-自测题-9-三.s1.explain":"audio/ch09/prob-31-_-9-_.s1.explain.mp3","prob-32-习题-9-13.s1.main":"audio/ch09/prob-32-_-9-13.s1.main.mp3","prob-32-习题-9-13.s1.explain":"audio/ch09/prob-32-_-9-13.s1.explain.mp3","prob-33-习题-9-14.s1.main":"audio/ch09/prob-33-_-9-14.s1.main.mp3","prob-33-习题-9-14.s1.explain":"audio/ch09/prob-33-_-9-14.s1.explain.mp3","prob-34-自测题-9-六.s1.main":"audio/ch09/prob-34-_-9-_.s1.main.mp3","prob-34-自测题-9-六.s1.explain":"audio/ch09/prob-34-_-9-_.s1.explain.mp3","prob-35-自测题-9-五.s1.main":"audio/ch09/prob-35-_-9-_.s1.main.mp3","prob-35-自测题-9-五.s1.explain":"audio/ch09/prob-35-_-9-_.s1.explain.mp3","prob-36-习题-9-17.s1.main":"audio/ch09/prob-36-_-9-17.s1.main.mp3","prob-36-习题-9-17.s1.explain":"audio/ch09/prob-36-_-9-17.s1.explain.mp3","prob-37-习题-9-16.s1.main":"audio/ch09/prob-37-_-9-16.s1.main.mp3","prob-37-习题-9-16.s1.explain":"audio/ch09/prob-37-_-9-16.s1.explain.mp3","prob-38-习题-9-18.s1.main":"audio/ch09/prob-38-_-9-18.s1.main.mp3","prob-38-习题-9-18.s1.explain":"audio/ch09/prob-38-_-9-18.s1.explain.mp3","prob-39-习题-9-19.s1.main":"audio/ch09/prob-39-_-9-19.s1.main.mp3","prob-39-习题-9-19.s1.explain":"audio/ch09/prob-39-_-9-19.s1.explain.mp3","prob-39-习题-9-19.s2.main":"audio/ch09/prob-39-_-9-19.s2.main.mp3","prob-39-习题-9-19.s2.explain":"audio/ch09/prob-39-_-9-19.s2.explain.mp3","prob-41-真题-2020开卷-一4.s1.main":"audio/ch09/prob-41-_-2020_-_4.s1.main.mp3","prob-41-真题-2020开卷-一4.s1.explain":"audio/ch09/prob-41-_-2020_-_4.s1.explain.mp3","prob-42-真题-2020闭卷A-八.s1.main":"audio/ch09/prob-42-_-2020_A-_.s1.main.mp3","prob-42-真题-2020闭卷A-八.s1.explain":"audio/ch09/prob-42-_-2020_A-_.s1.explain.mp3","prob-42-真题-2020闭卷A-八.s2.main":"audio/ch09/prob-42-_-2020_A-_.s2.main.mp3","prob-42-真题-2020闭卷A-八.s2.explain":"audio/ch09/prob-42-_-2020_A-_.s2.explain.mp3","prob-42-真题-2020闭卷A-八.s3.main":"audio/ch09/prob-42-_-2020_A-_.s3.main.mp3","prob-42-真题-2020闭卷A-八.s3.explain":"audio/ch09/prob-42-_-2020_A-_.s3.explain.mp3","prob-43-变形-9-4-作业PPT母题.s1.main":"audio/ch09/prob-43-_-9-4-_PPT_.s1.main.mp3","prob-43-变形-9-4-作业PPT母题.s1.explain":"audio/ch09/prob-43-_-9-4-_PPT_.s1.explain.mp3","prob-43-变形-9-4-作业PPT母题.s2.main":"audio/ch09/prob-43-_-9-4-_PPT_.s2.main.mp3","prob-43-变形-9-4-作业PPT母题.s2.explain":"audio/ch09/prob-43-_-9-4-_PPT_.s2.explain.mp3","studio.K9.1.main":"audio/ch09/studio.K9.1.main.mp3","studio.K9.2.main":"audio/ch09/studio.K9.2.main.mp3","studio.K9.3.main":"audio/ch09/studio.K9.3.main.mp3","studio.K9.4.main":"audio/ch09/studio.K9.4.main.mp3","studio.K9.5.main":"audio/ch09/studio.K9.5.main.mp3","studio.K9.6.main":"audio/ch09/studio.K9.6.main.mp3"};
 const STORE_KEY = "md_145ecd1880";
+const MEDIA_KEY = STORE_KEY + "_media";
+const MEDIA_EXTS = /\.(mp4|webm|mp3|m4a|wav)$/i;
+const MEDIA_BVID = /^BV[A-Za-z0-9]{10}$/;
+let mediaItems = [];
+let mediaSelected = { local: null, bili: null };
+let mediaObjectURL = null;
+let mediaPlaybackVersion = 0;
+let mediaPendingFile = null;
+let mediaBusy = false;
+
+function mediaChapterDir() {
+  if (!/^https?:$/.test(location.protocol)) return "";
+  try {
+    const parts = decodeURIComponent(location.pathname).split("/").filter(Boolean);
+    return parts.length === 3 && parts[1] === "实战微课" ? parts.slice(0, 2).join("/") : "";
+  } catch (_) { return ""; }
+}
+
+function mediaServerPath(url) {
+  try {
+    const directory = mediaChapterDir();
+    if (!directory || typeof url !== "string" || !url.startsWith("/") || url.startsWith("//")) return false;
+    const prefix = "/" + directory + "/_media/" + STORE_KEY + "/";
+    const decoded = decodeURIComponent(url);
+    return decoded.startsWith(prefix) && /^[a-f0-9]{32}\.(mp4|webm|mp3|m4a|wav)$/i.test(decoded.slice(prefix.length));
+  } catch (_) { return false; }
+}
+
+function mediaValidate(items) {
+  if (!Array.isArray(items)) return [];
+  const valid = new Map();
+  for (const item of items) {
+    if (!item || typeof item.id !== "string" || !/^[a-f0-9]{32}$/.test(item.id)) continue;
+    const base = { id: item.id, title: String(item.title || ""), note: String(item.note || "") };
+    if (item.kind === "bili" && MEDIA_BVID.test(item.bvid) && Number.isSafeInteger(item.page) && item.page > 0) {
+      valid.set(item.id, { ...base, kind: "bili", bvid: item.bvid, page: item.page });
+    } else if (item.kind === "local" && typeof item.filename === "string" && MEDIA_EXTS.test(item.filename) && (item.storage === "idb" || item.storage === "server")) {
+      valid.set(item.id, { ...base, kind: "local", storage: item.storage, filename: item.filename, size: Number(item.size) || 0, url: typeof item.url === "string" ? item.url : "" });
+    }
+  }
+  return [...valid.values()];
+}
+
+try { mediaItems = mediaValidate(JSON.parse(localStorage.getItem(MEDIA_KEY) || "[]")); } catch (_) {}
+
+function mediaSave(items) {
+  localStorage.setItem(MEDIA_KEY, JSON.stringify(items));
+  mediaItems = items;
+}
+
+function mediaStatus(message) { document.getElementById("mediaStatus").textContent = message; }
+
+function mediaID() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function mediaPing() {
+  if (!/^https?:$/.test(location.protocol)) return false;
+  try {
+    const response = await fetch("/api/media/ping", { cache: "no-store", signal: AbortSignal.timeout(2500) });
+    return response.ok && (await response.json()).ok === true && Boolean(mediaChapterDir());
+  } catch (_) { return false; }
+}
+
+function mediaDB(mode, action) {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("StudyMediaHubDB", 1);
+    request.onupgradeneeded = () => request.result.createObjectStore("files");
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      const tx = db.transaction("files", mode);
+      const result = action(tx.objectStore("files"));
+      tx.oncomplete = () => { db.close(); resolve(result.result); };
+      tx.onabort = tx.onerror = () => { db.close(); reject(tx.error || result.error); };
+    };
+  });
+}
+
+function mediaBlobKey(id) { return STORE_KEY + ":" + id; }
+
+async function mediaRequest(route, options) {
+  const response = await fetch("/api/media/" + route, options);
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw new Error(result.error || "媒体请求失败");
+  return result;
+}
+
+async function mediaDeleteBinary(item) {
+  if (item.storage === "idb") {
+    await mediaDB("readwrite", store => store.delete(mediaBlobKey(item.id)));
+  } else {
+    if (!mediaServerPath(item.url) || !await mediaPing()) throw new Error("请在原本地服务中删除此文件");
+    await mediaRequest("delete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: item.url }) });
+  }
+}
+
+function mediaStop(kind) {
+  const player = document.getElementById(kind === "local" ? "mediaLocalPlayer" : "mediaBiliPlayer");
+  player.querySelectorAll("video, audio").forEach(element => element.pause());
+  player.replaceChildren();
+  if (kind === "local") {
+    mediaPlaybackVersion++;
+    if (mediaObjectURL) URL.revokeObjectURL(mediaObjectURL);
+    mediaObjectURL = null;
+  }
+  mediaSelected[kind] = null;
+}
+
+function mediaParseBili(text) {
+  text = text.trim();
+  if (MEDIA_BVID.test(text)) return { bvid: text, page: 1 };
+  let url;
+  try { url = new URL(text); } catch (_) { throw new Error("请输入有效的 B 站视频链接或 BV 号"); }
+  if (!/^https?:$/.test(url.protocol) || !/(^|\.)bilibili\.com$/i.test(url.hostname)) throw new Error("请输入 B 站视频原页链接");
+  const match = url.pathname.match(/\/video\/(BV[A-Za-z0-9]{10})(?:\/|$)/);
+  const page = Number(url.searchParams.get("p") || "1");
+  if (!match || !Number.isSafeInteger(page) || page < 1) throw new Error("无法识别 BV 号或分 P");
+  return { bvid: match[1], page };
+}
+
+function mediaOriginal(item) { return `https://www.bilibili.com/video/${item.bvid}/?p=${item.page}`; }
+
+async function mediaPlay(item) {
+  mediaStop(item.kind);
+  const version = mediaPlaybackVersion;
+  if (item.kind === "bili") {
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://player.bilibili.com/player.html?bvid=${item.bvid}&page=${item.page}&high_quality=1&autoplay=0`;
+    iframe.title = item.title || item.bvid;
+    iframe.allow = "fullscreen; autoplay; encrypted-media; picture-in-picture";
+    iframe.allowFullscreen = true;
+    document.getElementById("mediaBiliPlayer").append(iframe);
+  } else {
+    let url;
+    if (item.storage === "server") {
+      if (!mediaServerPath(item.url) || !await mediaPing()) throw new Error("此文件位于原本地服务，请在电脑启动网站后使用");
+      url = item.url;
+    } else {
+      const blob = await mediaDB("readonly", store => store.get(mediaBlobKey(item.id)));
+      if (!blob) throw new Error("此设备没有备份对应的媒体文件，请重新上传");
+      if (version !== mediaPlaybackVersion) return;
+      url = mediaObjectURL = URL.createObjectURL(blob);
+    }
+    if (version !== mediaPlaybackVersion) return;
+    const player = document.createElement(/\.(mp4|webm)$/i.test(item.filename) ? "video" : "audio");
+    player.controls = true;
+    player.preload = "metadata";
+    player.src = url;
+    player.addEventListener("error", () => mediaStatus("无法播放此媒体，请检查文件是否存在以及浏览器是否支持其编码。"));
+    document.getElementById("mediaLocalPlayer").append(player);
+  }
+  mediaSelected[item.kind] = item.id;
+  mediaRender();
+}
+
+function mediaRender() {
+  for (const kind of ["local", "bili"]) {
+    const list = document.getElementById(kind === "local" ? "mediaLocalList" : "mediaBiliList");
+    list.replaceChildren();
+    const items = mediaItems.filter(item => item.kind === kind);
+    if (!items.length) list.textContent = kind === "local" ? "暂无音视频" : "暂无网课";
+    for (const item of items) {
+      const card = document.createElement("article");
+      card.className = "media-card" + (mediaSelected[kind] === item.id ? " active" : "");
+      const heading = document.createElement("strong");
+      heading.textContent = item.title || item.filename || item.bvid;
+      const meta = document.createElement("p");
+      meta.className = "media-meta";
+      meta.textContent = (kind === "local" ? `${item.filename} · ${(item.size / 1048576).toFixed(2)} MB · ${item.storage === "server" ? "电脑文件" : "浏览器存储"}` : `${item.bvid} · P${item.page}`) + (item.note ? "\n" + item.note : "");
+      const actions = document.createElement("div");
+      actions.className = "media-actions";
+      const button = (label, fn) => {
+        const b = document.createElement("button"); b.className = "pill-btn"; b.textContent = label;
+        b.onclick = async () => { try { await fn(); } catch (error) { mediaStatus(error.message); } };
+        actions.append(b);
+      };
+      button("切换播放", () => mediaPlay(item));
+      if (kind === "bili") {
+        const link = document.createElement("a"); link.className = "pill-btn"; link.href = mediaOriginal(item);
+        link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "↗ 去 B 站原页打开"; actions.append(link);
+      }
+      button("删除", async () => {
+        if (!confirm(`删除「${heading.textContent}」？${kind === "local" ? "对应的音视频文件也将删除。" : ""}`)) return;
+        if (kind === "local") await mediaDeleteBinary(item);
+        if (mediaSelected[kind] === item.id) mediaStop(kind);
+        mediaSave(mediaItems.filter(other => other.id !== item.id));
+        mediaRender(); mediaStatus("已删除");
+      });
+      card.append(heading, meta, actions); list.append(card);
+    }
+  }
+}
+
+function mediaInit() {
+  const fileInput = document.getElementById("mediaFile");
+  const drop = document.getElementById("mediaDrop");
+  const selectFile = file => {
+    mediaPendingFile = file;
+    drop.textContent = file ? file.name : "点击选择或拖入音视频（MP4 / WebM / MP3 / M4A / WAV）";
+  };
+  fileInput.addEventListener("change", () => selectFile(fileInput.files[0]));
+  drop.addEventListener("dragover", event => { event.preventDefault(); drop.classList.add("drag"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+  drop.addEventListener("drop", event => { event.preventDefault(); drop.classList.remove("drag"); selectFile(event.dataTransfer.files[0]); });
+  document.getElementById("mediaUploadForm").onsubmit = async event => {
+    event.preventDefault();
+    if (mediaBusy) return;
+    const file = mediaPendingFile;
+    if (!file || !file.size || !MEDIA_EXTS.test(file.name)) { mediaStatus("请选择有效的音视频文件"); return; }
+    mediaBusy = true;
+    const button = document.getElementById("mediaUploadBtn"); button.disabled = true;
+    const item = { id: mediaID(), kind: "local", filename: file.name, size: file.size,
+      title: document.getElementById("mediaTitle").value.trim() || file.name, note: document.getElementById("mediaNote").value.trim() };
+    try {
+      mediaStatus("正在保存音视频…");
+      if (await mediaPing()) {
+        const result = await mediaRequest("upload", { method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Chapter-Dir": encodeURIComponent(mediaChapterDir()), "X-Chapter-Key": STORE_KEY, "X-Filename": encodeURIComponent(file.name) }, body: file });
+        item.storage = "server"; item.url = result.url;
+      } else {
+        await mediaDB("readwrite", store => store.put(file, mediaBlobKey(item.id)));
+        item.storage = "idb";
+      }
+      try { mediaSave([...mediaItems, item]); } catch (error) { await mediaDeleteBinary(item); throw error; }
+      event.target.reset(); selectFile(null); mediaRender(); mediaStatus("音视频已保存");
+    } catch (error) { mediaStatus("保存失败：" + error.message); }
+    finally { mediaBusy = false; button.disabled = false; }
+  };
+  document.getElementById("mediaBiliForm").onsubmit = event => {
+    event.preventDefault();
+    try {
+      const info = mediaParseBili(document.getElementById("mediaBiliInput").value);
+      const item = { id: mediaID(), kind: "bili", ...info, title: document.getElementById("mediaBiliTitle").value.trim() || info.bvid, note: document.getElementById("mediaBiliNote").value.trim() };
+      mediaSave([...mediaItems, item]); event.target.reset(); mediaRender(); mediaStatus("网课已添加");
+    } catch (error) { mediaStatus(error.message); }
+  };
+  mediaRender();
+}
 
 let curView = "notes";
 let curFamily = "all";
 let curFilter = "all";
+let curWebSource = "all";
 let curIdx = 0;
 let isPlaying = false;
 let audioEl = null;
@@ -1725,7 +2014,8 @@ function exportUserData() {
     probState,
     knownTerms: [...knownTerms],
     askLogs,
-    askReportCache
+    askReportCache,
+    media: mediaItems
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
   const a = document.createElement("a");
@@ -1741,6 +2031,10 @@ function importUserData(file) {
   reader.onload = () => {
     try {
       const obj = JSON.parse(reader.result);
+      if (Array.isArray(obj.media) && obj.store_key === STORE_KEY) {
+        mediaSave(mediaValidate(obj.media));
+        mediaStop("local"); mediaStop("bili"); mediaRender();
+      }
       if (obj.userNotes && typeof obj.userNotes === "object") userNotes = obj.userNotes;
       if (obj.probState && typeof obj.probState === "object") probState = obj.probState;
       if (Array.isArray(obj.knownTerms)) knownTerms = new Set(obj.knownTerms);
@@ -2358,7 +2652,9 @@ function buildKnowledgeBacklinks() {
     const shortP = (m ? m[1] : stripTags(p.title || "").slice(0, 14)).trim();
     const kSteps = {};
     for (const st of (p.steps || [])) {
-      const stepLbl = stripTags(st.step || "").trim();
+      // 标签已由 Markdown 层转义。先还原比较符，再交给 escapeAttr 统一转义。
+      const stepLbl = stripTags(st.step || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+        .replace(/&amp;/g, "&").replace(/\*\*/g, "").trim();
       for (const ref of (st.refs || [])) {
         const code = (ref || "").trim().split(/\s+/)[0];
         if (code && code.startsWith("K")) {
@@ -2535,6 +2831,7 @@ function renderNotes() {
           <div class="grid-4">
             <div class="cell cell-id">
               <span class="k-tag">${r.code}</span><br>${r.topic}
+              ${PAGE_DATA.study_k_priority?.[r.code]?.level ? (()=>{const p=PAGE_DATA.study_k_priority[r.code];return `<div style="margin-top:6px;color:#9a3412;font-size:12px;font-weight:700">${p.level==="S"?"🔥 重中之重":"优先练"} · ${p.syllabus?"考纲关联 · ":""}网课 ${p.web.length} · 课堂题 ${p.classroom.length} · 作业 ${p.homework.length}${p.ppt_knowledge?" · PPT/课堂知识点":""}${p.reuse?`<br>🔁 ${p.real_count} 道真实题 · ${p.families} 个家族`:""}</div>`;})():""}
               <div><span class="card-badge" data-card-badge="${r.code}">${cardBadgeTxt}</span></div>
               <div><button class="inline-ask-btn" onclick="event.stopPropagation();askAboutKnowledge('${safeKCode}')" title="针对这条知识点直接向 AI 追问">🙋 追问此点</button></div>
               ${(r.ref_ids && r.ref_ids.length) ? `<div><button class="ref-page-btn" onclick="event.stopPropagation();openRefPageWin(${JSON.stringify(r.ref_ids).replace(/"/g, '&quot;')},'${safeKCode}')" title="点击查看课本原页/PPT核验图（含电路图局部裁剪）">📄 原书/PPT (${r.ref_ids.length})</button></div>` : ""}
@@ -2766,15 +3063,22 @@ function renderCompareTable(fam) {
 }
 
 function _probCats(p) {
-  if (Array.isArray(p.categories) && p.categories.length) return p.categories;
-  return [p.category || "example"];
+  const cats = Array.isArray(p.categories) && p.categories.length ? [...p.categories] : [p.category || "example"];
+  if (_isRealProb(p) && (p.tags || []).some(t => t === "网课" || t === "网课补充")) cats.push("web_original");
+  if ((p.tags || []).includes("网课变形")) cats.push("web_variant");
+  if (p.study_priority?.level === "S") cats.push("key_web");
+  if (p.study_priority?.reuse) cats.push("reuse_core");
+  return [...new Set(cats)];
 }
 
 function renderFilterBar() {
   renderFamilyBar();
-  const probs = (PAGE_DATA.problems || []).filter(p => curFamily === "all" || p.family === curFamily);
+  const familyProbs = (PAGE_DATA.problems || []).filter(p => curFamily === "all" || p.family === curFamily);
+  const probs = familyProbs.filter(p => curWebSource === "all" || _probCats(p).includes(curWebSource));
   const counts = { all: probs.length, wrong: 0 };
   const catOrder = [
+    ["key_web", "重中之重"],
+    ["reuse_core", "高频复用"],
     ["fill", "填空题"],
     ["mcq", "选择题"],
     ["short", "简答/证明题"],
@@ -2796,7 +3100,11 @@ function renderFilterBar() {
     if (probState[p.anchor] === "wrong") counts.wrong++;
   }
 
-  let html = `<button class="fbtn ${curFilter === 'all' ? 'on' : ''}" onclick="setFilter('all')">全部 (${counts.all})</button>`;
+  let html = "";
+  if ((PAGE_DATA.problems || []).some(p=>_probCats(p).includes("web_original") || _probCats(p).includes("web_variant"))) {
+    html += [["all","全部来源"],["web_original","网课原题"],["web_variant","网课变形"]].map(([id,label])=>`<button class="fbtn ${curWebSource===id?"on":""}" onclick="curWebSource='${id}';renderQuiz()">${label}</button>`).join("") + "<br>";
+  }
+  html += `<button class="fbtn ${curFilter === 'all' ? 'on' : ''}" onclick="setFilter('all')">全部题型 (${counts.all})</button>`;
   for (const [k, label] of catOrder) {
     if (counts[k] > 0) {
       html += `<button class="fbtn ${curFilter === k ? 'on' : ''}" onclick="setFilter('${k}')">${label} (${counts[k]})</button>`;
@@ -2824,13 +3132,14 @@ function renderQuiz() {
   const fams = (PAGE_DATA.families || []).filter(f => curFamily === "all" || f.id === curFamily);
   const probs = (PAGE_DATA.problems || []).filter(p => {
     if (curFamily !== "all" && p.family !== curFamily) return false;
+    if (curWebSource !== "all" && !_probCats(p).includes(curWebSource)) return false;
     if (curFilter === "all") return true;
     if (curFilter === "wrong") return probState[p.anchor] === "wrong";
     return _probCats(p).includes(curFilter);
   });
 
   let html = "";
-  if (curFilter === "all" && fams.length) {
+  if (curFilter === "all" && curWebSource === "all" && fams.length) {
     for (const f of fams) html += renderCompareTable(f);
   }
 
@@ -2852,7 +3161,7 @@ function renderQuiz() {
     const stVal = probState[p.anchor] || "";
     const isVar = p.is_variant || p.category === "variant";
     const cardCls = "prob-card" + (isVar ? " is-variant" : "") + (stVal === "wrong" ? " is-wrong" : (stVal === "done" ? " is-done" : ""));
-    const tagsHtml = (p.tags || []).map(renderTag).join(" ");
+    const tagsHtml = (p.study_priority?.level === "S" ? renderTag(p.study_priority.label)+" " : "") + (p.tags || []).map(renderTag).join(" ");
     const firstCue = ENABLE_AUDIO ? getProblemFirstCueId(p) : "";
     const playBtn = firstCue ? `<button class="pact-btn play-p" onclick="playCueById('${firstCue}')">🔊 听本题</button>` : "";
     const varBanner = p.variant_diff ? `<div class="var-banner"><strong>🔀 相对母题变动：</strong>${decorateTerms(p.variant_diff)}</div>` : "";
@@ -3020,6 +3329,7 @@ function _getDrillFilteredProbs() {
   return list.filter(p => {
     const st = probState[p.anchor] || "";
     const tier = p.priority_tier || (_isRealProb(p) ? "tier3_book" : "tier4_var");
+    if (["web_original","web_variant","key_web","reuse_core"].includes(drillFilter)) return _probCats(p).includes(drillFilter);
     if (drillFilter === "real_all") return tier !== "tier4_var";
     if (drillFilter === "tier1_core") return tier === "tier1_core" || tier === "tier2_exam";
     if (drillFilter === "all") return true;
@@ -3035,6 +3345,10 @@ function _getDrillFilteredProbs() {
 function renderDrillFilterBar() {
   const all = PAGE_DATA.problems || [];
   const cnt = {
+    key_web: all.filter(p => _probCats(p).includes("key_web")).length,
+    reuse_core: all.filter(p => _probCats(p).includes("reuse_core")).length,
+    web_original: all.filter(p => _probCats(p).includes("web_original")).length,
+    web_variant: all.filter(p => _probCats(p).includes("web_variant")).length,
     tier1_core: all.filter(p => p.priority_tier === "tier1_core" || p.priority_tier === "tier2_exam").length,
     real_all: all.filter(p => _isRealProb(p)).length,
     exercise: all.filter(p => (p.priority_tier || "tier3_book") === "tier3_book" && !p.is_concept_q && _isRealProb(p)).length,
@@ -3045,6 +3359,10 @@ function renderDrillFilterBar() {
     all: all.length,
   };
   const items = [
+    ["key_web", `🔥 重中之重 (${cnt.key_web})`, "tier1"],
+    ["reuse_core", `🔁 高频复用 (${cnt.reuse_core})`, "tier1"],
+    ["web_original", `网课原题 (${cnt.web_original})`, ""],
+    ["web_variant", `网课变形 (${cnt.web_variant})`, ""],
     ["tier1_core", `🔥 课堂例题+作业+真题 (${cnt.tier1_core})`, "tier1"],
     ["real_all", `📘 全部原题 (${cnt.real_all})`, ""],
     ["exercise", `✍️ 课本计算/作图题 (${cnt.exercise})`, ""],
@@ -3277,9 +3595,9 @@ function renderDrill() {
     const cardCls = "drill-card" + (stVal === "wrong" ? " is-wrong" : (stVal === "done" ? " is-done" : ""));
     const displayTitle = (stage >= 2) ? p.title : (p.clean_title || p.title);
     const cleanTags = p.clean_tags || ["练习题"];
-    const dTagsHtml = (stage >= 2)
+    const dTagsHtml = (p.study_priority?.level === "S" ? `<span class="dtag t-core">${escapeAttr(p.study_priority.label)}</span> ` : "") + ((stage >= 2)
       ? (p.tags || []).map(renderTag).join(" ")
-      : cleanTags.map(t => `<span class="${_drillTagClass(t)}">${escapeAttr(t)}</span>`).join(" ");
+      : cleanTags.map(t => `<span class="${_drillTagClass(t)}">${escapeAttr(t)}</span>`).join(" "));
     const hasRefs = p.ref_ids && p.ref_ids.length && (p.ref_ids.some(id => (PAGE_DATA.ref_pages || {})[id]));
     const refOpen = !!(drillRefOpenMap[p.anchor] && drillRefOpenMap[p.anchor].open);
     const hasOwnSvg = !!(p.fig_id && !p.is_concept_fig && SVG_MAP[p.fig_id]);
@@ -3403,6 +3721,7 @@ window.addEventListener("keydown", (ev) => {
 
 function switchView(v) {
   if (v !== "board") studio.leave();
+  if (curView === "media" && v !== "media") { mediaStop("local"); mediaStop("bili"); mediaRender(); }
   curView = v;
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("on", b.dataset.view === v));
   document.getElementById("v-notes").classList.toggle("on", v === "notes");
@@ -3410,6 +3729,12 @@ function switchView(v) {
   document.getElementById("v-quiz").classList.toggle("on", v === "quiz");
   const vDrill = document.getElementById("v-drill");
   if (vDrill) vDrill.classList.toggle("on", v === "drill");
+  document.getElementById("v-media").classList.toggle("on", v === "media");
+  if (v === "media") {
+    if (isPlaying && audioEl) { audioEl.pause(); isPlaying = false; updatePlayBtn(); }
+    mediaRender();
+    mediaPing().then(online => { if (curView === "media") mediaStatus(online ? "本地服务已连接 · 上传到电脑" : "静态网页 · 音视频保存在当前浏览器，笔记备份仅包含媒体列表"); });
+  }
   if (v === "drill") {
     if (isPlaying && audioEl) { try { audioEl.pause(); isPlaying = false; updatePlayBtn(); } catch (e) {} }
     renderDrill();
@@ -3434,6 +3759,8 @@ function toggleCompact() {
 
 function _renderMathOffline(el) {
   if (!el || !window.katex || typeof window.katex.renderToString !== "function") return;
+  // 断网时没有 KaTeX 样式表，浏览器原生 MathML 可避免重复公式和根号 SVG 溢出。
+  const nativeMath = "MathMLElement" in window && !document.querySelector('link[href*="katex.min.css"]')?.sheet;
   const skipTags = new Set(["SCRIPT", "STYLE", "TEXTAREA", "CODE", "PRE", "NOSCRIPT", "OPTION"]);
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
   const nodes = [];
@@ -3464,6 +3791,7 @@ function _renderMathOffline(el) {
         try {
           const holder = document.createElement("span");
           holder.innerHTML = window.katex.renderToString(tex, {
+            output: nativeMath ? "mathml" : "htmlAndMathml",
             displayMode: isDisplay,
             throwOnError: false,
             strict: "ignore"
@@ -10295,6 +10623,7 @@ const studio = (() => {
 
 /* 初始化 */
 window.addEventListener("DOMContentLoaded", () => {
+  mediaInit();
   document.getElementById("chTitle").textContent = PAGE_DATA.title || "";
   document.getElementById("chSub").textContent = PAGE_DATA.subtitle || "";
   document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));

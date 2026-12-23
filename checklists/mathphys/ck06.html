@@ -103,7 +103,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 </div>
 </nav>
 
-<header class="page-header"><h1>数学物理方法 · 第6章 傅里叶级数和傅里叶积分变换</h1><span>共 84 项 ｜ 配图 8 张 ｜ 完成 <span id="done">___</span> / 84 ｜ 日期 ______</span></header>
+<header class="page-header"><h1>数学物理方法 · 第6章 傅里叶级数和傅里叶积分变换</h1><span>共 86 项 ｜ 配图 8 张 ｜ 完成 <span id="done">___</span> / 86 ｜ 日期 ______</span></header>
 <div class="content">
 <section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
 <table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
@@ -212,6 +212,10 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-46-独立变形-6-5" aria-label="完成 【独立变形 6-5】绘制周期三角波的离散频谱柱状图"></td><td><strong class="item-title">【独立变形 6-5】绘制周期三角波的离散频谱柱状图</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="stem">　已知例 6.1 中周期为 $2l$、峰高为 $H$ 的三角波展开为 $f(x)=\dfrac{H}{2}-\dfrac{4H}{\pi^2}\displaystyle\sum_{k=0}^{+\infty}\dfrac{1}{(2k+1)^2}\cos\dfrac{(2k+1)\pi x}{l}$。试在以频率 $\nu$ 为横轴、振幅 $\lvert a_n\rvert$ 为纵轴的坐标系中，画出前 5 阶谐频（含直流分量 $\nu=0$ 至 $5\nu_0$）的离散频谱柱状图。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-47-跨点组合-6-5" aria-label="完成 【跨点组合 6-5】绘制留数法傅里叶逆变换的复平面围线图"></td><td><strong class="item-title">【跨点组合 6-5】绘制留数法傅里叶逆变换的复平面围线图</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a><a class="fig-ref" href="#fig-8">[图8]</a></span><span class="stem">　针对习题 6-7(3) 中的傅里叶逆变换积分 $f(x)=\dfrac{1}{\sqrt{2\pi}}\displaystyle\int_{-\infty}^{+\infty}\dfrac{i\omega\,e^{i\omega x}}{(\beta+i\omega)(\alpha^2+\omega^2)}\mathrm d\omega$（设 $0&lt;\alpha&lt;\beta$），试在复 $\omega$ 平面上分别画出 $x&gt;0$ 与 $x&lt;0$ 两种情况下的积分闭合围线、箭头走向及所有极点的精确位置。</span></td><td class="note"></td></tr>
 </tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">其他练习</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-48-EXT-H2-四-4" aria-label="完成 【EXT-H2 四-4】"></td><td><strong class="item-title">【EXT-H2 四-4】</strong><span class="stem">　试求函数 $f(x)=\begin{cases}1-\lvert x\rvert,&amp;\lvert x\rvert\le1\\0,&amp;\lvert x\rvert&gt;1\end{cases}$ 的傅里叶变换。按外卷非对称归一化和本教材归一化分别给答案。 · <strong>出处</strong>：参考试卷/7afb14d4ce0cb2195d811983d64533a7.jpg（非本班真题）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-49-EXT-H1-三" aria-label="完成 【EXT-H1 三】"></td><td><strong class="item-title">【EXT-H1 三】</strong><span class="stem">　证明 $\int_{-l}^l e^{i(k_n-k_m)x}dx=2l\delta_{mn}$，其中 $k_n=n\pi/l,\ k_m=m\pi/l$（$m,n=0,1,2,\dots$）。 · <strong>出处</strong>：参考试卷/a00605c78e10509759f44d3f841c7281.jpg（非本班真题）。</span></td><td class="note"></td></tr>
+</tbody></table>
 </section>
 </div>
 <section id="figures-section"><h2>附录 · 本章核心配图集（共 8 图 / 8 框，单框 ≤ 4 子图）</h2><div class="fig-grid">
@@ -254,12 +258,12 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <rect x="418" y="62" width="382" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
       <text x="432" y="86" class="ttl" fill="#1e3a8a">(b) 周期 2l 傅里叶系数与复指数形式</text>
       <rect x="440" y="106" width="338" height="196" class="badge"/>
-      <text x="454" y="134" class="val">a_n = (1/l) ∫[-l,l] f(x) cos(nπx/l) dx</text>
-      <text x="454" y="164" class="red">b_n = (1/l) ∫[-l,l] f(x) sin(nπx/l) dx</text>
-      <text x="454" y="196" class="grn">复指数式：f(x) = Σ[-∞,∞] c_n e^(inπx/l)</text>
-      <text x="454" y="224" class="grn">c_n = (1/2l) ∫[-l,l] f(x) e^(-inπx/l) dx</text>
+      <text x="454" y="134" class="val">a<tspan dy="3" font-size="72%">n</tspan><tspan dy="-3">​</tspan> = (1/l) ∫[-l,l] f(x) cos(nπx/l) dx</text>
+      <text x="454" y="164" class="red">b<tspan dy="3" font-size="72%">n</tspan><tspan dy="-3">​</tspan> = (1/l) ∫[-l,l] f(x) sin(nπx/l) dx</text>
+      <text x="454" y="196" class="grn">复指数式：f(x) = Σ[-∞,∞] c<tspan dy="3" font-size="72%">n</tspan><tspan dy="-3">​</tspan> e^(inπx/l)</text>
+      <text x="454" y="224" class="grn">c<tspan dy="3" font-size="72%">n</tspan><tspan dy="-3">​</tspan> = (1/2l) ∫[-l,l] f(x) e^(-inπx/l) dx</text>
       <text x="454" y="258" class="org">帕塞瓦尔恒等式（能量守恒）：</text>
-      <text x="454" y="284" class="sub">(1/l)∫|f|²dx = a0²/2 + Σ(a_n² + b_n²)</text>
+      <text x="454" y="284" class="sub">(1/l)∫|f|²dx = a0²/2 + Σ(a<tspan dy="3" font-size="72%">n</tspan><tspan dy="-3">​</tspan>² + b<tspan dy="3" font-size="72%">n</tspan><tspan dy="-3">​</tspan>²)</text>
     
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K1.1, K1.3 ｜ 题目：例 6.1, 习题 6-2, 独立变形 6-5</div></figure>
@@ -287,7 +291,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <rect x="0" y="0" width="820" height="50" fill="#f8fafc"/><line x1="0" y1="50" x2="820" y2="50" stroke="#cbd5e1" stroke-width="1.2"/><text x="16" y="23" class="ttl">半区间 [0, l] 奇延拓（正弦级数）与偶延拓（余弦级数）对比</text><text x="16" y="42" class="sub">看清端点与对称性：奇延拓对称原点只留 sin，偶延拓对称纵轴只留 cos</text><g data-part="extension_compare" data-focus="extension_compare">
 
       <rect x="20" y="62" width="380" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="34" y="86" class="ttl" fill="#1e3a8a">(a) 奇延拓 → 纯正弦级数 (a_n ≡ 0)（图 6.2）</text>
+      <text x="34" y="86" class="ttl" fill="#1e3a8a">(a) 奇延拓 → 纯正弦级数 (a<tspan dy="3" font-size="72%">n</tspan><tspan dy="-3">​</tspan> ≡ 0)（图 6.2）</text>
       <line x1="45" y1="205" x2="375" y2="205" class="axis" marker-end="url(#f2_fig_ch6_odd_even_ext_arr)"/>
       <line x1="210" y1="290" x2="210" y2="105" class="axis" marker-end="url(#f2_fig_ch6_odd_even_ext_arr)"/>
       <!-- [0,l]原函数(实线) -->
@@ -296,10 +300,10 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <line x1="210" y1="205" x2="110" y2="275" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6,3"/>
       <text x="275" y="135" class="val">原定义 [0, l]</text>
       <text x="80" y="265" class="red">奇延拓 [-l, 0]</text>
-      <text x="34" y="310" class="red">b_n = (2/l) ∫[0,l] f(x) sin(nπx/l) dx</text>
+      <text x="34" y="310" class="red">b<tspan dy="3" font-size="72%">n</tspan><tspan dy="-3">​</tspan> = (2/l) ∫[0,l] f(x) sin(nπx/l) dx</text>
 
       <rect x="418" y="62" width="382" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="432" y="86" class="ttl" fill="#1e3a8a">(b) 偶延拓 → 纯余弦级数 (b_n ≡ 0)（图 6.3）</text>
+      <text x="432" y="86" class="ttl" fill="#1e3a8a">(b) 偶延拓 → 纯余弦级数 (b<tspan dy="3" font-size="72%">n</tspan><tspan dy="-3">​</tspan> ≡ 0)（图 6.3）</text>
       <line x1="445" y1="235" x2="775" y2="235" class="axis" marker-end="url(#f2_fig_ch6_odd_even_ext_arr)"/>
       <line x1="610" y1="290" x2="610" y2="105" class="axis" marker-end="url(#f2_fig_ch6_odd_even_ext_arr)"/>
       <!-- [0,l]原函数 -->
@@ -308,7 +312,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <line x1="610" y1="235" x2="510" y2="145" stroke="#15803d" stroke-width="2.6" stroke-dasharray="6,3"/>
       <text x="675" y="142" class="val">原定义 [0, l]</text>
       <text x="465" y="142" class="grn">偶延拓 [-l, 0]</text>
-      <text x="432" y="310" class="grn">a_n = (2/l) ∫[0,l] f(x) cos(nπx/l) dx (别忘 a0/2!)</text>
+      <text x="432" y="310" class="grn">a<tspan dy="3" font-size="72%">n</tspan><tspan dy="-3">​</tspan> = (2/l) ∫[0,l] f(x) cos(nπx/l) dx (别忘 a0/2!)</text>
     
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K1.5 ｜ 题目：例 6.3(i), 例 6.3(ii)</div></figure>

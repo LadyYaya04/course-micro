@@ -180,6 +180,7 @@ body.has-audio .cue:hover{background:rgba(254,240,138,.45)}
 .fig-qa-title{font-weight:800;color:#b45309;margin-bottom:4px;font-size:13px}
 .fig-qa ul{margin:0;padding-left:18px}
 .fig-qa li{margin-bottom:4px}
+.fig-qa .katex{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
 .fig-qa li:last-child{margin-bottom:0}
 .pop-btn{border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;font:inherit;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;cursor:pointer;white-space:nowrap}
 .pop-btn:hover{background:#1d4ed8;color:#fff}
@@ -729,6 +730,25 @@ body.no-audio .wb-ask-dock{bottom:22px}
 .subwb-step.active{border-color:#facc15;box-shadow:0 0 0 2px rgba(250,204,21,.22)}
 .subwb-step.past{opacity:.6}
 .subwb-callout{display:inline-block;margin-top:6px;background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid rgba(239,68,68,.4);padding:2px 8px;border-radius:6px;font-size:12.2px;font-weight:700}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.media-panel{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:18px;min-width:0}
+.media-panel h2{margin:0 0 12px;font-size:20px}
+.media-form{display:grid;gap:9px;margin:12px 0}
+.media-form input,.media-form textarea{width:100%;min-width:0;padding:9px 11px;border:1px solid var(--rule);border-radius:8px;font:inherit;background:var(--paper);color:var(--ink)}
+.media-drop{padding:22px 12px;border:2px dashed var(--rule);border-radius:12px;text-align:center;cursor:pointer;color:var(--muted);background:var(--paper)}
+.media-drop.drag{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.media-list{display:grid;gap:10px;margin-top:14px}
+.media-card{border:1px solid var(--rule);border-radius:10px;padding:12px;overflow-wrap:anywhere}
+.media-card.active{border-color:#2563eb}
+.media-card strong{display:block;font-size:15px}
+.media-meta{font-size:13px;color:var(--muted);white-space:pre-wrap;margin:4px 0 8px}
+.media-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.media-actions a{text-decoration:none}
+.media-player{margin-top:12px}
+.media-player video,.media-player audio{display:block;width:100%;max-height:60vh}
+.media-player video{background:#0f172a;border-radius:8px}
+.media-player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;display:block}
+#mediaStatus{min-height:1.5em;margin:0 0 12px;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body class="has-audio">
@@ -747,6 +767,7 @@ body.no-audio .wb-ask-dock{bottom:22px}
       <button class="tab-btn" data-view="board">🎬 活板书模式</button>
       <button class="tab-btn" data-view="quiz">✍️ 题目实战精讲</button>
       <button class="tab-btn" data-view="drill">📝 纯粹刷题</button>
+      <button class="tab-btn" data-view="media">📺 视频与网课</button>
       <span class="stat-pill" id="statPill">已掌握 <b>0</b> · 错题 <b class="bad">0</b></span>
       <span class="mode-badge" id="audioBadge">🎧 有声同步版</span>
       <button class="ask-btn" id="btnAskAI">🤖 问 AI</button>
@@ -806,6 +827,35 @@ body.no-audio .wb-ask-dock{bottom:22px}
     </div>
     <div id="drillFocusNav" style="display:none"></div>
     <div id="drillRoot"></div>
+  </section>
+
+  <section class="view" id="v-media">
+    <p id="mediaStatus" role="status" aria-live="polite"></p>
+    <div class="media-grid">
+      <div class="media-panel">
+        <h2>NotebookLM 视频 / 音频</h2>
+        <form class="media-form" id="mediaUploadForm">
+          <label class="media-drop" id="mediaDrop" for="mediaFile">点击选择或拖入音视频<br>MP4 / WebM / MP3 / M4A / WAV</label>
+          <input type="file" id="mediaFile" accept=".mp4,.webm,.mp3,.m4a,.wav" aria-label="选择音视频">
+          <input id="mediaTitle" placeholder="自定义标题（选填）" aria-label="视频标题">
+          <textarea id="mediaNote" rows="2" placeholder="备注（选填）" aria-label="视频备注"></textarea>
+          <button class="pill-btn" type="submit" id="mediaUploadBtn">添加音视频</button>
+        </form>
+        <div class="media-player" id="mediaLocalPlayer"></div>
+        <div class="media-list" id="mediaLocalList"></div>
+      </div>
+      <div class="media-panel">
+        <h2>B 站网课</h2>
+        <form class="media-form" id="mediaBiliForm">
+          <input id="mediaBiliInput" required placeholder="B 站视频链接或 BV 号（支持分 P）" aria-label="B 站视频链接">
+          <input id="mediaBiliTitle" placeholder="自定义标题（选填）" aria-label="网课标题">
+          <textarea id="mediaBiliNote" rows="2" placeholder="备注（选填）" aria-label="网课备注"></textarea>
+          <button class="pill-btn" type="submit">添加网课</button>
+        </form>
+        <div class="media-player" id="mediaBiliPlayer"></div>
+        <div class="media-list" id="mediaBiliList"></div>
+      </div>
+    </div>
   </section>
 
   <!-- 页面 3：🎬 活板书模式（时间轴驱动 SVG 描边 + 红圈连线 + 随时打断追问子板书） -->
@@ -1662,10 +1712,249 @@ const SVG_MAP = {"simultaneity_light_clock": "<svg xmlns=\"http://www.w3.org/200
 const CUE_LIST = [{"id": "Q1.main", "speech": "贝塔 等于 c分之u 小于 1。伽马 等于 根号下1-贝塔的平方分之1 大于等于 1。反解速度。c分之u 等于 根号下1 - 伽马的平方分之1。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q1.explain", "speech": "考场 80% 的相对论题都用“3-4-5 勾股数”出题，背熟直接口算。u等于0点6c ，推出 根号下1-贝塔的平方等于0点8,伽马 等于 1点25 等于 5除以4。u等于0点8c ，推出 根号下1-贝塔的平方等于0点6,伽马 等于 5除以3 约等于 1点67。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q1.trap", "speech": "另两组高频特殊值。u 等于 2分之根号下3c 约等于 0点866c ，推出 根号下1-贝塔的平方等于2分之1,伽马 等于 2。伽马 等于 3 ，推出 u 等于 3分之2根号下2c 约等于 0点943c。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q2.main", "speech": "固有时 陶0（最短。）：同一地点先后发生两事件，由静止在该处的同一只钟测得的时间间隔。固有长 L0（最长。）：直尺相对于观测者静止时测得的长度。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q2.explain", "speech": "老师录音三要素口诀：“谁测？在哪测？用几只钟测？”。飞船从地球飞到星球：飞船是穿过两地的同一只单钟，所以飞船钟测得的是固有时 陶0（最短）。地球与星球相距 L0 相对地球静止，所以地球测得的是固有距离 L0（最长）。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q2.trap", "speech": "头号死穴：在飞船内从后壁射一颗子弹到前壁（【思考题 15-4】），在飞船系里也用了后壁和前壁两只异地钟，所以飞船测的 德尔塔 t撇等于L0除以u 不是固有时，绝不能乱套 德尔塔 t等于伽马德尔塔 t撇，必须老实代洛伦兹变换。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q3.main", "speech": "1,eV 等于 1点60乘以 十的负19次方,J。1,MeV 等于 1点60乘以 十的负13次方,J。电子静能。E 0e 等于 me c的平方 约等于 0点511,MeV。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q3.explain", "speech": "电子经加速电压 U（单位 MV）加速获得动能 Ek 等于 eU。直接用 MeV 作单位算 伽马 等于 1 + E0分之Ek 等于 1 + 0点511,MeV分之eU(MeV)，全程不用乘 9点11乘以 十的负31次方 和 (3乘以 108)的平方，算错率直接归零。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "Q3.trap", "speech": "给动能 Ek 求动量 p 万能捷径。由 E的平方 等于 (pc)的平方 + E0的平方 及 E 等于 Ek + E0 平方相减得。pc 等于 根号下Ek(Ek + 2E0)。除以 c 即得动量 p，不用先求速度 v。", "view": "notes", "is_prereq": true, "scene": "", "part_hl": []}, {"id": "K15.1.main", "speech": "狭义相对论两条基本原理（1905 爱因斯坦）。狭义相对性原理：一切物理定律（含电磁学与光学，突破仅限力学的伽利略相对性原理）在所有惯性系中形式相同。光速不变原理：任何惯性系中真空光速恒为 c约等于 3点0乘以 108,米每秒，与光源及观测者运动无关。同时的相对性。S撇 系中异地同时（德尔塔 t撇等于0,德尔塔 x撇不等于 0）的两事件，在 S 系中测得 德尔塔 t 等于 的平方分之u德尔塔 x撇不等于 0。沿相对运动方向处于后方的事件先发生。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K15.1.explain", "speech": "不稳定介子寿命的双参考系完美自洽（【例 15-3】、【习题 15-5】）。高层大气 h0等于6000,m 产生的 缪 介子（固有寿命 陶0等于2，u等于0点998c,伽马约等于 15点8）为什么能活到地面？站在地面系看（钟慢）：大气层厚度是固有长 6000,m，但飞行的介子钟变慢了 15点8 倍，实验室寿命拉长到 德尔塔 t等于伽马陶0等于31点6，飞行距离 u德尔塔 t 等于 9460,m 大于 6000,m。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K15.1.trap", "speech": "切伦科夫辐射防坑（思考题 15-11，见【思考题 15-7】）：光在折射率 n大于1 的介质中相速降至 c除以n 小于 c，高速带电粒子在介质中的速度 v 完全可以大于该介质中的光速 c除以n（产生蓝紫色切伦科夫电磁激波，但仍严格小于真空光速 c）。火箭内射子弹求火箭上时间陷阱（【习题 15-4】）：题目问的是“在火箭上测得子弹从后壁射到前壁的时间”，所有物理量都在火箭自身惯性系内，由狭义相对性原理直接就是 L除以v2（选 A），跟火箭相对地面的速度 v1 半毛钱关系都没有。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K15.2.main", "speech": "洛伦兹坐标与间隔变换（S撇 相对 S 以恒速 u 沿 +x 运动，t等于t撇等于0 原点重合）。正变换（已知 S 求 S撇）。德尔塔 x撇 等于 伽马(德尔塔 x - u德尔塔 t)。德尔塔 y撇等于德尔塔 y。德尔塔 z撇等于德尔塔 z。德尔塔 t撇 等于 伽马(德尔塔 t - c的平方分之u德尔塔 x)。逆变换（已知 S撇 求 S，直接把 u到 负u）。德尔塔 x 等于 伽马(德尔塔 x撇 + u德尔塔 t撇)。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K15.2.explain", "speech": "什么时候必须禁止套钟慢尺缩、老老实实代洛伦兹间隔变换？只要题目里出现了“两个异地且异时的事件”（比如【习题 15-2】作业题：x1等于50,m,t1等于2乘以 十的负7次方,s 和 x2等于10,m,t2等于3乘以 十的负7次方,s），或者车厢里射粒子求地面时间除以位移（【思考题 15-4, 15-5】、【习题 15-18】）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K15.2.trap", "speech": "速度合成正负号铁律（【思考题 15-7】）。两飞船各以 0点8c 朝相反方向离开地球（设甲向左 负0点8c 為 S撇 系 u等于负0点8c，乙向右 vx等于+0点8c），乙相对甲的速度。v撇x 等于 1 - (负0点8)(0点8)分之0点8c - (负0点8c) 等于 1 + 0点64分之1点6c 等于 41分之40c 约等于 0点976c 小于 c（绝不是 1点6c，也别把分母加号写反成 1-0点64 算出超光速。）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K15.3.main", "speech": "相对论质速关系与动量。m 等于 根号下1 - v的平方除以c的平方分之m0 等于 伽马 m0。p 等于 mv 等于 根号下1 - v的平方除以c的平方分之m0v 等于 伽马 m0v。（低速 v远小于 c 时 m到 m0。p到 m0v。光子 v等于c 而动质量有限，故光子静质量 m0 等于 0。）。相对论动力学方程与动能定理推导。F 等于 p对t的导数 等于 dt分之d(mv) 等于 mv对t的导数 + vm对t的导数 ，推出 dEk 等于 F 等于 c的平方,dm。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K15.3.explain", "speech": "看【思考题 15-10】那个让无数同学栽跟头的假公式：粒子速率 v等于0点8c（伽马 等于 5除以3），有人先算 m 等于 3分之5m0，再代 2分之1mv的平方 等于 2分之1(3分之5m0)(0点64c的平方) 等于 0点533 m0 c的平方。为什么彻底错了？因为经典公式 2分之1mv的平方 是在假设“积分全程质量 m 恒定不变（dm等于0）”的前提下积出来的。而高速加速过程中力不仅增加速度还不断增加质量（dEk 等于 c的平方dm），真实相对论动能是。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K15.3.trap", "speech": "质速关系违背质量守恒吗（思考题 15-8，见【思考题 15-7】）：不违背。经典“静质量加和不变”只是低速近似，相对论中推广为更普遍的总相对论质量（即总能量 E等于mc的平方）守恒定律。看清“动能是静能的 k 倍”：Ek 等于 k E0 ，推出 伽马 - 1 等于 k ，推出 伽马 等于 k + 1（例如【习题 15-14】“动能等于静能的 2 倍”，推出 伽马 等于 2 + 1 等于 3，千万别写成 伽马等于2。）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K15.4.main", "speech": "静能、总能与质能关系。静能 E0 等于 m0 c的平方，总能 E 等于 m c的平方 等于 伽马 m0 c的平方 等于 E0 + Ek，能量变化与质量变化锁死：德尔塔 E 等于 德尔塔 m 乘以 c的平方（核裂变除以核聚变释放核能 德尔塔 E 等于 德尔塔 m0 c的平方）。动量-能量黄金直角三角形（不含速度 v 的洛伦兹不变量关系）。E的平方 等于 (pc)的平方 + (m0 c的平方)的平方。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K15.4.explain", "speech": "把图 15-11 那个直角三角形刻进脑海里。斜边是总能量 E 等于 mc的平方 等于 E0 + Ek。竖直角边是静能 E0 等于 m0 c的平方。横直角边是pc。顶角 阿尔法 满足 正弦阿尔法 等于 E分之pc 等于 c分之v 等于 贝塔，余弦阿尔法 等于 E分之E0 等于 伽马分之1 等于 根号下1-贝塔的平方。一图在手，不管题目给的是 (Ek, E0)、(p, m0) 还是 (v, E)，勾股定理加三角函数 10 秒钟通杀全章动力学与第 16 章康普顿除以德布罗意所有计算。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K15.4.trap", "speech": "做高压电场加速电子题（【习题 15-13】10,MV、【习题 15-22】1点0,MV）时。先判断 eU 与电子静能 E0 等于 0点511,MeV 的量级。1,MeV 和 10,MeV 早已远超电子静能 0点511,MeV，属于极端相对论高速区（若错套经典公式 v等于根号下2eU除以m0，在 10,MV 下竟会算出荒谬绝伦的超光速 6点26c，正是【习题 15-13】最后一空让你亲手揭穿经典力学崩溃的名场面。）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "ch_review", "speech": "求寿命除以飞距除以杆长除以面积除以密度 或 异地两事件间隔与相对速度 ｜ 动作：同地单钟用 德尔塔 t等于伽马陶0，静尺用 L等于L0除以伽马（面积除 伽马，密度乘 伽马的平方）。异地异时一律代 德尔塔 x撇等于伽马(德尔塔 x-u德尔塔 t),德尔塔 t撇等于伽马(德尔塔 t-u德尔塔 x除以c的平方)（对照 K15点1、K15点2）。求加速粒子质量除以速率除以动量除以做功 或 对撞新静质量除以核反应放能 ｜ 动作：先算 伽马 等于 1 + Ek除以E0。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-1-例-15-1.s1.main", "speech": "介子从产生到衰变在介子自身静止系 S撇 中同地发生，故固有时 陶0 等于 2点56乘以 十的负8次方,s。实验室测量时。德尔塔 t 等于 根号下1 - (0点9)的平方分之陶0 等于 根号下0点19分之2点56乘以 十的负8次方 约等于 5点87乘以 十的负8次方,s。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-1-例-15-1.s1.explain", "speech": "先验自检：运动寿命 德尔塔 t 必须大于固有寿命 陶0（若不小心乘了 根号下1-贝塔的平方 变小，当场就能发现乘除反了。）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-2-例-15-2.s1.main", "speech": "固有长 L0 等于 50,m，贝塔 等于 3乘以 108分之9乘以 10的立方 等于 3乘以 十的负5次方 远小于 1。L 等于 L0根号下1-贝塔的平方 约等于 L0(1 - 2分之1贝塔的平方) 等于 50乘以(1 - 4点5乘以 十的负10次方) 约等于 49点99999998,m。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-2-例-15-2.s1.explain", "speech": "仅缩短 2点25乘以 十的负8次方,m，直观验证当 u 小于 0点1c 时经典牛顿力学完全够用。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-3-例-15-3.s1.main", "speech": "若按经典力学仅能飞 0点998c陶0 约等于 599,m 小于 6000,m。计入时间延缓 (根号下1-0点998的平方约等于 0点06321)。德尔塔 t 等于 0点06321分之2乘以 十的负6次方 约等于 31点6乘以 十的负6次方,s。d 等于 u德尔塔 t 约等于 9462,m 大于 6000,m ，推出 能到达地面。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-3-例-15-3.s1.explain", "speech": "地面看介子钟变慢了 15点8 倍。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-3-例-15-3.s2.main", "speech": "在介子系中寿命仍为 陶0 等于 2乘以 十的负6次方,s（可飞相对距离 599,m），但大气层厚度收缩为。h 等于 h0根号下1-0点998的平方 约等于 6000乘以 0点06321 约等于 379,m 小于 599,m ，推出 同样能到达地面。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-3-例-15-3.s2.explain", "speech": "同一客观物理事实（介子撞击地面探测器）在任何惯性系中结论必然唯一自洽。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-4-例-15-4.s1.main", "speech": "在棒静止的 S 系中：L 0x 等于 4余弦 30度 等于 2根号下3,m，L 0y 等于 4正弦 30度 等于 2点0,m。在 S撇 系中（根号下1-0点5的平方 等于 2分之根号下3）。L撇x 等于 L 0x根号下1-0点5的平方 等于 2根号下3乘以2分之根号下3 等于 3点0,m。L撇y 等于 L 0y 等于 2点0,m。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-4-例-15-4.s1.explain", "speech": "只缩 x 分量，绝不能直接拿总斜长 4,m 去乘 根号下1-贝塔的平方。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-4-例-15-4.s2.main", "speech": "L撇 等于 根号下3点0的平方 + 2点0的平方 等于 根号下13 约等于 3点61,m(书保留 3点6,m)。西塔' 等于 'x分之L撇y 等于 反正切3点0分之2点0 约等于 33点7度。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-4-例-15-4.s2.explain", "speech": "水平分量缩短而竖直分量不变，所以运动棒看起来既变短了、倾角又变陡了（33点7度 大于 30度）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-5-课堂例-15-半人马座航行.s1.main", "speech": "德尔塔 t 等于 u分之L0 等于 0点999乘以 3点0乘以 108分之4点3乘以 十的16次方 约等于 1点435乘以 108,s 约等于 4点55 年。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-5-课堂例-15-半人马座航行.s1.explain", "speech": "在地球系中路程是固有长 L0，直接除以飞船速率 u。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-5-课堂例-15-半人马座航行.s2.main", "speech": "飞船钟同地记录出发与抵达，故飞船时间为固有时 陶0（根号下1-0点999的平方约等于 0点04471）。陶0 等于 德尔塔 t根号下1 - 0点999的平方 约等于 4点55乘以 0点04471 约等于 0点203 年(约 2点4 个月。)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-5-课堂例-15-半人马座航行.s2.explain", "speech": "老师在动力学录音中特意拿此题点醒大家：搞清谁是单钟固有时，才不会把乘 伽马 和除 伽马 弄反。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-6-课堂例-15-京沪发车同时相对性.s1.main", "speech": "地面为 S 系：北京在原点 x1等于0，上海在前方 x2等于1点0乘以 106,m，德尔塔 x 等于 x2 - x1 等于 +106,m，地面同时 德尔塔 t 等于 t2 - t1 等于 0。飞船 S撇 系沿 +x 以 u等于9乘以 10的立方,米每秒 运动（伽马约等于 1）。德尔塔 t撇 等于 t撇2 - t撇1 等于 伽马(德尔塔 t - c的平方分之u德尔塔 x) 约等于 -(3乘以 108)的平方分之9乘以 10的立方乘以 106 等于 负1点0乘以 十的负7次方,s。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-6-课堂例-15-京沪发车同时相对性.s1.explain", "speech": "核心判据：t撇2 - t撇1 等于 负1点0乘以 十的负7次方,s 小于 0 ，推出 t撇2 小于 t撇1，说明 2 号事件（上海发车）比 1 号事件（北京发车）先发生，时间间隔大小为 1点0乘以 十的负7次方,s。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-7-课堂例-15-同时异地反求速度.s1.main", "speech": "因 德尔塔 t 等于 0，洛伦兹空间正变换直接化为。德尔塔 x撇 等于 伽马德尔塔 x ，推出 伽马 等于 德尔塔 x分之德尔塔 x撇 等于 1000分之2000 等于 2 ，推出 u 等于 c根号下1 - 2的平方分之1 等于 2分之根号下3c 约等于 2点60乘以 108,米每秒。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-7-课堂例-15-同时异地反求速度.s1.explain", "speech": "千万别把 德尔塔 x等于1000,m 套进长度收缩写成 德尔塔 x撇 等于 德尔塔 x除以伽马。因为 S撇 系并没有“同时”测量这两个事件（德尔塔 t撇不等于 0），必须老实代洛伦兹变换。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-7-课堂例-15-同时异地反求速度.s2.main", "speech": "德尔塔 t撇 等于 伽马(0 - c的平方分之u德尔塔 x) 等于 负2的平方分之(根号下3除以2)c乘以 1000 等于 负3点0乘以 108分之1000根号下3 约等于 负5点77乘以 十的负6次方,s。（时间间隔大小为 5点77，前方事件在 S撇 系中先发生）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-7-课堂例-15-同时异地反求速度.s2.explain", "speech": "用四维不变量一秒验算：(德尔塔 x撇)的平方 - c的平方(德尔塔 t撇)的平方 等于 2000的平方 - (1000根号下3)的平方 等于 1000的平方 等于 (德尔塔 x)的平方 - 0，分毫不差。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-8-思考题-15-1.s1.main", "speech": "15-1 并且 15-2：两条基本原理为狭义相对性原理和光速不变原理。不同点在于力学相对性原理仅限牛顿力学规律且基于伽利略变换，狭义相对性原理涵盖包括电磁学、光学在内的一切物理定律且服从洛伦兹变换。15-3： 异地同时（德尔塔 x不等于 0,德尔塔 t等于0），推出 德尔塔 t撇等于-伽马 u德尔塔 x除以c的平方不等于 0，不同时。同地同时（德尔塔 x等于0,德尔塔 t等于0），推出 德尔塔 t撇等于0，绝对同时。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-8-思考题-15-1.s1.explain", "speech": "记住“同地同时全宇宙同时，异地同时换系必不同时”。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-8-思考题-15-1.s2.main", "speech": "15-4：不正确。粒子从车厢后壁到前壁在车厢系发生在两个不同地点（德尔塔 x撇等于l0不等于 0），德尔塔 t撇等于l0除以u 不是同地固有时。正确做法代洛伦兹逆变换。德尔塔 t 等于 伽马(德尔塔 t撇 + c的平方分之v德尔塔 x撇) 等于 根号下1-v的平方除以c的平方分之u分之l0 + c的平方分之v l0。15-5：不正确。粒子飞行期间车厢前壁也在向前走，地面粒子飞过的总路程绝不等于车厢瞬时收缩长度 l0除以2。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-8-思考题-15-1.s2.explain", "speech": "15-4 和 15-5 是大物教材专门设计用来根治“见时间就除根号、见长度就乘根号”的镇章神题。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-9-习题-15-1.s1.main", "speech": "德尔塔 t撇 等于 伽马(德尔塔 t - c的平方分之u德尔塔 x) 等于 0 ，推出 u 等于 德尔塔 x分之c的平方德尔塔 t 等于 1000分之(3点0乘以 108)的平方乘以 3点0乘以 十的负6次方 等于 2点7乘以 108,米每秒 ，推出 选 (C)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-9-习题-15-1.s1.explain", "speech": "第一干扰项 (A) 3点3乘以 108,米每秒 是错算成 德尔塔 x除以德尔塔 t，看到它大于光速 3点0乘以 108,米每秒 就该立刻枪毙 (A)(B)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-10-习题-15-2.s1.main", "speech": "德尔塔 x 等于 x2 - x1 等于 10 - 50 等于 负40,m。德尔塔 t 等于 t2 - t1 等于 1点0乘以 十的负7次方,s。当 u等于0点6c 时，伽马 等于 根号下1-0点6的平方分之1 等于 1点25。德尔塔 t撇 等于 伽马(德尔塔 t - c的平方分之u德尔塔 x) 等于 1点25乘以[1点0乘以 十的负7次方 - 3点0乘以 108分之0点6乘以(负40)] 等于 1点25乘以(1点0 + 0点8)乘以 十的负7次方 等于 2点25乘以 十的负7次方,s ，推出 选 (D)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-10-习题-15-2.s1.explain", "speech": "作业头号避德尔塔 x 等于 x2 - x1 等于 负40,m 是负数。如果丢掉负号把括号里算成 1点0 - 0点8 等于 0点2，或者错套钟慢 1点25乘以 1点0 等于 1点25乘以 十的负7次方,s 误选 (C)，就会痛丢 3 分。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-11-习题-15-3.s1.main", "speech": "尺静止于 S撇 系（固有倾角 西塔0等于30度）：正切 30度 等于 L撇x分之L撇y 等于 根号下3分之1。在 S 系中：Ly 等于 L撇y，Lx 等于 L撇x根号下1-贝塔的平方。正切 45度 等于 1 等于 Lx分之Ly 等于 根号下1-贝塔的平方分之正切 30度 等于 根号下3根号下1-贝塔的平方分之1 ，推出 1 - 贝塔的平方 等于 3分之1 ，推出 贝塔 等于 根号下3分之2 ，推出 u 等于 根号下3分之2,c ，推出 选 (B)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-11-习题-15-3.s1.explain", "speech": "忘记开根号就会误选 (A) 3分之2c。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-12-习题-15-4.s1.main", "speech": "火箭本身是惯性系：靶距枪口的距离在火箭系就是固有长 L，子弹相对火箭速度是 v2，求的又是在火箭上测得的时间。所有物理量都在同一火箭惯性系内，与地面相对速度 v1 完全无关。德尔塔 t撇 等于 v2分之L ，推出 选 (A)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-12-习题-15-4.s1.explain", "speech": "出题老师最得意的“障眼法”：故意给个 v1 诱惑背公式不看参考系的同学选 (D)。记住狭义相对性原理。在飞船舱内做实验与在静止地面实验室毫无区别。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-13-习题-15-5.s1.main", "speech": "贝塔 等于 3点0乘以 108分之2点0乘以 108 等于 3分之2，实验室寿命 德尔塔 t 等于 根号下1 - 4除以9分之陶0 等于 根号下5分之3陶0。d 等于 v德尔塔 t 等于 2点0乘以 108 乘以 根号下5分之3乘以 1点0乘以 十的负6次方 等于 根号下5分之600 等于 120根号下5 约等于 268,m ，推出 选 (C)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-13-习题-15-5.s1.explain", "speech": "(B) 200,m 是忘了相对论时间延缓，(A) 149,m 是把 伽马 乘除搞反算成了 200除以伽马。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-14-习题-15-6.s1.main", "speech": "质量变大：运动质量 m 等于 根号下1 - v的平方除以c的平方分之m0。体积仅一维收缩：沿运动方向棱长缩为 a0根号下1-v的平方除以c的平方，其余两条垂直棱长不变，故运动体积 V 等于 V0根号下1 - v的平方除以c的平方。相除得运动密度。柔 等于 V分之m 等于 V0(1 - c的平方分之v的平方)分之m0 ，推出 选 (C)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-14-习题-15-6.s1.explain", "speech": "作业经典双只记尺缩忘算动质量会错选 (B)。误以为长宽高三维同时收缩会错选 (D)。记住：一维缩尺 + 一重增质 等于 密度乘 伽马的平方（去根号。）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-15-习题-15-7.s1.main", "speech": "固有长 L0等于5 光年，火箭系收缩长 L等于3 光年。根号下1 - c的平方分之v的平方 等于 L0分之L 等于 5分之3 ，推出 c分之v 等于 5分之4 ，推出 选 (D)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-15-习题-15-7.s1.explain", "speech": "看到 3除以5 别手快直接选了 (C)。根号下1-贝塔的平方等于3除以5 解出来 贝塔 是 4除以5。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-16-习题-15-11.s1.main", "speech": "德尔塔 t 等于 根号下1 - 0点8的平方分之陶0 等于 0点6分之2点1乘以 十的负6次方 等于 3点5乘以 十的负6次方,s。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-16-习题-15-11.s1.explain", "speech": "填空题千万别漏写单位 s。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-17-习题-15-12.s1.main", "speech": "沿运动方向半轴由 R 缩为 a 等于 R根号下1-0点6的平方 等于 0点8R，垂直方向半轴 b 等于 R 不变，故图形变为 椭圆（或椭圆形）。面积为 ，S撇 等于 派 a b 等于 0点8派 R的平方 等于 0点8乘以 100,cm的平方 等于 80,cm的平方。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-17-习题-15-12.s1.explain", "speech": "记住通用面积收缩律：平面任意闭合图形平行于自身平面以 贝塔 c 运动，运动面积恒为 S0根号下1-贝塔的平方。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-18-习题-15-15.s1.main", "speech": "甲在同地（德尔塔 x 等于 0）测量，故 德尔塔 t 等于 陶0 等于 4,s 为固有时。乙测得 德尔塔 t撇 等于 5,s。伽马 等于 陶0分之德尔塔 t撇 等于 4分之5 ，推出 u 等于 c根号下1 - (5分之4)的平方 等于 0点6c 等于 1点8乘以 108,米每秒。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-18-习题-15-15.s1.explain", "speech": "3-4-5 勾股数直接锁定 0点6c。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-18-习题-15-15.s2.main", "speech": "由洛伦兹正变换（德尔塔 x 等于 0,德尔塔 t 等于 4,s）。德尔塔 x撇 等于 伽马(德尔塔 x - u德尔塔 t) 等于 负u(伽马德尔塔 t) 等于 负u德尔塔 t撇 ，推出 德尔塔 x撇 等于 1点8乘以 108乘以 5 等于 9点0乘以 108,m。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-18-习题-15-15.s2.explain", "speech": "物理图像极清晰：在乙看来，甲所在的那个固定地点在 5,s 时间里以 0点6c 退走了 0点6c乘以 5,s 等于 9点0乘以 108,m（千万别误乘 4,s）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-19-习题-15-16.s1.main", "speech": "统一单位：德尔塔 x 等于 3点0乘以 106,m，德尔塔 t 等于 1点5乘以 十的负2次方,s。飞船系 B 测得同地发生（德尔塔 x撇 等于 0），即飞船正好从事件 1 现场飞到了事件 2 现场。德尔塔 x撇 等于 伽马(德尔塔 x - u德尔塔 t) 等于 0 ，推出 u 等于 德尔塔 t分之德尔塔 x 等于 1点5乘以 十的负2次方分之3点0乘以 106 等于 2点0乘以 108,米每秒 等于 3分之2c。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-19-习题-15-16.s1.explain", "speech": "对比【习题 15-1】：15-1 是 德尔塔 t撇等于0，推出 u等于c的平方德尔塔 t除以德尔塔 x。本题是 德尔塔 x撇等于0，推出 u等于德尔塔 x除以德尔塔 t。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-19-习题-15-16.s2.main", "speech": "既然在飞船 B 系中两事件发生在同一地点，B 测得的时间 德尔塔 t撇 就是固有时（比 A 测得的 1点5乘以 十的负2次方,s 短。）。德尔塔 t撇 等于 德尔塔 t根号下1 - (3分之2)的平方 等于 1点5乘以 十的负2次方乘以3分之根号下5 等于 2分之根号下5乘以 十的负2次方,s 约等于 1点12乘以 十的负2次方,s。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-19-习题-15-16.s2.explain", "speech": "代洛伦兹时间正变换 德尔塔 t撇 等于 伽马(德尔塔 t - u德尔塔 x除以c的平方) 等于 伽马德尔塔 t(1 - u的平方除以c的平方) 等于 德尔塔 t除以伽马 结论完全一致。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-20-习题-15-17.s1.main", "speech": "设两船相对速率为 v（贝塔 等于 v除以c）。在飞船 B 参考系中，飞船 A 的运动长度收缩为 LA 等于 L0根号下1-贝塔的平方。A 的船头和船尾先后经过飞船 B 船头同一点，历时 德尔塔 t 等于 v分之LA。贝塔乘以 3点0乘以 108分之100根号下1-贝塔的平方 等于 3分之5乘以 十的负7次方 ，推出 100根号下1-贝塔的平方 等于 50贝塔 ，推出 2根号下1-贝塔的平方 等于 贝塔。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-20-习题-15-17.s1.explain", "speech": "注意：飞船 B 自己的固有长度 100,m 是多余干扰条件（因为只盯住 B 的船头这一个点计时）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-20-习题-15-17.s2.main", "speech": "4(1 - 贝塔的平方) 等于 贝塔的平方 ，推出 5贝塔的平方 等于 4 ，推出 贝塔 等于 根号下5分之2 等于 5分之2根号下5 约等于 0点894。故相对速度大小 v 等于 5分之2根号下5c 约等于 2点68乘以 108,米每秒。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-20-习题-15-17.s2.explain", "speech": "验算：伽马 等于 根号下5除以1 等于 根号下5，LA 等于 100除以根号下5,m，除以 根号下5分之2乘以 3乘以 108 得 6乘以 108分之100 等于 3分之5乘以 十的负7次方,s，严丝合缝。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-21-习题-15-18.s1.main", "speech": "以火箭系为 S撇 系：事件 1（尾端发光 x撇1等于0,t撇1等于0）到事件 2（前端收光 x撇2等于l0,t撇2等于l0除以c），有。德尔塔 x撇 等于 l0。德尔塔 t撇 等于 c分之l0。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-21-习题-15-18.s1.explain", "speech": "在火箭自身系中光速恒为 c，走完固有长 l0 用时 l0除以c。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-21-习题-15-18.s2.main", "speech": "地面经历时间。德尔塔 t 等于 伽马(德尔塔 t撇 + c的平方分之u德尔塔 x撇) 等于 根号下1 - u的平方除以c的平方分之c分之l0 + c的平方分之u l0 等于 c根号下(1-u除以c)(1+u除以c)分之l0(1 + u除以c) 等于 c分之l0根号下c-u分之c+u。地面经历位移。德尔塔 x 等于 伽马(德尔塔 x撇 + u德尔塔 t撇) 等于 根号下1 - u的平方除以c的平方分之l0(1 + u除以c) 等于 l0根号下c-u分之c+u。地面观测光信号速度。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-21-习题-15-18.s2.explain", "speech": "还可以与尺缩追及法对账：在地面系看火箭长 l 等于 l0根号下1-u的平方除以c的平方，光追前端 (c-u)德尔塔 t 等于 l ，推出 德尔塔 t 等于 c-u分之l0根号下1-u的平方除以c的平方 等于 c分之l0根号下c-u分之c+u，两种推导 100% 吻合。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-22-习题-15-19.s1.main", "speech": "设静止正方形边长为 a（a的平方等于100,cm的平方），两条互相垂直的对角线固有长均为 d0 等于 根号下2a（S0 等于 2分之1d0的平方 等于 100,cm的平方）。取运动方向对角线为 x 轴、另一对角线为 y 轴，在 S撇 系中。d撇x 等于 d0根号下1 - 0点8的平方 等于 0点6 d0。d撇y 等于 d0。两条对角线依然互相垂直平分，故正方形变形为菱形，其面积为。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-22-习题-15-19.s1.explain", "speech": "课件 15-16章 S06到07 专门选这道星号题作课堂例 5。用对角线建轴比分解边长投影快 5 倍。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-23-习题-15-20.s1.main", "speech": "在静系 S 中：Lx 等于 4余弦 30度 等于 2根号下3,m，Ly 等于 4正弦 30度 等于 2,m。在 S撇 系中（根号下1-0点5的平方等于根号下3除以2）。L撇x 等于 2根号下3乘以2分之根号下3 等于 3,m。L撇y 等于 2,m。L撇 等于 根号下3的平方 + 2的平方 等于 根号下13,m 约等于 3点61,m。西塔' 等于 反正切3分之2 约等于 33点7度。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-23-习题-15-20.s1.explain", "speech": "与正文【例 15-4】同题重现，说明这是全章最核心的基础必会大题模板。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-25-例-15-5.s1.main", "speech": "德尔塔 m0 等于 (3点3437 + 5点0049 - 6点6425 - 1点6750)乘以 十的负27次方,kg 等于 0点0311乘以 十的负27次方,kg。德尔塔 E 等于 德尔塔 m0 c的平方 等于 0点0311乘以 十的负27次方乘以 (3点0乘以 108)的平方 约等于 2点80乘以 十的负12次方,J(约 17点5,MeV)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-25-例-15-5.s1.explain", "speech": "两侧核外电子数均为 2 个，用中性原子质量相减时电子质量已自动抵消。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-25-例-15-5.s2.main", "speech": "E 1kg 等于 m D + m T分之德尔塔 E 等于 8点3486乘以 十的负27次方分之2点799乘以 十的负12次方 约等于 3点35乘以 十的14次方,J除以kg。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-25-例-15-5.s2.explain", "speech": "相当于优质煤热值（2点93乘以 107,J除以kg）的 1点1乘以 107 倍（一千万倍）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-26-思考题-15-7.s1.main", "speech": "15-7：不是 1点6c。由洛伦兹速度变换：v撇 等于 1 - (负0点8)(0点8)分之0点8c - (负0点8c) 等于 1点64分之1点6c 等于 41分之40c 约等于 0点976c 小于 c。15-8：不违背。孤立系统相对论总质量 M等于求和 伽马i m 0i 等于 E 总除以c的平方 严格守恒（外力做功输入能量才使单个粒子运动质量增加）。15-9：不正确。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-26-思考题-15-7.s1.explain", "speech": "15-9 直接就是选择题【习题 15-10】的原题。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-26-思考题-15-7.s2.main", "speech": "15-10：不正确。高速运动下 dm不等于 0，经典动能式 2分之1mv的平方 完全失效，必须用 Ek 等于 mc的平方 - m0c的平方 等于 (0点6分之1-1)m0c的平方 等于 3分之2m0c的平方 约等于 0点667 m0 c的平方。15-11：可以。狭义相对论极限速度是真空光速 c。在折射率 n大于1 的介质（如核反应堆冷却水 n等于1点33）中光速为 c除以n 约等于 0点75c，高能电子速率满足 c除以n 小于 v 小于 c 时完全合法，并激发出切伦科夫辐射蓝光。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-26-思考题-15-7.s2.explain", "speech": "15-10 直接就是选择题【习题 15-9】的原题。教材思考题与课后选择题处处互为表里。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-27-习题-15-8.s1.main", "speech": "Ek 等于 (m - m0)c的平方 等于 德尔塔 m乘以 c的平方 ，推出 m0分之德尔塔 m 等于 m0 c的平方分之德尔塔 m乘以 c的平方 等于 E0分之Ek 等于 0点51分之0点25 约等于 0点49 约等于 0点5 ，推出 选 (B)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-27-习题-15-8.s1.explain", "speech": "根本不用去算速度 v。德尔塔 m除以m0 天生就等于动能除以静能 Ek除以E0。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-28-习题-15-9.s1.main", "speech": "当 v等于0点8c 时，伽马 等于 根号下1-0点8的平方分之1 等于 3分之5 约等于 1点67。外力做功等于动能增量（注意要减去静能 m0 c的平方。）。W 等于 Ek 等于 (伽马 - 1)m0 c的平方 等于 (3分之5 - 1)m0 c的平方 等于 3分之2m0 c的平方 约等于 0点67 m0 c的平方 ，推出 选 (A)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-28-习题-15-9.s1.explain", "speech": "头号误选 (C) 1点67 m0 c的平方 是把总能量 E 等于 伽马 m0 c的平方 当成了动能 Ek，忘了减掉本来就有的静能 m0 c的平方。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-29-习题-15-10.s1.main", "speech": "动量守恒：pA + pB 等于 伽马 m0v + 伽马 m0(负v) 等于 0 ，推出 碰撞后复合粒子静止（V 等于 0，总能全为静能 m撇0 c的平方）。总能量守恒。m撇0 c的平方 等于 EA + EB 等于 根号下1-v的平方除以c的平方分之m0 c的平方 + 根号下1-v的平方除以c的平方分之m0 c的平方 ，推出 m撇0 等于 根号下1-c的平方分之v的平方分之2m0 ，推出 选 (D)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-29-习题-15-10.s1.explain", "speech": "课件 15章 S31到32 压轴例题。一眼验错：碰撞把动能捂进了肚子变成内能，新静质量一定大于 2m0，四个选项里只有 (D) 大于 2m0，2 秒直接锁定。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-30-习题-15-13.s1.main", "speech": "电子获得动能 Ek 等于 eU 等于 10,MeV，电子静能 E0 等于 m0 c的平方 约等于 0点511,MeV。质量倍数。m0分之m 等于 伽马 等于 1 + E0分之Ek 等于 1 + 0点511分之10 约等于 20点6。相对论速度。c分之v 等于 根号下1 - 伽马的平方分之1 等于 根号下1 - 20点57的平方分之1 约等于 0点9988(或 0点999)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-30-习题-15-13.s1.explain", "speech": "质量足足暴增到静质量的 20点6 倍，而速率被牢牢卡在 0点9988c 小于 c。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-30-习题-15-13.s2.main", "speech": "按经典动能 2分之1m0 v 经的平方 等于 eU。c分之v 经 等于 根号下m0 c的平方分之2eU 等于 根号下0点511,MeV分之2乘以 10,MeV 等于 根号下39点14 约等于 6点26。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-30-习题-15-13.s2.explain", "speech": "经典公式居然算出 6点26 倍光速，直观揭示高能加速器中牛顿力学彻底失效。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-31-习题-15-14.s1.main", "speech": "p 等于 伽马(m0 v) 等于 3(m0 v) ，推出 伽马 等于 3 ，推出 v 等于 c根号下1 - 9分之1 等于 3分之2根号下2c(或 0点943c)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-31-习题-15-14.s1.explain", "speech": "相对论动量与非相对论动量之比正好就是 伽马。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-31-习题-15-14.s2.main", "speech": "Ek 等于 (伽马 - 1)m0 c的平方 等于 2 m0 c的平方 ，推出 伽马 等于 3 ，推出 v 等于 3分之2根号下2c(或 0点943c)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-31-习题-15-14.s2.explain", "speech": "出题人埋的巧合大彩蛋：两空算出来的 伽马 全都是 3，速度全都是 3分之2根号下2c。如果第二空忘加 1 算成 伽马等于2，推出 2分之根号下3c 就中计了。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-32-习题-15-21.s1.main", "speech": "伽马1 等于 根号下1-0点6的平方分之1 等于 4分之5 等于 1点25，伽马2 等于 根号下1-0点8的平方分之1 等于 3分之5。W 等于 E k2 - E k1 等于 (伽马2 - 伽马1)m0 c的平方 等于 (3分之5 - 4分之5)m0 c的平方 等于 12分之5m0 c的平方。代入数值。W 等于 12分之5乘以 9点11乘以 十的负31次方乘以 (3点0乘以 108)的平方 约等于 3点42乘以 十的负14次方,J(约 0点213,MeV)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-32-习题-15-21.s1.explain", "speech": "注意两个初末态相减时静能 m0 c的平方 直接抵消：W 等于 E2 - E1 等于 (伽马2 - 伽马1)m0 c的平方。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-33-习题-15-22.s1.main", "speech": "静能 E0 等于 m0 c的平方 等于 9点11乘以 十的负31次方乘以 9点0乘以 十的16次方 等于 8点199乘以 十的负14次方,J，动能 Ek 等于 eU 等于 1点60乘以 十的负13次方,J。E 等于 E0 + Ek 等于 2点420乘以 十的负13次方,J ，推出 m 等于 c的平方分之E 等于 2点69乘以 十的负30次方,kg。伽马 等于 m0分之m 等于 0点8199分之2点420 约等于 2点951。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-33-习题-15-22.s1.explain", "speech": "课件 15-16章 S03 精讲原题。m 等于 m0 + eU除以c的平方 最稳最快。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-33-习题-15-22.s2.main", "speech": "v 等于 c根号下1 - 伽马的平方分之1 等于 3点0乘以 108乘以根号下1 - 2点951的平方分之1 约等于 2点82乘以 108,米每秒(即 0点941c)。p 等于 m v 等于 2点689乘以 十的负30次方乘以 2点824乘以 108 约等于 7点59乘以 十的负22次方,kg乘以 米每秒。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-33-习题-15-22.s2.explain", "speech": "用能量三角形核对动量：p 等于 根号下E的平方 - E0的平方除以c 等于 根号下2点420的平方 - 0点8199的平方乘以 十的负13次方除以(3乘以 108) 等于 7点59乘以 十的负22次方,kg乘以 米每秒，分毫不差。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-34-习题-15-23.s1.main", "speech": "伽马 等于 E0分之E0 + Ek 等于 105点7分之105点7 + 150 等于 105点7分之255点7 约等于 2点419。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-34-习题-15-23.s1.explain", "speech": "两个能量同为 MeV 单位，比值无量纲一步算出 伽马，省去全部幂次换算。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-34-习题-15-23.s2.main", "speech": "速度。v 等于 c根号下1 - 2点419的平方分之1 约等于 0点911c 约等于 2点73乘以 108,米每秒。平均寿命。陶 等于 伽马陶0 等于 2点419乘以 2点2乘以 十的负6次方,s 约等于 5点32乘以 十的负6次方,s。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-34-习题-15-23.s2.explain", "speech": "运动学钟慢与动力学质能通过同一个桥梁因子 伽马 无缝贯通，是期末 10 分相对论大题最标准的出题范式。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-36-真题-16-17A-一8.s1.main", "speech": "设原惯性系 S 中两事件时空坐标差为 (德尔塔 x, 德尔塔 t)，沿 x 方向以速度 v 不等于 0 运动的 S撇 系测得时间差为 德尔塔 t撇 等于 伽马(德尔塔 t - c的平方分之v德尔塔 x)。问题（1）同地同时（德尔塔 x 等于 0,德尔塔 t 等于 0）：代入得 德尔塔 t撇 等于 0，在一切惯性系中绝对同时发生。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-36-真题-16-17A-一8.s1.explain", "speech": "因果律基石：同地同时是绝对的（比如两颗台球在同一位置同一瞬间相撞，任何飞船看都是同时相撞），异地同时才是相对的。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-37-真题-16-17A-三24.s1.main", "speech": "电子静止能量：E0 等于 m0 c的平方 等于 9点11乘以 十的负31次方乘以 (3点0乘以 108)的平方 约等于 8点199乘以 十的负14次方,J（约 0点512,MeV）。第一段（0 到 0点1c）：洛伦兹因子 伽马1 等于 根号下1 - 0点1的平方分之1 等于 根号下0点99分之1 约等于 1点005038，需做功。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-37-真题-16-17A-三24.s1.explain", "speech": "注意计算器保留有效数字：1除以根号下0点99 - 1 约等于 0点005038，千万别把 伽马1 四舍五入成 1点01 导致误差翻倍。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-37-真题-16-17A-三24.s2.main", "speech": "第二段（0点9c 到 0点99c）。伽马2 等于 根号下1 - 0点9的平方分之1 等于 根号下0点19分之1 约等于 2点29416。伽马3 等于 根号下1 - 0点99的平方分之1 等于 根号下0点0199分之1 约等于 7点08881。需做功等于两状态相对论动能之差。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-37-真题-16-17A-三24.s2.explain", "speech": "震撼物理图景：速度增量第二段（+0点09c）比第一段（+0点1c）还小，但所需做功却暴增了近 1000 倍，直观展现光速极限壁垒 v到 c ，推出 Ek到无穷大。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-38-真题-17-18A-一8.s1.main", "speech": "设根号因子 根号下1 - (v除以c)的平方 等于 1除以伽马。运动质量增大：m 等于 根号下1 - (v除以c)的平方分之m0。运动面积收缩：沿速度方向长度收缩为 a撇 等于 a根号下1 - (v除以c)的平方，垂直速度方向宽度不变 b撇 等于 b，故运动面积 S撇 等于 a撇 b撇 等于 ab根号下1 - (v除以c)的平方。运动面积密度（分子乘 伽马、分母除以 伽马，合并出一次方 1 - (v除以c)的平方。）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-38-真题-17-18A-一8.s1.explain", "speech": "经典双坑排雷： 只记尺缩忘记质增会误选（B）。把垂直于运动方向的宽度 b（甚至三维体密度的高度 c）也拿去尺缩会误选（D）。记住不管二维面密度还是三维体密度，尺缩永远只缩沿运动方向那一维，故面密度和体密度都是除以无根号的 [1-(v除以c)的平方]。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-39-真题-17-18A-三24.s1.main", "speech": "电场加速做功全部转化为电子相对论动能：Ek 等于 e U 等于 1点60乘以 十的负19次方乘以 1点0乘以 106 等于 1点60乘以 十的负13次方,J。由 Ek 等于 m c的平方 - m0 c的平方 得加速后的相对论运动质量。m 等于 m0 + c的平方分之e U 等于 9点11乘以 十的负31次方 + (3点00乘以 108)的平方分之1点60乘以 十的负13次方 等于 (0点911 + 1点778)乘以 十的负30次方,kg 约等于 2点69乘以 十的负30次方,kg。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-39-真题-17-18A-三24.s1.explain", "speech": "看：1,MV 加速电子动能 1,MeV 已达静止能量 0点511,MeV 的近两倍，总质量涨到静止质量的近 3 倍。若误用经典公式 2分之1m0 v的平方 等于 eU 算出的速度会荒谬地超光速（1点98c）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-39-真题-17-18A-三24.s2.main", "speech": "速率 v。v 等于 c根号下1 - (m分之m0)的平方 等于 3点00乘以 108乘以根号下1 - (2点689分之0点911)的平方 约等于 0点941,c 约等于 2点82乘以 108,米每秒。动量 p（亦可用能量-动量三角形 p 等于 c分之1根号下Ek(Ek + 2m0c的平方) 互检）。p 等于 m v 等于 2点689乘以 十的负30次方乘以 2点823乘以 108 约等于 7点59乘以 十的负22次方,kg乘以 米每秒。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-39-真题-17-18A-三24.s2.explain", "speech": "考场一步复核：pc 等于 7点59乘以 十的负22次方乘以 3乘以 108 等于 2点277乘以 十的负13次方,J，而 根号下E的平方 - E0的平方 等于 根号下2点42的平方 - 0点82的平方乘以 十的负13次方 等于 2点277乘以 十的负13次方,J，三位有效数字分毫不差。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-40-变形-15-1-作业PPT母题.s1.main", "speech": "（1）在地面 S 系中：德尔塔 x 等于 xB - xA 等于 L0 等于 900,m，德尔塔 t 等于 tB - tA 等于 0。在飞船 S撇 系中，B 比 A 早发生 4点0，即 德尔塔 t撇 等于 t撇B - t撇A 等于 负4点0乘以 十的负6次方,s。代入洛伦兹时间变换（令 贝塔 等于 v除以c，c分之L0 等于 3点0乘以 108分之900 等于 3点0乘以 十的负6次方,s 等于 3点0）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-40-变形-15-1-作业PPT母题.s1.explain", "speech": "极其经典的 3-4-5 配数。顺手核验：地面固有距离光行时只有 3，但在高速飞船系因为乘了 伽马 等于 5除以3，异地时间差竟可以达到 4 大于 L0除以c（完全不违背因果律，因为两事件是类空间隔。）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-40-变形-15-1-作业PPT母题.s2.main", "speech": "（2）轨道固定在地面 S 系（固有长度 L0 等于 900,m），飞船测运动轨道发生尺缩。L撇 等于 L0根号下1 - 贝塔的平方 等于 900 乘以 5分之3 等于 540,m。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-40-变形-15-1-作业PPT母题.s2.explain", "speech": "谁相对于尺静止，谁测到的就是最长固有长度 L0。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}];
 const AUDIO_MAP = {"Q1.main":"audio/ch15/Q1.main.mp3","Q1.explain":"audio/ch15/Q1.explain.mp3","Q1.trap":"audio/ch15/Q1.trap.mp3","Q2.main":"audio/ch15/Q2.main.mp3","Q2.explain":"audio/ch15/Q2.explain.mp3","Q2.trap":"audio/ch15/Q2.trap.mp3","Q3.main":"audio/ch15/Q3.main.mp3","Q3.explain":"audio/ch15/Q3.explain.mp3","Q3.trap":"audio/ch15/Q3.trap.mp3","K15.1.main":"audio/ch15/K15.1.main.mp3","K15.1.explain":"audio/ch15/K15.1.explain.mp3","K15.1.trap":"audio/ch15/K15.1.trap.mp3","K15.2.main":"audio/ch15/K15.2.main.mp3","K15.2.explain":"audio/ch15/K15.2.explain.mp3","K15.2.trap":"audio/ch15/K15.2.trap.mp3","K15.3.main":"audio/ch15/K15.3.main.mp3","K15.3.explain":"audio/ch15/K15.3.explain.mp3","K15.3.trap":"audio/ch15/K15.3.trap.mp3","K15.4.main":"audio/ch15/K15.4.main.mp3","K15.4.explain":"audio/ch15/K15.4.explain.mp3","K15.4.trap":"audio/ch15/K15.4.trap.mp3","ch_review":"audio/ch15/ch_review.mp3","prob-1-例-15-1.s1.main":"audio/ch15/prob-1-_-15-1.s1.main.mp3","prob-1-例-15-1.s1.explain":"audio/ch15/prob-1-_-15-1.s1.explain.mp3","prob-2-例-15-2.s1.main":"audio/ch15/prob-2-_-15-2.s1.main.mp3","prob-2-例-15-2.s1.explain":"audio/ch15/prob-2-_-15-2.s1.explain.mp3","prob-3-例-15-3.s1.main":"audio/ch15/prob-3-_-15-3.s1.main.mp3","prob-3-例-15-3.s1.explain":"audio/ch15/prob-3-_-15-3.s1.explain.mp3","prob-3-例-15-3.s2.main":"audio/ch15/prob-3-_-15-3.s2.main.mp3","prob-3-例-15-3.s2.explain":"audio/ch15/prob-3-_-15-3.s2.explain.mp3","prob-4-例-15-4.s1.main":"audio/ch15/prob-4-_-15-4.s1.main.mp3","prob-4-例-15-4.s1.explain":"audio/ch15/prob-4-_-15-4.s1.explain.mp3","prob-4-例-15-4.s2.main":"audio/ch15/prob-4-_-15-4.s2.main.mp3","prob-4-例-15-4.s2.explain":"audio/ch15/prob-4-_-15-4.s2.explain.mp3","prob-5-课堂例-15-半人马座航行.s1.main":"audio/ch15/prob-5-_-15-_.s1.main.mp3","prob-5-课堂例-15-半人马座航行.s1.explain":"audio/ch15/prob-5-_-15-_.s1.explain.mp3","prob-5-课堂例-15-半人马座航行.s2.main":"audio/ch15/prob-5-_-15-_.s2.main.mp3","prob-5-课堂例-15-半人马座航行.s2.explain":"audio/ch15/prob-5-_-15-_.s2.explain.mp3","prob-6-课堂例-15-京沪发车同时相对性.s1.main":"audio/ch15/prob-6-_-15-_.s1.main.mp3","prob-6-课堂例-15-京沪发车同时相对性.s1.explain":"audio/ch15/prob-6-_-15-_.s1.explain.mp3","prob-7-课堂例-15-同时异地反求速度.s1.main":"audio/ch15/prob-7-_-15-_.s1.main.mp3","prob-7-课堂例-15-同时异地反求速度.s1.explain":"audio/ch15/prob-7-_-15-_.s1.explain.mp3","prob-7-课堂例-15-同时异地反求速度.s2.main":"audio/ch15/prob-7-_-15-_.s2.main.mp3","prob-7-课堂例-15-同时异地反求速度.s2.explain":"audio/ch15/prob-7-_-15-_.s2.explain.mp3","prob-8-思考题-15-1.s1.main":"audio/ch15/prob-8-_-15-1.s1.main.mp3","prob-8-思考题-15-1.s1.explain":"audio/ch15/prob-8-_-15-1.s1.explain.mp3","prob-8-思考题-15-1.s2.main":"audio/ch15/prob-8-_-15-1.s2.main.mp3","prob-8-思考题-15-1.s2.explain":"audio/ch15/prob-8-_-15-1.s2.explain.mp3","prob-9-习题-15-1.s1.main":"audio/ch15/prob-9-_-15-1.s1.main.mp3","prob-9-习题-15-1.s1.explain":"audio/ch15/prob-9-_-15-1.s1.explain.mp3","prob-10-习题-15-2.s1.main":"audio/ch15/prob-10-_-15-2.s1.main.mp3","prob-10-习题-15-2.s1.explain":"audio/ch15/prob-10-_-15-2.s1.explain.mp3","prob-11-习题-15-3.s1.main":"audio/ch15/prob-11-_-15-3.s1.main.mp3","prob-11-习题-15-3.s1.explain":"audio/ch15/prob-11-_-15-3.s1.explain.mp3","prob-12-习题-15-4.s1.main":"audio/ch15/prob-12-_-15-4.s1.main.mp3","prob-12-习题-15-4.s1.explain":"audio/ch15/prob-12-_-15-4.s1.explain.mp3","prob-13-习题-15-5.s1.main":"audio/ch15/prob-13-_-15-5.s1.main.mp3","prob-13-习题-15-5.s1.explain":"audio/ch15/prob-13-_-15-5.s1.explain.mp3","prob-14-习题-15-6.s1.main":"audio/ch15/prob-14-_-15-6.s1.main.mp3","prob-14-习题-15-6.s1.explain":"audio/ch15/prob-14-_-15-6.s1.explain.mp3","prob-15-习题-15-7.s1.main":"audio/ch15/prob-15-_-15-7.s1.main.mp3","prob-15-习题-15-7.s1.explain":"audio/ch15/prob-15-_-15-7.s1.explain.mp3","prob-16-习题-15-11.s1.main":"audio/ch15/prob-16-_-15-11.s1.main.mp3","prob-16-习题-15-11.s1.explain":"audio/ch15/prob-16-_-15-11.s1.explain.mp3","prob-17-习题-15-12.s1.main":"audio/ch15/prob-17-_-15-12.s1.main.mp3","prob-17-习题-15-12.s1.explain":"audio/ch15/prob-17-_-15-12.s1.explain.mp3","prob-18-习题-15-15.s1.main":"audio/ch15/prob-18-_-15-15.s1.main.mp3","prob-18-习题-15-15.s1.explain":"audio/ch15/prob-18-_-15-15.s1.explain.mp3","prob-18-习题-15-15.s2.main":"audio/ch15/prob-18-_-15-15.s2.main.mp3","prob-18-习题-15-15.s2.explain":"audio/ch15/prob-18-_-15-15.s2.explain.mp3","prob-19-习题-15-16.s1.main":"audio/ch15/prob-19-_-15-16.s1.main.mp3","prob-19-习题-15-16.s1.explain":"audio/ch15/prob-19-_-15-16.s1.explain.mp3","prob-19-习题-15-16.s2.main":"audio/ch15/prob-19-_-15-16.s2.main.mp3","prob-19-习题-15-16.s2.explain":"audio/ch15/prob-19-_-15-16.s2.explain.mp3","prob-20-习题-15-17.s1.main":"audio/ch15/prob-20-_-15-17.s1.main.mp3","prob-20-习题-15-17.s1.explain":"audio/ch15/prob-20-_-15-17.s1.explain.mp3","prob-20-习题-15-17.s2.main":"audio/ch15/prob-20-_-15-17.s2.main.mp3","prob-20-习题-15-17.s2.explain":"audio/ch15/prob-20-_-15-17.s2.explain.mp3","prob-21-习题-15-18.s1.main":"audio/ch15/prob-21-_-15-18.s1.main.mp3","prob-21-习题-15-18.s1.explain":"audio/ch15/prob-21-_-15-18.s1.explain.mp3","prob-21-习题-15-18.s2.main":"audio/ch15/prob-21-_-15-18.s2.main.mp3","prob-21-习题-15-18.s2.explain":"audio/ch15/prob-21-_-15-18.s2.explain.mp3","prob-22-习题-15-19.s1.main":"audio/ch15/prob-22-_-15-19.s1.main.mp3","prob-22-习题-15-19.s1.explain":"audio/ch15/prob-22-_-15-19.s1.explain.mp3","prob-23-习题-15-20.s1.main":"audio/ch15/prob-23-_-15-20.s1.main.mp3","prob-23-习题-15-20.s1.explain":"audio/ch15/prob-23-_-15-20.s1.explain.mp3","prob-25-例-15-5.s1.main":"audio/ch15/prob-25-_-15-5.s1.main.mp3","prob-25-例-15-5.s1.explain":"audio/ch15/prob-25-_-15-5.s1.explain.mp3","prob-25-例-15-5.s2.main":"audio/ch15/prob-25-_-15-5.s2.main.mp3","prob-25-例-15-5.s2.explain":"audio/ch15/prob-25-_-15-5.s2.explain.mp3","prob-26-思考题-15-7.s1.main":"audio/ch15/prob-26-_-15-7.s1.main.mp3","prob-26-思考题-15-7.s1.explain":"audio/ch15/prob-26-_-15-7.s1.explain.mp3","prob-26-思考题-15-7.s2.main":"audio/ch15/prob-26-_-15-7.s2.main.mp3","prob-26-思考题-15-7.s2.explain":"audio/ch15/prob-26-_-15-7.s2.explain.mp3","prob-27-习题-15-8.s1.main":"audio/ch15/prob-27-_-15-8.s1.main.mp3","prob-27-习题-15-8.s1.explain":"audio/ch15/prob-27-_-15-8.s1.explain.mp3","prob-28-习题-15-9.s1.main":"audio/ch15/prob-28-_-15-9.s1.main.mp3","prob-28-习题-15-9.s1.explain":"audio/ch15/prob-28-_-15-9.s1.explain.mp3","prob-29-习题-15-10.s1.main":"audio/ch15/prob-29-_-15-10.s1.main.mp3","prob-29-习题-15-10.s1.explain":"audio/ch15/prob-29-_-15-10.s1.explain.mp3","prob-30-习题-15-13.s1.main":"audio/ch15/prob-30-_-15-13.s1.main.mp3","prob-30-习题-15-13.s1.explain":"audio/ch15/prob-30-_-15-13.s1.explain.mp3","prob-30-习题-15-13.s2.main":"audio/ch15/prob-30-_-15-13.s2.main.mp3","prob-30-习题-15-13.s2.explain":"audio/ch15/prob-30-_-15-13.s2.explain.mp3","prob-31-习题-15-14.s1.main":"audio/ch15/prob-31-_-15-14.s1.main.mp3","prob-31-习题-15-14.s1.explain":"audio/ch15/prob-31-_-15-14.s1.explain.mp3","prob-31-习题-15-14.s2.main":"audio/ch15/prob-31-_-15-14.s2.main.mp3","prob-31-习题-15-14.s2.explain":"audio/ch15/prob-31-_-15-14.s2.explain.mp3","prob-32-习题-15-21.s1.main":"audio/ch15/prob-32-_-15-21.s1.main.mp3","prob-32-习题-15-21.s1.explain":"audio/ch15/prob-32-_-15-21.s1.explain.mp3","prob-33-习题-15-22.s1.main":"audio/ch15/prob-33-_-15-22.s1.main.mp3","prob-33-习题-15-22.s1.explain":"audio/ch15/prob-33-_-15-22.s1.explain.mp3","prob-33-习题-15-22.s2.main":"audio/ch15/prob-33-_-15-22.s2.main.mp3","prob-33-习题-15-22.s2.explain":"audio/ch15/prob-33-_-15-22.s2.explain.mp3","prob-34-习题-15-23.s1.main":"audio/ch15/prob-34-_-15-23.s1.main.mp3","prob-34-习题-15-23.s1.explain":"audio/ch15/prob-34-_-15-23.s1.explain.mp3","prob-34-习题-15-23.s2.main":"audio/ch15/prob-34-_-15-23.s2.main.mp3","prob-34-习题-15-23.s2.explain":"audio/ch15/prob-34-_-15-23.s2.explain.mp3","prob-36-真题-16-17A-一8.s1.main":"audio/ch15/prob-36-_-16-17A-_8.s1.main.mp3","prob-36-真题-16-17A-一8.s1.explain":"audio/ch15/prob-36-_-16-17A-_8.s1.explain.mp3","prob-37-真题-16-17A-三24.s1.main":"audio/ch15/prob-37-_-16-17A-_24.s1.main.mp3","prob-37-真题-16-17A-三24.s1.explain":"audio/ch15/prob-37-_-16-17A-_24.s1.explain.mp3","prob-37-真题-16-17A-三24.s2.main":"audio/ch15/prob-37-_-16-17A-_24.s2.main.mp3","prob-37-真题-16-17A-三24.s2.explain":"audio/ch15/prob-37-_-16-17A-_24.s2.explain.mp3","prob-38-真题-17-18A-一8.s1.main":"audio/ch15/prob-38-_-17-18A-_8.s1.main.mp3","prob-38-真题-17-18A-一8.s1.explain":"audio/ch15/prob-38-_-17-18A-_8.s1.explain.mp3","prob-39-真题-17-18A-三24.s1.main":"audio/ch15/prob-39-_-17-18A-_24.s1.main.mp3","prob-39-真题-17-18A-三24.s1.explain":"audio/ch15/prob-39-_-17-18A-_24.s1.explain.mp3","prob-39-真题-17-18A-三24.s2.main":"audio/ch15/prob-39-_-17-18A-_24.s2.main.mp3","prob-39-真题-17-18A-三24.s2.explain":"audio/ch15/prob-39-_-17-18A-_24.s2.explain.mp3","prob-40-变形-15-1-作业PPT母题.s1.main":"audio/ch15/prob-40-_-15-1-_PPT_.s1.main.mp3","prob-40-变形-15-1-作业PPT母题.s1.explain":"audio/ch15/prob-40-_-15-1-_PPT_.s1.explain.mp3","prob-40-变形-15-1-作业PPT母题.s2.main":"audio/ch15/prob-40-_-15-1-_PPT_.s2.main.mp3","prob-40-变形-15-1-作业PPT母题.s2.explain":"audio/ch15/prob-40-_-15-1-_PPT_.s2.explain.mp3","studio.K15.1.main":"audio/ch15/studio.K15.1.main.mp3","studio.K15.2.main":"audio/ch15/studio.K15.2.main.mp3","studio.K15.3.main":"audio/ch15/studio.K15.3.main.mp3","studio.K15.4.main":"audio/ch15/studio.K15.4.main.mp3"};
 const STORE_KEY = "md_28743cf3c5";
+const MEDIA_KEY = STORE_KEY + "_media";
+const MEDIA_EXTS = /\.(mp4|webm|mp3|m4a|wav)$/i;
+const MEDIA_BVID = /^BV[A-Za-z0-9]{10}$/;
+let mediaItems = [];
+let mediaSelected = { local: null, bili: null };
+let mediaObjectURL = null;
+let mediaPlaybackVersion = 0;
+let mediaPendingFile = null;
+let mediaBusy = false;
+
+function mediaChapterDir() {
+  if (!/^https?:$/.test(location.protocol)) return "";
+  try {
+    const parts = decodeURIComponent(location.pathname).split("/").filter(Boolean);
+    return parts.length === 3 && parts[1] === "实战微课" ? parts.slice(0, 2).join("/") : "";
+  } catch (_) { return ""; }
+}
+
+function mediaServerPath(url) {
+  try {
+    const directory = mediaChapterDir();
+    if (!directory || typeof url !== "string" || !url.startsWith("/") || url.startsWith("//")) return false;
+    const prefix = "/" + directory + "/_media/" + STORE_KEY + "/";
+    const decoded = decodeURIComponent(url);
+    return decoded.startsWith(prefix) && /^[a-f0-9]{32}\.(mp4|webm|mp3|m4a|wav)$/i.test(decoded.slice(prefix.length));
+  } catch (_) { return false; }
+}
+
+function mediaValidate(items) {
+  if (!Array.isArray(items)) return [];
+  const valid = new Map();
+  for (const item of items) {
+    if (!item || typeof item.id !== "string" || !/^[a-f0-9]{32}$/.test(item.id)) continue;
+    const base = { id: item.id, title: String(item.title || ""), note: String(item.note || "") };
+    if (item.kind === "bili" && MEDIA_BVID.test(item.bvid) && Number.isSafeInteger(item.page) && item.page > 0) {
+      valid.set(item.id, { ...base, kind: "bili", bvid: item.bvid, page: item.page });
+    } else if (item.kind === "local" && typeof item.filename === "string" && MEDIA_EXTS.test(item.filename) && (item.storage === "idb" || item.storage === "server")) {
+      valid.set(item.id, { ...base, kind: "local", storage: item.storage, filename: item.filename, size: Number(item.size) || 0, url: typeof item.url === "string" ? item.url : "" });
+    }
+  }
+  return [...valid.values()];
+}
+
+try { mediaItems = mediaValidate(JSON.parse(localStorage.getItem(MEDIA_KEY) || "[]")); } catch (_) {}
+
+function mediaSave(items) {
+  localStorage.setItem(MEDIA_KEY, JSON.stringify(items));
+  mediaItems = items;
+}
+
+function mediaStatus(message) { document.getElementById("mediaStatus").textContent = message; }
+
+function mediaID() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function mediaPing() {
+  if (!/^https?:$/.test(location.protocol)) return false;
+  try {
+    const response = await fetch("/api/media/ping", { cache: "no-store", signal: AbortSignal.timeout(2500) });
+    return response.ok && (await response.json()).ok === true && Boolean(mediaChapterDir());
+  } catch (_) { return false; }
+}
+
+function mediaDB(mode, action) {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("StudyMediaHubDB", 1);
+    request.onupgradeneeded = () => request.result.createObjectStore("files");
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      const tx = db.transaction("files", mode);
+      const result = action(tx.objectStore("files"));
+      tx.oncomplete = () => { db.close(); resolve(result.result); };
+      tx.onabort = tx.onerror = () => { db.close(); reject(tx.error || result.error); };
+    };
+  });
+}
+
+function mediaBlobKey(id) { return STORE_KEY + ":" + id; }
+
+async function mediaRequest(route, options) {
+  const response = await fetch("/api/media/" + route, options);
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw new Error(result.error || "媒体请求失败");
+  return result;
+}
+
+async function mediaDeleteBinary(item) {
+  if (item.storage === "idb") {
+    await mediaDB("readwrite", store => store.delete(mediaBlobKey(item.id)));
+  } else {
+    if (!mediaServerPath(item.url) || !await mediaPing()) throw new Error("请在原本地服务中删除此文件");
+    await mediaRequest("delete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: item.url }) });
+  }
+}
+
+function mediaStop(kind) {
+  const player = document.getElementById(kind === "local" ? "mediaLocalPlayer" : "mediaBiliPlayer");
+  player.querySelectorAll("video, audio").forEach(element => element.pause());
+  player.replaceChildren();
+  if (kind === "local") {
+    mediaPlaybackVersion++;
+    if (mediaObjectURL) URL.revokeObjectURL(mediaObjectURL);
+    mediaObjectURL = null;
+  }
+  mediaSelected[kind] = null;
+}
+
+function mediaParseBili(text) {
+  text = text.trim();
+  if (MEDIA_BVID.test(text)) return { bvid: text, page: 1 };
+  let url;
+  try { url = new URL(text); } catch (_) { throw new Error("请输入有效的 B 站视频链接或 BV 号"); }
+  if (!/^https?:$/.test(url.protocol) || !/(^|\.)bilibili\.com$/i.test(url.hostname)) throw new Error("请输入 B 站视频原页链接");
+  const match = url.pathname.match(/\/video\/(BV[A-Za-z0-9]{10})(?:\/|$)/);
+  const page = Number(url.searchParams.get("p") || "1");
+  if (!match || !Number.isSafeInteger(page) || page < 1) throw new Error("无法识别 BV 号或分 P");
+  return { bvid: match[1], page };
+}
+
+function mediaOriginal(item) { return `https://www.bilibili.com/video/${item.bvid}/?p=${item.page}`; }
+
+async function mediaPlay(item) {
+  mediaStop(item.kind);
+  const version = mediaPlaybackVersion;
+  if (item.kind === "bili") {
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://player.bilibili.com/player.html?bvid=${item.bvid}&page=${item.page}&high_quality=1&autoplay=0`;
+    iframe.title = item.title || item.bvid;
+    iframe.allow = "fullscreen; autoplay; encrypted-media; picture-in-picture";
+    iframe.allowFullscreen = true;
+    document.getElementById("mediaBiliPlayer").append(iframe);
+  } else {
+    let url;
+    if (item.storage === "server") {
+      if (!mediaServerPath(item.url) || !await mediaPing()) throw new Error("此文件位于原本地服务，请在电脑启动网站后使用");
+      url = item.url;
+    } else {
+      const blob = await mediaDB("readonly", store => store.get(mediaBlobKey(item.id)));
+      if (!blob) throw new Error("此设备没有备份对应的媒体文件，请重新上传");
+      if (version !== mediaPlaybackVersion) return;
+      url = mediaObjectURL = URL.createObjectURL(blob);
+    }
+    if (version !== mediaPlaybackVersion) return;
+    const player = document.createElement(/\.(mp4|webm)$/i.test(item.filename) ? "video" : "audio");
+    player.controls = true;
+    player.preload = "metadata";
+    player.src = url;
+    player.addEventListener("error", () => mediaStatus("无法播放此媒体，请检查文件是否存在以及浏览器是否支持其编码。"));
+    document.getElementById("mediaLocalPlayer").append(player);
+  }
+  mediaSelected[item.kind] = item.id;
+  mediaRender();
+}
+
+function mediaRender() {
+  for (const kind of ["local", "bili"]) {
+    const list = document.getElementById(kind === "local" ? "mediaLocalList" : "mediaBiliList");
+    list.replaceChildren();
+    const items = mediaItems.filter(item => item.kind === kind);
+    if (!items.length) list.textContent = kind === "local" ? "暂无音视频" : "暂无网课";
+    for (const item of items) {
+      const card = document.createElement("article");
+      card.className = "media-card" + (mediaSelected[kind] === item.id ? " active" : "");
+      const heading = document.createElement("strong");
+      heading.textContent = item.title || item.filename || item.bvid;
+      const meta = document.createElement("p");
+      meta.className = "media-meta";
+      meta.textContent = (kind === "local" ? `${item.filename} · ${(item.size / 1048576).toFixed(2)} MB · ${item.storage === "server" ? "电脑文件" : "浏览器存储"}` : `${item.bvid} · P${item.page}`) + (item.note ? "\n" + item.note : "");
+      const actions = document.createElement("div");
+      actions.className = "media-actions";
+      const button = (label, fn) => {
+        const b = document.createElement("button"); b.className = "pill-btn"; b.textContent = label;
+        b.onclick = async () => { try { await fn(); } catch (error) { mediaStatus(error.message); } };
+        actions.append(b);
+      };
+      button("切换播放", () => mediaPlay(item));
+      if (kind === "bili") {
+        const link = document.createElement("a"); link.className = "pill-btn"; link.href = mediaOriginal(item);
+        link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "↗ 去 B 站原页打开"; actions.append(link);
+      }
+      button("删除", async () => {
+        if (!confirm(`删除「${heading.textContent}」？${kind === "local" ? "对应的音视频文件也将删除。" : ""}`)) return;
+        if (kind === "local") await mediaDeleteBinary(item);
+        if (mediaSelected[kind] === item.id) mediaStop(kind);
+        mediaSave(mediaItems.filter(other => other.id !== item.id));
+        mediaRender(); mediaStatus("已删除");
+      });
+      card.append(heading, meta, actions); list.append(card);
+    }
+  }
+}
+
+function mediaInit() {
+  const fileInput = document.getElementById("mediaFile");
+  const drop = document.getElementById("mediaDrop");
+  const selectFile = file => {
+    mediaPendingFile = file;
+    drop.textContent = file ? file.name : "点击选择或拖入音视频（MP4 / WebM / MP3 / M4A / WAV）";
+  };
+  fileInput.addEventListener("change", () => selectFile(fileInput.files[0]));
+  drop.addEventListener("dragover", event => { event.preventDefault(); drop.classList.add("drag"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+  drop.addEventListener("drop", event => { event.preventDefault(); drop.classList.remove("drag"); selectFile(event.dataTransfer.files[0]); });
+  document.getElementById("mediaUploadForm").onsubmit = async event => {
+    event.preventDefault();
+    if (mediaBusy) return;
+    const file = mediaPendingFile;
+    if (!file || !file.size || !MEDIA_EXTS.test(file.name)) { mediaStatus("请选择有效的音视频文件"); return; }
+    mediaBusy = true;
+    const button = document.getElementById("mediaUploadBtn"); button.disabled = true;
+    const item = { id: mediaID(), kind: "local", filename: file.name, size: file.size,
+      title: document.getElementById("mediaTitle").value.trim() || file.name, note: document.getElementById("mediaNote").value.trim() };
+    try {
+      mediaStatus("正在保存音视频…");
+      if (await mediaPing()) {
+        const result = await mediaRequest("upload", { method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Chapter-Dir": encodeURIComponent(mediaChapterDir()), "X-Chapter-Key": STORE_KEY, "X-Filename": encodeURIComponent(file.name) }, body: file });
+        item.storage = "server"; item.url = result.url;
+      } else {
+        await mediaDB("readwrite", store => store.put(file, mediaBlobKey(item.id)));
+        item.storage = "idb";
+      }
+      try { mediaSave([...mediaItems, item]); } catch (error) { await mediaDeleteBinary(item); throw error; }
+      event.target.reset(); selectFile(null); mediaRender(); mediaStatus("音视频已保存");
+    } catch (error) { mediaStatus("保存失败：" + error.message); }
+    finally { mediaBusy = false; button.disabled = false; }
+  };
+  document.getElementById("mediaBiliForm").onsubmit = event => {
+    event.preventDefault();
+    try {
+      const info = mediaParseBili(document.getElementById("mediaBiliInput").value);
+      const item = { id: mediaID(), kind: "bili", ...info, title: document.getElementById("mediaBiliTitle").value.trim() || info.bvid, note: document.getElementById("mediaBiliNote").value.trim() };
+      mediaSave([...mediaItems, item]); event.target.reset(); mediaRender(); mediaStatus("网课已添加");
+    } catch (error) { mediaStatus(error.message); }
+  };
+  mediaRender();
+}
 
 let curView = "notes";
 let curFamily = "all";
 let curFilter = "all";
+let curWebSource = "all";
 let curIdx = 0;
 let isPlaying = false;
 let audioEl = null;
@@ -1725,7 +2014,8 @@ function exportUserData() {
     probState,
     knownTerms: [...knownTerms],
     askLogs,
-    askReportCache
+    askReportCache,
+    media: mediaItems
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
   const a = document.createElement("a");
@@ -1741,6 +2031,10 @@ function importUserData(file) {
   reader.onload = () => {
     try {
       const obj = JSON.parse(reader.result);
+      if (Array.isArray(obj.media) && obj.store_key === STORE_KEY) {
+        mediaSave(mediaValidate(obj.media));
+        mediaStop("local"); mediaStop("bili"); mediaRender();
+      }
       if (obj.userNotes && typeof obj.userNotes === "object") userNotes = obj.userNotes;
       if (obj.probState && typeof obj.probState === "object") probState = obj.probState;
       if (Array.isArray(obj.knownTerms)) knownTerms = new Set(obj.knownTerms);
@@ -2358,7 +2652,9 @@ function buildKnowledgeBacklinks() {
     const shortP = (m ? m[1] : stripTags(p.title || "").slice(0, 14)).trim();
     const kSteps = {};
     for (const st of (p.steps || [])) {
-      const stepLbl = stripTags(st.step || "").trim();
+      // 标签已由 Markdown 层转义。先还原比较符，再交给 escapeAttr 统一转义。
+      const stepLbl = stripTags(st.step || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+        .replace(/&amp;/g, "&").replace(/\*\*/g, "").trim();
       for (const ref of (st.refs || [])) {
         const code = (ref || "").trim().split(/\s+/)[0];
         if (code && code.startsWith("K")) {
@@ -2535,6 +2831,7 @@ function renderNotes() {
           <div class="grid-4">
             <div class="cell cell-id">
               <span class="k-tag">${r.code}</span><br>${r.topic}
+              ${PAGE_DATA.study_k_priority?.[r.code]?.level ? (()=>{const p=PAGE_DATA.study_k_priority[r.code];return `<div style="margin-top:6px;color:#9a3412;font-size:12px;font-weight:700">${p.level==="S"?"🔥 重中之重":"优先练"} · ${p.syllabus?"考纲关联 · ":""}网课 ${p.web.length} · 课堂题 ${p.classroom.length} · 作业 ${p.homework.length}${p.ppt_knowledge?" · PPT/课堂知识点":""}${p.reuse?`<br>🔁 ${p.real_count} 道真实题 · ${p.families} 个家族`:""}</div>`;})():""}
               <div><span class="card-badge" data-card-badge="${r.code}">${cardBadgeTxt}</span></div>
               <div><button class="inline-ask-btn" onclick="event.stopPropagation();askAboutKnowledge('${safeKCode}')" title="针对这条知识点直接向 AI 追问">🙋 追问此点</button></div>
               ${(r.ref_ids && r.ref_ids.length) ? `<div><button class="ref-page-btn" onclick="event.stopPropagation();openRefPageWin(${JSON.stringify(r.ref_ids).replace(/"/g, '&quot;')},'${safeKCode}')" title="点击查看课本原页/PPT核验图（含电路图局部裁剪）">📄 原书/PPT (${r.ref_ids.length})</button></div>` : ""}
@@ -2766,15 +3063,22 @@ function renderCompareTable(fam) {
 }
 
 function _probCats(p) {
-  if (Array.isArray(p.categories) && p.categories.length) return p.categories;
-  return [p.category || "example"];
+  const cats = Array.isArray(p.categories) && p.categories.length ? [...p.categories] : [p.category || "example"];
+  if (_isRealProb(p) && (p.tags || []).some(t => t === "网课" || t === "网课补充")) cats.push("web_original");
+  if ((p.tags || []).includes("网课变形")) cats.push("web_variant");
+  if (p.study_priority?.level === "S") cats.push("key_web");
+  if (p.study_priority?.reuse) cats.push("reuse_core");
+  return [...new Set(cats)];
 }
 
 function renderFilterBar() {
   renderFamilyBar();
-  const probs = (PAGE_DATA.problems || []).filter(p => curFamily === "all" || p.family === curFamily);
+  const familyProbs = (PAGE_DATA.problems || []).filter(p => curFamily === "all" || p.family === curFamily);
+  const probs = familyProbs.filter(p => curWebSource === "all" || _probCats(p).includes(curWebSource));
   const counts = { all: probs.length, wrong: 0 };
   const catOrder = [
+    ["key_web", "重中之重"],
+    ["reuse_core", "高频复用"],
     ["fill", "填空题"],
     ["mcq", "选择题"],
     ["short", "简答/证明题"],
@@ -2796,7 +3100,11 @@ function renderFilterBar() {
     if (probState[p.anchor] === "wrong") counts.wrong++;
   }
 
-  let html = `<button class="fbtn ${curFilter === 'all' ? 'on' : ''}" onclick="setFilter('all')">全部 (${counts.all})</button>`;
+  let html = "";
+  if ((PAGE_DATA.problems || []).some(p=>_probCats(p).includes("web_original") || _probCats(p).includes("web_variant"))) {
+    html += [["all","全部来源"],["web_original","网课原题"],["web_variant","网课变形"]].map(([id,label])=>`<button class="fbtn ${curWebSource===id?"on":""}" onclick="curWebSource='${id}';renderQuiz()">${label}</button>`).join("") + "<br>";
+  }
+  html += `<button class="fbtn ${curFilter === 'all' ? 'on' : ''}" onclick="setFilter('all')">全部题型 (${counts.all})</button>`;
   for (const [k, label] of catOrder) {
     if (counts[k] > 0) {
       html += `<button class="fbtn ${curFilter === k ? 'on' : ''}" onclick="setFilter('${k}')">${label} (${counts[k]})</button>`;
@@ -2824,13 +3132,14 @@ function renderQuiz() {
   const fams = (PAGE_DATA.families || []).filter(f => curFamily === "all" || f.id === curFamily);
   const probs = (PAGE_DATA.problems || []).filter(p => {
     if (curFamily !== "all" && p.family !== curFamily) return false;
+    if (curWebSource !== "all" && !_probCats(p).includes(curWebSource)) return false;
     if (curFilter === "all") return true;
     if (curFilter === "wrong") return probState[p.anchor] === "wrong";
     return _probCats(p).includes(curFilter);
   });
 
   let html = "";
-  if (curFilter === "all" && fams.length) {
+  if (curFilter === "all" && curWebSource === "all" && fams.length) {
     for (const f of fams) html += renderCompareTable(f);
   }
 
@@ -2852,7 +3161,7 @@ function renderQuiz() {
     const stVal = probState[p.anchor] || "";
     const isVar = p.is_variant || p.category === "variant";
     const cardCls = "prob-card" + (isVar ? " is-variant" : "") + (stVal === "wrong" ? " is-wrong" : (stVal === "done" ? " is-done" : ""));
-    const tagsHtml = (p.tags || []).map(renderTag).join(" ");
+    const tagsHtml = (p.study_priority?.level === "S" ? renderTag(p.study_priority.label)+" " : "") + (p.tags || []).map(renderTag).join(" ");
     const firstCue = ENABLE_AUDIO ? getProblemFirstCueId(p) : "";
     const playBtn = firstCue ? `<button class="pact-btn play-p" onclick="playCueById('${firstCue}')">🔊 听本题</button>` : "";
     const varBanner = p.variant_diff ? `<div class="var-banner"><strong>🔀 相对母题变动：</strong>${decorateTerms(p.variant_diff)}</div>` : "";
@@ -3020,6 +3329,7 @@ function _getDrillFilteredProbs() {
   return list.filter(p => {
     const st = probState[p.anchor] || "";
     const tier = p.priority_tier || (_isRealProb(p) ? "tier3_book" : "tier4_var");
+    if (["web_original","web_variant","key_web","reuse_core"].includes(drillFilter)) return _probCats(p).includes(drillFilter);
     if (drillFilter === "real_all") return tier !== "tier4_var";
     if (drillFilter === "tier1_core") return tier === "tier1_core" || tier === "tier2_exam";
     if (drillFilter === "all") return true;
@@ -3035,6 +3345,10 @@ function _getDrillFilteredProbs() {
 function renderDrillFilterBar() {
   const all = PAGE_DATA.problems || [];
   const cnt = {
+    key_web: all.filter(p => _probCats(p).includes("key_web")).length,
+    reuse_core: all.filter(p => _probCats(p).includes("reuse_core")).length,
+    web_original: all.filter(p => _probCats(p).includes("web_original")).length,
+    web_variant: all.filter(p => _probCats(p).includes("web_variant")).length,
     tier1_core: all.filter(p => p.priority_tier === "tier1_core" || p.priority_tier === "tier2_exam").length,
     real_all: all.filter(p => _isRealProb(p)).length,
     exercise: all.filter(p => (p.priority_tier || "tier3_book") === "tier3_book" && !p.is_concept_q && _isRealProb(p)).length,
@@ -3045,6 +3359,10 @@ function renderDrillFilterBar() {
     all: all.length,
   };
   const items = [
+    ["key_web", `🔥 重中之重 (${cnt.key_web})`, "tier1"],
+    ["reuse_core", `🔁 高频复用 (${cnt.reuse_core})`, "tier1"],
+    ["web_original", `网课原题 (${cnt.web_original})`, ""],
+    ["web_variant", `网课变形 (${cnt.web_variant})`, ""],
     ["tier1_core", `🔥 课堂例题+作业+真题 (${cnt.tier1_core})`, "tier1"],
     ["real_all", `📘 全部原题 (${cnt.real_all})`, ""],
     ["exercise", `✍️ 课本计算/作图题 (${cnt.exercise})`, ""],
@@ -3277,9 +3595,9 @@ function renderDrill() {
     const cardCls = "drill-card" + (stVal === "wrong" ? " is-wrong" : (stVal === "done" ? " is-done" : ""));
     const displayTitle = (stage >= 2) ? p.title : (p.clean_title || p.title);
     const cleanTags = p.clean_tags || ["练习题"];
-    const dTagsHtml = (stage >= 2)
+    const dTagsHtml = (p.study_priority?.level === "S" ? `<span class="dtag t-core">${escapeAttr(p.study_priority.label)}</span> ` : "") + ((stage >= 2)
       ? (p.tags || []).map(renderTag).join(" ")
-      : cleanTags.map(t => `<span class="${_drillTagClass(t)}">${escapeAttr(t)}</span>`).join(" ");
+      : cleanTags.map(t => `<span class="${_drillTagClass(t)}">${escapeAttr(t)}</span>`).join(" "));
     const hasRefs = p.ref_ids && p.ref_ids.length && (p.ref_ids.some(id => (PAGE_DATA.ref_pages || {})[id]));
     const refOpen = !!(drillRefOpenMap[p.anchor] && drillRefOpenMap[p.anchor].open);
     const hasOwnSvg = !!(p.fig_id && !p.is_concept_fig && SVG_MAP[p.fig_id]);
@@ -3403,6 +3721,7 @@ window.addEventListener("keydown", (ev) => {
 
 function switchView(v) {
   if (v !== "board") studio.leave();
+  if (curView === "media" && v !== "media") { mediaStop("local"); mediaStop("bili"); mediaRender(); }
   curView = v;
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("on", b.dataset.view === v));
   document.getElementById("v-notes").classList.toggle("on", v === "notes");
@@ -3410,6 +3729,12 @@ function switchView(v) {
   document.getElementById("v-quiz").classList.toggle("on", v === "quiz");
   const vDrill = document.getElementById("v-drill");
   if (vDrill) vDrill.classList.toggle("on", v === "drill");
+  document.getElementById("v-media").classList.toggle("on", v === "media");
+  if (v === "media") {
+    if (isPlaying && audioEl) { audioEl.pause(); isPlaying = false; updatePlayBtn(); }
+    mediaRender();
+    mediaPing().then(online => { if (curView === "media") mediaStatus(online ? "本地服务已连接 · 上传到电脑" : "静态网页 · 音视频保存在当前浏览器，笔记备份仅包含媒体列表"); });
+  }
   if (v === "drill") {
     if (isPlaying && audioEl) { try { audioEl.pause(); isPlaying = false; updatePlayBtn(); } catch (e) {} }
     renderDrill();
@@ -3434,6 +3759,8 @@ function toggleCompact() {
 
 function _renderMathOffline(el) {
   if (!el || !window.katex || typeof window.katex.renderToString !== "function") return;
+  // 断网时没有 KaTeX 样式表，浏览器原生 MathML 可避免重复公式和根号 SVG 溢出。
+  const nativeMath = "MathMLElement" in window && !document.querySelector('link[href*="katex.min.css"]')?.sheet;
   const skipTags = new Set(["SCRIPT", "STYLE", "TEXTAREA", "CODE", "PRE", "NOSCRIPT", "OPTION"]);
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
   const nodes = [];
@@ -3464,6 +3791,7 @@ function _renderMathOffline(el) {
         try {
           const holder = document.createElement("span");
           holder.innerHTML = window.katex.renderToString(tex, {
+            output: nativeMath ? "mathml" : "htmlAndMathml",
             displayMode: isDisplay,
             throwOnError: false,
             strict: "ignore"
@@ -10295,6 +10623,7 @@ const studio = (() => {
 
 /* 初始化 */
 window.addEventListener("DOMContentLoaded", () => {
+  mediaInit();
   document.getElementById("chTitle").textContent = PAGE_DATA.title || "";
   document.getElementById("chSub").textContent = PAGE_DATA.subtitle || "";
   document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));

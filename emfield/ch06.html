@@ -180,6 +180,7 @@ body.has-audio .cue:hover{background:rgba(254,240,138,.45)}
 .fig-qa-title{font-weight:800;color:#b45309;margin-bottom:4px;font-size:13px}
 .fig-qa ul{margin:0;padding-left:18px}
 .fig-qa li{margin-bottom:4px}
+.fig-qa .katex{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
 .fig-qa li:last-child{margin-bottom:0}
 .pop-btn{border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;font:inherit;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;cursor:pointer;white-space:nowrap}
 .pop-btn:hover{background:#1d4ed8;color:#fff}
@@ -729,6 +730,25 @@ body.no-audio .wb-ask-dock{bottom:22px}
 .subwb-step.active{border-color:#facc15;box-shadow:0 0 0 2px rgba(250,204,21,.22)}
 .subwb-step.past{opacity:.6}
 .subwb-callout{display:inline-block;margin-top:6px;background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid rgba(239,68,68,.4);padding:2px 8px;border-radius:6px;font-size:12.2px;font-weight:700}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.media-panel{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:18px;min-width:0}
+.media-panel h2{margin:0 0 12px;font-size:20px}
+.media-form{display:grid;gap:9px;margin:12px 0}
+.media-form input,.media-form textarea{width:100%;min-width:0;padding:9px 11px;border:1px solid var(--rule);border-radius:8px;font:inherit;background:var(--paper);color:var(--ink)}
+.media-drop{padding:22px 12px;border:2px dashed var(--rule);border-radius:12px;text-align:center;cursor:pointer;color:var(--muted);background:var(--paper)}
+.media-drop.drag{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.media-list{display:grid;gap:10px;margin-top:14px}
+.media-card{border:1px solid var(--rule);border-radius:10px;padding:12px;overflow-wrap:anywhere}
+.media-card.active{border-color:#2563eb}
+.media-card strong{display:block;font-size:15px}
+.media-meta{font-size:13px;color:var(--muted);white-space:pre-wrap;margin:4px 0 8px}
+.media-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.media-actions a{text-decoration:none}
+.media-player{margin-top:12px}
+.media-player video,.media-player audio{display:block;width:100%;max-height:60vh}
+.media-player video{background:#0f172a;border-radius:8px}
+.media-player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;display:block}
+#mediaStatus{min-height:1.5em;margin:0 0 12px;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body class="has-audio">
@@ -747,6 +767,7 @@ body.no-audio .wb-ask-dock{bottom:22px}
       <button class="tab-btn" data-view="board">🎬 活板书模式</button>
       <button class="tab-btn" data-view="quiz">✍️ 题目实战精讲</button>
       <button class="tab-btn" data-view="drill">📝 纯粹刷题</button>
+      <button class="tab-btn" data-view="media">📺 视频与网课</button>
       <span class="stat-pill" id="statPill">已掌握 <b>0</b> · 错题 <b class="bad">0</b></span>
       <span class="mode-badge" id="audioBadge">🎧 有声同步版</span>
       <button class="ask-btn" id="btnAskAI">🤖 问 AI</button>
@@ -806,6 +827,35 @@ body.no-audio .wb-ask-dock{bottom:22px}
     </div>
     <div id="drillFocusNav" style="display:none"></div>
     <div id="drillRoot"></div>
+  </section>
+
+  <section class="view" id="v-media">
+    <p id="mediaStatus" role="status" aria-live="polite"></p>
+    <div class="media-grid">
+      <div class="media-panel">
+        <h2>NotebookLM 视频 / 音频</h2>
+        <form class="media-form" id="mediaUploadForm">
+          <label class="media-drop" id="mediaDrop" for="mediaFile">点击选择或拖入音视频<br>MP4 / WebM / MP3 / M4A / WAV</label>
+          <input type="file" id="mediaFile" accept=".mp4,.webm,.mp3,.m4a,.wav" aria-label="选择音视频">
+          <input id="mediaTitle" placeholder="自定义标题（选填）" aria-label="视频标题">
+          <textarea id="mediaNote" rows="2" placeholder="备注（选填）" aria-label="视频备注"></textarea>
+          <button class="pill-btn" type="submit" id="mediaUploadBtn">添加音视频</button>
+        </form>
+        <div class="media-player" id="mediaLocalPlayer"></div>
+        <div class="media-list" id="mediaLocalList"></div>
+      </div>
+      <div class="media-panel">
+        <h2>B 站网课</h2>
+        <form class="media-form" id="mediaBiliForm">
+          <input id="mediaBiliInput" required placeholder="B 站视频链接或 BV 号（支持分 P）" aria-label="B 站视频链接">
+          <input id="mediaBiliTitle" placeholder="自定义标题（选填）" aria-label="网课标题">
+          <textarea id="mediaBiliNote" rows="2" placeholder="备注（选填）" aria-label="网课备注"></textarea>
+          <button class="pill-btn" type="submit">添加网课</button>
+        </form>
+        <div class="media-player" id="mediaBiliPlayer"></div>
+        <div class="media-list" id="mediaBiliList"></div>
+      </div>
+    </div>
   </section>
 
   <!-- 页面 3：🎬 活板书模式（时间轴驱动 SVG 描边 + 红圈连线 + 随时打断追问子板书） -->
@@ -1662,10 +1712,249 @@ const SVG_MAP = {"pec_standing": "<svg xmlns=\"http://www.w3.org/2000/svg\" view
 const CUE_LIST = [{"id": "K1.1.main", "speech": "入射波（z小于0）：Ei等于ex E ime的负j贝塔1 z次方。Hi等于ey1分之E ime的负j贝塔1 z次方。理想导体边界 E 1t(0)等于0，推出 伽马等于负1,陶等于0。Er等于负ex E ime的+j贝塔1 z次方，Hr等于+ey1分之E ime的+j贝塔1 z次方。合成纯驻波。E1(z)等于负ex j2E im正弦(贝塔1 z)，推出 E1(z,t)等于ex 2E im正弦(贝塔1 z)正弦(欧米伽 t)。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K1.1.explain", "speech": "理想导体内 E2等于0，表面感应电流激发的反射电场在 z等于0 与入射电场等幅反相抵消，而反射磁场与入射磁场在表面同向叠加翻倍。合成场时间与空间分离，E1 与 H1 时间相差 90度、空间错开 拉姆达1除以4，电磁能不再净向前传输，仅在相邻波腹波节间做电能与磁能的原地周期转换（纯驻波）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K1.1.trap", "speech": "瞬时驻波 负j2E im正弦(贝塔1 z)e的j欧米伽 t次方 取实部为 +2E im正弦(贝塔1 z)正弦(欧米伽 t)，振幅包络加绝对值 2E im正弦贝塔1 z。圆极化波垂直打理想导体：传播方向变 负z，右旋必变左旋，左旋必变右旋。依据【真题 2020A-计7】第1步【例 6点5点2】第1步【习题 6点5-2】第1步。教师据：第陆章PPT P6到12, P22到24。过关：2 分钟默写理想导体驻波复数式、瞬时式、波腹波节坐标、Js 与 S av等于0 证明。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K1.2.main", "speech": "反射系数 伽马等于2+1分之2-1，透射系数 陶等于2+1分之22等于1+伽马。媒质 1 行驻波包络：E等于E im(1+伽马)，E等于E im(1-伽马)。驻波比：S等于E分之E等于1-伽马分之1+的绝对值伽马等价于 伽马等于S+1分之S-1。平均功率守恒：S i,av等于21分之E im的平方，S r,av等于伽马的平方 S i,av。S t,av等于2分之1陶的平方 S i,av等于(1-伽马的平方)S i,av等于S 1,av。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K1.2.explain", "speech": "当 2不等于1 时，振幅为 伽马 E im 的反射波与等幅入射波配成驻波，剩余 (1-伽马)E im 作为行波穿过界面传输功率。当 2大于1 时 陶大于1（透射电场振幅大于入射电场），但磁场按比例减小，功率透射率 T等于(1除以2)陶的平方等于1-伽马的平方小于等于 1 严格守恒。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K1.2.trap", "speech": "逆问题三步法： 相邻两波腹间距恒为 拉姆达1除以2。由 S 得 伽马等于(S-1)除以(S+1)。界面为波节（或第一波腹在 -拉姆达1除以4）判 伽马小于0，推出 2等于1除以S（非磁性媒质 艾普西隆 r2等于S的平方艾普西隆 r1）。依据【例 6点5点1】第1步【本章习题 6点14】第1步【习题 6点5-9】第1步。教师据：第陆章PPT P13到19, P25到27。过关：看到“空气垂直打介质，S等于2点7，界面为最小点”，3 秒心算 艾普西隆r等于2点7的平方等于7点29。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K1.3.main", "speech": "将实波阻抗替换为复本征阻抗 1c, 2c，复传播常数 伽马2等于阿尔法2+j贝塔2。伽马等于 2c+ 1c分之 2c- 1c等于伽马 e的j斐伽马次方，陶等于 2c+ 1c分之2 2c等于1+伽马等于陶 e的j斐陶次方。透射衰减波：Et(z)等于ex陶 E ime的-阿尔法2 z次方e的负j贝塔2 z次方。进入导电媒质的平均功率密度：S 2,av(z)等于2 2c分之的绝对值陶的平方 E im的平方e的负2阿尔法2 z次方余弦斐2。界面功率吸收率：A等于S i,av分之S 2,av(0)等于1-伽马的平方。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K1.3.explain", "speech": "有耗媒质的复波阻抗使反、透射波在界面附带突变相移 斐伽马,斐陶。例如 20,MHz 短波从空气射向海水时，阻抗极度失配使 95点35% 的功率在海面被反射，仅 4点65% 透入海水中耗散。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K1.3.trap", "speech": "算空气到海水除以生物组织的反射率 伽马的平方 或吸收率 1-的绝对值伽马的平方 时，直接用复折射率 根号下艾普西隆r-j西格玛除以(欧米伽真空介电常数) 代入 伽马 求模平方最快最准。依据【习题 6点5-10】第1步【习题 6点5-13】第1步【习题 6点5-14】第1步。教师据：第陆章PPT P20到21。过关：熟练计算空气向有耗媒质垂直入射的复 伽马,陶 与界面能流连续。记忆取舍：牢记“实 到 复 c，jk到伽马等于阿尔法+j贝塔，吸收率 等于1-伽马的平方”。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K2.1.main", "speech": "三层无耗媒质第一界面 z等于0 等效波阻抗。ef等于22+j3正切(贝塔2 d)分之3+j2正切(贝塔2 d)。有耗夹层通式： ef等于 2c 2c+ 3c(伽马2 d)分之 3c+ 2c(伽马2 d)。第一界面总反射系数。伽马 in等于 ef+1分之 ef-1等于1+伽马 12伽马 23e的负j2贝塔2 d次方分之伽马 12+伽马 23e的负j2贝塔2 d次方。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K2.1.explain", "speech": "夹层 内无穷多次往返反射波叠加的稳态总效果，等价于把界面 z等于0 右侧所有层替换为一块波阻抗为 ef 的半无限媒质。对 N 层媒质只需自右向左逐层折算即可。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K2.1.trap", "speech": "理想导体衬底 3等于0 时 ef等于j2正切(贝塔2 d) 为纯电抗，无耗涂层贴理想导体的 伽马 in恒等于 1 必全反射（仅改变反射相位）。依据【习题 6点6-1】第1步【习题 6点6-5】第1步【习题 6点6-6】第1步。教师据：第陆章PPT P28到34。过关：默写 ef 正切分式及双反射系数合成式。记忆取舍：背牢分子 3+j2正切(贝塔2 d)、分母 2+j3正切(贝塔2 d)。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K2.2.main", "speech": "拉姆达2除以4 匹配层（1不等于3 异种媒质消反射）。d等于4分之(2k+1)拉姆达2，推出 ef等于3分之2的平方，无反射条件 2等于根号下13（非磁性 艾普西隆 r2等于根号下艾普西隆 r1艾普西隆 r3，d等于4根号下艾普西隆 r2分之拉姆达0）。拉姆达2除以2 半波长介质窗（1等于3 同媒天线罩消反射）。d等于2分之k拉姆达2，推出 ef等于3等于1，推出 伽马 in等于0（d等于2根号下艾普西隆 r2分之拉姆达0）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K2.2.explain", "speech": "拉姆达2除以4 匹配层靠几何平均波阻抗实现异种媒质阻抗变换（镜头镀膜）。拉姆达2除以2 介质窗把后方同种空气阻抗无损搬移至前表面（雷达天线罩）。Salisbury 屏用 拉姆达3除以4 把金属短路板变换为开路波腹，再用 377欧姆除以电阻膜将入射波完全吸收。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K2.2.trap", "speech": "必防混淆：两侧媒质不同用 拉姆达2除以4（定 艾普西隆 r2 又定 d）。两侧同为空气用 拉姆达2除以2（不限 艾普西隆 r2 只定 d）。厚度一律用夹层波长 拉姆达2等于拉姆达0除以根号下艾普西隆 r2。依据【例 6点6点1】第1步【习题 6点6-2】第1步【习题 6点6-3】第1步【本章习题 6点21】第1步。教师据：第陆章PPT P35到38。过关：1 分钟算出镜头增透膜、3,GHz 天线罩与 Salisbury 屏参数。记忆取舍：“异媒四分求几何平均，同媒二分任选罩材”。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K3.1.main", "speech": "相位匹配：k1正弦西塔i等于k1正弦西塔r等于k2正弦西塔t。推出 西塔r等于西塔i，正弦西塔i分之正弦西塔t等于k2分之k1等于根号下缪2艾普西隆2分之缪1艾普西隆1等于n2分之n1。垂直极化（TE，E垂直于 入射面）。伽马垂直于等于2余弦西塔i+1余弦西塔t分之2余弦西塔i-1余弦西塔t，陶垂直于等于2余弦西塔i+1余弦西塔t分之22余弦西塔i等于1+伽马垂直于。平行极化（TM，E平行于 入射面）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K3.1.explain", "speech": "分界面任意点切向场连续要求三波切向波数严格相等（相位匹配）。平面界面上 TE 与 TM 正交不耦合，任意极化斜入射先拆成 TE 与 TM 两路分别套菲涅尔公式再合成。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K3.1.trap", "speech": "读波矢算 西塔i等于反正切(kx的绝对值除以kz的绝对值)。E 落在入射面内为平行极化（TM），垂直入射面为垂直极化（TE）。法向功率守恒透射项必乘截面积余弦投影比 余弦西塔t除以余弦西塔i。依据【真题 2020A-计6】第1步【习题 6点4-1】第1步【习题 6点4-8】第1步。教师据：第陆章PPT P39到55。过关：准确默写 伽马垂直于,伽马平行于 并在 3 分钟内解完 2020A 二 6 五小问。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K3.2.main", "speech": "全反射条件（伽马等于1）：光密射向光疏（n1大于n2，非磁性 艾普西隆1大于艾普西隆2）且 西塔i大于等于西塔c。西塔c等于反正弦根号下缪1艾普西隆1分之缪2艾普西隆2缪1等于缪2反正弦根号下艾普西隆1分之艾普西隆2等于1分之n2。西塔i大于西塔c 时取 余弦西塔t等于负j根号下(n1除以n2)的平方正弦的平方西塔i-1。伽马垂直于等于e的j斐垂直于次方,伽马平行于等于e的j斐平行于次方（斐垂直于不等于斐平行于，推出 圆极化全反射后变椭圆极化）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K3.2.explain", "speech": "全反射时透射媒质中并非无场，而是存在沿界面切向传播（慢波）、法向指数衰减的表面波，法向电场与磁场相差 90度 故无实功率穿过界面流失。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K3.2.trap", "speech": "全反射时透射区有表面波电磁场，仅法向平均透射功率为零。表面波在空气中的相速 v px小于c 是慢波。依据【真题 2020A-简8】第1步【例 6点4点1】第1步【PPT6-P64例】第1步【习题 6点4-2】第1步。教师据：第陆章PPT P57到65。过关：默写 2020A 一 8 全反射双条件、光纤 NA 推导与表面波衰减计算。记忆取舍：背牢“光密射光疏 西塔i大于等于反正弦(n2除以n1)，透射有场无功，沿面慢波法向凋落”。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K3.3.main", "speech": "非磁性媒质（缪1等于缪2等于真空磁导率）全透射条件（伽马等于0）。垂直极化无全透射。平行极化恒存在唯一布儒斯特角。西塔b等于反正切根号下艾普西隆1分之艾普西隆2等于1分之n2，满足 西塔b+西塔t等于2分之派。在 西塔i等于西塔b 处：伽马平行于(西塔b)等于0，伽马垂直于(西塔b)等于艾普西隆1+艾普西隆2分之艾普西隆1-艾普西隆2。圆极化以 西塔b 入射：反射波为纯垂直极化（线极化），反射功率占比 2分之1伽马垂直于的平方(西塔b)，透射波为椭圆极化。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K3.3.explain", "speech": "西塔b+西塔t等于90度 时反射方向恰沿透射介质电偶极子振动轴线方向，电偶极子轴向零辐射使平行极化反射波彻底消失，实现自然光或圆极化波的反射极化滤波。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K3.3.trap", "speech": "光密射向光疏时恒有 西塔b小于西塔c（反正切 x小于反正弦 x）。圆极化在 西塔b 入射算反射功率比必乘 1除以2（习题 6点4-6 得 18%）。依据【真题 2020A-简8】第1步【PPT6-P68例】第1步【习题 6点4-6】第1步【习题 6点4-9】第1步。教师据：第陆章PPT P56, P66到68。过关：10 秒写出 正切西塔b等于n2除以n1、西塔b+西塔t等于90度 及圆极化反射功率比公式。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K4.1.main", "speech": "合成场（沿 +x 传播非均匀 TE 波，E 1x等于0,H 1x不等于 0）。E1等于负ey j2E im正弦(k1 z余弦西塔i),e的负jk1 x正弦西塔i次方。H1等于1分之2E im[负ex余弦西塔i余弦(k1 z余弦西塔i)-jez正弦西塔i正弦(k1 z余弦西塔i)]e的负jk1 x正弦西塔i次方。切向快波相速：v px等于正弦西塔i分之v p1大于v p1。电场波节平面：z等于负2余弦西塔i分之n拉姆达1。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K4.1.explain", "speech": "入射与反射波在 z 向干涉成纯驻波、在 x 向同向合成快波。在波节面 z等于-拉姆达1除以(2余弦西塔i) 插入平行导体板即构成 TE 10 波导。电场始终平行导体板，故表面面电荷恒为零。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K4.1.trap", "speech": "法向相邻波节面间距为 拉姆达1除以(2余弦西塔i)。切向相速 v px大于c 是波前交点几何扫掠相速，能量推进群速 c正弦西塔i小于c 不超光速。依据【例 6点4点2】第1步【习题 6点4-7】第1步。教师据：第陆章PPT P69到73。过关：写出 TE 斜入射合成场、平均能流与 Js,柔s等于0。记忆取舍：“切向 k正弦西塔i 定行波相速，法向 k余弦西塔i 定驻波节距”。Q4,。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K4.2.main", "speech": "平行极化合成场（沿 +x 非均匀 TM 波，H 1x等于0,E 1x不等于 0）。H1等于ey 2H im余弦(k1 z余弦西塔i),e的负jk1 x正弦西塔i次方（E1 由 1Hk 叠加）。导体表面（en 由导体指介质）：Js等于en1 界面，存在非零面电荷 柔s等于艾普西隆1en1 界面不等于 0。任意坐标面（x等于0除以y等于0除以z等于0）三维万能法则： 反射波矢只把法向波数反号。反射电场切向分量反号、法向分量同号。连续性自检 欧米伽柔s等于k 切J s,切。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K4.2.explain", "speech": "TM 波存在垂直于导体板的法向电场分量并在表面同相加倍，电力线终止于导体表面产生交变行波面电荷 柔s，且紧贴导体表面处平均能流最大（按 余弦的平方 分布）。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "K4.2.trap", "speech": "算出 Js 和 柔s 后必用一维电荷连续性 欧米伽柔s 等于等于 k 切J s,切 交叉验算正负号与系数。依据【例 6点4点3】第1步【例 6点4点4】第1步【习题 6点4-10】第1步【本章习题 6点13】第1步。教师据：第陆章PPT P74到78。过关：用“切向反号法向同号”直接解出 x等于0（例 6点4点4）与 y等于0（习题 6点4-10）斜入射。记忆取舍：不背死轴向表，现场叉乘 + 电荷连续性验算零失误。Q4,。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "ch_review", "speech": "垂直入射理想导体除以测驻波比 S 反求 艾普西隆r ｜ 动作：导体：伽马等于负1，E1等于负j2E im正弦贝塔1 z,ex，H1等于(2E im除以1)余弦贝塔1 z,ey，Js等于en1(0)。介质：伽马等于(S-1)除以(S+1)，界面波节取负号 艾普西隆 r2等于S的平方艾普西隆 r1（对照 K1点1、K1点2）。防反射镀膜除以雷达天线罩除以三层介质求反射率 ｜ 动作：异媒防反射：艾普西隆 r2等于根号下艾普西隆 r1艾普西隆 r3。", "view": "notes", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-1-真题-2020A-计7.s1.main", "speech": "真空中 贝塔等于派,rad除以m，相速 c等于3乘以 108,米每秒，故 欧米伽等于贝塔 c等于3派乘以 108,rad除以s，0等于120派欧姆。Hi(z)等于0分之1(ezi)等于负ex3派分之25e的负j派 z次方,A除以m，乘 e的j欧米伽 t次方 取实部得。Hi(z,t)等于负ex3派分之25余弦(3派乘以 108 t-派 z);A除以m约等于负ex 2点653余弦(3派乘以 108 t-派 z);A除以m。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-1-真题-2020A-计7.s1.explain", "speech": "电场沿 +ey、波沿 +ez，叉乘 ezy等于负ex 必带负号。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-1-真题-2020A-计7.s2.main", "speech": "(2) 理想导体 伽马等于负1，反射波沿 负z 传播：Er(z)等于负ey 1000 e的j派 z次方;V除以m。(3) S i,av等于ez2乘以 120派分之1000的平方等于ez3派分之12500;W除以m的平方z 1326点29;W除以m的平方。(4) Hr(z)等于负ex3派分之25e的j派 z次方,A除以m，推出 S r,av等于负ez3派分之12500,W除以m的平方，导体内 S t,av等于0。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-1-真题-2020A-计7.s2.explain", "speech": "同时写出分波功率平衡 S r,av的绝对值+S t,av等于S i,av 与合成驻波 S 1,av等于0，13 分满分闭环。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-2-例-6-5-2.s1.main", "speech": "(1) 理想导体 伽马等于负1，Er(z)等于(负ex+jey)Em e的j贝塔 z次方。因传播方向翻转为 负ez，(E rmI rmR)乘以(负ez)等于负Em的平方小于0，反射波变为沿 负z 传播的左旋圆极化波。(2) E1(z)等于负j2Em正弦(贝塔 z)(ex-jey)，推出 E1(z,t)等于2Em正弦(贝塔 z)[ex正弦(欧米伽 t)-ey余弦(欧米伽 t)]。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-2-例-6-5-2.s1.explain", "speech": "垂直打 z等于0 理想导体恒有 Js等于1分之2Ei(0)，一秒验算。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-3-习题-6-5-1.s1.main", "speech": "拉姆达等于3,m,贝塔等于3分之2派,rad除以m,0等于120派欧姆。(1) Ei等于ey 10 e的负j3分之2次方;V除以m，Hi等于ez12派分之1e的负j3分之2次方;A除以m。(2) Er等于负ey 10 e的j3分之2次方;V除以m，Hr等于+ez12派分之1e的j3分之2次方;A除以m。(3) E1等于负ey j20正弦(3分之2);V除以m，H1等于ez6派分之1余弦(3分之2);A除以m。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-3-习题-6-5-1.s1.explain", "speech": "第 (4) 问同时注明界面 x等于0 与板外第一零点 x等于负1点5,m，彻底杜绝歧义。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-4-习题-6-5-2.s1.main", "speech": "(1) Ei等于(负j100ex+200ey)e的负j贝塔 z次方,V除以m，叉乘得 Hi(z,t)等于120派分之1[负ex 200余弦(欧米伽 t-贝塔 z)+ey 100正弦(欧米伽 t-贝塔 z)];A除以m。(2) E1等于负j2正弦(贝塔 z)(负j100ex+200ey)，H1等于3派分之余弦(贝塔 z)(负10ex-j5ey)，取实部。E1(z,t)等于[负ex 200余弦(欧米伽 t)+ey 400正弦(欧米伽 t)]正弦(贝塔 z);V除以m。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-4-习题-6-5-2.s1.explain", "speech": "注意 正弦(欧米伽 t-贝塔 z) 的复相量是 负j e的负j贝塔 z次方，正负号千万别写反。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-5-习题-6-5-3.s1.main", "speech": "(1) 拉姆达1等于16乘以 109根号下2点55分之3乘以 108约等于 1点1742,cm，2分之拉姆达1约等于 0点5871,cm。在 z小于等于 0点82,cm 内电场零点位置为。z 等于 0点82 - n2分之拉姆达1 等于 (0点82 - 0点5871n);cm， (n等于0,1,2,等等)。(2) H分之E等于2E im除以1分之2E im等于1等于根号下2点55分之120派约等于236点09欧姆。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-5-习题-6-5-3.s1.explain", "speech": "全局振幅峰值比 E除以H 恒等于媒质本征阻抗 1。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-6-本章习题-6-14.s1.main", "speech": "(1) 贝塔1等于3乘以 108分之5乘以 108根号下4等于3分之10约等于 3点333,rad除以m，贝塔2等于3分之5根号下40等于3分之10根号下10约等于 10点541,rad除以m。(2) 1等于60派欧姆，2等于120派根号下0点4约等于 75点895派欧姆，推出 伽马等于2+1分之2-1等于2根号下10+5分之2根号下10-5约等于0点1170（陶等于1+伽马约等于 1点1170）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-6-本章习题-6-14.s1.explain", "speech": "因为 缪 r2等于4，媒质 2 波阻抗反而大于媒质 1，故 伽马等于+0点1170大于0。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-6-本章习题-6-14.s2.main", "speech": "(3) E1(z,t)等于ex[2点4余弦(5乘以 108 t-3分之10z)+0点281余弦(5乘以 108 t+3分之10z)];V除以m。(4) E2(z,t)等于ex 2点681余弦(5乘以 108 t-10点541z);V除以m。(5) H1(负1,5,ns)等于ey60派分之2点4[余弦(2点5+3分之10)-0点11696余弦(2点5-3分之10)]y 0点01046;A除以m等于ey 10点46;mA除以m。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-6-本章习题-6-14.s2.explain", "speech": "按弧度制计算 余弦(5点8333,rad) 与 余弦(负0点8333,rad)，且反射磁场必带负号。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-7-例-6-5-1.s1.main", "speech": "S等于3 且界面为最小点 ，推出 伽马等于负3+1分之3-1等于负2分之1，推出 根号下艾普西隆r分之缪r等于0分之2等于3分之1。又 拉姆达2等于根号下缪r艾普西隆r分之拉姆达0等于6分之拉姆达0，推出 根号下缪r艾普西隆r等于6。两式相乘与相除得 缪r等于2,艾普西隆r等于18。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-7-例-6-5-1.s1.explain", "speech": "界面最小点锁死 伽马小于0，从而排除 2除以0等于3 的伪解。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-8-习题-6-5-4.s1.main", "speech": "2等于0除以2，推出 伽马等于0点5+1分之0点5-1等于负3分之1，陶等于1+伽马等于3分之2。反射波复振幅 E rm等于负33点33,V除以m（振幅大小 33点33,V除以m，相位反相 派），透射波电场振幅 E tm等于66点67,V除以m。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-8-习题-6-5-4.s1.explain", "speech": "答“振幅”写正数 33点33,V除以m 并括注反相 180度 最严谨。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-9-习题-6-5-5.s1.main", "speech": "(1) 1 区（空气）：1等于120派欧姆，贝塔1等于3乘以 108分之2派乘以 109等于3分之20派,rad除以m（阿尔法1等于0）。2 区：2等于根号下艾普西隆r分之120派欧姆，贝塔2等于3分之20派根号下艾普西隆r,rad除以m（阿尔法2等于0）。(2) 令 伽马等于1+根号下艾普西隆r分之1-根号下艾普西隆r,陶等于1+根号下艾普西隆r分之2,欧米伽等于2派乘以 109,rad除以s。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-9-习题-6-5-5.s1.explain", "speech": "注意 H1 中反射波前是 -伽马。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-10-习题-6-5-6.s1.main", "speech": "伽马的平方等于(1+根号下艾普西隆 r2除以艾普西隆 r1分之1-根号下艾普西隆 r2除以艾普西隆 r1)的平方等于0点1，推出 根号下艾普西隆 r1分之艾普西隆 r2等于1-根号下0点1分之1+根号下0点1 或 1+根号下0点1分之1-根号下0点1。平方得 艾普西隆 r1分之艾普西隆 r2等于(1-根号下0点1分之1+根号下0点1)的平方约等于3点705 或 艾普西隆 r1分之艾普西隆 r2等于(1+根号下0点1分之1-根号下0点1)的平方约等于0点270。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-10-习题-6-5-6.s1.explain", "speech": "未指明波从光疏射向光密还是光密射向光疏，必须完整保留双解。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-11-习题-6-5-7.s1.main", "speech": "陶等于1+0点5分之2乘以 0点5等于3分之2，贝塔2等于根号下4乘以 10派等于20派,rad除以m，2等于60派欧姆，故。E2(z,t)等于ex3分之20余弦(3派乘以 109 t-20派 z);V除以m。H2(z,t)等于ey9派分之1余弦(3派乘以 109 t-20派 z);A除以m。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-11-习题-6-5-7.s1.explain", "speech": "千万别忘了把括号里的 负10派 z 同步更新为 负20派 z。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-12-习题-6-5-8.s1.main", "speech": "令 伽马等于Z2+0分之Z2-0,陶等于Z2+0分之2Z2（设媒质 2 波数为 贝塔2）。反射波：Er等于伽马 Em(ex+jey)e的+j贝塔1 z次方，因传播方向翻转为 负z，由入射左旋变为右旋圆极化波。透射波：Et等于陶 Em(ex+jey)e的负j贝塔2 z次方，传播方向仍为 +z，保持左旋圆极化波。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-12-习题-6-5-8.s1.explain", "speech": "无论 伽马大于0 还是 伽马小于0，两正交分量同乘实数 伽马，反射波旋向一律相对入射波反转。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-13-习题-6-5-9.s1.main", "speech": "相邻最大值间距 2分之拉姆达0等于1点0,m，推出 拉姆达0等于2点0,m。第一最大值距界面 0点5,m等于4分之拉姆达0，推出 介质表面为电场波节 ，推出 伽马小于0，推出 根号下艾普西隆r等于S等于2，推出 艾普西隆r等于4。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-13-习题-6-5-9.s1.explain", "speech": "相邻波腹间距是 拉姆达0除以2 而不是 拉姆达0，这是驻波测量第一铁律。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-14-本章习题-6-15.s1.main", "speech": "无耗媒质 伽马等于Z2+Z1分之Z2-Z1,陶等于Z2+Z1分之2Z2 均为实数。媒质 1 中 E 1x等于E im(e的负j贝塔1 z次方+伽马 e的j贝塔1 z次方)，H 1y等于Z1分之E im(e的负j贝塔1 z次方-伽马 e的j贝塔1 z次方)，交叉项 (e的负j2贝塔1 z次方负e的j2贝塔1 z次方)伽马 为纯虚数，取实部为零。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-14-本章习题-6-15.s1.explain", "speech": "纯虚交叉项代表入射波与反射波干涉产生的驻波无功吞吐，不贡献时间平均净能流。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-15-本章习题-6-16.s1.main", "speech": "无耗媒质 负1小于伽马小于1，故 陶等于1+伽马大于0。由 伽马等于1+伽马 知必有 伽马小于0，即 -伽马等于1+伽马，推出 伽马等于负2分之1，故驻波比 S等于1-1除以2分之1+1除以2等于3。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-15-本章习题-6-16.s1.explain", "speech": "简洁巧妙的选填高频母题：伽马等于陶等价于伽马等于负0点5,陶等于0点5。S等于3。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-16-本章习题-6-17.s1.main", "speech": "介质平面为电场最小点 ，推出 伽马小于0，推出 2分之0等于根号下艾普西隆r等于S等于2点7，推出 艾普西隆r等于2点7的平方等于7点29（介电常数 艾普西隆等于7点29真空介电常数约等于6点455乘以 十的负11次方,F除以m）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-16-本章习题-6-17.s1.explain", "speech": "题目问“介电常数”时把相对介电常数 艾普西隆r等于7点29 与绝对介电常数 艾普西隆等于7点29真空介电常数 一并写出最稳。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-17-本章习题-6-18.s1.main", "speech": "非磁性电介质 1分之2等于根号下艾普西隆 r2分之艾普西隆 r1等于拉姆达1分之拉姆达2等于5分之3，推出 伽马等于3+5分之3-5等于负4分之1。(1) 能量反射百分比 伽马的平方乘以 100%等于16分之1乘以 100%等于6点25%。(2) 驻波比 S等于1-1除以4分之1+1除以4等于3分之5约等于 1点667。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-17-本章习题-6-18.s1.explain", "speech": "直接用波长比代替波阻抗比，连 f等于3,GHz 都是冗余条件（顺验 拉姆达0等于10,cm，推出 艾普西隆 r1等于4,艾普西隆 r2等于100除以9）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-18-习题-6-5-10.s1.main", "speech": "空中 贝塔1等于6，推出 欧米伽等于6c等于1点8乘以 109,rad除以s。媒质 2：艾普西隆 rc等于2点5(1-j0点5)， 2c等于根号下2点5(1-j0点5)分之120派约等于 231点33角 13点28度欧姆（斐2等于0点2318,rad），伽马2等于j6根号下2点5(1-j0点5)约等于 2点292+j9点760,m的负一次方。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-18-习题-6-5-10.s1.explain", "speech": "z等于0 处两侧平均能流同为 0点1231,W除以m的平方，证明复数运算零差错。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-19-习题-6-5-11.s1.main", "speech": "(1) 自由空间 阿尔法1等于0，贝塔1等于3乘以 108分之108等于3分之1,rad除以m。(2) 2c等于根号下20乘以 十的负12次方负j0点004除以108分之5乘以 十的负6次方约等于 334点37角 31点72度欧姆，伽马2等于j108根号下5乘以 十的负6次方(20-j40)乘以 十的负12次方约等于 0点7862+j1点2720,m的负一次方。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-19-习题-6-5-11.s1.explain", "speech": "媒质 2 的 西格玛除以(欧米伽艾普西隆)等于2 处于一般导电媒质区，必须用精确复数开方。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-20-习题-6-5-12.s1.main", "speech": "由界面切向电场连续知导体内起点电场即 E2(0,t)等于ey正弦(3派乘以 106 t),V除以m。银中 阿尔法2等于贝塔2等于根号下派 f真空磁导率西格玛约等于 3点0223乘以 104,m的负一次方， 2c等于根号下西格玛分之2派 f真空磁导率约等于 4点3806乘以 十的负4次方欧姆，斐2等于4分之派。波沿 +z、E2 沿 +ey，推出 H2 沿 ezy等于负ex，幅值 1除以2c约等于 2282点8,A除以m。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-20-习题-6-5-12.s1.explain", "speech": "题干已给界面合成电场 E(0,t)等于1,V除以m（对应入射波其实高达 约等于 4点3乘以 105,V除以m），千万别画蛇添足再乘一次 陶。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-21-习题-6-5-13.s1.main", "speech": "欧米伽真空介电常数分之西格玛等于2派乘以 2乘以 107乘以36派分之十的负9次方分之4等于3600，推出 艾普西隆 rc等于81-j3600。海等于根号下81-j3600分之0约等于 8点884角 44点36度欧姆，伽马等于 海+0分之 海负0约等于 0点97645角 178点1度。反射功率百分比 R等于伽马的平方乘以 100%约等于95点35%。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-21-习题-6-5-13.s1.explain", "speech": "超过 95% 的短波能量被海面像镜子一样反射回大气层。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-22-本章习题-6-19.s1.main", "speech": "精确复阻抗法：伽马等于1+根号下81-j3600分之1-根号下81-j3600，推出 R等于伽马的平方乘以 100%等于95点35%。良导体近似法（西格玛除以(欧米伽艾普西隆)等于3600除以81等于44点4远大于 1）： 海约等于(1+j)根号下西格玛分之派 f真空磁导率等于(1+j)2派约等于 8点886角 45度欧姆，推出 伽马的平方约等于95点34%，两法小数点后一位完全一致。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-22-本章习题-6-19.s1.explain", "speech": "考场手算用良导体 等于(1+j)2派 与 0等于120派 约去 派 变成 (1+60)+j分之(1-60)+j的平方等于3722分之3482等于93点55%？注意：(1+j)2派 与 120派 约去 派 是 (2+120)+j2分之(2-120)+j2等于122+j2分之负118+j2，推出 122的平方+4分之118的平方+4等于14888分之13928等于95点35%？（核对：13928除以14888等于0点9355？等等。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-23-习题-6-5-14.s1.main", "speech": "由 艾普西隆 rc等于艾普西隆r-j欧米伽真空介电常数分之西格玛等于艾普西隆r-jf MHz分之18000西格玛，伽马等于1+根号下艾普西隆 rc分之1-根号下艾普西隆 rc，吸收率 A等于(1-伽马的平方)乘以 100%。100,MHz：艾普西隆 rc等于71点7-j160点02，推出 A等于37点42%。300,MHz：艾普西隆 rc等于54点0-j82点20，推出 A等于40点79%。915,MHz：艾普西隆 rc等于51点0-j31点48，推出 A等于42点79%。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-23-习题-6-5-14.s1.explain", "speech": "频率从 100,MHz 升至 2点45,GHz 时，艾普西隆 rc 减小使肌肉与空气阻抗失配减轻，表面功率吸收率单调上升至 44点5%。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-24-思考题-6-17-6-24.s1.main", "speech": "6点17：伽马等于E rm除以E im,陶等于E tm除以E im，恒有 1+伽马等于陶。6点18：行波相位推进、E 与 H 同相、传输平均功率。纯驻波波节固定、E 与 H 时差 90度 空错 拉姆达除以4、平均能流 S av等于0。6点19 并且 6点21：理想媒质 2大于1 时 伽马大于0（界面为电场最大值）。2小于1 时 伽马小于0（界面为电场最小值）。6点20：伽马等于负1 纯驻波，导体面为电波节、磁波腹，S av等于0。6点22：传播方向反转，反射波变为左旋圆极化波（2不等于1）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-24-思考题-6-17-6-24.s1.explain", "speech": "6点24 的总场波阻抗 Z(z) 正是家族 2 多层媒质等效波阻抗法的物理核心。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-25-变形-1-1.s1.main", "speech": "(1) v p1等于2乘以 108,米每秒,1等于80派欧姆,拉姆达1等于3分之2,m，推出 f等于300,MHz，Hi(z,t)等于ey2派分之15余弦(6派乘以 108 t-3派 z);A除以m。(2) Js(t)等于ex派分之15余弦(6派乘以 108 t);A除以m。(3) S i,av等于ez派分之2250z 716点20;W除以m的平方。最近电场波腹位于 z等于负4分之拉姆达1等于负6分之1,m。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-25-变形-1-1.s1.explain", "speech": "非真空背景谨记 v p1等于c除以根号下艾普西隆 r1 与 1等于0除以根号下艾普西隆 r1 双修正。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-26-变形-1-2.s1.main", "speech": "界面 z等于0 为电场波节 ，推出 伽马等于负4+1分之4-1等于负0点6，艾普西隆r等于S的平方等于16。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-26-变形-1-2.s1.explain", "speech": "10 秒心算拿分。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-27-例-6-6-1.s1.main", "speech": "艾普西隆 r2等于根号下艾普西隆 r1艾普西隆 r3等于根号下1乘以 4等于2（匹配层波阻抗 2等于377除以根号下2约等于 266点6欧姆）。拉姆达0等于十的10次方分之3乘以 108等于0点03,m，最小厚度 d等于4分之拉姆达2等于4根号下艾普西隆 r2分之拉姆达0等于4根号下2分之0点03约等于5点303乘以 十的负3次方,m等于5点30,mm。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-27-例-6-6-1.s1.explain", "speech": "厚度必须除以匹配层折射率 根号下2，绝不是 拉姆达0除以4等于7点5,mm。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-28-习题-6-6-1.s1.main", "speech": "1等于3等于0,2等于3分之20,正切(贝塔2 d2)等于正切4分之派等于1，推出 0分之 ef等于3分之2乘以3分之2+j1分之1+j3分之2等于6+j9分之6+j4。伽马 in等于 ef+0分之 ef-0等于12+j13分之负j5。(1) 能量反射百分比 伽马 in的平方等于313分之25乘以 100%约等于7点99%。(2) 驻波比 S等于根号下313-5分之根号下313+5约等于1点788。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-28-习题-6-6-1.s1.explain", "speech": "用分数通分化为 负j5除以(12+j13)，精确无舍入误差。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-29-习题-6-6-2.s1.main", "speech": "两侧同为空气，取半波长窗最小厚度 d等于2分之拉姆达2等于2f0根号下2点8分之c约等于2点988,cm（一般解 2点988k,cm。k等于1,2,等等）。当 f等于3点1,GHz 或 2点9,GHz（以 k等于1 计）时，贝塔2 d等于0分之f等于派(1正负30分之1)，正切(贝塔2 d)等于正切 6度约等于 0点1051。代入 2等于0除以根号下2点8 算得两频率下反射系数模均由 0 增大至 伽马 in约等于0点0561（反射功率百分比由 0 增大至 0点315%）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-29-习题-6-6-2.s1.explain", "speech": "中心频率两侧等绝对频偏 正负德尔塔 f 时 正切(贝塔2 d)完全对称，的绝对值伽马 in 严格相等。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-30-习题-6-6-3.s1.main", "speech": "机身理想导体 Z4等于0 经 d3等于拉姆达3除以4 无耗层变换至 - 界面的输入阻抗为 Z ef3等于jZ3正切(派除以2)到无穷大（等效开路）。再经薄良导体层 （ 2c等于根号下j欧米伽缪2除以西格玛2,伽马2等于根号下j欧米伽缪2西格玛2,伽马2 d2远小于 1）折算至空气界面 - 的输入阻抗。Z ef2等于极限 Zef3到无穷大 2c 2c+Z ef3(伽马2 d2)分之Z ef3+ 2c(伽马2 d2)等于(伽马2 d2)分之 2c约等于伽马2 d2分之 2c等于西格玛2 d2分之1。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-30-习题-6-6-3.s1.explain", "speech": "若误把开路当短路写 Z ef2等于 2c(伽马2 d2) 会得出 j欧米伽缪2 d2等于0 纯电抗全反射荒谬结论，极限方向千万别反。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-31-习题-6-6-4.s1.main", "speech": "相对介电常数 艾普西隆 r膜等于根号下1乘以 4等于2（介电常数 2真空介电常数）。厚度 d等于(2k+1)4根号下2分之拉姆达0约等于(2k+1)乘以 0点1326（k等于0,1,2,等等，最小厚度 0点1326等于132点6,nm）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-31-习题-6-6-4.s1.explain", "speech": "给出通式 (2k+1)拉姆达2除以4 并标明最小厚度 k等于0 最完备。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-32-习题-6-6-5.s1.main", "speech": "贝塔2 d等于3乘以 108分之2派乘以 8乘以 109根号下2点1乘以 0点01约等于 2点4281,rad（139点12度），正切(贝塔2 d)约等于 负0点8657。Z ef等于j根号下2点1分之0正切(贝塔2 d)约等于 负j0点59740，推出 伽马 in等于负j0点5974+1分之负j0点5974-1约等于1角(负118点3度)。即反射系数大小 伽马 in等于1，相位为 负118点3度（或 负2点065,rad / +241点7度）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-32-习题-6-6-5.s1.explain", "speech": "无耗介质 + 理想导体衬底没有任何耗能机制，伽马 in 永远等于 1，涂层仅改变反射相位。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-33-习题-6-6-6.s1.main", "speech": "由 j正切(贝塔2 d)等于1+e的负j2贝塔2 d次方分之1-e的负j2贝塔2 d次方 及 2分之3等于1-伽马2分之1+伽马2 得 Z ef等于21-伽马2 e的负j2贝塔2 d次方分之1+伽马2 e的负j2贝塔2 d次方。再代入 伽马 in等于Z ef+1分之Z ef-1 并用 1分之2等于1-伽马1分之1+伽马1 化简即得。伽马 in 等于 1 + 伽马1 伽马2 e的负j2贝塔2 d次方分之伽马1 + 伽马2 e的负j2贝塔2 d次方。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-33-习题-6-6-6.s1.explain", "speech": "分子 伽马1+伽马2 e的负j2贝塔2 d次方等于0 一眼就能看出 拉姆达2除以4（e的负j派次方等于负1,伽马1等于伽马2）与 拉姆达2除以2（e的负j2派次方等于+1,伽马1等于-伽马2）两大消反射条件。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-34-本章习题-6-21.s1.main", "speech": "(1) 涂层折射率 n2等于根号下1乘以 1点9约等于1点378，最小厚度 d等于4根号下1点9分之600约等于108点82,nm。(2) 拉姆达'0等于500,nm 时 2贝塔'2 d等于派乘以500分之600等于1点2派。且 伽马1等于伽马2等于1+根号下1点9分之1-根号下1点9约等于 负0点1591。代入双反射系数式 伽马 in等于1+伽马1的平方 e的负j1点2派次方分之伽马1(1+e的负j1点2派次方)，推出 R等于伽马 in的平方乘以 100%约等于1点01%（精确值 1点0075%）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-34-本章习题-6-21.s1.explain", "speech": "借助 6点6-6 的 伽马1等于伽马2 对称式算偏波长反射率比算 正切(0点6派) 快一倍。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-35-本章习题-6-22.s1.main", "speech": "贝塔1等于2派,贝塔2等于4派,贝塔3等于8派,rad除以m。1等于120派,2等于60派,3等于30派欧姆。贝塔2 d等于4派乘以 0点5等于2派，推出 Z ef等于3等于30派欧姆，推出 伽马 in等于30+120分之30-120等于负0点6。由界面切向连续解得 E 2+等于6。E 2-等于负2。E 3+等于4,V除以m。区（z小于0）：E1等于ex(10e的负j2派 z次方负6e的j2派 z次方);V除以m，H1等于ey120派分之1(10e的负j2派 z次方+6e的j2派 z次方);A除以m。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-35-本章习题-6-22.s1.explain", "speech": "代入 z等于0 和 z等于0点5 口算核对：切向电场均为 4,V除以m、切向磁场均为 15派分之2,A除以m，完全连续。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-36-本章习题-6-23.s1.main", "speech": "拉姆达0等于3乘以 109分之3乘以 108等于0点1,m。令 (贝塔2-贝塔0)d等于拉姆达0分之2派(根号下2点7-1)d等于2n派（n等于1,2,等等）。d 等于 根号下2点7-1分之n拉姆达0 约等于 0点1555n;m，（最小厚度 d约等于15点55;cm）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-36-本章习题-6-23.s1.explain", "speech": "n等于0 对应 d等于0 无板平凡解，实际物理最小板厚取 n等于1。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-37-本章习题-6-24.s1.main", "speech": "介质板内波长 拉姆达1等于根号下艾普西隆 r1分之拉姆达，故 贝塔1 d等于拉姆达1分之2派乘以4分之拉姆达1等于2分之派，推出 正切(贝塔1 d)到无穷大。输入波阻抗 Z ef等于Z2分之Z1的平方等于0除以根号下艾普西隆 r2分之(0除以根号下艾普西隆 r1)的平方等于0艾普西隆 r1分之根号下艾普西隆 r2。代入 艾普西隆 r1等于根号下艾普西隆 r2 得 Z ef等于0，故 伽马 in等于Z ef+0分之Z ef-0等于0，无反射证毕。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-37-本章习题-6-24.s1.explain", "speech": "顺带指出教材印刷符号 艾普西隆 r1等于根号下艾普西隆 r2 的无量纲一致性，严谨到位。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-38-本章习题-6-25.s1.main", "speech": "设入射波 E 1i等于ex E ime的负j贝塔1 z次方，令 伽马 12等于2+1分之2-1,陶 12等于1+伽马 12,伽马 23等于3+2分之3-2,陶 23等于1+伽马 23，分母因子 德尔塔等于1+伽马 12伽马 23e的负j2贝塔2 d次方，总反射系数 伽马 in等于德尔塔分之伽马 12+伽马 23e的负j2贝塔2 d次方。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-38-本章习题-6-25.s1.explain", "speech": "第三区写成 e的负j贝塔3(z-d)次方 以 z等于d 为局部相位起点，代入 z等于d 一眼就看出 E2(d)等于E3(d)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-39-变形-2-1.s1.main", "speech": "(1) 未匹配 伽马等于负0点5，反射波沿 负z 传播变为右旋圆极化波，透射功率百分比 1-伽马的平方等于75%。(2) 艾普西隆 r2等于根号下1乘以 9等于3，拉姆达0等于60,mm，推出 d等于4根号下3分之60等于5根号下3约等于 8点66,mm。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-39-变形-2-1.s1.explain", "speech": "圆极化旋向 + 阻抗匹配跨章融合高频考法。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-40-变形-2-2.s1.main", "speech": "拉姆达0等于5,cm,拉姆达2等于2点5,cm，推出 d等于1点25,cm，电长度 贝塔2 d等于派,rad。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-40-变形-2-2.s1.explain", "speech": "无反射窗只消反射幅值，不消 派 传输相移。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-41-真题-2020A-简8.s1.main", "speech": "全反射反射系数条件：伽马等于1。全透射反射系数条件：伽马等于0（非磁性媒质平行极化以布儒斯特角 西塔b等于反正切根号下艾普西隆2除以艾普西隆1 入射时发生）。理想介质斜入射全反射两条件：波从光密（波密）媒质射向光疏（波疏）媒质（n1大于n2，非磁性即 艾普西隆1大于艾普西隆2），且入射角 西塔i大于等于西塔c等于反正弦根号下缪1艾普西隆1分之缪2艾普西隆2（非磁性即 反正弦根号下艾普西隆2除以艾普西隆1）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-41-真题-2020A-简8.s1.explain", "speech": "全反射时 伽马等于e的j斐次方 是单位模复数，必须写 伽马等于1 而不能只写 伽马等于正负 1。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-42-真题-2020A-计6.s1.main", "speech": "波矢 ki等于负x-根号下3z（入射面为 xOz 面）。(1) 入射角 西塔i等于反正切根号下3派分之派等于30度。(2) 反射角 西塔r等于西塔i等于30度。由 正弦西塔t等于根号下2分之4正弦 30度等于2分之根号下2 得折射角 西塔t等于45度。(3) E 仅含 ex,ez 分量，完全位于入射面 xOz 内，故为平行极化波（TM 波）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-42-真题-2020A-计6.s1.explain", "speech": "先验 西塔i等于30度小于西塔c等于45度 确认常规折射（注：横波正交 Ei等于0 对应系数 3分之根号下3，原卷印 3分之2根号下3 不影响各问结果）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-42-真题-2020A-计6.s2.main", "speech": "(4) 1等于2分之0,2等于根号下2分之0。伽马平行于等于1余弦 30度+2余弦 45度分之1余弦 30度负2余弦 45度等于4分之根号下3+2分之1分之4分之根号下3-2分之1等于根号下3+2分之根号下3-2等于-(7-4根号下3)约等于 负0点0718，（若取反向参考系则为 +0点0718，伽马平行于等于7-4根号下3）。(5) 法向行驻波比 S等于1-伽马平行于分之1+的绝对值伽马平行于等于2根号下3分之4等于3分之2根号下3约等于 1点155。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-42-真题-2020A-计6.s2.explain", "speech": "保留精确根式 3分之2根号下3 并附三位小数 1点155，阅卷最爱。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-43-例-6-4-1.s1.main", "speech": "设端面折射角为 西塔t，则芯-包侧壁入射角 西塔1等于90度-西塔t大于等于西塔c等于1分之n2，推出 余弦西塔t1分之n2。由端面折射定律 正弦西塔i等于n1正弦西塔t等于n1根号下1-余弦的平方西塔t小于等于根号下n1的平方负n2的平方，故最大入射角为。西塔 i,等于反正弦根号下n1的平方负n2的平方等于反正弦根号下艾普西隆 r1-艾普西隆 r2。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-43-例-6-4-1.s1.explain", "speech": "此题与《应用光学》光纤数值孔径 NA等于根号下n1的平方负n2的平方 双科联动必会。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-44-PPT6-P64例.s1.main", "speech": "临界角 西塔c等于反正弦根号下4真空介电常数分之真空介电常数等于6分之派等于30度。因 西塔i等于60度大于30度 发生全反射。虽然 伽马垂直于等于的绝对值伽马平行于等于1 使两正交线极化分量反射振幅仍相等，但全反射相移 斐垂直于等于2反正切根号下2约等于 109点5度 与 斐平行于等于2反正切(4根号下2)约等于 160点0度 不相等（相差非 0,正负派），破坏了原有的 正负 90度 相位差，故反射波变为椭圆极化波。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-44-PPT6-P64例.s1.explain", "speech": "全反射改变两分量相对相位（菲涅尔菱体正是利用两次全反射凑出 90度 相移制做宽带波片）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-45-PPT6-P68例.s1.main", "speech": "由 西塔c等于反正弦(1除以根号下艾普西隆r)、西塔b等于反正切(1除以根号下艾普西隆r)。水（艾普西隆r等于81）：西塔c等于6点38度，西塔b等于6点34度。玻璃（艾普西隆r等于9）：西塔c等于19点47度，西塔b等于18点43度。聚苯乙烯：按标准值 艾普西隆r等于2点56（PPT 表内数值来源）得 西塔c等于38点68度,西塔b等于32点01度。若按 PPT 题干字面印值 艾普西隆r等于1点56 计算，则为 西塔c等于53点19度,西塔b等于38点68度。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-45-PPT6-P68例.s1.explain", "speech": "恒有 西塔b小于西塔c。考场按试卷实际给出的 艾普西隆r 数字直接套 反正弦除以反正切 即可。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-46-习题-6-4-1.s1.main", "speech": "正弦西塔t等于2分之正弦 30度等于0点25，推出 余弦西塔t等于4分之根号下15，2等于0点50。(1) 伽马垂直于等于0点5余弦 30度+余弦西塔t分之0点5余弦 30度-余弦西塔t等于1+根号下5分之1-根号下5约等于 负0点3820，推出 R垂直于等于伽马垂直于的平方乘以 100%等于14点59%。(2) 伽马平行于等于余弦 30度+0点5余弦西塔t分之余弦 30度负0点5余弦西塔t等于4+根号下5分之4-根号下5约等于 0点2829，推出 R平行于等于伽马平行于的平方乘以 100%等于8点00%。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-46-习题-6-4-1.s1.explain", "speech": "同一非 0度 入射角下恒有 伽马平行于小于的绝对值伽马垂直于（平行极化更容易透入介质）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-47-习题-6-4-2.s1.main", "speech": "(1) 西塔c等于反正弦9分之1约等于6点38度（西塔i等于20度大于西塔c 全反射）。(2) 余弦西塔t等于负j根号下(9正弦 20度)的平方负1约等于 负j2点9112，伽马垂直于等于余弦 20度负j2点9112除以9分之余弦 20度+j2点9112除以9约等于1角 38点01度，陶垂直于等于1+伽马垂直于约等于1点891角 19点00度。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-47-习题-6-4-2.s1.explain", "speech": "务必选负虚部 余弦西塔t等于负j根号下等等，才能使 e的负jk2 z余弦西塔t次方等于e的-阿尔法 2z次方z 在 z大于0 空气中指数衰减。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-48-习题-6-4-3.s1.main", "speech": "(1) 全反射要求 西塔i大于等于西塔c等于反正弦2分之1等于30度（即 30度小于等于西塔i小于90度）。(2) 反射波成单一直线极化（纯垂直极化）需令 伽马平行于等于0，取布儒斯特角 西塔i等于西塔b等于反正切2分之1约等于26点57度。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-48-习题-6-4-3.s1.explain", "speech": "再一次验证光密射光疏时 西塔b等于26点57度 小于 西塔c等于30度。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-49-习题-6-4-4.s1.main", "speech": "西塔i等于60度大于西塔c等于30度 全反射。(1) 空气中透射波为沿平行于分界面（入射面切向 +x）方向传播的表面凋落波。切向相位常数 k tx等于k1正弦 60度等于2k0乘以2分之根号下3等于根号下3k0，故相速 v px等于k tx分之欧米伽等于根号下3分之c约等于1点732乘以 108;米每秒。(2) 因 伽马垂直于等于的绝对值伽马平行于等于1 且全反射相移 斐垂直于不等于斐平行于，反射波是椭圆极化波。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-49-习题-6-4-4.s1.explain", "speech": "v px等于c除以根号下3小于c，表面凋落波在稀疏媒质中永远是慢波。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-50-习题-6-4-5.s1.main", "speech": "西塔i等于45度大于西塔c等于6点38度，余弦西塔t等于负j根号下81正弦的平方 45度负1等于负j根号下39点5。陶垂直于等于余弦 45度负j根号下39点5除以9分之2余弦 45度约等于 1点4259角 44点63度（实部 1点0149）。(1) 分界面 z等于0 处空气电场振幅 Et(0)的绝对值等于1点426,V除以m（t等于0,x等于0 瞬时值为 1点015,V除以m）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-50-习题-6-4-5.s1.explain", "speech": "离水面仅四分之一个空气波长，场强已衰减两万倍。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-51-习题-6-4-6.s1.main", "speech": "(1) 西塔i等于西塔b等于反正切根号下4等于反正切 2约等于63点43度。(2) 此时 伽马平行于等于0，伽马垂直于(西塔b)等于1+4分之1-4等于负5分之3。入射功率中垂直极化与平行极化各占 2分之1，故反射平均功率百分比为。Pi分之Pr等于2分之1(负5分之3)的平方乘以 100%等于18%。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-51-习题-6-4-6.s1.explain", "speech": "千万别漏乘 1除以2（写 36% 必错）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-52-习题-6-4-8.s1.main", "speech": "(1) k1等于根号下1+1点73的平方派约等于2派,rad除以m，k2等于2k1约等于4派,rad除以m，西塔i等于反正切1点73分之1约等于30点0度。(2) Eiy垂直于 xOz 入射面为垂直极化，正弦西塔t等于0点25,余弦西塔t等于4分之根号下15，k tz等于根号下15派约等于 3点873派，伽马垂直于约等于 负0点3820,陶垂直于约等于 0点6180。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-52-习题-6-4-8.s1.explain", "speech": "把沿波矢方向模值 10点13,W除以m的平方 与穿过界面法向分量 9点81,W除以m的平方 同时标清，无懈可击。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-53-习题-6-4-9.s1.main", "speech": "(1) 贝塔1等于3乘以 108分之2派乘以 3乘以 109等于20派约等于 62点83,rad除以m，H0等于根号下120派分之2乘以 1点4约等于0点08618,A除以m，Hi等于ex 0点08618,e的负j(33点30y-53点28z)次方;A除以m。(2) Ei等于0(Hii)等于(27点55ey+17点22ez)e的负j(33点30y-53点28z)次方;V除以m。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-53-习题-6-4-9.s1.explain", "speech": "先认出 58度等于反正切(1点6) 是布儒斯特角，第 (3) 问直接得零，省掉一半无效运算。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-54-思考题-6-25-6-32.s1.main", "speech": "6点25到6点27：切向连续要求 k1正弦西塔i等于k1正弦西塔r等于k2正弦西塔t（相位匹配），导出 西塔r等于西塔i 与 正弦西塔t除以正弦西塔i等于k1除以k2。ki 与界面法线张成入射面，E垂直于 入射面为垂直极化，E平行于 入射面为平行极化。6点28, 6点29, 6点31：伽马等于1 为全反射，需 n1大于n2 且 西塔i大于等于西塔c等于反正弦(n2除以n1)。全反射时透射媒质存在非均匀表面凋落波（沿界面慢波传播、垂直界面指数衰减、法向平均能流为零）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-54-思考题-6-25-6-32.s1.explain", "speech": "6点29 与 6点32 是期末简答极高频采分点。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-55-变形-3-1.s1.main", "speech": "(1) 西塔i等于西塔r等于30度，正弦西塔t等于根号下3正弦 30度等于2分之根号下3，推出 西塔t等于60度。(2) Eiy垂直于 xOz 入射面，为垂直极化（TE）。(3) 伽马垂直于等于根号下3分之1余弦 30度+3分之1余弦 60度分之根号下3分之1余弦 30度负3分之1余弦 60度等于2分之1+6分之1分之2分之1-6分之1等于0点5，陶垂直于等于1+伽马垂直于等于1点5。(4) Sz等于1-0点5分之1+0点5等于3。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-55-变形-3-1.s1.explain", "speech": "考前两分钟快速热身自检首选。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-56-变形-3-2.s1.main", "speech": "艾普西隆r等于正切的平方 60度等于3，西塔t等于90度负60度等于30度。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-56-变形-3-2.s1.explain", "speech": "看到布儒斯特角，立刻反应“反射线与折射线互余垂直”。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-57-变形-3-3.s1.main", "speech": "西塔i等于45度大于西塔c等于30度 全反射，v px等于根号下2k0分之欧米伽等于根号下2分之c小于c，法向平均功率为零，故选 B。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-57-变形-3-3.s1.explain", "speech": "全反射表面波是慢波（小于c），理想导体斜入射导行波才是快波（大于c）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-58-例-6-4-2.s1.main", "speech": "E1等于负ey j2E im正弦(kz余弦西塔i)e的负jkx正弦西塔i次方，H1等于0分之2E im[负ex余弦西塔i余弦(kz余弦西塔i)-jez正弦西塔i正弦(kz余弦西塔i)]e的负jkx正弦西塔i次方。(1) 外法向 en等于负ez：Js等于(负ez)1(x,0)等于ey0分之2E im余弦西塔ie的负jkx正弦西塔i次方（且 柔s等于0）。(2) S 1,av等于2分之1Re(E11*)等于ex0分之2E im的平方正弦西塔i正弦的平方(kz余弦西塔i)。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-58-例-6-4-2.s1.explain", "speech": "能量完全顺着平行于导体板的 +x 方向导引传输，法向 z 平均能流恒为 0。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-59-习题-6-4-7.s1.main", "speech": "(1) k等于根号下6的平方+8的平方等于10,rad除以m，推出 拉姆达等于5分之派约等于 0点628,m，f等于拉姆达分之c等于派分之1点5乘以 109约等于 477点5,MHz（欧米伽等于3乘以 109,rad除以s）。(2) Ei等于ey 10余弦(3乘以 109 t-6x-8z);V除以m，Hi等于60派分之负4ex+3ez余弦(3乘以 109 t-6x-8z);A除以m。(3) 西塔i等于反正切8分之6约等于36点87度。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-59-习题-6-4-7.s1.explain", "speech": "核验 z等于0 处 E1(x,0)等于0、H 1z(x,0)等于0（理想导体表面切向电场与法向磁场双双为零）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-60-例-6-4-3.s1.main", "speech": "(1) k ix等于k iz等于根号下2派，推出 k等于2派,西塔i等于45度（派除以4）。(2) Ei等于k分之0(Hii)等于60根号下2派(负ex+ez)e的负j根号下2派(x+z)次方;V除以m。(3) Hr等于负ey e的负j根号下2派(x-z)次方;A除以m，Er等于60根号下2派(ex+ez)e的负j根号下2派(x-z)次方;V除以m。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-60-例-6-4-3.s1.explain", "speech": "核对 欧米伽柔s等于kxJ sx：2派 c乘以(负c分之根号下2)等于负2根号下2派 等于等于 根号下2派乘以(负2)，符号与系数 100% 锁定。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-61-习题-6-4-10.s1.main", "speech": "(1) ki等于根号下2派(ey+ez)，推出 k等于2派，入射角 西塔i等于45度。(2) Ei等于2派分之120派(负ex)乘以根号下2派(ey+ez)e的负j根号下2派(y+z)次方等于60根号下2派(ey-ez)e的负j根号下2派(y+z)次方;V除以m。(3) 法向 y 波数反号：Hr等于负ex e的负j根号下2派(负y+z)次方;A除以m。切向 z 电场反号、法向 y 电场同号：Er等于60根号下2派(ey+ez)e的负j根号下2派(负y+z)次方;V除以m。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-61-习题-6-4-10.s1.explain", "speech": "不用背任何旋转矩阵，只要盯住“谁是界面法向（y）”，法向电场同号加倍即给 柔s。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-62-本章习题-6-13.s1.main", "speech": "k等于3分之2派,rad除以m，kx等于根号下3分之派。kz等于3分之派，E im等于12派,V除以m。(1) Hi等于ey 0点1 e的负j派(根号下3分之x+3分之z)次方;A除以m，Ei等于6派(ex-根号下3ez)e的负j派(根号下3分之x+3分之z)次方;V除以m。Hr等于ey 0点1 e的负j派(根号下3分之x-3分之z)次方;A除以m，Er等于6派(负ex-根号下3ez)e的负j派(根号下3分之x-3分之z)次方;V除以m。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-62-本章习题-6-13.s1.explain", "speech": "TM 斜入射的平均能流按 余弦的平方(kz z) 分布，在导体板表面 z等于0 处反而达到最大值 6点53,W除以m的平方。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-63-例-6-4-4.s1.main", "speech": "(1) ki等于派(根号下3ex+ey)，推出 ki等于2派,拉姆达等于1,m，vp等于2乘以 108,米每秒，推出 f等于200,MHz，Z1等于80派欧姆。Hi等于80派分之1(eii)等于80派分之1(jex-j根号下3ey+2ez)e的负j派(根号下3x+y)次方;A除以m。(2) E mR的绝对值等于E mI的绝对值等于2。E mR mI等于0，且 (E mI mR)i等于负8派小于0，为左旋圆极化波。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-63-例-6-4-4.s1.explain", "speech": "反射波 (E rmI rmR)r等于+8派大于0，左旋圆极化经理想导体斜反射后同样翻转为右旋圆极化波。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-64-思考题-6-33-6-34.s1.main", "speech": "共同点：沿平行于导体表面方向均为非均匀平面行波（快波 v px等于vp除以正弦西塔i大于vp），沿垂直于导体表面方向呈纯驻波分布，平均电磁功率纯沿平行导体表面方向传输。差异点： 垂直极化斜入射（6点34）合成波为 TE 波（传播方向无电场分量 Ex等于0。Hx不等于 0），导体表面只有面电流而无面电荷（柔s等于0）。平行极化斜入射（6点33）合成波为 TM 波（传播方向无磁场分量 Hx等于0。Ex不等于 0），导体表面既有面电流又有交变行波面电荷（柔s不等于 0）。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-64-思考题-6-33-6-34.s1.explain", "speech": "一句话切中肯綮：TE 纵磁无面荷，TM 纵电带面荷。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-65-变形-4-1.s1.main", "speech": "(1) 拉姆达0等于0点1,m，v px等于正弦 30度分之c等于2c等于6点0乘以 108;米每秒。(2) 第二块导体板须置于第一条切向电场波节平面 z等于负2余弦 30度分之拉姆达0，故 a等于根号下3分之0点1等于30分之根号下3,m约等于 5点774,cm。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}, {"id": "prob-65-变形-4-1.s1.explain", "speech": "完美衔接矩形金属波导 TE 10 主模导波原理。", "view": "quiz", "is_prereq": false, "scene": "", "part_hl": []}];
 const AUDIO_MAP = {"K1.1.main":"audio/ch06/K1.1.main.mp3","K1.1.explain":"audio/ch06/K1.1.explain.mp3","K1.1.trap":"audio/ch06/K1.1.trap.mp3","K1.2.main":"audio/ch06/K1.2.main.mp3","K1.2.explain":"audio/ch06/K1.2.explain.mp3","K1.2.trap":"audio/ch06/K1.2.trap.mp3","K1.3.main":"audio/ch06/K1.3.main.mp3","K1.3.explain":"audio/ch06/K1.3.explain.mp3","K1.3.trap":"audio/ch06/K1.3.trap.mp3","K2.1.main":"audio/ch06/K2.1.main.mp3","K2.1.explain":"audio/ch06/K2.1.explain.mp3","K2.1.trap":"audio/ch06/K2.1.trap.mp3","K2.2.main":"audio/ch06/K2.2.main.mp3","K2.2.explain":"audio/ch06/K2.2.explain.mp3","K2.2.trap":"audio/ch06/K2.2.trap.mp3","K3.1.main":"audio/ch06/K3.1.main.mp3","K3.1.explain":"audio/ch06/K3.1.explain.mp3","K3.1.trap":"audio/ch06/K3.1.trap.mp3","K3.2.main":"audio/ch06/K3.2.main.mp3","K3.2.explain":"audio/ch06/K3.2.explain.mp3","K3.2.trap":"audio/ch06/K3.2.trap.mp3","K3.3.main":"audio/ch06/K3.3.main.mp3","K3.3.explain":"audio/ch06/K3.3.explain.mp3","K3.3.trap":"audio/ch06/K3.3.trap.mp3","K4.1.main":"audio/ch06/K4.1.main.mp3","K4.1.explain":"audio/ch06/K4.1.explain.mp3","K4.1.trap":"audio/ch06/K4.1.trap.mp3","K4.2.main":"audio/ch06/K4.2.main.mp3","K4.2.explain":"audio/ch06/K4.2.explain.mp3","K4.2.trap":"audio/ch06/K4.2.trap.mp3","ch_review":"audio/ch06/ch_review.mp3","prob-1-真题-2020A-计7.s1.main":"audio/ch06/prob-1-_-2020A-_7.s1.main.mp3","prob-1-真题-2020A-计7.s1.explain":"audio/ch06/prob-1-_-2020A-_7.s1.explain.mp3","prob-1-真题-2020A-计7.s2.main":"audio/ch06/prob-1-_-2020A-_7.s2.main.mp3","prob-1-真题-2020A-计7.s2.explain":"audio/ch06/prob-1-_-2020A-_7.s2.explain.mp3","prob-2-例-6-5-2.s1.main":"audio/ch06/prob-2-_-6-5-2.s1.main.mp3","prob-2-例-6-5-2.s1.explain":"audio/ch06/prob-2-_-6-5-2.s1.explain.mp3","prob-3-习题-6-5-1.s1.main":"audio/ch06/prob-3-_-6-5-1.s1.main.mp3","prob-3-习题-6-5-1.s1.explain":"audio/ch06/prob-3-_-6-5-1.s1.explain.mp3","prob-4-习题-6-5-2.s1.main":"audio/ch06/prob-4-_-6-5-2.s1.main.mp3","prob-4-习题-6-5-2.s1.explain":"audio/ch06/prob-4-_-6-5-2.s1.explain.mp3","prob-5-习题-6-5-3.s1.main":"audio/ch06/prob-5-_-6-5-3.s1.main.mp3","prob-5-习题-6-5-3.s1.explain":"audio/ch06/prob-5-_-6-5-3.s1.explain.mp3","prob-6-本章习题-6-14.s1.main":"audio/ch06/prob-6-_-6-14.s1.main.mp3","prob-6-本章习题-6-14.s1.explain":"audio/ch06/prob-6-_-6-14.s1.explain.mp3","prob-6-本章习题-6-14.s2.main":"audio/ch06/prob-6-_-6-14.s2.main.mp3","prob-6-本章习题-6-14.s2.explain":"audio/ch06/prob-6-_-6-14.s2.explain.mp3","prob-7-例-6-5-1.s1.main":"audio/ch06/prob-7-_-6-5-1.s1.main.mp3","prob-7-例-6-5-1.s1.explain":"audio/ch06/prob-7-_-6-5-1.s1.explain.mp3","prob-8-习题-6-5-4.s1.main":"audio/ch06/prob-8-_-6-5-4.s1.main.mp3","prob-8-习题-6-5-4.s1.explain":"audio/ch06/prob-8-_-6-5-4.s1.explain.mp3","prob-9-习题-6-5-5.s1.main":"audio/ch06/prob-9-_-6-5-5.s1.main.mp3","prob-9-习题-6-5-5.s1.explain":"audio/ch06/prob-9-_-6-5-5.s1.explain.mp3","prob-10-习题-6-5-6.s1.main":"audio/ch06/prob-10-_-6-5-6.s1.main.mp3","prob-10-习题-6-5-6.s1.explain":"audio/ch06/prob-10-_-6-5-6.s1.explain.mp3","prob-11-习题-6-5-7.s1.main":"audio/ch06/prob-11-_-6-5-7.s1.main.mp3","prob-11-习题-6-5-7.s1.explain":"audio/ch06/prob-11-_-6-5-7.s1.explain.mp3","prob-12-习题-6-5-8.s1.main":"audio/ch06/prob-12-_-6-5-8.s1.main.mp3","prob-12-习题-6-5-8.s1.explain":"audio/ch06/prob-12-_-6-5-8.s1.explain.mp3","prob-13-习题-6-5-9.s1.main":"audio/ch06/prob-13-_-6-5-9.s1.main.mp3","prob-13-习题-6-5-9.s1.explain":"audio/ch06/prob-13-_-6-5-9.s1.explain.mp3","prob-14-本章习题-6-15.s1.main":"audio/ch06/prob-14-_-6-15.s1.main.mp3","prob-14-本章习题-6-15.s1.explain":"audio/ch06/prob-14-_-6-15.s1.explain.mp3","prob-15-本章习题-6-16.s1.main":"audio/ch06/prob-15-_-6-16.s1.main.mp3","prob-15-本章习题-6-16.s1.explain":"audio/ch06/prob-15-_-6-16.s1.explain.mp3","prob-16-本章习题-6-17.s1.main":"audio/ch06/prob-16-_-6-17.s1.main.mp3","prob-16-本章习题-6-17.s1.explain":"audio/ch06/prob-16-_-6-17.s1.explain.mp3","prob-17-本章习题-6-18.s1.main":"audio/ch06/prob-17-_-6-18.s1.main.mp3","prob-17-本章习题-6-18.s1.explain":"audio/ch06/prob-17-_-6-18.s1.explain.mp3","prob-18-习题-6-5-10.s1.main":"audio/ch06/prob-18-_-6-5-10.s1.main.mp3","prob-18-习题-6-5-10.s1.explain":"audio/ch06/prob-18-_-6-5-10.s1.explain.mp3","prob-19-习题-6-5-11.s1.main":"audio/ch06/prob-19-_-6-5-11.s1.main.mp3","prob-19-习题-6-5-11.s1.explain":"audio/ch06/prob-19-_-6-5-11.s1.explain.mp3","prob-20-习题-6-5-12.s1.main":"audio/ch06/prob-20-_-6-5-12.s1.main.mp3","prob-20-习题-6-5-12.s1.explain":"audio/ch06/prob-20-_-6-5-12.s1.explain.mp3","prob-21-习题-6-5-13.s1.main":"audio/ch06/prob-21-_-6-5-13.s1.main.mp3","prob-21-习题-6-5-13.s1.explain":"audio/ch06/prob-21-_-6-5-13.s1.explain.mp3","prob-22-本章习题-6-19.s1.main":"audio/ch06/prob-22-_-6-19.s1.main.mp3","prob-22-本章习题-6-19.s1.explain":"audio/ch06/prob-22-_-6-19.s1.explain.mp3","prob-23-习题-6-5-14.s1.main":"audio/ch06/prob-23-_-6-5-14.s1.main.mp3","prob-23-习题-6-5-14.s1.explain":"audio/ch06/prob-23-_-6-5-14.s1.explain.mp3","prob-24-思考题-6-17-6-24.s1.main":"audio/ch06/prob-24-_-6-17-6-24.s1.main.mp3","prob-24-思考题-6-17-6-24.s1.explain":"audio/ch06/prob-24-_-6-17-6-24.s1.explain.mp3","prob-25-变形-1-1.s1.main":"audio/ch06/prob-25-_-1-1.s1.main.mp3","prob-25-变形-1-1.s1.explain":"audio/ch06/prob-25-_-1-1.s1.explain.mp3","prob-26-变形-1-2.s1.main":"audio/ch06/prob-26-_-1-2.s1.main.mp3","prob-26-变形-1-2.s1.explain":"audio/ch06/prob-26-_-1-2.s1.explain.mp3","prob-27-例-6-6-1.s1.main":"audio/ch06/prob-27-_-6-6-1.s1.main.mp3","prob-27-例-6-6-1.s1.explain":"audio/ch06/prob-27-_-6-6-1.s1.explain.mp3","prob-28-习题-6-6-1.s1.main":"audio/ch06/prob-28-_-6-6-1.s1.main.mp3","prob-28-习题-6-6-1.s1.explain":"audio/ch06/prob-28-_-6-6-1.s1.explain.mp3","prob-29-习题-6-6-2.s1.main":"audio/ch06/prob-29-_-6-6-2.s1.main.mp3","prob-29-习题-6-6-2.s1.explain":"audio/ch06/prob-29-_-6-6-2.s1.explain.mp3","prob-30-习题-6-6-3.s1.main":"audio/ch06/prob-30-_-6-6-3.s1.main.mp3","prob-30-习题-6-6-3.s1.explain":"audio/ch06/prob-30-_-6-6-3.s1.explain.mp3","prob-31-习题-6-6-4.s1.main":"audio/ch06/prob-31-_-6-6-4.s1.main.mp3","prob-31-习题-6-6-4.s1.explain":"audio/ch06/prob-31-_-6-6-4.s1.explain.mp3","prob-32-习题-6-6-5.s1.main":"audio/ch06/prob-32-_-6-6-5.s1.main.mp3","prob-32-习题-6-6-5.s1.explain":"audio/ch06/prob-32-_-6-6-5.s1.explain.mp3","prob-33-习题-6-6-6.s1.main":"audio/ch06/prob-33-_-6-6-6.s1.main.mp3","prob-33-习题-6-6-6.s1.explain":"audio/ch06/prob-33-_-6-6-6.s1.explain.mp3","prob-34-本章习题-6-21.s1.main":"audio/ch06/prob-34-_-6-21.s1.main.mp3","prob-34-本章习题-6-21.s1.explain":"audio/ch06/prob-34-_-6-21.s1.explain.mp3","prob-35-本章习题-6-22.s1.main":"audio/ch06/prob-35-_-6-22.s1.main.mp3","prob-35-本章习题-6-22.s1.explain":"audio/ch06/prob-35-_-6-22.s1.explain.mp3","prob-36-本章习题-6-23.s1.main":"audio/ch06/prob-36-_-6-23.s1.main.mp3","prob-36-本章习题-6-23.s1.explain":"audio/ch06/prob-36-_-6-23.s1.explain.mp3","prob-37-本章习题-6-24.s1.main":"audio/ch06/prob-37-_-6-24.s1.main.mp3","prob-37-本章习题-6-24.s1.explain":"audio/ch06/prob-37-_-6-24.s1.explain.mp3","prob-38-本章习题-6-25.s1.main":"audio/ch06/prob-38-_-6-25.s1.main.mp3","prob-38-本章习题-6-25.s1.explain":"audio/ch06/prob-38-_-6-25.s1.explain.mp3","prob-39-变形-2-1.s1.main":"audio/ch06/prob-39-_-2-1.s1.main.mp3","prob-39-变形-2-1.s1.explain":"audio/ch06/prob-39-_-2-1.s1.explain.mp3","prob-40-变形-2-2.s1.main":"audio/ch06/prob-40-_-2-2.s1.main.mp3","prob-40-变形-2-2.s1.explain":"audio/ch06/prob-40-_-2-2.s1.explain.mp3","prob-41-真题-2020A-简8.s1.main":"audio/ch06/prob-41-_-2020A-_8.s1.main.mp3","prob-41-真题-2020A-简8.s1.explain":"audio/ch06/prob-41-_-2020A-_8.s1.explain.mp3","prob-42-真题-2020A-计6.s1.main":"audio/ch06/prob-42-_-2020A-_6.s1.main.mp3","prob-42-真题-2020A-计6.s1.explain":"audio/ch06/prob-42-_-2020A-_6.s1.explain.mp3","prob-42-真题-2020A-计6.s2.main":"audio/ch06/prob-42-_-2020A-_6.s2.main.mp3","prob-42-真题-2020A-计6.s2.explain":"audio/ch06/prob-42-_-2020A-_6.s2.explain.mp3","prob-43-例-6-4-1.s1.main":"audio/ch06/prob-43-_-6-4-1.s1.main.mp3","prob-43-例-6-4-1.s1.explain":"audio/ch06/prob-43-_-6-4-1.s1.explain.mp3","prob-44-PPT6-P64例.s1.main":"audio/ch06/prob-44-PPT6-P64_.s1.main.mp3","prob-44-PPT6-P64例.s1.explain":"audio/ch06/prob-44-PPT6-P64_.s1.explain.mp3","prob-45-PPT6-P68例.s1.main":"audio/ch06/prob-45-PPT6-P68_.s1.main.mp3","prob-45-PPT6-P68例.s1.explain":"audio/ch06/prob-45-PPT6-P68_.s1.explain.mp3","prob-46-习题-6-4-1.s1.main":"audio/ch06/prob-46-_-6-4-1.s1.main.mp3","prob-46-习题-6-4-1.s1.explain":"audio/ch06/prob-46-_-6-4-1.s1.explain.mp3","prob-47-习题-6-4-2.s1.main":"audio/ch06/prob-47-_-6-4-2.s1.main.mp3","prob-47-习题-6-4-2.s1.explain":"audio/ch06/prob-47-_-6-4-2.s1.explain.mp3","prob-48-习题-6-4-3.s1.main":"audio/ch06/prob-48-_-6-4-3.s1.main.mp3","prob-48-习题-6-4-3.s1.explain":"audio/ch06/prob-48-_-6-4-3.s1.explain.mp3","prob-49-习题-6-4-4.s1.main":"audio/ch06/prob-49-_-6-4-4.s1.main.mp3","prob-49-习题-6-4-4.s1.explain":"audio/ch06/prob-49-_-6-4-4.s1.explain.mp3","prob-50-习题-6-4-5.s1.main":"audio/ch06/prob-50-_-6-4-5.s1.main.mp3","prob-50-习题-6-4-5.s1.explain":"audio/ch06/prob-50-_-6-4-5.s1.explain.mp3","prob-51-习题-6-4-6.s1.main":"audio/ch06/prob-51-_-6-4-6.s1.main.mp3","prob-51-习题-6-4-6.s1.explain":"audio/ch06/prob-51-_-6-4-6.s1.explain.mp3","prob-52-习题-6-4-8.s1.main":"audio/ch06/prob-52-_-6-4-8.s1.main.mp3","prob-52-习题-6-4-8.s1.explain":"audio/ch06/prob-52-_-6-4-8.s1.explain.mp3","prob-53-习题-6-4-9.s1.main":"audio/ch06/prob-53-_-6-4-9.s1.main.mp3","prob-53-习题-6-4-9.s1.explain":"audio/ch06/prob-53-_-6-4-9.s1.explain.mp3","prob-54-思考题-6-25-6-32.s1.main":"audio/ch06/prob-54-_-6-25-6-32.s1.main.mp3","prob-54-思考题-6-25-6-32.s1.explain":"audio/ch06/prob-54-_-6-25-6-32.s1.explain.mp3","prob-55-变形-3-1.s1.main":"audio/ch06/prob-55-_-3-1.s1.main.mp3","prob-55-变形-3-1.s1.explain":"audio/ch06/prob-55-_-3-1.s1.explain.mp3","prob-56-变形-3-2.s1.main":"audio/ch06/prob-56-_-3-2.s1.main.mp3","prob-56-变形-3-2.s1.explain":"audio/ch06/prob-56-_-3-2.s1.explain.mp3","prob-57-变形-3-3.s1.main":"audio/ch06/prob-57-_-3-3.s1.main.mp3","prob-57-变形-3-3.s1.explain":"audio/ch06/prob-57-_-3-3.s1.explain.mp3","prob-58-例-6-4-2.s1.main":"audio/ch06/prob-58-_-6-4-2.s1.main.mp3","prob-58-例-6-4-2.s1.explain":"audio/ch06/prob-58-_-6-4-2.s1.explain.mp3","prob-59-习题-6-4-7.s1.main":"audio/ch06/prob-59-_-6-4-7.s1.main.mp3","prob-59-习题-6-4-7.s1.explain":"audio/ch06/prob-59-_-6-4-7.s1.explain.mp3","prob-60-例-6-4-3.s1.main":"audio/ch06/prob-60-_-6-4-3.s1.main.mp3","prob-60-例-6-4-3.s1.explain":"audio/ch06/prob-60-_-6-4-3.s1.explain.mp3","prob-61-习题-6-4-10.s1.main":"audio/ch06/prob-61-_-6-4-10.s1.main.mp3","prob-61-习题-6-4-10.s1.explain":"audio/ch06/prob-61-_-6-4-10.s1.explain.mp3","prob-62-本章习题-6-13.s1.main":"audio/ch06/prob-62-_-6-13.s1.main.mp3","prob-62-本章习题-6-13.s1.explain":"audio/ch06/prob-62-_-6-13.s1.explain.mp3","prob-63-例-6-4-4.s1.main":"audio/ch06/prob-63-_-6-4-4.s1.main.mp3","prob-63-例-6-4-4.s1.explain":"audio/ch06/prob-63-_-6-4-4.s1.explain.mp3","prob-64-思考题-6-33-6-34.s1.main":"audio/ch06/prob-64-_-6-33-6-34.s1.main.mp3","prob-64-思考题-6-33-6-34.s1.explain":"audio/ch06/prob-64-_-6-33-6-34.s1.explain.mp3","prob-65-变形-4-1.s1.main":"audio/ch06/prob-65-_-4-1.s1.main.mp3","prob-65-变形-4-1.s1.explain":"audio/ch06/prob-65-_-4-1.s1.explain.mp3","studio.K1.1.main":"audio/ch06/studio.K1.1.main.mp3","studio.K1.2.main":"audio/ch06/studio.K1.2.main.mp3","studio.K1.3.main":"audio/ch06/studio.K1.3.main.mp3","studio.K2.1.main":"audio/ch06/studio.K2.1.main.mp3","studio.K2.2.main":"audio/ch06/studio.K2.2.main.mp3","studio.K3.1.main":"audio/ch06/studio.K3.1.main.mp3","studio.K3.2.main":"audio/ch06/studio.K3.2.main.mp3","studio.K3.3.main":"audio/ch06/studio.K3.3.main.mp3","studio.K4.1.main":"audio/ch06/studio.K4.1.main.mp3","studio.K4.2.main":"audio/ch06/studio.K4.2.main.mp3"};
 const STORE_KEY = "md_9da9d38eaa";
+const MEDIA_KEY = STORE_KEY + "_media";
+const MEDIA_EXTS = /\.(mp4|webm|mp3|m4a|wav)$/i;
+const MEDIA_BVID = /^BV[A-Za-z0-9]{10}$/;
+let mediaItems = [];
+let mediaSelected = { local: null, bili: null };
+let mediaObjectURL = null;
+let mediaPlaybackVersion = 0;
+let mediaPendingFile = null;
+let mediaBusy = false;
+
+function mediaChapterDir() {
+  if (!/^https?:$/.test(location.protocol)) return "";
+  try {
+    const parts = decodeURIComponent(location.pathname).split("/").filter(Boolean);
+    return parts.length === 3 && parts[1] === "实战微课" ? parts.slice(0, 2).join("/") : "";
+  } catch (_) { return ""; }
+}
+
+function mediaServerPath(url) {
+  try {
+    const directory = mediaChapterDir();
+    if (!directory || typeof url !== "string" || !url.startsWith("/") || url.startsWith("//")) return false;
+    const prefix = "/" + directory + "/_media/" + STORE_KEY + "/";
+    const decoded = decodeURIComponent(url);
+    return decoded.startsWith(prefix) && /^[a-f0-9]{32}\.(mp4|webm|mp3|m4a|wav)$/i.test(decoded.slice(prefix.length));
+  } catch (_) { return false; }
+}
+
+function mediaValidate(items) {
+  if (!Array.isArray(items)) return [];
+  const valid = new Map();
+  for (const item of items) {
+    if (!item || typeof item.id !== "string" || !/^[a-f0-9]{32}$/.test(item.id)) continue;
+    const base = { id: item.id, title: String(item.title || ""), note: String(item.note || "") };
+    if (item.kind === "bili" && MEDIA_BVID.test(item.bvid) && Number.isSafeInteger(item.page) && item.page > 0) {
+      valid.set(item.id, { ...base, kind: "bili", bvid: item.bvid, page: item.page });
+    } else if (item.kind === "local" && typeof item.filename === "string" && MEDIA_EXTS.test(item.filename) && (item.storage === "idb" || item.storage === "server")) {
+      valid.set(item.id, { ...base, kind: "local", storage: item.storage, filename: item.filename, size: Number(item.size) || 0, url: typeof item.url === "string" ? item.url : "" });
+    }
+  }
+  return [...valid.values()];
+}
+
+try { mediaItems = mediaValidate(JSON.parse(localStorage.getItem(MEDIA_KEY) || "[]")); } catch (_) {}
+
+function mediaSave(items) {
+  localStorage.setItem(MEDIA_KEY, JSON.stringify(items));
+  mediaItems = items;
+}
+
+function mediaStatus(message) { document.getElementById("mediaStatus").textContent = message; }
+
+function mediaID() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function mediaPing() {
+  if (!/^https?:$/.test(location.protocol)) return false;
+  try {
+    const response = await fetch("/api/media/ping", { cache: "no-store", signal: AbortSignal.timeout(2500) });
+    return response.ok && (await response.json()).ok === true && Boolean(mediaChapterDir());
+  } catch (_) { return false; }
+}
+
+function mediaDB(mode, action) {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("StudyMediaHubDB", 1);
+    request.onupgradeneeded = () => request.result.createObjectStore("files");
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      const tx = db.transaction("files", mode);
+      const result = action(tx.objectStore("files"));
+      tx.oncomplete = () => { db.close(); resolve(result.result); };
+      tx.onabort = tx.onerror = () => { db.close(); reject(tx.error || result.error); };
+    };
+  });
+}
+
+function mediaBlobKey(id) { return STORE_KEY + ":" + id; }
+
+async function mediaRequest(route, options) {
+  const response = await fetch("/api/media/" + route, options);
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw new Error(result.error || "媒体请求失败");
+  return result;
+}
+
+async function mediaDeleteBinary(item) {
+  if (item.storage === "idb") {
+    await mediaDB("readwrite", store => store.delete(mediaBlobKey(item.id)));
+  } else {
+    if (!mediaServerPath(item.url) || !await mediaPing()) throw new Error("请在原本地服务中删除此文件");
+    await mediaRequest("delete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: item.url }) });
+  }
+}
+
+function mediaStop(kind) {
+  const player = document.getElementById(kind === "local" ? "mediaLocalPlayer" : "mediaBiliPlayer");
+  player.querySelectorAll("video, audio").forEach(element => element.pause());
+  player.replaceChildren();
+  if (kind === "local") {
+    mediaPlaybackVersion++;
+    if (mediaObjectURL) URL.revokeObjectURL(mediaObjectURL);
+    mediaObjectURL = null;
+  }
+  mediaSelected[kind] = null;
+}
+
+function mediaParseBili(text) {
+  text = text.trim();
+  if (MEDIA_BVID.test(text)) return { bvid: text, page: 1 };
+  let url;
+  try { url = new URL(text); } catch (_) { throw new Error("请输入有效的 B 站视频链接或 BV 号"); }
+  if (!/^https?:$/.test(url.protocol) || !/(^|\.)bilibili\.com$/i.test(url.hostname)) throw new Error("请输入 B 站视频原页链接");
+  const match = url.pathname.match(/\/video\/(BV[A-Za-z0-9]{10})(?:\/|$)/);
+  const page = Number(url.searchParams.get("p") || "1");
+  if (!match || !Number.isSafeInteger(page) || page < 1) throw new Error("无法识别 BV 号或分 P");
+  return { bvid: match[1], page };
+}
+
+function mediaOriginal(item) { return `https://www.bilibili.com/video/${item.bvid}/?p=${item.page}`; }
+
+async function mediaPlay(item) {
+  mediaStop(item.kind);
+  const version = mediaPlaybackVersion;
+  if (item.kind === "bili") {
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://player.bilibili.com/player.html?bvid=${item.bvid}&page=${item.page}&high_quality=1&autoplay=0`;
+    iframe.title = item.title || item.bvid;
+    iframe.allow = "fullscreen; autoplay; encrypted-media; picture-in-picture";
+    iframe.allowFullscreen = true;
+    document.getElementById("mediaBiliPlayer").append(iframe);
+  } else {
+    let url;
+    if (item.storage === "server") {
+      if (!mediaServerPath(item.url) || !await mediaPing()) throw new Error("此文件位于原本地服务，请在电脑启动网站后使用");
+      url = item.url;
+    } else {
+      const blob = await mediaDB("readonly", store => store.get(mediaBlobKey(item.id)));
+      if (!blob) throw new Error("此设备没有备份对应的媒体文件，请重新上传");
+      if (version !== mediaPlaybackVersion) return;
+      url = mediaObjectURL = URL.createObjectURL(blob);
+    }
+    if (version !== mediaPlaybackVersion) return;
+    const player = document.createElement(/\.(mp4|webm)$/i.test(item.filename) ? "video" : "audio");
+    player.controls = true;
+    player.preload = "metadata";
+    player.src = url;
+    player.addEventListener("error", () => mediaStatus("无法播放此媒体，请检查文件是否存在以及浏览器是否支持其编码。"));
+    document.getElementById("mediaLocalPlayer").append(player);
+  }
+  mediaSelected[item.kind] = item.id;
+  mediaRender();
+}
+
+function mediaRender() {
+  for (const kind of ["local", "bili"]) {
+    const list = document.getElementById(kind === "local" ? "mediaLocalList" : "mediaBiliList");
+    list.replaceChildren();
+    const items = mediaItems.filter(item => item.kind === kind);
+    if (!items.length) list.textContent = kind === "local" ? "暂无音视频" : "暂无网课";
+    for (const item of items) {
+      const card = document.createElement("article");
+      card.className = "media-card" + (mediaSelected[kind] === item.id ? " active" : "");
+      const heading = document.createElement("strong");
+      heading.textContent = item.title || item.filename || item.bvid;
+      const meta = document.createElement("p");
+      meta.className = "media-meta";
+      meta.textContent = (kind === "local" ? `${item.filename} · ${(item.size / 1048576).toFixed(2)} MB · ${item.storage === "server" ? "电脑文件" : "浏览器存储"}` : `${item.bvid} · P${item.page}`) + (item.note ? "\n" + item.note : "");
+      const actions = document.createElement("div");
+      actions.className = "media-actions";
+      const button = (label, fn) => {
+        const b = document.createElement("button"); b.className = "pill-btn"; b.textContent = label;
+        b.onclick = async () => { try { await fn(); } catch (error) { mediaStatus(error.message); } };
+        actions.append(b);
+      };
+      button("切换播放", () => mediaPlay(item));
+      if (kind === "bili") {
+        const link = document.createElement("a"); link.className = "pill-btn"; link.href = mediaOriginal(item);
+        link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "↗ 去 B 站原页打开"; actions.append(link);
+      }
+      button("删除", async () => {
+        if (!confirm(`删除「${heading.textContent}」？${kind === "local" ? "对应的音视频文件也将删除。" : ""}`)) return;
+        if (kind === "local") await mediaDeleteBinary(item);
+        if (mediaSelected[kind] === item.id) mediaStop(kind);
+        mediaSave(mediaItems.filter(other => other.id !== item.id));
+        mediaRender(); mediaStatus("已删除");
+      });
+      card.append(heading, meta, actions); list.append(card);
+    }
+  }
+}
+
+function mediaInit() {
+  const fileInput = document.getElementById("mediaFile");
+  const drop = document.getElementById("mediaDrop");
+  const selectFile = file => {
+    mediaPendingFile = file;
+    drop.textContent = file ? file.name : "点击选择或拖入音视频（MP4 / WebM / MP3 / M4A / WAV）";
+  };
+  fileInput.addEventListener("change", () => selectFile(fileInput.files[0]));
+  drop.addEventListener("dragover", event => { event.preventDefault(); drop.classList.add("drag"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+  drop.addEventListener("drop", event => { event.preventDefault(); drop.classList.remove("drag"); selectFile(event.dataTransfer.files[0]); });
+  document.getElementById("mediaUploadForm").onsubmit = async event => {
+    event.preventDefault();
+    if (mediaBusy) return;
+    const file = mediaPendingFile;
+    if (!file || !file.size || !MEDIA_EXTS.test(file.name)) { mediaStatus("请选择有效的音视频文件"); return; }
+    mediaBusy = true;
+    const button = document.getElementById("mediaUploadBtn"); button.disabled = true;
+    const item = { id: mediaID(), kind: "local", filename: file.name, size: file.size,
+      title: document.getElementById("mediaTitle").value.trim() || file.name, note: document.getElementById("mediaNote").value.trim() };
+    try {
+      mediaStatus("正在保存音视频…");
+      if (await mediaPing()) {
+        const result = await mediaRequest("upload", { method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Chapter-Dir": encodeURIComponent(mediaChapterDir()), "X-Chapter-Key": STORE_KEY, "X-Filename": encodeURIComponent(file.name) }, body: file });
+        item.storage = "server"; item.url = result.url;
+      } else {
+        await mediaDB("readwrite", store => store.put(file, mediaBlobKey(item.id)));
+        item.storage = "idb";
+      }
+      try { mediaSave([...mediaItems, item]); } catch (error) { await mediaDeleteBinary(item); throw error; }
+      event.target.reset(); selectFile(null); mediaRender(); mediaStatus("音视频已保存");
+    } catch (error) { mediaStatus("保存失败：" + error.message); }
+    finally { mediaBusy = false; button.disabled = false; }
+  };
+  document.getElementById("mediaBiliForm").onsubmit = event => {
+    event.preventDefault();
+    try {
+      const info = mediaParseBili(document.getElementById("mediaBiliInput").value);
+      const item = { id: mediaID(), kind: "bili", ...info, title: document.getElementById("mediaBiliTitle").value.trim() || info.bvid, note: document.getElementById("mediaBiliNote").value.trim() };
+      mediaSave([...mediaItems, item]); event.target.reset(); mediaRender(); mediaStatus("网课已添加");
+    } catch (error) { mediaStatus(error.message); }
+  };
+  mediaRender();
+}
 
 let curView = "notes";
 let curFamily = "all";
 let curFilter = "all";
+let curWebSource = "all";
 let curIdx = 0;
 let isPlaying = false;
 let audioEl = null;
@@ -1725,7 +2014,8 @@ function exportUserData() {
     probState,
     knownTerms: [...knownTerms],
     askLogs,
-    askReportCache
+    askReportCache,
+    media: mediaItems
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
   const a = document.createElement("a");
@@ -1741,6 +2031,10 @@ function importUserData(file) {
   reader.onload = () => {
     try {
       const obj = JSON.parse(reader.result);
+      if (Array.isArray(obj.media) && obj.store_key === STORE_KEY) {
+        mediaSave(mediaValidate(obj.media));
+        mediaStop("local"); mediaStop("bili"); mediaRender();
+      }
       if (obj.userNotes && typeof obj.userNotes === "object") userNotes = obj.userNotes;
       if (obj.probState && typeof obj.probState === "object") probState = obj.probState;
       if (Array.isArray(obj.knownTerms)) knownTerms = new Set(obj.knownTerms);
@@ -2358,7 +2652,9 @@ function buildKnowledgeBacklinks() {
     const shortP = (m ? m[1] : stripTags(p.title || "").slice(0, 14)).trim();
     const kSteps = {};
     for (const st of (p.steps || [])) {
-      const stepLbl = stripTags(st.step || "").trim();
+      // 标签已由 Markdown 层转义。先还原比较符，再交给 escapeAttr 统一转义。
+      const stepLbl = stripTags(st.step || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+        .replace(/&amp;/g, "&").replace(/\*\*/g, "").trim();
       for (const ref of (st.refs || [])) {
         const code = (ref || "").trim().split(/\s+/)[0];
         if (code && code.startsWith("K")) {
@@ -2535,6 +2831,7 @@ function renderNotes() {
           <div class="grid-4">
             <div class="cell cell-id">
               <span class="k-tag">${r.code}</span><br>${r.topic}
+              ${PAGE_DATA.study_k_priority?.[r.code]?.level ? (()=>{const p=PAGE_DATA.study_k_priority[r.code];return `<div style="margin-top:6px;color:#9a3412;font-size:12px;font-weight:700">${p.level==="S"?"🔥 重中之重":"优先练"} · ${p.syllabus?"考纲关联 · ":""}网课 ${p.web.length} · 课堂题 ${p.classroom.length} · 作业 ${p.homework.length}${p.ppt_knowledge?" · PPT/课堂知识点":""}${p.reuse?`<br>🔁 ${p.real_count} 道真实题 · ${p.families} 个家族`:""}</div>`;})():""}
               <div><span class="card-badge" data-card-badge="${r.code}">${cardBadgeTxt}</span></div>
               <div><button class="inline-ask-btn" onclick="event.stopPropagation();askAboutKnowledge('${safeKCode}')" title="针对这条知识点直接向 AI 追问">🙋 追问此点</button></div>
               ${(r.ref_ids && r.ref_ids.length) ? `<div><button class="ref-page-btn" onclick="event.stopPropagation();openRefPageWin(${JSON.stringify(r.ref_ids).replace(/"/g, '&quot;')},'${safeKCode}')" title="点击查看课本原页/PPT核验图（含电路图局部裁剪）">📄 原书/PPT (${r.ref_ids.length})</button></div>` : ""}
@@ -2766,15 +3063,22 @@ function renderCompareTable(fam) {
 }
 
 function _probCats(p) {
-  if (Array.isArray(p.categories) && p.categories.length) return p.categories;
-  return [p.category || "example"];
+  const cats = Array.isArray(p.categories) && p.categories.length ? [...p.categories] : [p.category || "example"];
+  if (_isRealProb(p) && (p.tags || []).some(t => t === "网课" || t === "网课补充")) cats.push("web_original");
+  if ((p.tags || []).includes("网课变形")) cats.push("web_variant");
+  if (p.study_priority?.level === "S") cats.push("key_web");
+  if (p.study_priority?.reuse) cats.push("reuse_core");
+  return [...new Set(cats)];
 }
 
 function renderFilterBar() {
   renderFamilyBar();
-  const probs = (PAGE_DATA.problems || []).filter(p => curFamily === "all" || p.family === curFamily);
+  const familyProbs = (PAGE_DATA.problems || []).filter(p => curFamily === "all" || p.family === curFamily);
+  const probs = familyProbs.filter(p => curWebSource === "all" || _probCats(p).includes(curWebSource));
   const counts = { all: probs.length, wrong: 0 };
   const catOrder = [
+    ["key_web", "重中之重"],
+    ["reuse_core", "高频复用"],
     ["fill", "填空题"],
     ["mcq", "选择题"],
     ["short", "简答/证明题"],
@@ -2796,7 +3100,11 @@ function renderFilterBar() {
     if (probState[p.anchor] === "wrong") counts.wrong++;
   }
 
-  let html = `<button class="fbtn ${curFilter === 'all' ? 'on' : ''}" onclick="setFilter('all')">全部 (${counts.all})</button>`;
+  let html = "";
+  if ((PAGE_DATA.problems || []).some(p=>_probCats(p).includes("web_original") || _probCats(p).includes("web_variant"))) {
+    html += [["all","全部来源"],["web_original","网课原题"],["web_variant","网课变形"]].map(([id,label])=>`<button class="fbtn ${curWebSource===id?"on":""}" onclick="curWebSource='${id}';renderQuiz()">${label}</button>`).join("") + "<br>";
+  }
+  html += `<button class="fbtn ${curFilter === 'all' ? 'on' : ''}" onclick="setFilter('all')">全部题型 (${counts.all})</button>`;
   for (const [k, label] of catOrder) {
     if (counts[k] > 0) {
       html += `<button class="fbtn ${curFilter === k ? 'on' : ''}" onclick="setFilter('${k}')">${label} (${counts[k]})</button>`;
@@ -2824,13 +3132,14 @@ function renderQuiz() {
   const fams = (PAGE_DATA.families || []).filter(f => curFamily === "all" || f.id === curFamily);
   const probs = (PAGE_DATA.problems || []).filter(p => {
     if (curFamily !== "all" && p.family !== curFamily) return false;
+    if (curWebSource !== "all" && !_probCats(p).includes(curWebSource)) return false;
     if (curFilter === "all") return true;
     if (curFilter === "wrong") return probState[p.anchor] === "wrong";
     return _probCats(p).includes(curFilter);
   });
 
   let html = "";
-  if (curFilter === "all" && fams.length) {
+  if (curFilter === "all" && curWebSource === "all" && fams.length) {
     for (const f of fams) html += renderCompareTable(f);
   }
 
@@ -2852,7 +3161,7 @@ function renderQuiz() {
     const stVal = probState[p.anchor] || "";
     const isVar = p.is_variant || p.category === "variant";
     const cardCls = "prob-card" + (isVar ? " is-variant" : "") + (stVal === "wrong" ? " is-wrong" : (stVal === "done" ? " is-done" : ""));
-    const tagsHtml = (p.tags || []).map(renderTag).join(" ");
+    const tagsHtml = (p.study_priority?.level === "S" ? renderTag(p.study_priority.label)+" " : "") + (p.tags || []).map(renderTag).join(" ");
     const firstCue = ENABLE_AUDIO ? getProblemFirstCueId(p) : "";
     const playBtn = firstCue ? `<button class="pact-btn play-p" onclick="playCueById('${firstCue}')">🔊 听本题</button>` : "";
     const varBanner = p.variant_diff ? `<div class="var-banner"><strong>🔀 相对母题变动：</strong>${decorateTerms(p.variant_diff)}</div>` : "";
@@ -3020,6 +3329,7 @@ function _getDrillFilteredProbs() {
   return list.filter(p => {
     const st = probState[p.anchor] || "";
     const tier = p.priority_tier || (_isRealProb(p) ? "tier3_book" : "tier4_var");
+    if (["web_original","web_variant","key_web","reuse_core"].includes(drillFilter)) return _probCats(p).includes(drillFilter);
     if (drillFilter === "real_all") return tier !== "tier4_var";
     if (drillFilter === "tier1_core") return tier === "tier1_core" || tier === "tier2_exam";
     if (drillFilter === "all") return true;
@@ -3035,6 +3345,10 @@ function _getDrillFilteredProbs() {
 function renderDrillFilterBar() {
   const all = PAGE_DATA.problems || [];
   const cnt = {
+    key_web: all.filter(p => _probCats(p).includes("key_web")).length,
+    reuse_core: all.filter(p => _probCats(p).includes("reuse_core")).length,
+    web_original: all.filter(p => _probCats(p).includes("web_original")).length,
+    web_variant: all.filter(p => _probCats(p).includes("web_variant")).length,
     tier1_core: all.filter(p => p.priority_tier === "tier1_core" || p.priority_tier === "tier2_exam").length,
     real_all: all.filter(p => _isRealProb(p)).length,
     exercise: all.filter(p => (p.priority_tier || "tier3_book") === "tier3_book" && !p.is_concept_q && _isRealProb(p)).length,
@@ -3045,6 +3359,10 @@ function renderDrillFilterBar() {
     all: all.length,
   };
   const items = [
+    ["key_web", `🔥 重中之重 (${cnt.key_web})`, "tier1"],
+    ["reuse_core", `🔁 高频复用 (${cnt.reuse_core})`, "tier1"],
+    ["web_original", `网课原题 (${cnt.web_original})`, ""],
+    ["web_variant", `网课变形 (${cnt.web_variant})`, ""],
     ["tier1_core", `🔥 课堂例题+作业+真题 (${cnt.tier1_core})`, "tier1"],
     ["real_all", `📘 全部原题 (${cnt.real_all})`, ""],
     ["exercise", `✍️ 课本计算/作图题 (${cnt.exercise})`, ""],
@@ -3277,9 +3595,9 @@ function renderDrill() {
     const cardCls = "drill-card" + (stVal === "wrong" ? " is-wrong" : (stVal === "done" ? " is-done" : ""));
     const displayTitle = (stage >= 2) ? p.title : (p.clean_title || p.title);
     const cleanTags = p.clean_tags || ["练习题"];
-    const dTagsHtml = (stage >= 2)
+    const dTagsHtml = (p.study_priority?.level === "S" ? `<span class="dtag t-core">${escapeAttr(p.study_priority.label)}</span> ` : "") + ((stage >= 2)
       ? (p.tags || []).map(renderTag).join(" ")
-      : cleanTags.map(t => `<span class="${_drillTagClass(t)}">${escapeAttr(t)}</span>`).join(" ");
+      : cleanTags.map(t => `<span class="${_drillTagClass(t)}">${escapeAttr(t)}</span>`).join(" "));
     const hasRefs = p.ref_ids && p.ref_ids.length && (p.ref_ids.some(id => (PAGE_DATA.ref_pages || {})[id]));
     const refOpen = !!(drillRefOpenMap[p.anchor] && drillRefOpenMap[p.anchor].open);
     const hasOwnSvg = !!(p.fig_id && !p.is_concept_fig && SVG_MAP[p.fig_id]);
@@ -3403,6 +3721,7 @@ window.addEventListener("keydown", (ev) => {
 
 function switchView(v) {
   if (v !== "board") studio.leave();
+  if (curView === "media" && v !== "media") { mediaStop("local"); mediaStop("bili"); mediaRender(); }
   curView = v;
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("on", b.dataset.view === v));
   document.getElementById("v-notes").classList.toggle("on", v === "notes");
@@ -3410,6 +3729,12 @@ function switchView(v) {
   document.getElementById("v-quiz").classList.toggle("on", v === "quiz");
   const vDrill = document.getElementById("v-drill");
   if (vDrill) vDrill.classList.toggle("on", v === "drill");
+  document.getElementById("v-media").classList.toggle("on", v === "media");
+  if (v === "media") {
+    if (isPlaying && audioEl) { audioEl.pause(); isPlaying = false; updatePlayBtn(); }
+    mediaRender();
+    mediaPing().then(online => { if (curView === "media") mediaStatus(online ? "本地服务已连接 · 上传到电脑" : "静态网页 · 音视频保存在当前浏览器，笔记备份仅包含媒体列表"); });
+  }
   if (v === "drill") {
     if (isPlaying && audioEl) { try { audioEl.pause(); isPlaying = false; updatePlayBtn(); } catch (e) {} }
     renderDrill();
@@ -3434,6 +3759,8 @@ function toggleCompact() {
 
 function _renderMathOffline(el) {
   if (!el || !window.katex || typeof window.katex.renderToString !== "function") return;
+  // 断网时没有 KaTeX 样式表，浏览器原生 MathML 可避免重复公式和根号 SVG 溢出。
+  const nativeMath = "MathMLElement" in window && !document.querySelector('link[href*="katex.min.css"]')?.sheet;
   const skipTags = new Set(["SCRIPT", "STYLE", "TEXTAREA", "CODE", "PRE", "NOSCRIPT", "OPTION"]);
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
   const nodes = [];
@@ -3464,6 +3791,7 @@ function _renderMathOffline(el) {
         try {
           const holder = document.createElement("span");
           holder.innerHTML = window.katex.renderToString(tex, {
+            output: nativeMath ? "mathml" : "htmlAndMathml",
             displayMode: isDisplay,
             throwOnError: false,
             strict: "ignore"
@@ -10295,6 +10623,7 @@ const studio = (() => {
 
 /* 初始化 */
 window.addEventListener("DOMContentLoaded", () => {
+  mediaInit();
   document.getElementById("chTitle").textContent = PAGE_DATA.title || "";
   document.getElementById("chSub").textContent = PAGE_DATA.subtitle || "";
   document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));

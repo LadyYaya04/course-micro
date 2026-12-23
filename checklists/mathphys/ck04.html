@@ -103,7 +103,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 </div>
 </nav>
 
-<header class="page-header"><h1>数学物理方法 · 第4章 留数及其应用</h1><span>共 79 项 ｜ 配图 11 张 ｜ 完成 <span id="done">___</span> / 79 ｜ 日期 ______</span></header>
+<header class="page-header"><h1>数学物理方法 · 第4章 留数及其应用</h1><span>共 81 项 ｜ 配图 11 张 ｜ 完成 <span id="done">___</span> / 81 ｜ 日期 ______</span></header>
 <div class="content">
 <section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
 <table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
@@ -146,20 +146,20 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 </section>
 <section><h2>第一部分 · 核心知识点</h2>
 <table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 1：§4.1 留数的定义、留数定理与四类奇点留数求法<span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.1" aria-label="完成 K1.1留数定义与留数定理[教材 P47·式(4.1)]B·3级·独做"></td><td><strong class="item-title"><span class="code">K1.1</span>留数定义与留数定理<code>[教材 P47·式(4.1)]</code>B·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="detail">　• <strong>定义</strong>：设 $f(z)$ 在孤立奇点 $z_0$ 的去心邻域展开为 $f(z)=\sum_{k=-\infty}^{+\infty} a_k(z-z_0)^k$，称 $a_{-1}$ 为留数，记作： · $$\text{Res}f(z_0)=a_{-1}=\dfrac{1}{2\pi i}\oint_C f(z)\,\mathrm dz$$ • <strong>留数定理</strong>：若 $f(z)$ 在区域 $D$ 内除有限个孤立奇点外解析，逆时针闭曲线 $C$ 包围 $z_1,\dots,z_n$，则： · $$\oint_C f(z)\,\mathrm dz = 2\pi i\sum_{k=1}^n \text{Res}f(z_k)$$</span></td><td class="note"></td></tr>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.2" aria-label="完成 K1.2可去奇点与一阶极点留数求法[教材 P48]B·3级·独做"></td><td><strong class="item-title"><span class="code">K1.2</span>可去奇点与一阶极点留数求法<code>[教材 P48]</code>B·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="detail">　• <strong>可去奇点</strong>：洛朗级数无负幂项，故 $\text{Res}f(z_0)=a_{-1}=0$。 • <strong>一阶极点</strong>： ① 极限公式：$$\text{Res}f(z_0)=\lim_{z\to z_0}(z-z_0)f(z)$$ ② 商式快捷公式：若 $f(z)=\dfrac{P(z)}{Q(z)}$，$P(z_0)\neq 0$ 且 $Q(z_0)=0, Q'(z_0)\neq 0$，则： · $$\text{Res}f(z_0)=\dfrac{P(z_0)}{Q'(z_0)}$$</span></td><td class="note"></td></tr>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.3" aria-label="完成 K1.3$m$ 阶极点与本性奇点留数求法[教材 P48·式(4.2)]B·3级·独做"></td><td><strong class="item-title"><span class="code">K1.3</span>$m$ 阶极点与本性奇点留数求法<code>[教材 P48·式(4.2)]</code>B·3级·独做</strong><span class="detail">　• <strong>$m$ 阶极点公式</strong>： · $$\text{Res}f(z_0)=\dfrac{1}{(m-1)!}\lim_{z\to z_0}\dfrac{\mathrm d^{m-1}}{\mathrm dz^{m-1}}\left[(z-z_0)^m f(z)\right]$$ • <strong>本性奇点</strong>：上述极限求导公式<strong>完全失效</strong>，必须将 $f(z)$ 在 $z_0$ 去心邻域展开为洛朗级数，直接读取 $(z-z_0)^{-1}$ 项系数 $a_{-1}$。</span></td><td class="note"></td></tr>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.4" aria-label="完成 K1.4无穷远点留数与全平面留数和定理[扩充核心技巧]B·3级·独做"></td><td><strong class="item-title"><span class="code">K1.4</span>无穷远点留数与全平面留数和定理<code>[扩充核心技巧]</code>B·3级·独做</strong><span class="detail">　• <strong>无穷远点留数</strong>：设 $f(z)$ 在 $\lvert z\rvert&gt;R$ 展开为 $\sum_{k=-\infty}^{+\infty} a_k z^k$，取顺时针大圆 $C^-$（含无穷远点正向），则： · $$\text{Res}f(\infty)=-a_{-1}=-\text{Res}_{t=0}\left[\dfrac{1}{t^2}f\left(\dfrac{1}{t}\right)\right]$$ • <strong>留数和定理</strong>：若 $f(z)$ 在扩充复平面仅有限个奇点 $z_1,\dots,z_n,\infty$，则： · $$\sum_{k=1}^n \text{Res}f(z_k) + \text{Res}f(\infty) = 0$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.1" aria-label="完成 K1.1留数定义与留数定理[教材 P47·式(4.1)]A·3级·独做"></td><td><strong class="item-title"><span class="code">K1.1</span>留数定义与留数定理<code>[教材 P47·式(4.1)]</code>A·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="detail">　• <strong>定义</strong>：设 $f(z)$ 在孤立奇点 $z_0$ 的去心邻域展开为 $f(z)=\sum_{k=-\infty}^{+\infty} a_k(z-z_0)^k$，称 $a_{-1}$ 为留数，记作： · $$\text{Res}f(z_0)=a_{-1}=\dfrac{1}{2\pi i}\oint_C f(z)\,\mathrm dz$$ • <strong>留数定理</strong>：若 $f(z)$ 在区域 $D$ 内除有限个孤立奇点外解析，逆时针闭曲线 $C$ 包围 $z_1,\dots,z_n$，则： · $$\oint_C f(z)\,\mathrm dz = 2\pi i\sum_{k=1}^n \text{Res}f(z_k)$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.2" aria-label="完成 K1.2可去奇点与一阶极点留数求法[教材 P48]A·3级·独做"></td><td><strong class="item-title"><span class="code">K1.2</span>可去奇点与一阶极点留数求法<code>[教材 P48]</code>A·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="detail">　• <strong>可去奇点</strong>：洛朗级数无负幂项，故 $\text{Res}f(z_0)=a_{-1}=0$。 • <strong>一阶极点</strong>： ① 极限公式：$$\text{Res}f(z_0)=\lim_{z\to z_0}(z-z_0)f(z)$$ ② 商式快捷公式：若 $f(z)=\dfrac{P(z)}{Q(z)}$，$P(z_0)\neq 0$ 且 $Q(z_0)=0, Q'(z_0)\neq 0$，则： · $$\text{Res}f(z_0)=\dfrac{P(z_0)}{Q'(z_0)}$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.3" aria-label="完成 K1.3$m$ 阶极点与本性奇点留数求法[教材 P48·式(4.2)]A·3级·独做"></td><td><strong class="item-title"><span class="code">K1.3</span>$m$ 阶极点与本性奇点留数求法<code>[教材 P48·式(4.2)]</code>A·3级·独做</strong><span class="detail">　• <strong>$m$ 阶极点公式</strong>： · $$\text{Res}f(z_0)=\dfrac{1}{(m-1)!}\lim_{z\to z_0}\dfrac{\mathrm d^{m-1}}{\mathrm dz^{m-1}}\left[(z-z_0)^m f(z)\right]$$ • <strong>本性奇点</strong>：上述极限求导公式<strong>完全失效</strong>，必须将 $f(z)$ 在 $z_0$ 去心邻域展开为洛朗级数，直接读取 $(z-z_0)^{-1}$ 项系数 $a_{-1}$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K1.4" aria-label="完成 K1.4无穷远点留数与全平面留数和定理[扩充核心技巧]A·3级·独做"></td><td><strong class="item-title"><span class="code">K1.4</span>无穷远点留数与全平面留数和定理<code>[扩充核心技巧]</code>A·3级·独做</strong><span class="detail">　• <strong>无穷远点留数</strong>：设 $f(z)$ 在 $\lvert z\rvert&gt;R$ 展开为 $\sum_{k=-\infty}^{+\infty} a_k z^k$，取顺时针大圆 $C^-$（含无穷远点正向），则： · $$\text{Res}f(\infty)=-a_{-1}=-\text{Res}_{t=0}\left[\dfrac{1}{t^2}f\left(\dfrac{1}{t}\right)\right]$$ • <strong>留数和定理</strong>：若 $f(z)$ 在扩充复平面仅有限个奇点 $z_1,\dots,z_n,\infty$，则： · $$\sum_{k=1}^n \text{Res}f(z_k) + \text{Res}f(\infty) = 0$$</span></td><td class="note"></td></tr>
 </tbody></table>
 <table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 2：§4.2(1)-(2) 留数计算三角有理积分与无穷实轴有理积分<span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a><a class="fig-ref" href="#fig-3">[图3]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.1" aria-label="完成 K2.1三角有理积分单位圆周代换法[教材 P50·式(4.3)]B·3级·独做"></td><td><strong class="item-title"><span class="code">K2.1</span>三角有理积分单位圆周代换法<code>[教材 P50·式(4.3)]</code>B·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="detail">　针对 $I=\int_0^{2\pi} F(\cos\theta,\sin\theta)\,\mathrm d\theta$，令 $z=e^{i\theta}$： · $$\cos\theta=\dfrac{z+z^{-1}}{2},\quad \sin\theta=\dfrac{z-z^{-1}}{2i},\quad \mathrm d\theta=\dfrac{\mathrm dz}{iz}$$ · 积分化为单位圆周 $\lvert z\rvert=1$ 逆时针积分： · $$I=\oint_{\lvert z\rvert=1} F\left(\dfrac{z+z^{-1}}{2},\dfrac{z-z^{-1}}{2i}\right)\dfrac{\mathrm dz}{iz}$$</span></td><td class="note"></td></tr>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.2" aria-label="完成 K2.2无穷实轴有理积分上半平面半圆围线[教材 P51–52·式(4.4)]B·3级·独做"></td><td><strong class="item-title"><span class="code">K2.2</span>无穷实轴有理积分上半平面半圆围线<code>[教材 P51–52·式(4.4)]</code>B·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="detail">　针对 $I=\int_{-\infty}^{+\infty} f(x)\,\mathrm dx$，若 $f(z)$ 在实轴上无奇点，且当 $\lvert z\rvert\to+\infty$ 时 $\lvert zf(z)\rvert\to 0$，取上半平面半圆围线 $C=[-R,R]+C_R$，则： · $$\lim_{R\to+\infty}\int_{C_R} f(z)\,\mathrm dz=0$$ · 从而实轴积分等于上半平面所有极点留数和乘 $2\pi i$： · $$\int_{-\infty}^{+\infty} f(x)\,\mathrm dx = 2\pi i\sum_{\text{Im} z_k&gt;0} \text{Res}f(z_k)$$</span></td><td class="note"></td></tr>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.3" aria-label="完成 K2.3对称分母高次方程极点快速定位术[教材例4.6+习题4-3(5)]B·3级·独做"></td><td><strong class="item-title"><span class="code">K2.3</span>对称分母高次方程极点快速定位术<code>[教材例4.6+习题4-3(5)]</code>B·3级·独做</strong><span class="detail">　常见分母 $1+z^{2n}=0$ 求根法则： · 令 $z^{2n}=-1=e^{i(\pi+2k\pi)}$，得 $2n$ 个单根： · $$z_k=\exp\left(i\dfrac{\pi+2k\pi}{2n}\right),\quad (k=0,1,\dots,2n-1)$$ · 其中上半平面根对应 $k=0,1,\dots,n-1$（辐角在 $(0,\pi)$ 内），一阶极点留数快捷公式为： · $$\text{Res}\left.\dfrac{1}{1+z^{2n}}\right\vert_{z=z_k}=\dfrac{1}{2n z_k^{2n-1}}=-\dfrac{z_k}{2n}$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.1" aria-label="完成 K2.1三角有理积分单位圆周代换法[教材 P50·式(4.3)]A·3级·独做"></td><td><strong class="item-title"><span class="code">K2.1</span>三角有理积分单位圆周代换法<code>[教材 P50·式(4.3)]</code>A·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="detail">　针对 $I=\int_0^{2\pi} F(\cos\theta,\sin\theta)\,\mathrm d\theta$，令 $z=e^{i\theta}$： · $$\cos\theta=\dfrac{z+z^{-1}}{2},\quad \sin\theta=\dfrac{z-z^{-1}}{2i},\quad \mathrm d\theta=\dfrac{\mathrm dz}{iz}$$ · 积分化为单位圆周 $\lvert z\rvert=1$ 逆时针积分： · $$I=\oint_{\lvert z\rvert=1} F\left(\dfrac{z+z^{-1}}{2},\dfrac{z-z^{-1}}{2i}\right)\dfrac{\mathrm dz}{iz}$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.2" aria-label="完成 K2.2无穷实轴有理积分上半平面半圆围线[教材 P51–52·式(4.4)]A·3级·独做"></td><td><strong class="item-title"><span class="code">K2.2</span>无穷实轴有理积分上半平面半圆围线<code>[教材 P51–52·式(4.4)]</code>A·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-3">[图3]</a></span><span class="detail">　针对 $I=\int_{-\infty}^{+\infty} f(x)\,\mathrm dx$，若 $f(z)$ 在实轴上无奇点，且当 $\lvert z\rvert\to+\infty$ 时 $\lvert zf(z)\rvert\to 0$，取上半平面半圆围线 $C=[-R,R]+C_R$，则： · $$\lim_{R\to+\infty}\int_{C_R} f(z)\,\mathrm dz=0$$ · 从而实轴积分等于上半平面所有极点留数和乘 $2\pi i$： · $$\int_{-\infty}^{+\infty} f(x)\,\mathrm dx = 2\pi i\sum_{\text{Im} z_k&gt;0} \text{Res}f(z_k)$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K2.3" aria-label="完成 K2.3对称分母高次方程极点快速定位术[教材例4.6+习题4-3(5)]A·3级·独做"></td><td><strong class="item-title"><span class="code">K2.3</span>对称分母高次方程极点快速定位术<code>[教材例4.6+习题4-3(5)]</code>A·3级·独做</strong><span class="detail">　常见分母 $1+z^{2n}=0$ 求根法则： · 令 $z^{2n}=-1=e^{i(\pi+2k\pi)}$，得 $2n$ 个单根： · $$z_k=\exp\left(i\dfrac{\pi+2k\pi}{2n}\right),\quad (k=0,1,\dots,2n-1)$$ · 其中上半平面根对应 $k=0,1,\dots,n-1$（辐角在 $(0,\pi)$ 内），一阶极点留数快捷公式为： · $$\text{Res}\left.\dfrac{1}{1+z^{2n}}\right\vert_{z=z_k}=\dfrac{1}{2n z_k^{2n-1}}=-\dfrac{z_k}{2n}$$</span></td><td class="note"></td></tr>
 </tbody></table>
 <table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 3：§4.2(3)-(4) 约当引理与实轴奇点小半圆绕行积分<span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.1" aria-label="完成 K3.1约当引理与振荡广义积分通式[教材 P52–53·式(4.5)]B·3级·独做"></td><td><strong class="item-title"><span class="code">K3.1</span>约当引理与振荡广义积分通式<code>[教材 P52–53·式(4.5)]</code>B·3级·独做</strong><span class="detail">　• <strong>约当引理</strong>：若 $f(z)$ 在上半平面除有限个孤立奇点外解析，且 $\lim_{z\to\infty} f(z)=0$（实轴无奇点），则对任意 $p&gt;0$： · $$\lim_{R\to+\infty}\int_{C_R} f(z)e^{ipz}\,\mathrm dz=0$$ • <strong>积分通式</strong>： · $$\int_{-\infty}^{+\infty} f(x)e^{ipx}\,\mathrm dx = 2\pi i\sum_{\text{Im} z_k&gt;0}\text{Res}\left[f(z_k)e^{ipz_k}\right]\quad(p&gt;0)$$ · 遇到 $\cos px$ 取实部 $\text{Re}$，遇到 $\sin px$ 取虚部 $\text{Im}$。</span></td><td class="note"></td></tr>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.2" aria-label="完成 K3.2实轴奇点小半圆绕行与柯西主值公式[教材 P54–55·例4.9]B·3级·独做"></td><td><strong class="item-title"><span class="code">K3.2</span>实轴奇点小半圆绕行与柯西主值公式<code>[教材 P54–55·例4.9]</code>B·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="detail">　若 $f(z)e^{ipz}$ 在实轴上存在<strong>一阶极点</strong> $x_0$，构建包含大圆弧 $C_R$ 与上半平面小半圆 $C_\delta$（绕过 $x_0$）的闭合围线 $C$： · $$\text{P.V.}\int_{-\infty}^{+\infty} f(x)e^{ipx}\,\mathrm dx = 2\pi i\sum_{\text{Im} z_k&gt;0}\text{Res} + \pi i\sum_{\text{实轴 } x_j}\text{Res}$$ · 其中实轴小半圆 $C_\delta$ 顺时针（$\theta:\pi\to 0$）极限为： · $$\lim_{\delta\to 0^+}\int_{C_\delta} g(z)\,\mathrm dz = -\pi i\,\text{Res}\,g(x_0)$$</span></td><td class="note"></td></tr>
-<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.3" aria-label="完成 K3.3非对称实轴积分与留数代数化简策略[教材例4.8+习题4-3(6)]B·3级·独做"></td><td><strong class="item-title"><span class="code">K3.3</span>非对称实轴积分与留数代数化简策略<code>[教材例4.8+习题4-3(6)]</code>B·3级·独做</strong><span class="detail">　• <strong>非偶函数分母</strong>（如 $\frac{\cos x}{x^2+4x+5}$）：积分限原题直接给 $(-\infty,+\infty)$，直接计算 $\text{Re}\int_{-\infty}^{+\infty}\frac{e^{ix}}{x^2+4x+5}\,\mathrm dx$，<strong>绝不能乘 $\frac{1}{2}$<strong>！ • </strong>双共轭/多极点合并</strong>：如 $\int_{-\infty}^{+\infty}\frac{\cos x}{(x^2+1)(x^2+9)}\,\mathrm dx$，上半平面有 $z_1=i$ 与 $z_2=3i$，分别算留数相加后再取实部。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.1" aria-label="完成 K3.1约当引理与振荡广义积分通式[教材 P52–53·式(4.5)]A·3级·独做"></td><td><strong class="item-title"><span class="code">K3.1</span>约当引理与振荡广义积分通式<code>[教材 P52–53·式(4.5)]</code>A·3级·独做</strong><span class="detail">　• <strong>约当引理</strong>：若 $f(z)$ 在上半平面除有限个孤立奇点外解析，且 $\lim_{z\to\infty} f(z)=0$（实轴无奇点），则对任意 $p&gt;0$： · $$\lim_{R\to+\infty}\int_{C_R} f(z)e^{ipz}\,\mathrm dz=0$$ • <strong>积分通式</strong>： · $$\int_{-\infty}^{+\infty} f(x)e^{ipx}\,\mathrm dx = 2\pi i\sum_{\text{Im} z_k&gt;0}\text{Res}\left[f(z_k)e^{ipz_k}\right]\quad(p&gt;0)$$ · 遇到 $\cos px$ 取实部 $\text{Re}$，遇到 $\sin px$ 取虚部 $\text{Im}$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.2" aria-label="完成 K3.2实轴奇点小半圆绕行与柯西主值公式[教材 P54–55·例4.9]A·3级·独做"></td><td><strong class="item-title"><span class="code">K3.2</span>实轴奇点小半圆绕行与柯西主值公式<code>[教材 P54–55·例4.9]</code>A·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="detail">　若 $f(z)e^{ipz}$ 在实轴上存在<strong>一阶极点</strong> $x_0$，构建包含大圆弧 $C_R$ 与上半平面小半圆 $C_\delta$（绕过 $x_0$）的闭合围线 $C$： · $$\text{P.V.}\int_{-\infty}^{+\infty} f(x)e^{ipx}\,\mathrm dx = 2\pi i\sum_{\text{Im} z_k&gt;0}\text{Res} + \pi i\sum_{\text{实轴 } x_j}\text{Res}$$ · 其中实轴小半圆 $C_\delta$ 顺时针（$\theta:\pi\to 0$）极限为： · $$\lim_{\delta\to 0^+}\int_{C_\delta} g(z)\,\mathrm dz = -\pi i\,\text{Res}\,g(x_0)$$</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K3.3" aria-label="完成 K3.3非对称实轴积分与留数代数化简策略[教材例4.8+习题4-3(6)]A·3级·独做"></td><td><strong class="item-title"><span class="code">K3.3</span>非对称实轴积分与留数代数化简策略<code>[教材例4.8+习题4-3(6)]</code>A·3级·独做</strong><span class="detail">　• <strong>非偶函数分母</strong>（如 $\frac{\cos x}{x^2+4x+5}$）：积分限原题直接给 $(-\infty,+\infty)$，直接计算 $\text{Re}\int_{-\infty}^{+\infty}\frac{e^{ix}}{x^2+4x+5}\,\mathrm dx$，<strong>绝不能乘 $\frac{1}{2}$<strong>！ • </strong>双共轭/多极点合并</strong>：如 $\int_{-\infty}^{+\infty}\frac{\cos x}{(x^2+1)(x^2+9)}\,\mathrm dx$，上半平面有 $z_1=i$ 与 $z_2=3i$，分别算留数相加后再取实部。</span></td><td class="note"></td></tr>
 </tbody></table>
 </section>
 <section><h2>第二部分 · 题目追踪</h2>
@@ -207,6 +207,10 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-43-真题同构-4-3" aria-label="完成 【真题同构 4-3】约当引理衰减条件机制简答"></td><td><strong class="item-title">【真题同构 4-3】约当引理衰减条件机制简答</strong><span class="fig-refs"><a class="fig-ref" href="#fig-9">[图9]</a></span><span class="stem">　比较有理函数积分 $\int_{-\infty}^{+\infty} f(x)\,\mathrm dx$ 与含振荡核积分 $\int_{-\infty}^{+\infty} f(x)e^{ipx}\,\mathrm dx$（$p&gt;0$）对 $f(z)$ 在无穷远处衰减速度的要求有何不同？说明原因。</span></td><td class="note"></td></tr>
 <tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-46-真题同构-4-4" aria-label="完成 【真题同构 4-4】实轴小半圆与复极点联合积分"></td><td><strong class="item-title">【真题同构 4-4】实轴小半圆与复极点联合积分</strong><span class="fig-refs"><a class="fig-ref" href="#fig-4">[图4]</a></span><span class="stem">　计算广义积分 $I=\int_0^{+\infty}\dfrac{\sin(2x)}{x(x^2+4)}\,\mathrm dx$。</span></td><td class="note"></td></tr>
 </tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">其他练习</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-50-EXT-H2-四-1" aria-label="完成 【EXT-H2 四-1】"></td><td><strong class="item-title">【EXT-H2 四-1】</strong><span class="stem">　计算 $I=\int_0^{2\pi}\frac{dx}{1-2a\cos x+a^2}$，$0&lt;a&lt;1$。 · <strong>出处</strong>：参考试卷/f8adee23ae1a67e8d1a440aa3da0a4e2.jpg（非本班真题）。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-51-EXT-H1-四-1" aria-label="完成 【EXT-H1 四-1】"></td><td><strong class="item-title">【EXT-H1 四-1】</strong><span class="stem">　利用留数定理计算积分 $I=\int_0^{2\pi}\frac{1}{1+a\sin x}dx$，$\lvert a\rvert&lt;1$。 · <strong>出处</strong>：参考试卷/7f5d5ec126a4d9ce65ec2e457826efd1.jpg（非本班真题）。</span></td><td class="note"></td></tr>
+</tbody></table>
 </section>
 </div>
 <section id="figures-section"><h2>附录 · 本章核心配图集（共 11 图 / 13 框，单框 ≤ 4 子图）</h2><div class="fig-grid">
@@ -234,28 +238,28 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 <rect x="0" y="0" width="820" height="50" fill="#f8fafc"/><line x1="0" y1="50" x2="820" y2="50" stroke="#cbd5e1" stroke-width="1.2"/><text x="16" y="23" class="ttl">留数定理与各阶奇点留数速算模板</text><text x="16" y="42" class="sub">围线积分 = 2πi × 内部所有奇点留数之和，一阶极点优先用 P/Q′</text><g data-part="multi_poles" data-focus="multi_poles">
 
       <rect x="20" y="62" width="380" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="34" y="86" class="ttl" fill="#1e3a8a">(a) 留数定理：∮_C f(z)dz = 2πi Σ Res(z_k)</text>
-      <ellipse cx="210" cy="190" rx="140" ry="82" fill="#dbeafe" fill-opacity=".45" stroke="#1d4ed8" stroke-width="2.6"/>
-      <circle cx="145" cy="185" r="24" fill="#fee2e2" fill-opacity=".6" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
-      <circle cx="220" cy="210" r="24" fill="#fef3c7" fill-opacity=".6" stroke="#ea580c" stroke-width="2" stroke-dasharray="4,3"/>
-      <circle cx="282" cy="165" r="24" fill="#dcfce7" fill-opacity=".6" stroke="#15803d" stroke-width="2" stroke-dasharray="4,3"/>
-      <text x="145" y="189" text-anchor="middle" class="red">× z1</text>
-      <text x="220" y="214" text-anchor="middle" class="org">× z2</text>
-      <text x="282" y="169" text-anchor="middle" class="grn">× z3</text>
-      <text x="355" y="268" class="sub">× 外部奇点(不算)</text>
-      <text x="34" y="308" class="val">只算围线 C 内部奇点；若内点太多可改算 -2πi Res(∞)！</text>
+      <text x="34" y="86" class="ttl" fill="#1e3a8a">(a) 留数定理：∮<tspan dy="4" font-size="10">C</tspan><tspan dy="-4"> f(z)dz = 2πi Σ Res(z</tspan><tspan dy="4" font-size="10">k</tspan><tspan dy="-4">)</tspan></text>
+      <ellipse cx="210" cy="186" rx="140" ry="78" fill="#dbeafe" fill-opacity=".45" stroke="#1d4ed8" stroke-width="2.6"/>
+      <circle cx="145" cy="182" r="24" fill="#fee2e2" fill-opacity=".6" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+      <circle cx="220" cy="206" r="24" fill="#fef3c7" fill-opacity=".6" stroke="#ea580c" stroke-width="2" stroke-dasharray="4,3"/>
+      <circle cx="282" cy="162" r="24" fill="#dcfce7" fill-opacity=".6" stroke="#15803d" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="145" y="186" text-anchor="middle" class="red">× z<tspan dy="3" font-size="9">1</tspan></text>
+      <text x="220" y="210" text-anchor="middle" class="org">× z<tspan dy="3" font-size="9">2</tspan></text>
+      <text x="282" y="166" text-anchor="middle" class="grn">× z<tspan dy="3" font-size="9">3</tspan></text>
+      <text x="386" y="278" text-anchor="end" class="sub">× 外部奇点(不算)</text>
+      <text x="34" y="308" class="val">只算围线 C 内部奇点；若内点太多可改算 −2πi Res(∞)！</text>
     
 </g><g data-part="pole_order" data-focus="pole_order">
 
       <rect x="418" y="62" width="382" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
       <text x="432" y="86" class="ttl" fill="#1e3a8a">(b) 留数三大计算公式速查</text>
       <rect x="440" y="106" width="338" height="196" class="badge"/>
-      <text x="454" y="134" class="red">① 一阶极点：Res = lim (z-z0) f(z)</text>
-      <text x="454" y="160" class="val">   或 P(z)/Q(z) 形式：Res = P(z0) / Q′(z0)</text>
-      <text x="454" y="192" class="org">② m 阶极点：Res = [1/(m-1)!] lim d^(m-1)/dz^(m-1)</text>
-      <text x="454" y="214" class="org">                  [(z-z0)^m f(z)]</text>
-      <text x="454" y="246" class="grn">③ 本性奇点：洛朗展开直接读 c_-1 系数</text>
-      <text x="454" y="276" class="pur">④ 无穷远点：Res(f, ∞) = -Res(f(1/t)/t², 0)</text>
+      <text x="454" y="134" class="red">① 一阶极点：Res = lim (z − z<tspan dy="3" font-size="9">0</tspan><tspan dy="-3">) f(z)</tspan></text>
+      <text x="454" y="160" class="val">　或 P(z)/Q(z) 形式：Res = P(z<tspan dy="3" font-size="9">0</tspan><tspan dy="-3">) / Q′(z</tspan><tspan dy="3" font-size="9">0</tspan><tspan dy="-3">)</tspan></text>
+      <text x="454" y="192" class="org">② m 阶极点：Res = [1/(m−1)!] lim d<tspan dy="-4" font-size="9">m−1</tspan><tspan dy="4">/dz</tspan><tspan dy="-4" font-size="9">m−1</tspan></text>
+      <text x="454" y="216" class="org">　　　　　　　[(z − z<tspan dy="3" font-size="9">0</tspan><tspan dy="-3">)</tspan><tspan dy="-4" font-size="9">m</tspan><tspan dy="4"> f(z)]</tspan></text>
+      <text x="454" y="248" class="grn">③ 本性奇点：洛朗展开直接读 c<tspan dy="3" font-size="9">−1</tspan><tspan dy="-3"> 系数</tspan></text>
+      <text x="454" y="278" class="pur">④ 无穷远点：Res(f, ∞) = −Res(f(1/t)/t², 0)</text>
     
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K1.1, K1.2 ｜ 题目：例 4.1, 例 4.2, 习题 4-1(1), 习题 4-1(2), 习题 4-1(3), 习题 4-1(4), 习题 4-1(5), 习题 4-1(6), 变形 4-1a, 真题同构 4-1</div></figure>
@@ -295,7 +299,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
 </g><g data-part="root_filter" data-focus="root_filter">
 
       <rect x="418" y="62" width="382" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="432" y="86" class="ttl" fill="#1e3a8a">(b) 筛选 |z_k| &lt; 1 的圆内极点</text>
+      <text x="432" y="86" class="ttl" fill="#1e3a8a">(b) 筛选 |z<tspan dy="3" font-size="72%">k</tspan><tspan dy="-3">​</tspan>| &lt; 1 的圆内极点</text>
       <circle cx="555" cy="192" r="68" fill="#dcfce7" fill-opacity=".4" stroke="#15803d" stroke-width="2.4"/>
       <circle cx="555" cy="192" r="4.5" fill="#b42337"/>
       <text x="555" y="174" text-anchor="middle" class="red">z1 (|z1|&lt;1 保留)</text>
@@ -337,19 +341,19 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <line x1="120" y1="255" x2="295" y2="255" stroke="#dc2626" stroke-width="3.2" marker-end="url(#f3_fig_ch4_upper_half_contour_arr-red)"/>
       <text x="85" y="274" text-anchor="middle" class="lbl">-R</text>
       <text x="345" y="274" text-anchor="middle" class="lbl">+R</text>
-      <text x="308" y="152" class="val">C_R (R→∞ 积分为0)</text>
-      <text x="34" y="308" class="grn">约当引理：含 e^(imz) (m&gt;0) 必取上半圆；m&lt;0 取下半圆！</text>
+      <text x="308" y="152" class="val">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan> (R→∞ 积分为0)</text>
+      <text x="34" y="308" class="grn">约当引理：含 e<tspan dy="-4" font-size="72%">imz</tspan><tspan dy="4">​</tspan> (m&gt;0) 必取上半圆；m&lt;0 取下半圆！</text>
     
 </g><g data-part="upper_poles" data-focus="upper_poles">
 
       <rect x="426" y="62" width="374" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="440" y="86" class="ttl" fill="#1e3a8a">(b) 只取上半平面 Im(z_k) &gt; 0 极点</text>
+      <text x="440" y="86" class="ttl" fill="#1e3a8a">(b) 只取上半平面 Im(z<tspan dy="3" font-size="72%">k</tspan><tspan dy="-3">​</tspan>) &gt; 0 极点</text>
       <line x1="455" y1="205" x2="775" y2="205" class="axis"/>
       <text x="535" y="155" class="red">× z1 (Im&gt;0 计入)</text>
       <text x="655" y="140" class="red">× z2 (Im&gt;0 计入)</text>
       <text x="580" y="248" class="sub">× z3 (Im&lt;0 舍去！)</text>
       <rect x="444" y="268" width="340" height="44" class="badge-ok"/>
-      <text x="456" y="295" class="grn">∫[-∞,+∞] f(x)dx = 2πi Σ_{Im z_k &gt; 0} Res(f, z_k)</text>
+      <text x="456" y="295" class="grn">∫[-∞,+∞] f(x)dx = 2πi Σ_{Im z<tspan dy="3" font-size="72%">k</tspan><tspan dy="-3">​</tspan> &gt; 0} Res(f, z<tspan dy="3" font-size="72%">k</tspan><tspan dy="-3">​</tspan>)</text>
     
 </g>
 </svg></div><div class="fig-meta-refs">知识点：K2.2 ｜ 题目：例 4.6</div></figure>
@@ -385,13 +389,13 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <path d="M 245,255 A 30,30 0 0 1 305,255" fill="none" stroke="#dc2626" stroke-width="3.4"/>
       <circle cx="275" cy="255" r="5" fill="#dc2626"/>
       <text x="275" y="276" text-anchor="middle" class="red">实轴一阶极点 x0</text>
-      <text x="275" y="216" text-anchor="middle" class="red">小半圆 C_r (顺时针, -πi)</text>
+      <text x="275" y="216" text-anchor="middle" class="red">小半圆 C<tspan dy="3" font-size="72%">r</tspan><tspan dy="-3">​</tspan> (顺时针, -πi)</text>
       <text x="115" y="274" text-anchor="middle" class="lbl">-R</text>
       <text x="435" y="274" text-anchor="middle" class="lbl">+R</text>
       <rect x="515" y="108" width="270" height="196" class="badge-warn"/>
       <text x="529" y="136" class="ttl" fill="#9a3412">小半圆引理（必背！）</text>
       <text x="529" y="166" class="red">• 顺时针绕过实轴一阶极点：</text>
-      <text x="529" y="190" class="red">  lim ∫_{C_r} f(z)dz = -iπ Res(f, x0)</text>
+      <text x="529" y="190" class="red">  lim ∫_{C<tspan dy="3" font-size="72%">r</tspan><tspan dy="-3">​</tspan>} f(z)dz = -iπ Res(f, x0)</text>
       <text x="529" y="224" class="val">• 移到等式右边变“半留数”：</text>
       <text x="529" y="250" class="grn">  P.V.∫ = 2πi ΣRes(上半) + iπ ΣRes(实轴)</text>
       <text x="529" y="284" class="sub">例：狄利克雷积分 ∫ sinx/x dx = π/2</text>
@@ -883,7 +887,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <polygon points="280.200,282.000 267.200,287.000 267.200,277.000" fill="#096783" />
       <text x="129" y="303" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="369" y="303" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="342.853" y="189.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="342.853" y="189.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="34" y="157" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="241" y="303" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <circle cx="249" cy="234" r="5.3" fill="#b42337" stroke="white" stroke-width="1.3" />
@@ -908,7 +912,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <polygon points="805.548,282.000 792.548,287.000 792.548,277.000" fill="#096783" />
       <text x="667.2" y="303" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="886.8" y="303" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="863.64" y="196.36" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="863.64" y="196.36" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="562" y="157" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="769" y="303" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <circle cx="777" cy="282" r="61" fill="none" stroke="#8f9faf" stroke-dasharray="4 5" />
@@ -939,7 +943,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <polygon points="276.885,626.000 263.885,631.000 263.885,621.000" fill="#096783" />
       <text x="141.75" y="647" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="356.25" y="647" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="333.837" y="542.163" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="333.837" y="542.163" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="34" y="501" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="241" y="647" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <circle cx="249" cy="593" r="5.3" fill="#b42337" stroke="white" stroke-width="1.3" />
@@ -977,7 +981,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <polygon points="280.200,282.000 267.200,287.000 267.200,277.000" fill="#096783" />
       <text x="129" y="303" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="369" y="303" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="342.853" y="189.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="342.853" y="189.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="34" y="157" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="241" y="303" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <circle cx="249" cy="234" r="5.3" fill="#b42337" stroke="white" stroke-width="1.3" />
@@ -1002,7 +1006,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <polygon points="808.200,282.000 795.200,287.000 795.200,277.000" fill="#096783" />
       <text x="657" y="303" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="897" y="303" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="870.853" y="189.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="870.853" y="189.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="562" y="157" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="769" y="303" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <circle cx="777" cy="234" r="5.3" fill="#b42337" stroke="white" stroke-width="1.3" />
@@ -1027,7 +1031,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <polygon points="278.952,626.000 265.952,631.000 265.952,621.000" fill="#096783" />
       <text x="133.8" y="647" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="364.2" y="647" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="339.459" y="536.541" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="339.459" y="536.541" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="34" y="501" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="241" y="647" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <circle cx="177" cy="590" r="5.3" fill="#b42337" stroke="white" stroke-width="1.3" />
@@ -1052,7 +1056,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <polygon points="805.392,626.000 792.392,631.000 792.392,621.000" fill="#096783" />
       <text x="667.8" y="647" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="886.2" y="647" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="863.216" y="540.784" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="863.216" y="540.784" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="562" y="501" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="769" y="647" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <circle cx="777" cy="600" r="5.3" fill="#b42337" stroke="white" stroke-width="1.3" />
@@ -1081,7 +1085,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <polygon points="280.200,970.000 267.200,975.000 267.200,965.000" fill="#096783" />
       <text x="129" y="991" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="369" y="991" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="342.853" y="877.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="342.853" y="877.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="34" y="845" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="241" y="991" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <circle cx="249" cy="922" r="5.3" fill="#b42337" stroke="white" stroke-width="1.3" />
@@ -1106,7 +1110,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <polygon points="808.200,970.000 795.200,975.000 795.200,965.000" fill="#096783" />
       <text x="657" y="991" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="897" y="991" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="870.853" y="877.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="870.853" y="877.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="562" y="845" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="769" y="991" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <circle cx="777" cy="922" r="5.3" fill="#b42337" stroke="white" stroke-width="1.3" />
@@ -1131,7 +1135,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <polygon points="280.200,1314.000 267.200,1319.000 267.200,1309.000" fill="#096783" />
       <text x="129" y="1335" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="369" y="1335" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="342.853" y="1221.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="342.853" y="1221.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="34" y="1189" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="241" y="1335" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <text x="32" y="1430" font-size="14" font-weight="400" text-anchor="start" fill="#465c70">p&gt;0、y=Im z&gt;0 时，|eⁱᵖᶻ|=e⁻ᵖʸ。</text>
@@ -1161,7 +1165,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <polygon points="280.200,282.000 267.200,287.000 267.200,277.000" fill="#096783" />
       <text x="129" y="303" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="369" y="303" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="342.853" y="189.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="342.853" y="189.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="34" y="157" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="241" y="303" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <circle cx="249" cy="234" r="5.3" fill="#b42337" stroke="white" stroke-width="1.3" />
@@ -1186,7 +1190,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <polygon points="808.200,282.000 795.200,287.000 795.200,277.000" fill="#096783" />
       <text x="657" y="303" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="897" y="303" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="870.853" y="189.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="870.853" y="189.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="562" y="157" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="769" y="303" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <circle cx="777" cy="234" r="5.3" fill="#b42337" stroke="white" stroke-width="1.3" />
@@ -1211,7 +1215,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <polygon points="278.952,626.000 265.952,631.000 265.952,621.000" fill="#096783" />
       <text x="133.8" y="647" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="364.2" y="647" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="339.459" y="536.541" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="339.459" y="536.541" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="34" y="501" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="241" y="647" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <circle cx="177" cy="590" r="5.3" fill="#b42337" stroke="white" stroke-width="1.3" />
@@ -1236,7 +1240,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <polygon points="805.392,626.000 792.392,631.000 792.392,621.000" fill="#096783" />
       <text x="667.8" y="647" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="886.2" y="647" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="863.216" y="540.784" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="863.216" y="540.784" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="562" y="501" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="769" y="647" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <circle cx="777" cy="600" r="5.3" fill="#b42337" stroke="white" stroke-width="1.3" />
@@ -1265,7 +1269,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <polygon points="280.200,970.000 267.200,975.000 267.200,965.000" fill="#096783" />
       <text x="129" y="991" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="369" y="991" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="342.853" y="877.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="342.853" y="877.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="34" y="845" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="241" y="991" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <circle cx="249" cy="922" r="5.3" fill="#b42337" stroke="white" stroke-width="1.3" />
@@ -1290,7 +1294,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <polygon points="808.200,970.000 795.200,975.000 795.200,965.000" fill="#096783" />
       <text x="657" y="991" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="897" y="991" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="870.853" y="877.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="870.853" y="877.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="562" y="845" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="769" y="991" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <circle cx="777" cy="922" r="5.3" fill="#b42337" stroke="white" stroke-width="1.3" />
@@ -1315,7 +1319,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <polygon points="280.200,1314.000 267.200,1319.000 267.200,1309.000" fill="#096783" />
       <text x="129" y="1335" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="369" y="1335" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="342.853" y="1221.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="342.853" y="1221.147" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="34" y="1189" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="241" y="1335" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <text x="32" y="1430" font-size="14" font-weight="400" text-anchor="start" fill="#465c70">p&gt;0、y=Im z&gt;0 时，|eⁱᵖᶻ|=e⁻ᵖʸ。</text>
@@ -1356,7 +1360,7 @@ mark { background: #ececec; color: inherit; padding: 0 1px; }
       <text x="349" y="299.6" font-size="13" font-weight="400" text-anchor="start" fill="#975400">Cδ 顺时针</text>
       <text x="74" y="355" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">−R</text>
       <text x="434" y="355" font-size="13" font-weight="400" text-anchor="middle" fill="#096783">R</text>
-      <text x="390.279" y="198.721" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C_R</text>
+      <text x="390.279" y="198.721" font-size="15" font-weight="400" text-anchor="start" fill="#096783">C<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">​</tspan></text>
       <text x="34" y="157" font-size="14" font-weight="700" text-anchor="start" fill="#096783">圆心 O，半径 R</text>
       <text x="246" y="355" font-size="13" font-weight="400" text-anchor="end" fill="#465c70">O</text>
       <circle cx="329" cy="334" r="5.3" fill="#637387" stroke="white" stroke-width="1.3" />
