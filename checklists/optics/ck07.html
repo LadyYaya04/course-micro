@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>应用光学 · 第9章 望远镜和显微镜 · 打卡表</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: A4 portrait; margin: 7mm 8mm; }
+:root { --fs: 8.5pt; --lh: 1.30; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; background: #fff; font: var(--fs)/var(--lh) "Microsoft YaHei", "PingFang SC", sans-serif; }
+.sheet { max-width: 194mm; margin: auto; }
+.toolbar { margin: 0 0 2mm; padding: 1.5mm 0; border-bottom: 0.5pt solid #888; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 2px 0; }
+.controls label { margin-right: 6px; }
+button, select { font: inherit; color: inherit; background: #fff; border: 0.5pt solid #888; border-radius: 2px; padding: 1px 5px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: #f2f2f2; font-weight: bold; border-color: #222; }
+.page-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5mm; padding-bottom: .8mm; font-variant-numeric: tabular-nums; break-after: avoid; }
+h1 { font-size: 1.17em; margin: 0; }
+h2 { font-size: 1.10em; margin: 1.5mm 0 .5mm; }
+h2, .sec-row { break-after: avoid; page-break-after: avoid; }
+.two-columns .content { column-count: 2; column-gap: 5mm; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0 0 .8mm; }
+td, th { border: 0.5pt solid #888; padding: .25mm .9mm; vertical-align: top; overflow-wrap: anywhere; }
+th { text-align: left; background: #f2f2f2; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+.tick-column { width: 5mm; }
+.tick { text-align: center; padding: .28mm 0; }
+.tick input { appearance: none; display: inline-block; position: relative; vertical-align: text-bottom; padding: 0; margin: 0; width: 10px; height: 10px; border: 1px solid #222; border-radius: 0; background: #fff; cursor: pointer; }
+.tick input:checked::after { content: ""; position: absolute; left: 2px; top: 0; width: 3px; height: 6px; border: solid #000; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); }
+.code { margin-right: .45em; white-space: nowrap; }
+code { font: inherit; }
+mark { background: #ececec; color: inherit; padding: 0 1px; }
+.note { display: none; width: 12%; }
+.show-notes .note { display: table-cell; }
+.show-notes .note-column { display: table-column-group; }
+.hide-stems .stem, .hide-page-zero #page-zero, .hide-figs #figures-section { display: none; }
+.fig-refs { margin-left: .35em; white-space: nowrap; }
+.fig-ref { text-decoration: none; color: #1d4ed8; background: #eff6ff; border: 0.5pt solid #bfdbfe; border-radius: 2px; padding: 0 2.5px; margin-right: 2px; font-size: .88em; font-weight: 700; }
+.fig-ref:hover { background: #dbeafe; }
+#figures-section { margin-top: 2mm; }
+.fig-grid { display: grid; grid-template-columns: repeat(var(--fig-cols, 2), minmax(0, 1fr)); gap: 2.2mm; }
+.fig-card.fig-wide { grid-column: 1 / -1; }
+.force-fig-cols .fig-card.fig-wide { grid-column: auto; }
+@media screen and (max-width: 560px) { .fig-grid { grid-template-columns: 1fr; } }
+.fig-card { margin: 0; border: 0.5pt solid #888; padding: 1.4mm 1.8mm; background: #fff; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; gap: 1mm; }
+.fig-head { display: flex; align-items: baseline; gap: 5px; border-bottom: 0.5pt dashed #bbb; padding-bottom: .6mm; font-size: .95em; }
+.fig-badge { font-weight: 800; white-space: nowrap; background: #f2f2f2; border: 0.5pt solid #666; padding: 0 4px; border-radius: 2px; }
+.fig-title { font-weight: 700; }
+.fig-svg { width: 100%; overflow: hidden; }
+.fig-svg svg { width: 100%; height: auto; display: block; max-height: 145mm; }
+.fig-svg svg text, .fig-svg svg tspan { paint-order: stroke fill; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round; stroke-linecap: round; }
+.fig-formula { font-size: .85em; color: #111; border-top: 0.5pt dotted #ccc; padding-top: .5mm; }
+.fig-meta-refs { font-size: .82em; color: #333; background: #f7f7f7; padding: .4mm 1mm; border-top: 0.5pt solid #ddd; }
+.katex { font-size: 1em; }
+.katex-display { margin: .12em 0; }
+.katex-display > .katex { max-width: 100%; }
+.katex-display .katex-html { display: inline-block; }
+@media screen {
+  .sheet { padding: 0 2mm 3mm; }
+  .controls { font-size: 9pt; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { max-width: none; }
+  .fig-ref { color: #000; background: #f2f2f2; border-color: #666; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet" data-chapter="应用光学 · 第9章 望远镜和显微镜">
+
+<nav class="toolbar no-print" aria-label="打印设置">
+<div class="controls" style="margin-bottom:4px"><a href="../../index.html" style="text-decoration:none;color:#1d4ed8;font-weight:700;margin-right:10px">← 返回微课总目录</a><a href="../index.html" style="text-decoration:none;color:#334155;font-weight:700">☑️ 全部打卡表</a></div>
+<div class="controls" role="group" aria-label="字号">
+<button type="button" data-size="7.5">7.5pt 超省纸</button>
+<button type="button" data-size="8.5">8.5pt 紧凑</button>
+<button type="button" data-size="9.5">9.5pt 标准</button>
+<button type="button" data-size="10.5">10.5pt 舒适</button>
+<button type="button" id="smaller" aria-label="减小字号">A−</button>
+<button type="button" id="larger" aria-label="增大字号">A+</button>
+<output id="font-size" aria-live="polite">8.5pt</output>
+</div>
+<div class="controls">
+<label>行距 <select id="line-height">
+<option value="1.20">极紧 (1.20)</option><option value="1.30" selected>紧凑 (1.30)</option>
+<option value="1.42">适中 (1.42)</option></select></label>
+<label>排版 <select id="layout">
+<option value="single">单栏</option><option value="double">双栏超省纸</option></select></label>
+<label><input type="checkbox" id="show-stems" checked> 显示完整题干</label>
+<label><input type="checkbox" id="show-zero" checked> 显示第 0 页前置与变体</label>
+<label><input type="checkbox" id="show-figs" checked> 显示配图集</label>
+<label>配图 <select id="fig-cols">
+<option value="smart" selected>智能大图(推荐)</option><option value="1">全1列(超大)</option><option value="2">强制2列(省纸)</option></select></label>
+<label><input type="checkbox" id="show-notes"> 显示极窄备注列</label>
+<button type="button" id="print">🖨️ 打印 / 存 PDF</button>
+<button type="button" id="clear">清空勾选</button>
+</div>
+</nav>
+
+<header class="page-header"><h1>应用光学 · 第9章 望远镜和显微镜</h1><span>共 33 项 ｜ 配图 2 张 ｜ 完成 <span id="done">___</span> / 33 ｜ 日期 ______</span></header>
+<div class="content">
+<section id="page-zero"><h2>第 0 页 · 前置速补与变体</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">前置速补 Q</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q1" aria-label="完成 Q1角度单位"></td><td><strong class="item-title"><span class="code">Q1</span>角度单位</strong><span class="detail">　$1\,\mathrm{rad}\approx206265''$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q2" aria-label="完成 Q2高斯成像"></td><td><strong class="item-title"><span class="code">Q2</span>高斯成像</strong><span class="detail">　$1/l'-1/l=1/f'$</span></td><td class="note"></td></tr>
+<tr data-kind="Q"><td class="tick"><input type="checkbox" data-key="Q:Q3" aria-label="完成 Q3倍率与孔径"></td><td><strong class="item-title"><span class="code">Q3</span>倍率与孔径</strong><span class="detail">　$\beta=l'/l$ · $\alpha=\beta^2$</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">同级变体 · 课本原形 ⇄ 考场变体</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:角度单位" aria-label="完成 角度单位"></td><td><strong class="item-title">角度单位</strong><span class="detail">　$1\,\mathrm{rad}\approx206265''$ ⇄ 60″换作弧度约$2.91\times10^{-4}$。 · ★ 先同单位再比较。</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:高斯成像" aria-label="完成 高斯成像"></td><td><strong class="item-title">高斯成像</strong><span class="detail">　$1/l'-1/l=1/f'$ ⇄ $f'=20$、$l=-40$ mm，像距为40 mm。 · ★ 从主面量有向距离。</span></td><td class="note"></td></tr>
+<tr data-kind="变体"><td class="tick"><input type="checkbox" data-key="variant:倍率与孔径" aria-label="完成 倍率与孔径"></td><td><strong class="item-title">倍率与孔径</strong><span class="detail">　$\beta=l'/l$ · $\alpha=\beta^2$ ⇄ 物移50 mm、垂轴倍率为-0.2，像移2 mm（无焦时）。 · ★ 孔径直径与孔径角不可混算。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">本章术语</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:视放大率 $\Gamma$" aria-label="完成 视放大率 $\Gamma$"></td><td><strong class="item-title">视放大率 $\Gamma$</strong><span class="detail">　仪器观察视角正切与裸眼视角正切的比。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:入瞳直径 $D$（mm）" aria-label="完成 入瞳直径 $D$（mm）"></td><td><strong class="item-title">入瞳直径 $D$（mm）</strong><span class="detail">　物方所见孔径光阑的像的直径。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:出瞳直径 $D&#x27;$（mm）" aria-label="完成 出瞳直径 $D&#x27;$（mm）"></td><td><strong class="item-title">出瞳直径 $D'$（mm）</strong><span class="detail">　像方所见孔径光阑的像的直径。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:数值孔径 $NA$" aria-label="完成 数值孔径 $NA$"></td><td><strong class="item-title">数值孔径 $NA$</strong><span class="detail">　物方折射率与最大孔径角正弦的积。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:最小分辨距离 $\sigma$" aria-label="完成 最小分辨距离 $\sigma$"></td><td><strong class="item-title">最小分辨距离 $\sigma$</strong><span class="detail">　仍能区分的两个发光点最小间距。</span></td><td class="note"></td></tr>
+<tr data-kind="术语"><td class="tick"><input type="checkbox" data-key="term:工作距离" aria-label="完成 工作距离"></td><td><strong class="item-title">工作距离</strong><span class="detail">　物镜前表面顶点到标本的距离。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第一部分 · 核心知识点</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 1：望远镜参数与有效放大率（§9-1）<span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K9.1" aria-label="完成 K9.1无焦、视放大率和瞄准精度 [录音强调]A·4级·迁移"></td><td><strong class="item-title"><span class="code">K9.1</span>无焦、视放大率和瞄准精度 [录音强调]A·4级·迁移</strong><span class="fig-refs"><a class="fig-ref" href="#fig-1">[图1]</a></span><span class="detail">　物镜焦距 $f'_o$、目镜焦距 $f'_e$。 · 共焦条件 $d=f'_o+f'_e$。 · 视放大率 $\Gamma=-f'_o/f'_e$。 · 空气中 $\beta=1/\Gamma$。 · $\alpha=\beta^2$。 · 观察角 $a_v\approx60''/\lvert\Gamma\rvert$；叉线/对线瞄准取 $10''/\lvert\Gamma\rvert$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K9.2" aria-label="完成 K9.2衍射限制与有效放大率 [录音强调]A·3级·独做"></td><td><strong class="item-title"><span class="code">K9.2</span>衍射限制与有效放大率 [录音强调]A·3级·独做</strong><span class="detail">　口径 $D$（mm），可见光 $\lambda\approx555\,\mathrm{nm}$，要求小角度。 · 衍射分辨角 $a_d\approx140''/D$。 · 人眼折算物方角 $a_v\approx60''/\lvert\Gamma\rvert$。 · 令 $a_v=a_d$。 · $\Gamma_{\mathrm{效}}=60D/140$。 · $\Gamma_{\mathrm{效}}\approx D/2.3$。 · 可辨角至少为 $\max(a_d,a_v)$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K9.3" aria-label="完成 K9.3视场、倍率、体积与观察条件 [录音强调]A·2级·解释"></td><td><strong class="item-title"><span class="code">K9.3</span>视场、倍率、体积与观察条件 [录音强调]A·2级·解释</strong><span class="detail">　物方半视场角 $\omega$，像方半视场角 $\omega'$。 · $\lvert\Gamma\rvert=\lvert\tan\omega'/\tan\omega\rvert$。 · $\omega=\arctan(\tan\omega'/\lvert\Gamma\rvert)$。 · 固定目镜与出瞳时 $D=\lvert\Gamma\rvert D'$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K9.4" aria-label="完成 K9.4出瞳匹配与出瞳距 [录音强调]A·3级·独做"></td><td><strong class="item-title"><span class="code">K9.4</span>出瞳匹配与出瞳距 [录音强调]A·3级·独做</strong><span class="detail">　入瞳直径 $D$ 与出瞳直径 $D'$。 · $D'=D/\lvert\Gamma\rvert$。 · 若 $D'\approx2.3\,\mathrm{mm}$，两分辨角相等。 · 标准开普勒镜出瞳距 $l'_p=f'_e+(f'_e)^2/f'_o$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K9.5" aria-label="完成 K9.5实际分辨率与视差 [录音强调]A·2级·解释"></td><td><strong class="item-title"><span class="code">K9.5</span>实际分辨率与视差 [录音强调]A·2级·解释</strong><span class="detail">　实际分辨角 $a_{\mathrm{实}}\approx K\,140''/D$，系数 $K\ge1$，教材通常1.05–2。 · 分划线应与物镜像方焦平面重合。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K9.6" aria-label="完成 K9.6物镜相对孔径与结构选择 [录音强调]C·2级·解释"></td><td><strong class="item-title"><span class="code">K9.6</span>物镜相对孔径与结构选择 [录音强调]C·2级·解释</strong><span class="detail">　相对孔径 $D/f'_o$。 · 近轴半孔径角 $\tan U'\approx D/(2f'_o)$。</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">专题 2：显微镜性能、分辨率和选型（§9-6～9-7）<span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span></th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K9.7" aria-label="完成 K9.7显微镜总倍率与分辨条件 [录音强调]A·3级·独做"></td><td><strong class="item-title"><span class="code">K9.7</span>显微镜总倍率与分辨条件 [录音强调]A·3级·独做</strong><span class="detail">　物镜垂轴放大率 $\beta_o$、目镜视放大率 $\Gamma_e$。 · $\Gamma=\beta_o\Gamma_e$。 · $\Gamma_e=250/f'_e$（明视距250 mm、末像无限远）。 · 物方数值孔径 $NA=n\sin U$。 · 两发光点 $\sigma=0.61\lambda/NA$。 · 斜照明非发光物 $\sigma=0.5\lambda/NA$。 · 垂直相干光 $\sigma=\lambda/NA$。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K9.8" aria-label="完成 K9.8有效显微倍率与出瞳 [录音强调]A·3级·独做"></td><td><strong class="item-title"><span class="code">K9.8</span>有效显微倍率与出瞳 [录音强调]A·3级·独做</strong><span class="fig-refs"><a class="fig-ref" href="#fig-2">[图2]</a></span><span class="detail">　以可见光斜照明及人眼舒适观察角2′–4′估算。 · $500NA\lesssim\lvert\Gamma\rvert\lesssim1000NA$。 · 若无焦目视显微镜、空气像方，出瞳直径 $D'\approx500NA/\lvert\Gamma\rvert$（mm）。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K9.9" aria-label="完成 K9.9显微镜线视场与工作距离 [录音强调]A·2级·解释"></td><td><strong class="item-title"><span class="code">K9.9</span>显微镜线视场与工作距离 [录音强调]A·2级·解释</strong><span class="detail">　目镜线视场直径 $2y'$。 · 物方线视场 $2y=2y'/\lvert\beta_o\rvert$。 · 工作距离从物镜前表面顶点量至标本。</span></td><td class="note"></td></tr>
+<tr data-kind="K"><td class="tick"><input type="checkbox" data-key="K:K9.10" aria-label="完成 K9.10显微物镜选型与像差校正 [教材]C·2级·解释"></td><td><strong class="item-title"><span class="code">K9.10</span>显微物镜选型与像差校正 [教材]C·2级·解释</strong><span class="detail">　消色差、复消色差、平像场物镜；高倍/油浸镜常用复杂镜组。</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+<section><h2>第二部分 · 题目追踪</h2>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">课后习题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-1-习题-9-1" aria-label="完成 【习题 9-1】有效放大率和出瞳判别"></td><td><strong class="item-title">【习题 9-1】有效放大率和出瞳判别</strong><span class="stem">　什么叫望远镜的有效放大率？如何根据望远镜出瞳直径大小来判定望远镜实际视放大率大于、小于还是等于有效放大率？ [📄 原页:教材P241]</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-2-习题-9-2" aria-label="完成 【习题 9-2】简单望远镜的倍率与焦面像高"></td><td><strong class="item-title">【习题 9-2】简单望远镜的倍率与焦面像高</strong><span class="stem">　一简易望远镜由焦距分别为100 mm和20 mm的两透镜组构成，求：<b>(1)</b> 望远镜的视放大率；<b>(2)</b> 位于1公里之外高60 m的建筑物在物镜像方焦平面上的像高。 [📄 原页:教材P241]</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-3-习题-9-3" aria-label="完成 【习题 9-3】相对孔径与出瞳联合反求"></td><td><strong class="item-title">【习题 9-3】相对孔径与出瞳联合反求</strong><span class="stem">　一天文望远镜物镜焦距为400 mm，相对孔径1:5（即f/5），测得出瞳2 mm，求望远镜的视放大率和目镜焦距。 [📄 原页:教材P241]</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-4-习题-9-5" aria-label="完成 【习题 9-5】限制口径使两种分辨角相等"></td><td><strong class="item-title">【习题 9-5】限制口径使两种分辨角相等</strong><span class="stem">　有一望远镜，物镜最大通光口径为46 mm，求该架望远镜的有效视放大率多大？假定实际视放大率为10×，问用多大口径的光阑孔遮盖物镜时，恰好使仪器的衍射分辨率与视角分辨率相等？ [📄 原页:教材P241]</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-5-习题-9-6" aria-label="完成 【习题 9-6】显微镜倍率、物位与等效焦距"></td><td><strong class="item-title">【习题 9-6】显微镜倍率、物位与等效焦距</strong><span class="stem">　显微镜系统，物镜焦距15 mm、目镜焦距25 mm（均为薄透镜），二者相距190 mm，求显微镜的放大率和物体位置。如将此系统看成一个放大镜，其等效焦距和倍率是多少？ [📄 原页:教材P242]</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-6-习题-9-7" aria-label="完成 【习题 9-7】从工作距离设计物镜"></td><td><strong class="item-title">【习题 9-7】从工作距离设计物镜</strong><span class="stem">　要求设计一个专用显微镜，视放大率100×，采用焦距25 mm的目镜，物镜工作距离15 mm，求物镜焦距和共轭距离。 [📄 原页:教材P242]</span></td><td class="note"></td></tr>
+</tbody></table>
+<table><colgroup><col class="tick-column"><col></colgroup><colgroup class="note note-column"><col></colgroup><thead><tr class="sec-row"><th colspan="2" scope="colgroup">变形／变式题</th><th class="note" scope="col">备注</th></tr></thead><tbody>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-7-变形-9-1" aria-label="完成 【变形 9-1】有效倍率与口径匹配"></td><td><strong class="item-title">【变形 9-1】有效倍率与口径匹配</strong><span class="stem">　口径70 mm的望远镜，实际倍率20×。求衍射和人眼折算分辨角、有效倍率，指出主要限制。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-8-变形-9-2" aria-label="完成 【变形 9-2】出瞳、倍率与视场"></td><td><strong class="item-title">【变形 9-2】出瞳、倍率与视场</strong><span class="stem">　入瞳80 mm、物镜焦距160 mm，要求出瞳4 mm，目镜像方全视场40°。求正目镜焦距、倍率和物方全视场。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-9-变形-9-3" aria-label="完成 【变形 9-3】显微镜NA、放大率和出瞳"></td><td><strong class="item-title">【变形 9-3】显微镜NA、放大率和出瞳</strong><span class="stem">　NA=0.8，物镜40×、目镜10×，两发光点波长550 nm。计算最小分辨距离、总倍率和出瞳，判断倍率是否合适。</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-10-变形-9-4" aria-label="完成 【变形 9-4】实际分辨角与装配"></td><td><strong class="item-title">【变形 9-4】实际分辨角与装配</strong><span class="stem">　口径70 mm，质量系数K=1.5，实际衍射分辨角多少？K降到1.2时分辨能力如何变化？</span></td><td class="note"></td></tr>
+<tr data-kind="题目"><td class="tick"><input type="checkbox" data-key="problem:prob-11-变形-9-5" aria-label="完成 【变形 9-5】线视场与工作距离"></td><td><strong class="item-title">【变形 9-5】线视场与工作距离</strong><span class="stem">　同目镜下把10倍物镜换成40倍，线视场和常规物镜工作距离如何改变？</span></td><td class="note"></td></tr>
+</tbody></table>
+</section>
+</div>
+<section id="figures-section"><h2>附录 · 本章核心配图集（共 2 图 / 2 框，单框 ≤ 4 子图）</h2><div class="fig-grid">
+<figure class="fig-card" id="fig-1"><div class="fig-head"><span class="fig-badge">图 1</span><span class="fig-title">望远镜无焦共焦光路与刻划物像测量法示意图</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" class="micro-svg" data-svg-id="f1_fig_3_5" data-fig-scope="f1"><title>望远镜无焦共焦光路与刻划物像测量法示意图</title><style>[data-fig-scope="f1"] path, [data-fig-scope="f1"] line, [data-fig-scope="f1"] circle, [data-fig-scope="f1"] rect, [data-fig-scope="f1"] ellipse, [data-fig-scope="f1"] polyline, [data-fig-scope="f1"] polygon{stroke-linejoin:round;stroke-linecap:round;stroke-width:2.6}[data-fig-scope="f1"] text{font:19px "Cambria Math","Microsoft YaHei",serif;fill:#102a43;text-anchor:middle;stroke:#f8fbfd;stroke-width:4;paint-order:stroke}[data-fig-scope="f1"] g[tabindex]:hover path, [data-fig-scope="f1"] g[tabindex]:hover line, [data-fig-scope="f1"] g[tabindex]:hover circle, [data-fig-scope="f1"] g[tabindex]:hover rect, [data-fig-scope="f1"] g[tabindex]:hover ellipse, [data-fig-scope="f1"] g[tabindex]:focus path, [data-fig-scope="f1"] g[tabindex]:focus line{stroke:#c12752;stroke-width:4.2}</style><rect width="640" height="300" rx="14" fill="#f6fafc"/><g data-part="telescope_basic" data-focus="telescope_basic" tabindex="0"><line x1="40" y1="140" x2="600" y2="140" stroke="#334e68"/><line x1="185" y1="55" x2="185" y2="225" stroke="#1971c2" stroke-width="3.5"/><line x1="455" y1="75" x2="455" y2="205" stroke="#0b7285" stroke-width="3.5"/><line x1="60" y1="92" x2="185" y2="140" stroke="#c12752" stroke-width="3"/><line x1="185" y1="140" x2="375" y2="213" stroke="#c12752" stroke-width="3"/><line x1="375" y1="140" x2="375" y2="213" stroke="#d97706" stroke-width="3.5"/><line x1="375" y1="213" x2="575" y2="60" stroke="#0b7285" stroke-width="3"/><text x="320" y="26">无焦望远系统 (Δ = 0)：Γ = γ = -f'物 / f'目</text><text x="115" y="102">入射角 ω</text><text x="115" y="52">物镜 f'物</text><text x="355" y="126">F'物≡F目</text><text x="505" y="62">目镜 f'目</text><text x="535" y="122">出射角 ω'</text></g><g data-part="telescope_mag2" data-focus="telescope_mag2" tabindex="0"><line x1="185" y1="242" x2="455" y2="242" stroke="#486581"/><text x="320" y="260">筒长 d = f'物 + f'目；三大放大率与共轭面无关</text><text x="320" y="286">β = 1/γ = D'/D，轴向 α = β² = 1/Γ²</text></g></svg></div><div class="fig-meta-refs">知识点：K9.1</div></figure>
+<figure class="fig-card" id="fig-2"><div class="fig-head"><span class="fig-badge">图 2</span><span class="fig-title">显微镜光束限制最大线视场与物镜数值孔径NA关系图</span></div><div class="fig-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" class="micro-svg" data-svg-id="f2_microscope_na_bundle" data-fig-scope="f2"><title>显微镜光束限制最大线视场与物镜数值孔径NA关系图</title><style>[data-fig-scope="f2"] path, [data-fig-scope="f2"] line, [data-fig-scope="f2"] circle, [data-fig-scope="f2"] rect, [data-fig-scope="f2"] ellipse, [data-fig-scope="f2"] polyline, [data-fig-scope="f2"] polygon{stroke-linejoin:round;stroke-linecap:round;stroke-width:2.6}[data-fig-scope="f2"] text{font:19px "Cambria Math","Microsoft YaHei",serif;fill:#102a43;text-anchor:middle;stroke:#f8fbfd;stroke-width:4;paint-order:stroke}[data-fig-scope="f2"] g[tabindex]:hover path, [data-fig-scope="f2"] g[tabindex]:hover line, [data-fig-scope="f2"] g[tabindex]:hover circle, [data-fig-scope="f2"] g[tabindex]:hover rect, [data-fig-scope="f2"] g[tabindex]:hover polygon, [data-fig-scope="f2"] g[tabindex]:focus path, [data-fig-scope="f2"] g[tabindex]:focus line{stroke:#c12752;stroke-width:4.2}</style><rect width="640" height="300" rx="14" fill="#f6fafc"/><g data-part="key" data-focus="key" tabindex="0"><line x1="40" y1="155" x2="600" y2="155" stroke="#334e68"/><line x1="85" y1="132" x2="85" y2="178" stroke="#c12752" stroke-width="3.4"/><ellipse cx="175" cy="155" rx="9" ry="58" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/><line x1="395" y1="78" x2="395" y2="115" stroke="#d97706" stroke-width="5"/><line x1="395" y1="195" x2="395" y2="232" stroke="#d97706" stroke-width="5"/><ellipse cx="485" cy="155" rx="8" ry="52" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/><line x1="545" y1="142" x2="545" y2="168" stroke="#2b8a3e" stroke-width="4.5"/><line x1="85" y1="155" x2="175" y2="105" stroke="#0b7285" stroke-width="2.8"/><line x1="175" y1="105" x2="395" y2="155" stroke="#0b7285" stroke-width="2.8"/><line x1="395" y1="155" x2="485" y2="175" stroke="#0b7285" stroke-width="2.8"/><text x="320" y="26">观察显微镜：物镜框=孔径光阑，目镜前焦面分划板=视场光阑</text><text x="85" y="122">物 2y=20/|β|</text><text x="135" y="92">孔径角 u</text><text x="225" y="66">物镜框(孔阑)</text><text x="395" y="62">视阑(2y'≈20mm)</text><text x="485" y="88">目镜</text><text x="555" y="125">出瞳 D'</text><text x="320" y="284">数值孔径 NA = n·sin u ≈ D'·|Γ| / 500 (高倍采用油浸增大 n！)</text></g></svg></div><div class="fig-meta-refs">知识点：K9.8</div></figure>
+</div></section>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const root = document.documentElement;
+const sheet = document.querySelector(".sheet");
+const boxes = [...document.querySelectorAll("[data-key]")];
+const storageKey = "course-print-checklist:" + sheet.dataset.chapter;
+const sizes = [...document.querySelectorAll("[data-size]")];
+let fontSize = 8.5;
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+const checked = new Set(Array.isArray(saved) ? saved : []);
+for (const box of boxes) box.checked = checked.has(box.dataset.key);
+
+function updateCount() {
+  const count = boxes.filter(box => box.checked).length;
+  byId("done").textContent = count || "___";
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(boxes.filter(box => box.checked).map(box => box.dataset.key)));
+  } catch {}
+  updateCount();
+}
+
+function fitDisplayMath() {
+  for (const display of sheet.querySelectorAll(".katex-display")) {
+    const math = display.querySelector(".katex-html");
+    if (!math || !display.clientWidth) continue;
+    math.style.zoom = "";
+    const width = math.getBoundingClientRect().width;
+    if (width > display.clientWidth) math.style.zoom = display.clientWidth / width;
+  }
+}
+
+function setFontSize(value) {
+  fontSize = Math.max(6, Math.min(16, value));
+  root.style.setProperty("--fs", fontSize.toFixed(1) + "pt");
+  byId("font-size").textContent = fontSize.toFixed(1) + "pt";
+  for (const button of sizes) button.setAttribute("aria-pressed", Number(button.dataset.size) === fontSize);
+  fitDisplayMath();
+}
+
+for (const button of sizes) button.onclick = () => setFontSize(Number(button.dataset.size));
+byId("smaller").onclick = () => setFontSize(fontSize - 0.5);
+byId("larger").onclick = () => setFontSize(fontSize + 0.5);
+byId("line-height").onchange = (e) => root.style.setProperty("--lh", e.target.value);
+byId("layout").onchange = (e) => {
+  sheet.classList.toggle("two-columns", e.target.value === "double");
+  fitDisplayMath();
+};
+byId("fig-cols").onchange = (e) => {
+  const v = e.target.value;
+  if (v === "smart") {
+    root.style.setProperty("--fig-cols", "2");
+    sheet.classList.remove("force-fig-cols");
+  } else {
+    root.style.setProperty("--fig-cols", v);
+    sheet.classList.add("force-fig-cols");
+  }
+  fitDisplayMath();
+};
+for (const [id, className, inverse] of [
+  ["show-stems", "hide-stems", true], ["show-zero", "hide-page-zero", true],
+  ["show-figs", "hide-figs", true], ["show-notes", "show-notes", false],
+]) {
+  const control = byId(id);
+  const apply = () => {
+    sheet.classList.toggle(className, control.checked !== inverse);
+    fitDisplayMath();
+  };
+  control.addEventListener("change", apply);
+  apply();
+}
+for (const box of boxes) box.addEventListener("change", save);
+byId("clear").onclick = () => {
+  for (const box of boxes) box.checked = false;
+  save();
+};
+byId("print").onclick = () => window.print();
+window.addEventListener("resize", fitDisplayMath);
+window.addEventListener("beforeprint", fitDisplayMath);
+window.addEventListener("afterprint", fitDisplayMath);
+updateCount();
+setFontSize(fontSize);
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(sheet, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}, {left: "\\[", right: "\\]", display: true},
+      ],
+      throwOnError: false,
+    });
+    fitDisplayMath();
+    if (document.fonts) document.fonts.ready.then(fitDisplayMath);
+  }
+});
+</script>
+
+</body></html>
