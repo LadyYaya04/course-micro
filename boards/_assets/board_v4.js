@@ -1408,6 +1408,27 @@
 
   const PAPER_FORM_ORDER = ["选择", "填空", "判断", "简答", "作图", "综合计算"];
 
+  function poolSliceHint(f, formCounts) {
+    if (!((formCounts["综合计算"] || 0) > 0 && (formCounts["选择"] || 0) === 0 && (formCounts["填空"] || 0) === 0)) {
+      return "";
+    }
+    const nm = String(f.name || "");
+    if (/奇点|极点|本性/.test(nm)) return "只判奇点类型/阶数";
+    if (/留数/.test(nm)) return "只求留数数值";
+    if (/收敛|半径|域/.test(nm)) return "只求收敛半径/收敛域";
+    if (/洛朗|泰勒|展开/.test(nm)) return "只求展开系数/主部";
+    if (/拉氏|拉普拉斯/.test(nm)) return "只求变换式/初终值";
+    if (/傅里叶|频谱|延拓|δ|筛选/.test(nm)) return "只求系数/筛选值";
+    if (/柯西|围线|积分/.test(nm)) return "只求闭路积分值";
+    if (/复数|三角|根式|级数/.test(nm)) return "只求模/辐角/和值";
+    if (/波动|热传导|输运|亥姆霍兹|本征|特征|圆膜|球域|勒让德|贝塞尔|柱函数|递推/.test(nm)) return "只求本征值/特征根/递推项";
+    if (/散度|旋度|梯度|通量|环流|坡印廷|趋肤|阻抗|相速度|波长|极化/.test(nm)) return "只求关键特征量/判据";
+    if (/焦距|主面|倍率|视场|临界|全反射|偏向角|光阑|瞳/.test(nm)) return "只求单个光学参数";
+    if (/反馈|振荡|比较|截止|增益|稳压|整流|功率/.test(nm)) return "只求判据/特征频率/极值";
+    if (DATA.subject === "数学物理方法") return "只问最终结果/关键一步";
+    return "";
+  }
+
   function renderProblemDrawer(focusFamId) {
     const q = (document.getElementById("probSearchInput").value || "").trim().toLowerCase();
     const cur = curProb();
@@ -1486,6 +1507,10 @@
         .map(fm => `<button class="form-chip ${activeForm === fm ? "on" : ""}" type="button" data-action="fam-form" data-fam-id="${escapeHtml(f.id)}" data-form="${fm}" title="点击只看「${fm}」，再点恢复全部">${fm} ${formCounts[fm]}</button>`)
         .join("");
 
+      const sliceHint = poolSliceHint(f, formCounts);
+      const sliceBadge = sliceHint
+        ? `<span class="fam-chip slice" title="原题为综合计算，考场常截断考：${escapeHtml(sliceHint)}">可转写：选/填</span>`
+        : "";
       return `
         <div class="fam-group ${hasCur ? "has-active" : ""} ${isCollapsed ? "collapsed" : ""}" data-fam-id="${escapeHtml(f.id)}">
           <div class="fam-head" data-action="toggle-fam" data-fam-id="${escapeHtml(f.id)}">
@@ -1499,7 +1524,7 @@
               ${(f.hw_count || f.exam_count) ? `<span class="fam-chip">作业 ${f.hw_count} / 真题 ${f.exam_count}</span>` : ""}
               ${riskN ? `<span class="fam-chip risk">二级结论 ${riskN}</span>` : ""}
             </div>
-            ${formBarHtml ? `<div class="fam-form-bar fam-form-head"><span class="muted" style="font-size:10.5px;">卷面形式：</span>${formBarHtml}</div>` : ""}
+            ${(formBarHtml || sliceBadge) ? `<div class="fam-form-bar fam-form-head"><span class="muted" style="font-size:10.5px;">卷面形式：</span>${formBarHtml}${sliceBadge}</div>` : ""}
           </div>
           <div class="fam-probs">
             ${visibleProbs.map((p, i) => `

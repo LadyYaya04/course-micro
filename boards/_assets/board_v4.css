@@ -513,6 +513,7 @@ mark.hl-anchor {
 .fam-chip.prob { border-color: rgba(74, 212, 247, 0.42); color: var(--cyan); background: var(--cyan-soft); }
 .fam-chip.risk { border-color: rgba(255, 107, 157, 0.42); color: var(--pink); background: var(--pink-soft); }
 .fam-chip.reuse { border-color: rgba(62, 224, 168, 0.42); color: var(--emerald); background: var(--emerald-soft); }
+.fam-chip.slice { border-color: rgba(183, 148, 246, 0.5); color: #dac5ff; background: var(--violet-soft); cursor: help; }
 .fam-probs { padding: 2px 6px 6px 10px; }
 .fam-form-bar {
   display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
