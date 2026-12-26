@@ -1408,6 +1408,37 @@
 
   const PAPER_FORM_ORDER = ["选择", "填空", "判断", "简答", "作图", "综合计算"];
 
+  function poolProofHint(f, formCounts) {
+    if ((formCounts["简答"] || 0) >= 3) return "";
+    if (!["应用光学", "电磁场", "大学物理"].includes(DATA.subject)) return "";
+    const nm = String(f.name || "");
+    if (DATA.subject === "应用光学") {
+      if (/平面镜|棱镜|旋转|恒偏角|最小偏向/.test(nm)) return "可考平面镜旋转 2θ 证明或最小偏向角推导";
+      if (/光阑|瞳|渐晕|视场/.test(nm)) return "可考孔径/视场光阑判定与入瞳出瞳物理意义";
+      if (/像差|正弦|齐明|成像质量|MTF|分辨率/.test(nm)) return "可考阿贝正弦条件或单色像差成因简答";
+      if (/眼睛|视度|近视|远视|目视|放大镜|显微镜|望远镜/.test(nm)) return "可考视度调节、视觉放大率或仪器分辨原理";
+      if (/拉氏|拉格朗日|不变量|高斯|牛顿|主面|基点|厚透镜/.test(nm)) return "可考拉氏不变量/高斯与牛顿公式推导";
+      if (/全反射|光纤|临界|平板|视深/.test(nm)) return "可考全反射临界条件/光纤数值孔径推导";
+      if (/变焦|F数|景深|照相|投影/.test(nm)) return "可考 F 数、相对孔径或景深物理意义";
+      return "";
+    }
+    if (DATA.subject === "电磁场") {
+      if (/麦克斯韦|位移电流|时变|边界条件/.test(nm)) return "可考麦克斯韦方程组物理意义或边界条件推导";
+      if (/坡印廷|能流|损耗/.test(nm)) return "可考坡印廷定理推导与能流物理意义";
+      if (/散度|旋度|梯度|斯托克斯|恒等式/.test(nm)) return "可考矢量恒等式证明或散度/旋度定理";
+      if (/唯一性|分离|镜像/.test(nm)) return "可考静电场唯一性定理证明或镜像法依据";
+      if (/趋肤|良导体|弱导体|极化|色散|波阻抗/.test(nm)) return "可考趋肤深度推导、极化三态判据或色散概念";
+      if (/法拉第|感应|动生|感生/.test(nm)) return "可考法拉第电磁感应定律与双机制辨析";
+      return "";
+    }
+    // 大学物理
+    if (/高斯|环路|安培|毕奥/.test(nm)) return "可考高斯定理/安培环路定理适用条件与推导";
+    if (/相对论|洛伦兹|钟慢|尺缩|质能/.test(nm)) return "可考狭义相对论基本假设与时间膨胀/长度收缩推导";
+    if (/光电|康普顿|德布罗意|不确定|薛定谔/.test(nm)) return "可考光电/康普顿效应规律或不确定关系物理意义";
+    if (/法拉第|感应|位移电流|麦克斯韦/.test(nm)) return "可考电磁感应定律与位移电流概念简答";
+    return "";
+  }
+
   function poolSliceHint(f, formCounts) {
     if (!((formCounts["综合计算"] || 0) > 0 && (formCounts["选择"] || 0) === 0 && (formCounts["填空"] || 0) === 0)) {
       return "";
@@ -1508,8 +1539,12 @@
         .join("");
 
       const sliceHint = poolSliceHint(f, formCounts);
+      const proofHint = poolProofHint(f, formCounts);
       const sliceBadge = sliceHint
         ? `<span class="fam-chip slice" title="原题为综合计算，考场常截断考：${escapeHtml(sliceHint)}">可转写：选/填</span>`
+        : "";
+      const proofBadge = proofHint
+        ? `<span class="fam-chip proof" title="${escapeHtml(proofHint)}">可转写：简答/证明</span>`
         : "";
       return `
         <div class="fam-group ${hasCur ? "has-active" : ""} ${isCollapsed ? "collapsed" : ""}" data-fam-id="${escapeHtml(f.id)}">
@@ -1524,7 +1559,7 @@
               ${(f.hw_count || f.exam_count) ? `<span class="fam-chip">作业 ${f.hw_count} / 真题 ${f.exam_count}</span>` : ""}
               ${riskN ? `<span class="fam-chip risk">二级结论 ${riskN}</span>` : ""}
             </div>
-            ${(formBarHtml || sliceBadge) ? `<div class="fam-form-bar fam-form-head"><span class="muted" style="font-size:10.5px;">卷面形式：</span>${formBarHtml}${sliceBadge}</div>` : ""}
+            ${(formBarHtml || sliceBadge || proofBadge) ? `<div class="fam-form-bar fam-form-head"><span class="muted" style="font-size:10.5px;">卷面形式：</span>${formBarHtml}${sliceBadge}${proofBadge}</div>` : ""}
           </div>
           <div class="fam-probs">
             ${visibleProbs.map((p, i) => `
