@@ -1499,9 +1499,9 @@
               ${(f.hw_count || f.exam_count) ? `<span class="fam-chip">作业 ${f.hw_count} / 真题 ${f.exam_count}</span>` : ""}
               ${riskN ? `<span class="fam-chip risk">二级结论 ${riskN}</span>` : ""}
             </div>
+            ${formBarHtml ? `<div class="fam-form-bar fam-form-head"><span class="muted" style="font-size:10.5px;">卷面形式：</span>${formBarHtml}</div>` : ""}
           </div>
           <div class="fam-probs">
-            ${formBarHtml ? `<div class="fam-form-bar"><span class="muted" style="font-size:10.5px;">卷面形式：</span>${formBarHtml}</div>` : ""}
             ${visibleProbs.map((p, i) => `
               <div class="prob-list-item ${p.id === state.currentProbId ? "active" : ""}" data-action="pick-prob" data-prob-id="${escapeHtml(p.id)}">
                 <div style="font-weight:600;color:var(--ivory);">${i + 1}. ${escapeHtml(p.title)} <span class="muted" style="font-weight:400;font-size:10.5px;">[${detectPaperForm(p)}]</span></div>
@@ -1716,9 +1716,11 @@
       return;
     }
     if (act === "fam-form") {
+      e.stopPropagation();
       const fid = el.dataset.famId;
       const fm = el.dataset.form || "";
       famFormFilter[fid] = famFormFilter[fid] === fm ? "" : fm;
+      famCollapsed[fid] = false;
       renderProblemDrawer(fid);
       return;
     }
