@@ -1465,29 +1465,23 @@
   function cleanPriorityTags(p) {
     const title = String(p.title || "");
     const raw = Array.isArray(p.tags) ? p.tags : [];
-    const hasEx = /例/.test(title);
     const hasHw = /习题/.test(title);
     const out = [];
     const seen = new Set();
+    const push = (label, cls) => { if (!seen.has(label)) { out.push({ label, cls }); seen.add(label); } };
     for (const t0 of raw) {
       const t = String(t0 || "").trim();
       if (!t || t === "计算题" || t === "综合计算") continue;
-      if (hasEx && t === "教材例题") continue;
       if (hasHw && t === "课本习题") continue;
-      if (/^作业$/.test(t) || t === "作业/PPT母题变式") {
-        if (!seen.has("作业") && /^作业$/.test(t)) { out.push({ label: "作业", cls: "src-hw" }); seen.add("作业"); }
-        continue;
-      }
-      if (/历年真题|真题克隆|外校参考卷/.test(t) || t === "真题") {
-        if (!seen.has("真题")) { out.push({ label: "真题", cls: "src-exam" }); seen.add("真题"); }
-        continue;
-      }
-      if (/课堂例题|^PPT/.test(t)) {
-        if (!seen.has("PPT例题")) { out.push({ label: "PPT例题", cls: "src-ppt" }); seen.add("PPT例题"); }
-        continue;
-      }
+      if (/^作业$/.test(t)) { push("作业", "src-hw"); continue; }
+      if (t === "作业/PPT母题变式") continue;
+      if (t === "历年真题" || t === "外校参考卷" || t === "真题") { push("真题原题", "src-exam"); continue; }
+      if (t === "外校参考卷同题型") { push("同题型参考", "src-ref"); continue; }
+      if (t === "真题克隆") { push("仿题变式", "src-clone"); continue; }
+      if (t === "教材例题") { push("课本例题", "src-example"); continue; }
+      if (/课堂例题|^PPT/.test(t)) { push("PPT例题", "src-ppt"); continue; }
       if (/^(选择题|填空题|判断题|简答题|证明题|作图题|思考题|变形变式|网课|网课变形|外校同家族)/.test(t)) continue;
-      if (!seen.has(t) && out.length < 3) { out.push({ label: t, cls: "" }); seen.add(t); }
+      if (out.length < 3) push(t, "");
     }
     return out;
   }
