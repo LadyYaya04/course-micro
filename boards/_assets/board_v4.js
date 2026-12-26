@@ -1381,6 +1381,7 @@
     if (/判断/.test(txt)) return "判断";
     if (/选择|单选|多选/.test(txt)) return "选择";
     if (/填空/.test(txt)) return "填空";
+    if (/证明/.test(txt)) return "证明";
     if (/简答|思考|论述|概念|问答|辨析/.test(txt)) return "简答";
     return "综合计算";
   }
@@ -1406,7 +1407,7 @@
     return { rank: 3, label: "T4练习/待核" };
   }
 
-  const PAPER_FORM_ORDER = ["选择", "填空", "判断", "简答", "作图", "综合计算"];
+  const PAPER_FORM_ORDER = ["选择", "填空", "判断", "简答", "证明", "作图", "综合计算"];
 
   function poolProofHint(f, formCounts) {
     if ((formCounts["简答"] || 0) >= 3) return "";
