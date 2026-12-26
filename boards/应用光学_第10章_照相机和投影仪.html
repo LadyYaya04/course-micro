@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="routea-workbench" content="v4">
+<title>应用光学 · 第10章_照相机和投影仪｜V4.2 无框原子流暗黑板</title>
+<link rel="stylesheet" href="_assets/board_v4.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <a href="00_全科无框黑板总目录.html" class="pill pill-sm" title="返回全科总目录">⌂ 目录</a>
+        <a href="../optics/exam_predict.html" class="pill pill-sm">本科试卷证据</a>
+        <span class="brand-dot"></span>
+        <div class="title-wrap">
+          <div class="title-main" id="appTitle"></div>
+          <div class="title-sub" id="appSub"></div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="pill pill-gold" id="btnBackProb" type="button" style="display:none;">↩ 返回上一题</button>
+        <button class="pill pill-primary" id="btnProbs" type="button">📑 换题 (10)</button>
+        <button class="pill pill-violet active" id="btnPredict" type="button">🔮 预判+逆推 开</button>
+        <button class="pill pill-pink" id="btnWeak" type="button">🧠 薄弱点 (0)</button>
+        <button class="pill" id="btnOnlyMain" type="button">👁 仅主线</button>
+        <button class="pill active" id="btnPin" type="button">📌 钉主线</button>
+        <button class="pill pill-gold" id="btnCheat" type="button">📋 小抄</button>
+        <button class="pill" id="btnBasket" type="button">📦 提问篮 (0)</button>
+        <button class="pill" id="btnBridge" type="button">🔌 网页版插件</button>
+        <button class="pill" id="btnApi" type="button">🔑 API</button>
+        <button class="pill" id="btnReset" type="button">重置</button>
+      </div>
+    </div>
+    <div class="crumb-row" id="crumbBar"></div>
+  </header>
+
+  <main id="boardStage">
+    <div id="boardScroll"><div id="boardTrack"></div></div>
+    <svg id="connectorSvg" aria-hidden="true">
+      <defs>
+        <filter id="glowLine" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2.5" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#4ad4f7"/>
+        </marker>
+      </defs>
+    </svg>
+  </main>
+</div>
+
+<div id="selPopover"><button class="pill pill-sm pill-primary" id="btnSelAsk" type="button">➔ 追问此段</button></div>
+
+<!-- Left problem switcher drawer (grouped by problem-type family + exam_predict filters/sorts) -->
+<div class="overlay left" id="probDrawer">
+  <aside class="drawer prob-drawer" role="dialog" aria-label="本章题型家族与题单">
+    <div class="drawer-head"><h3>📑 本章题型家族与全部习题</h3><button class="pill pill-sm" id="btnCloseProb" type="button">关闭</button></div>
+    <div class="drawer-body">
+      <div style="display:flex;gap:6px;align-items:center;">
+        <input class="input" id="probSearchInput" type="text" placeholder="搜家族名/题号/K点/二级结论/题干…">
+        <button class="pill pill-sm" id="btnToggleAllFam" type="button" style="flex:0 0 auto;">全部展开</button>
+      </div>
+      <div class="pt-bar" id="ptModeBar"></div>
+      <div class="pt-bar" id="ptSortBar"></div>
+      <div class="muted" id="ptSummary"></div>
+      <div id="probListBody"></div>
+    </div>
+  </aside>
+</div>
+
+<!-- Weakness diagnosis drawer -->
+<div class="overlay right" id="weakDrawer">
+  <aside class="drawer" role="dialog" aria-label="薄弱点提炼与AI诊断">
+    <div class="drawer-head"><h3 style="color:var(--pink);">🧠 我的薄弱点提炼与 AI 诊断</h3><button class="pill pill-sm" id="btnCloseWeak" type="button">关闭</button></div>
+    <div class="drawer-body">
+      <div id="weakStatsBody"></div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:6px;">
+        <button class="pill pill-primary" id="btnAskWeakGemini" type="button">➔ 直接让 Gemini 诊断</button>
+        <button class="pill" id="btnCopyWeakPrompt" type="button">📋 复制诊断提示词</button>
+      </div>
+      <div class="status-msg" id="weakStatus"></div>
+      <details><summary style="color:var(--cyan);">预览发给 AI 的薄弱点诊断提示词</summary><div class="prompt-preview" id="weakPromptPreview" style="margin-top:5px;"></div></details>
+      <div style="border-top:1px solid var(--line);padding-top:8px;">
+        <div style="font-size:12.5px;font-weight:700;color:var(--emerald);margin-bottom:4px;">AI 诊断报告（原子行流）</div>
+        <div id="weakDiagResult"></div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Cheat sheet drawer -->
+<div class="overlay right" id="cheatDrawer">
+  <aside class="drawer" role="dialog" aria-label="本章前置外挂小抄">
+    <div class="drawer-head"><h3 style="color:var(--gold);">📋 本章前置外挂小抄</h3><button class="pill pill-sm" id="btnCloseCheat" type="button">关闭</button></div>
+    <div class="drawer-body" id="cheatBody"></div>
+  </aside>
+</div>
+
+<!-- Optional Basket drawer -->
+<div class="overlay right" id="basketDrawer">
+  <aside class="drawer" role="dialog" aria-label="可选批量提问篮">
+    <div class="drawer-head"><h3>📦 可选批量提问篮 <span class="muted" id="basketCount">(0)</span></h3><button class="pill pill-sm" id="btnCloseBasket" type="button">关闭</button></div>
+    <div class="drawer-body">
+      <div class="muted">平时直接留在黑板原位发问即可；只有你想主动点 <code>?</code> 攒多处一起复制给外部 AI 时才用到这里。</div>
+      <div id="basketList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      <button class="pill pill-primary" id="btnCopyPrompt" type="button">📋 复制锚点提示词</button>
+      <div class="status-msg" id="basketStatus"></div>
+      <details><summary style="color:var(--cyan);">预览提示词</summary><div class="prompt-preview" id="promptPreview" style="margin-top:5px;"></div></details>
+      <textarea class="textarea" id="pasteReplyInput" placeholder="粘贴外部 AI 回复（按 === [ID] === 自动回插）"></textarea>
+      <button class="pill pill-sm pill-primary" id="btnAutoInsert" type="button">⤵️ 自动回插</button>
+      <div class="status-msg" id="pasteStatus"></div>
+    </div>
+  </aside>
+</div>
+
+<!-- Bridge modal -->
+<div class="overlay center" id="bridgeModal">
+  <div class="modal" role="dialog">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;color:var(--cyan);">🔌 网页版 Gemini 本地桥接插件 v1.1.0</h3><button class="pill pill-sm" id="btnCloseBridge" type="button">关闭</button></div>
+    <p class="muted" style="line-height:1.6;">状态：<strong id="bridgeModalState" style="color:var(--gold);">未检测到</strong></p>
+    <div style="font-size:12.5px;line-height:1.75;padding:8px 12px;border-left:2px solid var(--cyan);background:rgba(74,212,247,0.06);">
+      1. 打开 <code>chrome://extensions</code> 开启开发者模式，加载扩展目录：<br>
+      <code style="user-select:all;word-break:break-all;">C:\Users\ASUS\Desktop\课程学习\学习系统\考前一周冲刺_路线A\原位追问刷题台\gemini_web_bridge_ext</code><br>
+      2. 务必在插件「详情」开启 <strong>「允许访问文件网址」</strong>。<br>
+      3. 登录 <code>https://gemini.google.com/app</code>，刷新本页即可后台静默原位直问。
+    </div>
+    <button class="pill pill-primary" id="btnPingBridge" type="button" style="margin-top:10px;">🔄 重新检测</button>
+  </div>
+</div>
+
+<!-- API modal -->
+<div class="overlay center" id="apiModal">
+  <div class="modal" role="dialog">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;color:var(--cyan);">🔑 Gemini API 设置（可选）</h3><button class="pill pill-sm" id="btnCloseApi" type="button">关闭</button></div>
+    <p class="muted">密钥仅存本机浏览器 <code>localStorage</code>。</p>
+    <input class="input" id="apiKeyInput" type="password" placeholder="AIza...">
+    <select class="select" id="apiModelSelect" style="margin-top:8px;">
+      <option value="gemini-2.5-flash">gemini-2.5-flash（推荐）</option>
+      <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+    </select>
+    <button class="pill pill-primary" id="btnSaveApi" type="button" style="margin-top:10px;">保存设置</button>
+    <div class="status-msg" id="apiStatus" style="margin-top:8px;"></div>
+  </div>
+</div>
+
+<!-- Figure zoom modal -->
+<div class="overlay center" id="figZoomModal">
+  <div class="modal fig-zoom-modal" role="dialog" aria-label="配图放大查看">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <h3 style="margin:0;color:var(--cyan);font-size:14px;" id="figZoomTitle">配图放大</h3>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <button class="pill pill-sm" id="btnFigZoomOut" type="button" title="缩小">－</button>
+        <span class="diag-step-badge" id="figZoomPct">100%</span>
+        <button class="pill pill-sm" id="btnFigZoomIn" type="button" title="放大">＋</button>
+        <button class="pill pill-sm" id="btnFigZoomTheme" type="button">☀️ 原色/暗底</button>
+        <button class="pill pill-sm" id="btnCloseFigZoom" type="button">关闭</button>
+      </div>
+    </div>
+    <div id="figZoomStage" class="fig-zoom-stage is-dark"></div>
+    <div id="figZoomCap" class="muted" style="margin-top:8px;line-height:1.5;"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="_assets/studio_math.js"></script>
+<script>window.CHAPTER_DATA = {"chapterId": "应用光学_第10章_照相机和投影仪", "fileName": "应用光学_第10章_照相机和投影仪.html", "subject": "应用光学", "chapterNumber": 10, "title": "第10章_照相机和投影仪", "cheat_sheet": [{"id": "Q1", "title": "高斯成像", "main": "{'id': 'Q1.main', 'html': \"$1/l'-1/l=1/f'$（空气、近轴）\", 'speech': ''}", "explain": "{'id': 'Q1.explain', 'html': '焦距50 mm、物距-100 mm，像距100 mm。', 'speech': ''}"}, {"id": "Q2", "title": "角度与矩形半对角线", "main": "{'id': 'Q2.main', 'html': \"$\\\\tan\\\\omega=y'/f'$（无限远、小畸变）\", 'speech': ''}", "explain": "{'id': 'Q2.explain', 'html': '36×24 mm画幅的半对角线是$\\\\sqrt{18^2+12^2}$ mm。', 'speech': ''}"}, {"id": "Q3", "title": "平方与曝光补偿", "main": "{'id': 'Q3.main', 'html': '$E\\\\propto D^2$（同焦距透过率）；$H=Et$', 'speech': ''}", "explain": "{'id': 'Q3.explain', 'html': '孔径减半，光照度变1/4；要保持曝光需时间变4倍。', 'speech': ''}"}], "k_map": {"K10.1": "", "K10.2": "", "K10.3": "", "K10.4": "", "K10.5": ""}, "variants": [{"cat": "成像", "base": "第2章高斯公式", "swap": "远物变有限远"}, {"cat": "角度", "base": "第2章无限远像高", "swap": "画幅变宽、焦距改变"}, {"cat": "光圈", "base": "§6-9 光圈数", "swap": "光圈数乘根号2"}], "fig_meta": {"depth_of_field": {"title": "照相光学系统允许弥散斑Z'与前后景深范围几何推导图", "cap": "depth_of_field", "states": []}}, "svgs": {"depth_of_field": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" width=\"640\" height=\"300\" role=\"img\"><title>照相光学系统允许弥散斑Z'与前后景深范围几何推导图</title><style>path,line,circle,rect,ellipse,polyline,polygon{stroke-linejoin:round;stroke-linecap:round;stroke-width:2.6}text{font:19px \"Cambria Math\",\"Microsoft YaHei\",serif;fill:#102a43;text-anchor:middle;stroke:#f8fbfd;stroke-width:4;paint-order:stroke}g[tabindex]:hover path,g[tabindex]:hover line,g[tabindex]:hover circle,g[tabindex]:hover rect,g[tabindex]:hover polygon,g[tabindex]:focus path,g[tabindex]:focus line{stroke:#c12752;stroke-width:4.2}</style><rect width=\"640\" height=\"300\" rx=\"14\" fill=\"#f6fafc\"/><g data-part=\"key\" data-focus=\"key\" tabindex=\"0\"><line x1=\"35\" y1=\"155\" x2=\"605\" y2=\"155\" stroke=\"#334e68\"/><ellipse cx=\"330\" cy=\"155\" rx=\"10\" ry=\"68\" fill=\"#d0ebff\" stroke=\"#1971c2\" stroke-width=\"3\"/><line x1=\"80\" y1=\"100\" x2=\"80\" y2=\"210\" stroke=\"#0b7285\" stroke-dasharray=\"5 4\"/><line x1=\"160\" y1=\"95\" x2=\"160\" y2=\"215\" stroke=\"#102a43\" stroke-width=\"3\"/><line x1=\"230\" y1=\"100\" x2=\"230\" y2=\"210\" stroke=\"#c12752\" stroke-dasharray=\"5 4\"/><line x1=\"510\" y1=\"88\" x2=\"510\" y2=\"222\" stroke=\"#102a43\" stroke-width=\"3.2\"/><line x1=\"330\" y1=\"95\" x2=\"475\" y2=\"155\" stroke=\"#0b7285\" stroke-width=\"2.5\"/><line x1=\"475\" y1=\"155\" x2=\"510\" y2=\"170\" stroke=\"#0b7285\" stroke-width=\"2.5\"/><line x1=\"330\" y1=\"95\" x2=\"555\" y2=\"155\" stroke=\"#c12752\" stroke-width=\"2.5\"/><text x=\"320\" y=\"26\">景深 Δl = l1 - l2：像平面弥散圆直径不超过允许值 Z'</text><text x=\"75\" y=\"86\">远景 A1</text><text x=\"160\" y=\"58\">对焦面 A(l)</text><text x=\"242\" y=\"86\">近景 A2</text><text x=\"330\" y=\"72\">孔径 D</text><text x=\"520\" y=\"72\">底片(光斑≤Z')</text><text x=\"320\" y=\"250\">景深 Δl = l1 - l2 ≈ 2·F·Z'·l² / f'²</text><text x=\"320\" y=\"284\">光圈越小(F越大)、焦距f'越短、拍摄物距|l|越远 =&gt; 景深越大！</text></g></svg>"}, "families": [{"id": "fam1", "name": "相机参数与变焦原理", "support_score": 46.2, "topic_audit": "待对照原件与实质变形", "supplement_ids": [], "star": {"stars": 1, "label": "低", "score": 0.0, "tip": "第10章·相机参数与变焦原理｜0/7 套真题 · 老师强调 0 题 · 来源 0/4 → 综合 0.00"}, "reuse": {"score": 39, "level": "low", "label": "🎯 单点专项题型"}, "flex": {"score": 35, "level": "low", "label": "🟢 固定套路(低)"}, "key_count": 0, "hw_count": 0, "exam_count": 0, "real_count": 2, "qtype_share": {"obj": 0, "short": 100, "draw": 0, "calc": 0}, "math_risks": [], "k_codes": ["K10.1", "K10.2", "K10.3", "K10.4", "K10.5"], "prob_ids": ["prob-1-习题-10-1", "prob-2-习题-10-2"], "orig_order": 0}, {"id": "fam2", "name": "F数与共轭调节", "support_score": 43.8, "topic_audit": "待对照原件与实质变形", "supplement_ids": [], "star": {"stars": 1, "label": "低", "score": 0.0, "tip": "第10章·F数与共轭调节｜0/7 套真题 · 老师强调 0 题 · 来源 0/4 → 综合 0.00"}, "reuse": {"score": 33, "level": "low", "label": "🎯 单点专项题型"}, "flex": {"score": 66, "level": "mid", "label": "🟡 换参换形(中)"}, "key_count": 0, "hw_count": 0, "exam_count": 0, "real_count": 2, "qtype_share": {"obj": 0, "short": 0, "draw": 0, "calc": 100}, "math_risks": [], "k_codes": ["K10.1", "K10.3", "K10.5"], "prob_ids": ["prob-3-习题-10-6", "prob-4-习题-10-7"], "orig_order": 1}, {"id": "fam3", "name": "fam3", "support_score": 34.2, "topic_audit": "有新增代表变式", "supplement_ids": ["prob-0-AO10-补01"], "star": {"stars": 0, "label": "", "score": 0.0, "tip": ""}, "reuse": {"score": 8, "level": "low", "label": "🎯 单点专项题型"}, "flex": {"score": 51, "level": "mid", "label": "🟡 换参换形(中)"}, "key_count": 0, "hw_count": 0, "exam_count": 0, "real_count": 0, "qtype_share": {"obj": 25, "short": 25, "draw": 0, "calc": 50}, "math_risks": [], "k_codes": ["K10.1", "K10.2", "K10.3", "K10.4", "K10.5"], "prob_ids": ["prob-5-变形-10-1", "prob-6-变形-10-2", "prob-7-变形-10-3", "prob-8-变形-10-4", "prob-9-变形-10-5", "prob-0-AO10-补01"], "orig_order": 2}], "problems": [{"id": "prob-1-习题-10-1", "title": "【习题 10-1】", "stem": "照相物镜的作用是什么？表示照相物镜光学特性的参量有哪些？（教材P269） [📄 原页:教材P269]", "family": "fam1", "priority_tier": "tier3_book", "is_variant": false, "k_codes": ["K10.1", "K10.2", "K10.3", "K10.4"], "tags": ["课本习题", "简答题"], "star": 1, "star_label": "低", "swap": "同一画幅下，焦距变长时视场怎么变？同一焦距下，F数减小时主观清晰背景范围如何变化？", "final_answer": "**1. 说作用**：将外界景物成实像在感光底片或探测器上。\n**2. 列三个光学特性**：视场角 $2\\omega$。\n**3. 补像质技术条件**：分辨率 $N$ 为每毫米可区分的线对数。", "fig_id": "", "fig_links": [], "steps": [{"id": "prob-1-习题-10-1::s1", "label": "Step 1", "title": "1. 说作用", "main": "将外界景物成实像在感光底片或探测器上。", "explain": "像面与探测器重合是清晰记录的前提。", "refs": [], "fig_links": []}, {"id": "prob-1-习题-10-1::s2", "label": "Step 2", "title": "2. 列三个光学特性", "main": "焦距 $f'$。\n相对孔径 $D/f'$。\n视场角 $2\\omega$。", "explain": "焦距决定比例尺，孔径影响成像光照度，视场角界定拍摄范围。", "refs": [], "fig_links": []}, {"id": "prob-1-习题-10-1::s3", "label": "Step 3", "title": "3. 补像质技术条件", "main": "分辨率 $N$ 为每毫米可区分的线对数。", "explain": "在考试简答中区分光学特性参数和衡量像质的技术指标。", "refs": [], "fig_links": []}]}, {"id": "prob-2-习题-10-2", "title": "【习题 10-2】", "stem": "说明变焦距物镜的工作原理，并说明常见的变焦类型有哪几种。（教材P269） [📄 原页:教材P269]", "family": "fam1", "priority_tier": "tier3_book", "is_variant": false, "k_codes": ["K10.5"], "tags": ["课本习题", "简答题"], "star": 1, "star_label": "低", "swap": "为什么仅改变两个镜组间距通常无法同时保证任意焦距下像面始终固定？", "final_answer": "**1. 写变焦目标**：在规定范围内连续改变等效焦距，并保持像面稳定。\n**2. 写原理**：$f'=1/\\Phi$。\n**3. 列补偿类型**：光学补偿、机械补偿、两者结合的多移动组元方式。", "fig_id": "", "fig_links": [], "steps": [{"id": "prob-2-习题-10-2::s1", "label": "Step 1", "title": "1. 写变焦目标", "main": "在规定范围内连续改变等效焦距，并保持像面稳定。", "explain": "变焦使成像比例连续改变，稳定像面才能使连续画面保持清晰。", "refs": [], "fig_links": []}, {"id": "prob-2-习题-10-2::s2", "label": "Step 2", "title": "2. 写原理", "main": "$\\Phi=1/f'_1+1/f'_2-d/(f'_1f'_2)$。\n$f'=1/\\Phi$。", "explain": "通过镜组相对移动改变间隔和光焦度，同时用补偿组修正焦面漂移。此式是两薄镜简化模型。", "refs": [], "fig_links": []}, {"id": "prob-2-习题-10-2::s3", "label": "Step 3", "title": "3. 列补偿类型", "main": "光学补偿、机械补偿、两者结合的多移动组元方式。", "explain": "教材P248按镜组运动与像面补偿机制介绍这些类型。结构细节当堂未展开。", "refs": [], "fig_links": []}]}, {"id": "prob-3-习题-10-6", "title": "【习题 10-6】", "stem": "假定照相机镜头是薄透镜组，焦距为100 mm，通光口径为8 mm，在镜头前5 mm处装有一个直径为7 mm的光阑，求照相镜头的F数；如果将光阑装在镜头后5 mm处，镜头的F数为多大？（教材P269） [📄 原页:教材P269]", "family": "fam2", "priority_tier": "tier3_book", "is_variant": false, "k_codes": ["K10.3"], "tags": ["课本习题", "计算题"], "star": 1, "star_label": "低", "swap": "若把后置光阑改为8 mm，则哪个元件变成孔径光阑？", "final_answer": "**1. 前置光阑比较口径**：$D_1=\\min(7,8)=7\\,\\mathrm{mm}$\n**2. 前置F数**：$F_1=100/7\\approx14.29$\n**3. 后置光阑反求入瞳**：$l'_p=-100/19\\,\\mathrm{mm}$\n**4. 比较后置光阑和透镜入瞳**：$140/19<8$。\n**5. 后置F数**：$F_2=95/7\\approx13.57$。", "fig_id": "", "fig_links": [], "steps": [{"id": "prob-3-习题-10-6::s1", "label": "Step 1", "title": "1. 前置光阑比较口径", "main": "$D_1=\\min(7,8)=7\\,\\mathrm{mm}$", "explain": "无限远轴上平行束先经过直径7的前光阑，入瞳就是光阑本身。", "refs": [], "fig_links": []}, {"id": "prob-3-习题-10-6::s2", "label": "Step 2", "title": "2. 前置F数", "main": "$F_1=100/7\\approx14.29$", "explain": "F数的分母为有效入瞳直径。", "refs": [], "fig_links": []}, {"id": "prob-3-习题-10-6::s3", "label": "Step 3", "title": "3. 后置光阑反求入瞳", "main": "$1/l'_p-1/(-5)=1/100$（从光阑向物方逆追，坐标同逆向传播）\n$l'_p=-100/19\\,\\mathrm{mm}$", "explain": "逆向用光阑作为物，经薄透镜得虚像。", "refs": [], "fig_links": []}, {"id": "prob-3-习题-10-6::s4", "label": "Step 4", "title": "4. 比较后置光阑和透镜入瞳", "main": "$\\lvert\\beta_p\\rvert=(100/19)/5=20/19$。\n$D_2=7\\times20/19=140/19\\,\\mathrm{mm}$。\n$140/19<8$。", "explain": "仍由7 mm的光阑决定限制，其入瞳比物理孔径稍大。", "refs": [], "fig_links": []}, {"id": "prob-3-习题-10-6::s5", "label": "Step 5", "title": "5. 后置F数", "main": "$F_2=100/(140/19)$。\n$F_2=95/7\\approx13.57$。", "explain": "可用正向轴上几何验证：离透镜5 mm处束直径为镜面处的0.95。", "refs": [], "fig_links": []}]}, {"id": "prob-4-习题-10-7", "title": "【习题 10-7】", "stem": "有一焦距为50 mm的照相物镜，对镜头前200 mm处的物体进行调焦，问镜头伸缩量多大？伸缩方向如何？（教材P269） [📄 原页:教材P269]", "family": "fam2", "priority_tier": "tier3_book", "is_variant": false, "k_codes": ["K10.1", "K10.5"], "tags": ["课本习题", "计算题"], "star": 1, "star_label": "低", "swap": "若物体在镜头前500 mm，镜头应从无限远焦位伸出多少？", "final_answer": "**1. 无限远基准像距**：$l'_\\infty=f'=50\\,\\mathrm{mm}$\n**2. 新物距代入**：$1/l'=1/50+1/(-200)$。\n**3. 求新像距**：$l'=200/3\\,\\mathrm{mm}$。\n**4. 求伸缩量及方向**：$\\Delta l'=50/3\\,\\mathrm{mm}\\approx16.67\\,\\mathrm{mm}$。", "fig_id": "", "fig_links": [], "steps": [{"id": "prob-4-习题-10-7::s1", "label": "Step 1", "title": "1. 无限远基准像距", "main": "$l'_\\infty=f'=50\\,\\mathrm{mm}$", "explain": "远处目标的理想像位于后焦面。", "refs": [], "fig_links": []}, {"id": "prob-4-习题-10-7::s2", "label": "Step 2", "title": "2. 新物距代入", "main": "$l=-200\\,\\mathrm{mm}$。\n$1/l'=1/50+1/(-200)$。", "explain": "按调焦后的物镜位置给出的物距建模。", "refs": [], "fig_links": []}, {"id": "prob-4-习题-10-7::s3", "label": "Step 3", "title": "3. 求新像距", "main": "$1/l'=3/200\\,\\mathrm{mm}^{-1}$。\n$l'=200/3\\,\\mathrm{mm}$。", "explain": "像距大于50 mm，感光面固定时镜头离感光面更远。", "refs": [], "fig_links": []}, {"id": "prob-4-习题-10-7::s4", "label": "Step 4", "title": "4. 求伸缩量及方向", "main": "$\\Delta l'=200/3-50$。\n$\\Delta l'=50/3\\,\\mathrm{mm}\\approx16.67\\,\\mathrm{mm}$。", "explain": "相对于无限远焦位，镜头向物方伸出16.67 mm。变焦环不能替代这一步共轭调节。", "refs": [], "fig_links": []}]}, {"id": "prob-5-变形-10-1", "title": "【变形 10-1】", "stem": "36×24 mm画幅，远物镜头焦距50 mm及100 mm，分别求对角全视场角。", "family": "fam3", "priority_tier": "tier4_var", "is_variant": true, "k_codes": ["K10.2"], "tags": ["计算题", "作业/PPT母题变式", "变形变式"], "star": 1, "star_label": "低", "swap": "若求水平全视场，应选什么半尺寸？", "final_answer": "**1. 找半对角线**：$y'=\\sqrt{18^2+12^2}=6\\sqrt{13}\\,\\mathrm{mm}$\n**2. 50 mm**：$2\\omega=2\\arctan(6\\sqrt{13}/50)\\approx46.79^\\circ$\n**3. 100 mm**：$2\\omega=2\\arctan(6\\sqrt{13}/100)\\approx24.41^\\circ$", "fig_id": "", "fig_links": [], "steps": [{"id": "prob-5-变形-10-1::s1", "label": "Step 1", "title": "1. 找半对角线", "main": "$y'=\\sqrt{18^2+12^2}=6\\sqrt{13}\\,\\mathrm{mm}$", "explain": "题问对角方向。", "refs": [], "fig_links": []}, {"id": "prob-5-变形-10-1::s2", "label": "Step 2", "title": "2. 50 mm", "main": "$2\\omega=2\\arctan(6\\sqrt{13}/50)\\approx46.79^\\circ$", "explain": "全角等于半角两倍。", "refs": [], "fig_links": []}, {"id": "prob-5-变形-10-1::s3", "label": "Step 3", "title": "3. 100 mm", "main": "$2\\omega=2\\arctan(6\\sqrt{13}/100)\\approx24.41^\\circ$", "explain": "固定画幅焦距增大，视场变小。", "refs": [], "fig_links": []}]}, {"id": "prob-6-变形-10-2", "title": "【变形 10-2】", "stem": "同一镜头、同景物、同透过率，F数从4改为8，原快门1/250 s，求照度比及同曝光所需快门时间，并判断景深。", "family": "fam3", "priority_tier": "tier4_var", "is_variant": true, "k_codes": ["K10.3", "K10.4"], "tags": ["计算题", "作业/PPT母题变式", "变形变式"], "star": 1, "star_label": "低", "swap": "运动物体必须短曝光时怎样选择光圈？", "final_answer": "**1. 照度比**：$E_8/E_4=(4/8)^2=1/4$\n**2. 同曝光快门**：$t_8=4/250=0.016\\,\\mathrm{s}$\n**3. 判断景深**：同焦距、对焦距离和弥散斑限值下，几何景深增加。", "fig_id": "", "fig_links": [], "steps": [{"id": "prob-6-变形-10-2::s1", "label": "Step 1", "title": "1. 照度比", "main": "$E_8/E_4=(4/8)^2=1/4$", "explain": "按F数倒数平方。", "refs": [], "fig_links": []}, {"id": "prob-6-变形-10-2::s2", "label": "Step 2", "title": "2. 同曝光快门", "main": "$t_8/t_4=4$\n$t_8=4/250=0.016\\,\\mathrm{s}$", "explain": "曝光量为E乘t。", "refs": [], "fig_links": []}, {"id": "prob-6-变形-10-2::s3", "label": "Step 3", "title": "3. 判断景深", "main": "同焦距、对焦距离和弥散斑限值下，几何景深增加。", "explain": "快门变长，运动模糊风险增大。", "refs": [], "fig_links": []}]}, {"id": "prob-7-变形-10-3", "title": "【变形 10-3】", "stem": "焦距60 mm，物距-300 mm，从无限远焦位调至此物体，感光面固定，求镜头行程。", "family": "fam3", "priority_tier": "tier4_var", "is_variant": true, "k_codes": ["K10.1", "K10.5"], "tags": ["计算题", "作业/PPT母题变式", "变形变式"], "star": 1, "star_label": "低", "swap": "当物体逐渐远离时，行程如何变化？", "final_answer": "**1. 列高斯式**：$1/l'=1/60-1/300=1/75$\n**2. 求像距**：$l'=75\\,\\mathrm{mm}$\n**3. 调焦行程**：$\\Delta l'=75-60=15\\,\\mathrm{mm}$", "fig_id": "", "fig_links": [], "steps": [{"id": "prob-7-变形-10-3::s1", "label": "Step 1", "title": "1. 列高斯式", "main": "$1/l'=1/60-1/300=1/75$", "explain": "物距带负号。", "refs": [], "fig_links": []}, {"id": "prob-7-变形-10-3::s2", "label": "Step 2", "title": "2. 求像距", "main": "$l'=75\\,\\mathrm{mm}$", "explain": "像距大于焦距。", "refs": [], "fig_links": []}, {"id": "prob-7-变形-10-3::s3", "label": "Step 3", "title": "3. 调焦行程", "main": "$\\Delta l'=75-60=15\\,\\mathrm{mm}$", "explain": "镜头向物方伸出。", "refs": [], "fig_links": []}]}, {"id": "prob-8-变形-10-4", "title": "【变形 10-4】", "stem": "调节镜组后目标在画面中变大但发虚，分别如何解释和解决？", "family": "fam3", "priority_tier": "tier4_var", "is_variant": true, "k_codes": ["K10.5"], "tags": ["简答题", "作业/PPT母题变式", "变形变式"], "star": 1, "star_label": "低", "swap": "软件裁切图像时实际物镜焦距改变吗？", "final_answer": "使目标共轭像面与感光面重合。", "fig_id": "", "fig_links": [], "steps": [{"id": "prob-8-变形-10-4::s1", "label": "Step 1", "title": "1. 变焦", "main": "镜组间隔变化改变等效焦距和成像比例。", "explain": "补偿组可稳定像面。", "refs": [], "fig_links": []}, {"id": "prob-8-变形-10-4::s2", "label": "Step 2", "title": "2. 调焦", "main": "使目标共轭像面与感光面重合。", "explain": "变焦调整取景比例，调焦控制清晰共轭。", "refs": [], "fig_links": []}]}, {"id": "prob-9-变形-10-5", "title": "【变形 10-5】", "stem": "焦距80 mm、入瞳20 mm，计算F数及教材可见光理想分辨率N。", "family": "fam3", "priority_tier": "tier4_var", "is_variant": true, "k_codes": ["K10.3", "K10.4"], "tags": ["填空题", "作业/PPT母题变式", "变形变式"], "star": 1, "star_label": "低", "swap": "F数改为8时理想分辨率是多少？", "final_answer": "$N\\approx1500/4=375\\,\\mathrm{lp/mm}$", "fig_id": "", "fig_links": [], "steps": [{"id": "prob-9-变形-10-5::s1", "label": "Step 1", "title": "1. F数", "main": "$F=80/20=4$", "explain": "分母是入瞳。", "refs": [], "fig_links": []}, {"id": "prob-9-变形-10-5::s2", "label": "Step 2", "title": "2. 理想分辨率", "main": "$N\\approx1500/4=375\\,\\mathrm{lp/mm}$", "explain": "实际分辨率还受像差和感光材料影响。", "refs": [], "fig_links": []}]}, {"id": "prob-0-AO10-补01", "title": "【AO10-补01】", "stem": "薄透镜相机的感光面宽 $30\\,\\mathrm{mm}$、高 $20\\,\\mathrm{mm}$。矩形物体宽 $300\\,\\mathrm{mm}$、高 $160\\,\\mathrm{mm}$，物平面与感光面平行，中心都在光轴上。物距的正数大小 $s=500\\,\\mathrm{mm}$，镜头可调焦使像清晰，忽略畸变。求能完整拍下它的最大焦距和此时像距。", "family": "fam3", "priority_tier": "tier4_var", "is_variant": true, "k_codes": ["K10.2", "K10.1"], "tags": ["计算题", "作业/PPT母题变式", "变形变式"], "star": 1, "star_label": "低", "swap": "若物体旋转 $90^\\circ$，分别用旋转后宽、高重新取倍率上限。", "final_answer": "$f^{\\prime}_{\\max}=500/11\\,\\mathrm{mm}\\approx45.45\\,\\mathrm{mm}$\n$s^{\\prime}=50\\,\\mathrm{mm}$", "fig_id": "", "fig_links": [], "steps": [{"id": "prob-0-AO10-补01::s1", "label": "Step 1", "title": "可放到多大？", "main": "$m\\le 30/300=1/10$\n$m\\le 20/160=1/8$\n$m_{\\max}=1/10$", "explain": "前置是比例和取交集。$m$ 是像尺寸与物尺寸的比值，两方向同时能装进感光面。较小的上限才能保证两条不等式均成立。", "refs": [], "fig_links": []}, {"id": "prob-0-AO10-补01::s2", "label": "Step 2", "title": "像面放在哪里？", "main": "$m=s^{\\prime}/s$\n$s^{\\prime}=ms$\n$s^{\\prime}=500/10=50\\,\\mathrm{mm}$", "explain": "$s^{\\prime}$ 是实像距的正数大小。横向倒像不改变尺寸，用相似三角形的正数比例。", "refs": [], "fig_links": []}, {"id": "prob-0-AO10-补01::s3", "label": "Step 3", "title": "焦距是多少？", "main": "$\\frac{1}{f^{\\prime}}=\\frac{1}{s}+\\frac{1}{s^{\\prime}}$\n$\\frac{1}{f^{\\prime}}=\\frac{1}{500}+\\frac{10}{500}=\\frac{11}{500}\\,\\mathrm{mm}^{-1}$\n$f^{\\prime}_{\\max}=\\frac{500}{11}\\,\\mathrm{mm}\\approx45.45\\,\\mathrm{mm}$", "explain": "实物、实像用两个正距相加。把 $s^{\\prime}=ms$ 代回得 $f^{\\prime}=ms/(1+m)$，固定 $s$ 时随 $m$ 增大，所以取上限。", "refs": [], "fig_links": []}, {"id": "prob-0-AO10-补01::s4", "label": "Step 4", "title": "两边都装得下吗？", "main": "$w^{\\prime}=300/10=30\\,\\mathrm{mm}$\n$h^{\\prime}=160/10=16\\,\\mathrm{mm}<20\\,\\mathrm{mm}$", "explain": "宽恰好装下，仍留高度余量。只按对角线匹配会漏掉独立的宽度限制。", "refs": [], "fig_links": []}, {"id": "prob-0-AO10-补01::s5", "label": "Step 5", "title": "作答汇总", "main": "$f^{\\prime}_{\\max}=500/11\\,\\mathrm{mm}\\approx45.45\\,\\mathrm{mm}$\n$s^{\\prime}=50\\,\\mathrm{mm}$", "explain": "对照题干逐项填写，并保留对应单位或适用条件。", "refs": [], "fig_links": []}]}]};</script>
+<script src="_assets/diagram_engine.js"></script>
+<script src="_assets/board_v4.js"></script>
+</body>
+</html>

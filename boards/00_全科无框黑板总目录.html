@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五科全科无框原子流暗黑板 · 总目录（45 章 / 2291 题）</title>
+<style>
+  :root {
+    --bg: #070b11; --ivory: #f2f5fa; --muted: #8da2be;
+    --cyan: #4ad4f7; --pink: #ff6b9d; --gold: #f4b942; --emerald: #3ee0a8; --violet: #b794f6;
+    --line: rgba(141, 162, 190, 0.16);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100vh; color: var(--ivory);
+    background:
+      radial-gradient(ellipse at 20% 18%, rgba(36, 82, 108, 0.25) 0%, transparent 56%),
+      radial-gradient(ellipse at 80% 74%, rgba(28, 76, 86, 0.18) 0%, transparent 52%),
+      #070b11;
+    background-image: radial-gradient(rgba(141,162,190,0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 20px 60px; }
+  .hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid rgba(74,212,247,0.2); padding-bottom: 16px; }
+  h1 { margin: 0; font-size: 24px; color: var(--ivory); text-shadow: 0 0 24px rgba(74,212,247,0.28); }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .bar { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 22px; align-items: center; }
+  .search { flex: 1; min-width: 220px; border: 1px solid var(--line); background: rgba(10,16,26,0.85); color: var(--ivory); border-radius: 999px; padding: 8px 16px; font-size: 13.5px; }
+  .pill { border: 1px solid rgba(255,255,255,0.16); background: rgba(12,20,31,0.72); color: var(--ivory); border-radius: 999px; padding: 6px 14px; font-size: 12.5px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+  .pill:hover, .pill.active { border-color: var(--cyan); color: var(--cyan); background: rgba(74,212,247,0.12); }
+  .pill-pink { border-color: rgba(255,107,157,0.5); background: rgba(255,107,157,0.14); color: var(--pink); font-weight: 600; }
+  .sec { margin-top: 24px; }
+  .sec-head { font-size: 16px; font-weight: 700; color: var(--cyan); margin-bottom: 10px; display: flex; align-items: baseline; gap: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .ch-link {
+    display: block; padding: 12px 14px; text-decoration: none; color: inherit;
+    border-left: 2.5px solid rgba(74,212,247,0.42);
+    background: rgba(11,18,28,0.68);
+    border-bottom: 1px solid var(--line);
+    transition: background .15s, border-color .15s, transform .15s;
+  }
+  .ch-link:hover { border-left-color: var(--cyan); background: rgba(16,30,48,0.86); transform: translateX(3px); }
+  .ch-title { font-size: 13.5px; font-weight: 700; color: var(--ivory); }
+  .ch-meta { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
+  .ch-weak { font-size: 11px; color: var(--pink); margin-top: 4px; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(3,6,10,0.68); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+  .modal-bg.open { display: flex; }
+  .modal { width: min(740px, 96vw); max-height: 86vh; overflow-y: auto; background: rgba(10,16,26,0.98); border: 1px solid rgba(255,107,157,0.4); border-radius: 12px; padding: 18px 20px; }
+  pre { white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: #060a10; padding: 12px; border-radius: 8px; border: 1px solid var(--line); color: #dce8f5; max-height: 360px; overflow-y: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>五科全科 · 无框原子流暗黑板 V4</h1>
+      <div class="sub">共 <strong>45</strong> 章 · <strong>2291</strong> 道已验算题目 ｜ 行尾 <code>+</code> / 行间切缝 / 划词直问 ｜ 预判追问 + 四维同级题逆推 + 跨题自动关联</div>
+    </div>
+    <button class="pill pill-pink" id="btnAllWeak" type="button">🧠 全科跨章薄弱点总提炼</button>
+  </div>
+  <div class="bar" id="filterBar">
+    <input class="search" id="searchInput" type="text" placeholder="搜索科目或章节名（如：傅里叶、波动、棱镜、静电场、反馈）…">
+  </div>
+  <div id="catalogRoot"></div>
+</div>
+
+<div class="modal-bg" id="weakModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="margin:0;color:var(--pink);">🧠 全科跨章薄弱点总提炼</h3>
+      <button class="pill" id="btnCloseWeak" type="button">关闭</button>
+    </div>
+    <div id="weakSummaryText" class="sub" style="margin-bottom:8px;"></div>
+    <pre id="weakPromptOut"></pre>
+    <button class="pill pill-pink" id="btnCopyWeak" type="button" style="margin-top:10px;">📋 一键复制全科薄弱点诊断提示词</button>
+  </div>
+</div>
+
+<script>
+const CATALOG = [{"chapterId": "数学物理方法_第1章_复数与复变函数", "fileName": "数学物理方法_第1章_复数与复变函数.html", "subject": "数学物理方法", "title": "数学物理方法 · 第一章《复数与复变函数》实战讲义底稿", "shortTitle": "第1章_复数与复变函数", "probCount": 46, "familyCount": 7, "stepCount": 267, "prereqCount": 9, "svgCount": 8}, {"chapterId": "数学物理方法_第2章_复变函数微积分", "fileName": "数学物理方法_第2章_复变函数微积分.html", "subject": "数学物理方法", "title": "数学物理方法 · 第二章《复变函数微积分》实战讲义底稿", "shortTitle": "第2章_复变函数微积分", "probCount": 51, "familyCount": 6, "stepCount": 411, "prereqCount": 9, "svgCount": 15}, {"chapterId": "数学物理方法_第3章_复变函数的幂级数展开", "fileName": "数学物理方法_第3章_复变函数的幂级数展开.html", "subject": "数学物理方法", "title": "数学物理方法 · 第三章《复变函数的幂级数展开》实战讲义底稿", "shortTitle": "第3章_复变函数的幂级数展开", "probCount": 44, "familyCount": 6, "stepCount": 284, "prereqCount": 9, "svgCount": 18}, {"chapterId": "数学物理方法_第4章_留数及其应用", "fileName": "数学物理方法_第4章_留数及其应用.html", "subject": "数学物理方法", "title": "数学物理方法 · 第四章《留数及其应用》实战讲义底稿", "shortTitle": "第4章_留数及其应用", "probCount": 40, "familyCount": 8, "stepCount": 345, "prereqCount": 9, "svgCount": 11}, {"chapterId": "数学物理方法_第5章_拉普拉斯变换及其应用", "fileName": "数学物理方法_第5章_拉普拉斯变换及其应用.html", "subject": "数学物理方法", "title": "数学物理方法 · 第五章《拉普拉斯变换及其应用》实战讲义底稿", "shortTitle": "第5章_拉普拉斯变换及其应用", "probCount": 33, "familyCount": 6, "stepCount": 224, "prereqCount": 9, "svgCount": 9}, {"chapterId": "数学物理方法_第6章_傅里叶级数和傅里叶积分变换", "fileName": "数学物理方法_第6章_傅里叶级数和傅里叶积分变换.html", "subject": "数学物理方法", "title": "数学物理方法 · 第六章《傅里叶级数和傅里叶积分变换》实战讲义底稿", "shortTitle": "第6章_傅里叶级数和傅里叶积分变换", "probCount": 41, "familyCount": 6, "stepCount": 367, "prereqCount": 9, "svgCount": 8}, {"chapterId": "数学物理方法_第7章_一维有限区间中的波动方程", "fileName": "数学物理方法_第7章_一维有限区间中的波动方程.html", "subject": "数学物理方法", "title": "数学物理方法 · 第七章《一维有限区间中的波动方程》实战讲义底稿", "shortTitle": "第7章_一维有限区间中的波动方程", "probCount": 42, "familyCount": 6, "stepCount": 368, "prereqCount": 9, "svgCount": 14}, {"chapterId": "数学物理方法_第8章_一维输运问题", "fileName": "数学物理方法_第8章_一维输运问题.html", "subject": "数学物理方法", "title": "数学物理方法 · 第八章《一维输运问题》多列对齐实战讲义（2026-12-04 全规范单文件母版）", "shortTitle": "第8章_一维输运问题", "probCount": 27, "familyCount": 4, "stepCount": 241, "prereqCount": 9, "svgCount": 8}, {"chapterId": "数学物理方法_第9章_二阶线性常微分方程的级数解法", "fileName": "数学物理方法_第9章_二阶线性常微分方程的级数解法.html", "subject": "数学物理方法", "title": "数学物理方法 · 第9章《二阶线性常微分方程的级数解法》实战讲义", "shortTitle": "第9章_二阶线性常微分方程的级数解法", "probCount": 12, "familyCount": 3, "stepCount": 94, "prereqCount": 4, "svgCount": 4}, {"chapterId": "数学物理方法_第10章_勒让德多项式", "fileName": "数学物理方法_第10章_勒让德多项式.html", "subject": "数学物理方法", "title": "数学物理方法 · 第10章《勒让德多项式》实战讲义", "shortTitle": "第10章_勒让德多项式", "probCount": 11, "familyCount": 3, "stepCount": 68, "prereqCount": 4, "svgCount": 4}, {"chapterId": "数学物理方法_第11章_柱函数", "fileName": "数学物理方法_第11章_柱函数.html", "subject": "数学物理方法", "title": "数学物理方法 · 第11章《柱函数》实战讲义", "shortTitle": "第11章_柱函数", "probCount": 9, "familyCount": 3, "stepCount": 50, "prereqCount": 4, "svgCount": 4}, {"chapterId": "数学物理方法_第12章_变形贝塞尔方程", "fileName": "数学物理方法_第12章_变形贝塞尔方程.html", "subject": "数学物理方法", "title": "第12章 变形贝塞尔方程 · 实战讲义", "shortTitle": "第12章_变形贝塞尔方程", "probCount": 6, "familyCount": 3, "stepCount": 29, "prereqCount": 4, "svgCount": 4}, {"chapterId": "数学物理方法_第13章_拉普拉斯方程", "fileName": "数学物理方法_第13章_拉普拉斯方程.html", "subject": "数学物理方法", "title": "第13章 拉普拉斯方程 · 实战讲义", "shortTitle": "第13章_拉普拉斯方程", "probCount": 21, "familyCount": 4, "stepCount": 156, "prereqCount": 5, "svgCount": 6}, {"chapterId": "数学物理方法_第14章_亥姆霍兹方程", "fileName": "数学物理方法_第14章_亥姆霍兹方程.html", "subject": "数学物理方法", "title": "第14章 亥姆霍兹方程 · 实战讲义", "shortTitle": "第14章_亥姆霍兹方程", "probCount": 11, "familyCount": 3, "stepCount": 71, "prereqCount": 5, "svgCount": 4}, {"chapterId": "应用光学_第1章_几何光学基本原理", "fileName": "应用光学_第1章_几何光学基本原理.html", "subject": "应用光学", "title": "应用光学 · 第 1 章《几何光学基本原理》实战讲义底稿", "shortTitle": "第1章_几何光学基本原理", "probCount": 32, "familyCount": 9, "stepCount": 68, "prereqCount": 6, "svgCount": 17}, {"chapterId": "应用光学_第2章_共轴球面系统的物像关系", "fileName": "应用光学_第2章_共轴球面系统的物像关系.html", "subject": "应用光学", "title": "应用光学 · 第 2 章《共轴球面系统的物像关系》实战讲义底稿", "shortTitle": "第2章_共轴球面系统的物像关系", "probCount": 67, "familyCount": 11, "stepCount": 176, "prereqCount": 5, "svgCount": 18}, {"chapterId": "应用光学_第3章_眼睛和目视光学仪器", "fileName": "应用光学_第3章_眼睛和目视光学仪器.html", "subject": "应用光学", "title": "应用光学 · 第 3 章《眼睛和目视光学仪器》实战讲义底稿", "shortTitle": "第3章_眼睛和目视光学仪器", "probCount": 35, "familyCount": 4, "stepCount": 39, "prereqCount": 5, "svgCount": 8}, {"chapterId": "应用光学_第4章_平面镜棱镜系统", "fileName": "应用光学_第4章_平面镜棱镜系统.html", "subject": "应用光学", "title": "应用光学 · 第 4 章《平面镜棱镜系统》实战讲义底稿", "shortTitle": "第4章_平面镜棱镜系统", "probCount": 30, "familyCount": 4, "stepCount": 45, "prereqCount": 5, "svgCount": 13}, {"chapterId": "应用光学_第5章_光学系统中成像光束的选择", "fileName": "应用光学_第5章_光学系统中成像光束的选择.html", "subject": "应用光学", "title": "应用光学 · 第 5 章《光学系统中成像光束的选择》实战讲义底稿", "shortTitle": "第5章_光学系统中成像光束的选择", "probCount": 25, "familyCount": 3, "stepCount": 41, "prereqCount": 4, "svgCount": 8}, {"chapterId": "应用光学_第8章_光学系统成像质量评价", "fileName": "应用光学_第8章_光学系统成像质量评价.html", "subject": "应用光学", "title": "应用光学 · 第 8 章《光学系统成像质量评价》实战讲义底稿", "shortTitle": "第8章_光学系统成像质量评价", "probCount": 20, "familyCount": 3, "stepCount": 21, "prereqCount": 4, "svgCount": 9}, {"chapterId": "应用光学_第9章_望远镜和显微镜", "fileName": "应用光学_第9章_望远镜和显微镜.html", "subject": "应用光学", "title": "应用光学 · 第 9 章《望远镜和显微镜》实战讲义底稿", "shortTitle": "第9章_望远镜和显微镜", "probCount": 15, "familyCount": 4, "stepCount": 57, "prereqCount": 3, "svgCount": 2}, {"chapterId": "应用光学_第10章_照相机和投影仪", "fileName": "应用光学_第10章_照相机和投影仪.html", "subject": "应用光学", "title": "应用光学 · 第10章《照相机和投影仪》实战讲义底稿", "shortTitle": "第10章_照相机和投影仪", "probCount": 10, "familyCount": 3, "stepCount": 33, "prereqCount": 3, "svgCount": 1}, {"chapterId": "大学物理_第11章_真空中的静电场", "fileName": "大学物理_第11章_真空中的静电场.html", "subject": "大学物理", "title": "大学物理 · 第 11 章《真空中的静电场》实战讲义底稿", "shortTitle": "第11章_真空中的静电场", "probCount": 152, "familyCount": 8, "stepCount": 302, "prereqCount": 8, "svgCount": 92}, {"chapterId": "大学物理_第12章_静电场中的导体和电介质", "fileName": "大学物理_第12章_静电场中的导体和电介质.html", "subject": "大学物理", "title": "大学物理 · 第 12 章《静电场中的导体和电介质》实战讲义底稿", "shortTitle": "第12章_静电场中的导体和电介质", "probCount": 125, "familyCount": 7, "stepCount": 263, "prereqCount": 8, "svgCount": 75}, {"chapterId": "大学物理_第13章_稳恒电流的磁场", "fileName": "大学物理_第13章_稳恒电流的磁场.html", "subject": "大学物理", "title": "大学物理 · 第 13 章《稳恒电流的磁场》实战讲义底稿", "shortTitle": "第13章_稳恒电流的磁场", "probCount": 154, "familyCount": 8, "stepCount": 234, "prereqCount": 6, "svgCount": 109}, {"chapterId": "大学物理_第14章_电磁感应与电磁场", "fileName": "大学物理_第14章_电磁感应与电磁场.html", "subject": "大学物理", "title": "大学物理 · 第 14 章《电磁感应与电磁场》实战讲义底稿", "shortTitle": "第14章_电磁感应与电磁场", "probCount": 73, "familyCount": 4, "stepCount": 110, "prereqCount": 4, "svgCount": 57}, {"chapterId": "大学物理_第15章_狭义相对论基础", "fileName": "大学物理_第15章_狭义相对论基础.html", "subject": "大学物理", "title": "大学物理 · 第 15 章《狭义相对论基础》实战讲义底稿", "shortTitle": "第15章_狭义相对论基础", "probCount": 38, "familyCount": 3, "stepCount": 56, "prereqCount": 3, "svgCount": 5}, {"chapterId": "大学物理_第16章_量子物理基础", "fileName": "大学物理_第16章_量子物理基础.html", "subject": "大学物理", "title": "大学物理 · 第 16 章《量子物理基础》实战讲义底稿", "shortTitle": "第16章_量子物理基础", "probCount": 80, "familyCount": 4, "stepCount": 117, "prereqCount": 3, "svgCount": 17}, {"chapterId": "大学物理_第17章_激光和固体物理简介", "fileName": "大学物理_第17章_激光和固体物理简介.html", "subject": "大学物理", "title": "大学物理 · 第 17 章《激光和固体物理简介》实战讲义底稿", "shortTitle": "第17章_激光和固体物理简介", "probCount": 23, "familyCount": 5, "stepCount": 41, "prereqCount": 3, "svgCount": 6}, {"chapterId": "大学物理_第18章_原子核物理简介", "fileName": "大学物理_第18章_原子核物理简介.html", "subject": "大学物理", "title": "大学物理 · 第 18 章《原子核物理简介》实战讲义底稿", "shortTitle": "第18章_原子核物理简介", "probCount": 4, "familyCount": 3, "stepCount": 8, "prereqCount": 3, "svgCount": 4}, {"chapterId": "模拟电子技术基础_第1章_常用半导体器件_全量实战讲义底稿", "fileName": "模拟电子技术基础_第1章_常用半导体器件_全量实战讲义底稿.html", "subject": "模拟电子技术基础", "title": "《模拟电子技术基础》第 1 章 · 常用半导体器件（全量实战讲义底稿）", "shortTitle": "第1章_常用半导体器件_全量实战讲义底稿", "probCount": 48, "familyCount": 7, "stepCount": 94, "prereqCount": 12, "svgCount": 28}, {"chapterId": "模拟电子技术基础_第2章_基本放大电路_全量实战讲义底稿", "fileName": "模拟电子技术基础_第2章_基本放大电路_全量实战讲义底稿.html", "subject": "模拟电子技术基础", "title": "《模拟电子技术基础》第 2 章 · 基本放大电路（全量实战讲义底稿）", "shortTitle": "第2章_基本放大电路_全量实战讲义底稿", "probCount": 58, "familyCount": 6, "stepCount": 99, "prereqCount": 12, "svgCount": 31}, {"chapterId": "模拟电子技术基础_第3章_集成运算放大电路_全量实战讲义底稿", "fileName": "模拟电子技术基础_第3章_集成运算放大电路_全量实战讲义底稿.html", "subject": "模拟电子技术基础", "title": "《模拟电子技术基础》第 3 章 · 集成运算放大电路（全量实战讲义底稿）", "shortTitle": "第3章_集成运算放大电路_全量实战讲义底稿", "probCount": 41, "familyCount": 6, "stepCount": 62, "prereqCount": 12, "svgCount": 21}, {"chapterId": "模拟电子技术基础_第4章_放大电路的频率响应", "fileName": "模拟电子技术基础_第4章_放大电路的频率响应.html", "subject": "模拟电子技术基础", "title": "模拟电子技术 · 第 4 章《放大电路的频率响应》实战讲义底稿", "shortTitle": "第4章_放大电路的频率响应", "probCount": 29, "familyCount": 5, "stepCount": 68, "prereqCount": 6, "svgCount": 29}, {"chapterId": "模拟电子技术基础_第5章_放大电路中的反馈", "fileName": "模拟电子技术基础_第5章_放大电路中的反馈.html", "subject": "模拟电子技术基础", "title": "第5章_放大电路中的反馈_实战讲义底稿", "shortTitle": "第5章_放大电路中的反馈", "probCount": 78, "familyCount": 6, "stepCount": 196, "prereqCount": 8, "svgCount": 39}, {"chapterId": "模拟电子技术基础_第6章_信号的运算和处理", "fileName": "模拟电子技术基础_第6章_信号的运算和处理.html", "subject": "模拟电子技术基础", "title": "模拟电子技术基础 · 第6章 信号的运算和处理", "shortTitle": "第6章_信号的运算和处理", "probCount": 86, "familyCount": 6, "stepCount": 228, "prereqCount": 8, "svgCount": 39}, {"chapterId": "模拟电子技术基础_第7章_波形的发生和信号的转换", "fileName": "模拟电子技术基础_第7章_波形的发生和信号的转换.html", "subject": "模拟电子技术基础", "title": "模拟电子技术基础 · 第7章 波形的发生和信号的转换", "shortTitle": "第7章_波形的发生和信号的转换", "probCount": 76, "familyCount": 6, "stepCount": 281, "prereqCount": 8, "svgCount": 53}, {"chapterId": "模拟电子技术基础_第8章_功率放大电路", "fileName": "模拟电子技术基础_第8章_功率放大电路.html", "subject": "模拟电子技术基础", "title": "模拟电子技术基础 · 第 8 章《功率放大电路》实战讲义底稿", "shortTitle": "第8章_功率放大电路", "probCount": 28, "familyCount": 4, "stepCount": 43, "prereqCount": 4, "svgCount": 26}, {"chapterId": "模拟电子技术基础_第9章_直流电源", "fileName": "模拟电子技术基础_第9章_直流电源.html", "subject": "模拟电子技术基础", "title": "模拟电子技术基础 · 第 9 章《直流电源》实战讲义底稿", "shortTitle": "第9章_直流电源", "probCount": 42, "familyCount": 4, "stepCount": 48, "prereqCount": 4, "svgCount": 35}, {"chapterId": "电磁场_第1章_矢量分析", "fileName": "电磁场_第1章_矢量分析.html", "subject": "电磁场", "title": "电磁场与电磁波 · 第 1 章《矢量分析》实战讲义底稿", "shortTitle": "第1章_矢量分析", "probCount": 83, "familyCount": 7, "stepCount": 168, "prereqCount": 5, "svgCount": 20}, {"chapterId": "电磁场_第2章_电磁场的基本规律", "fileName": "电磁场_第2章_电磁场的基本规律.html", "subject": "电磁场", "title": "电磁场与电磁波 · 第 2 章《电磁场的基本规律》实战讲义底稿", "shortTitle": "第2章_电磁场的基本规律", "probCount": 167, "familyCount": 8, "stepCount": 290, "prereqCount": 5, "svgCount": 55}, {"chapterId": "电磁场_第3章_静态电磁场分析与边值问题求解", "fileName": "电磁场_第3章_静态电磁场分析与边值问题求解.html", "subject": "电磁场", "title": "电磁场 · 第3章 静态电磁场分析与边值问题求解", "shortTitle": "第3章_静态电磁场分析与边值问题求解", "probCount": 94, "familyCount": 28, "stepCount": 289, "prereqCount": 6, "svgCount": 23}, {"chapterId": "电磁场_第4章_时变电磁场与电磁波分析基础", "fileName": "电磁场_第4章_时变电磁场与电磁波分析基础.html", "subject": "电磁场", "title": "第4章 时变电磁场与电磁波分析基础 实战讲义底稿", "shortTitle": "第4章_时变电磁场与电磁波分析基础", "probCount": 55, "familyCount": 4, "stepCount": 65, "prereqCount": 0, "svgCount": 8}, {"chapterId": "电磁场_第5章_均匀平面波在无界空间中的传播", "fileName": "电磁场_第5章_均匀平面波在无界空间中的传播.html", "subject": "电磁场", "title": "第5章 均匀平面波在无界空间中的传播 实战讲义底稿", "shortTitle": "第5章_均匀平面波在无界空间中的传播", "probCount": 64, "familyCount": 3, "stepCount": 76, "prereqCount": 0, "svgCount": 8}, {"chapterId": "电磁场_第6章_均匀平面波的反射与透射", "fileName": "电磁场_第6章_均匀平面波的反射与透射.html", "subject": "电磁场", "title": "第6章 均匀平面波的反射与透射 实战讲义底稿", "shortTitle": "第6章_均匀平面波的反射与透射", "probCount": 65, "familyCount": 4, "stepCount": 68, "prereqCount": 0, "svgCount": 12}];
+const WEAK_INDEX_KEY = "routeA_v4_weak_index";
+let curSubject = "全部";
+
+function loadWeak() {
+  try { return JSON.parse(localStorage.getItem(WEAK_INDEX_KEY) || "{}"); } catch { return {}; }
+}
+
+function renderFilters() {
+  const bar = document.getElementById("filterBar");
+  const subs = ["全部", ...new Set(CATALOG.map(c => c.subject))];
+  bar.querySelectorAll(".sub-pill").forEach(b => b.remove());
+  subs.forEach(s => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pill sub-pill" + (curSubject === s ? " active" : "");
+    b.textContent = s;
+    b.onclick = () => { curSubject = s; renderFilters(); renderCatalog(); };
+    bar.appendChild(b);
+  });
+}
+
+function renderCatalog() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const weak = loadWeak();
+  const filtered = CATALOG.filter(c => {
+    if (curSubject !== "全部" && c.subject !== curSubject) return false;
+    if (q && !`${c.subject} ${c.title}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const bySub = {};
+  filtered.forEach(c => { (bySub[c.subject] = bySub[c.subject] || []).push(c); });
+  const root = document.getElementById("catalogRoot");
+  root.innerHTML = Object.entries(bySub).map(([sub, list]) => {
+    const probSum = list.reduce((a, b) => a + b.probCount, 0);
+    return `
+      <section class="sec">
+        <div class="sec-head"><span>${sub}</span><span class="sub" style="margin:0;">${list.length} 章 · ${probSum} 题</span></div>
+        <div class="grid">
+          ${list.map(c => {
+            const w = weak[c.chapterId];
+            return `<a class="ch-link" href="${c.fileName}">
+              <div class="ch-title">${c.shortTitle}</div>
+              <div class="ch-meta">${c.probCount} 道题 · ${c.familyCount || 0} 个家族 · ${c.stepCount} 个拆解步 · ${c.svgCount || 0} 张配图 · ${c.prereqCount} 条小抄</div>
+              ${w && w.askCount ? `<div class="ch-weak">🧠 已记录 ${w.askCount} 次提问卡点</div>` : ""}
+            </a>`;
+          }).join("")}
+        </div>
+      </section>
+    `;
+  }).join("") || `<div class="sub">无匹配章节</div>`;
+}
+
+document.getElementById("searchInput").oninput = renderCatalog;
+document.getElementById("btnAllWeak").onclick = () => {
+  const weak = loadWeak();
+  const entries = Object.values(weak).sort((a, b) => (b.askCount || 0) - (a.askCount || 0));
+  const totalAsk = entries.reduce((s, e) => s + (e.askCount || 0), 0);
+  document.getElementById("weakSummaryText").textContent = entries.length
+    ? `已汇总 ${entries.length} 个章节、共 ${totalAsk} 条真实提问卡点。`
+    : "目前还没有在黑板里积累提问记录；去任意章节用行尾 + / 切缝 / 划词提问后，这里会自动汇总全科薄弱点。";
+  const lines = [
+    `请帮我做一次跨学科期末薄弱点总诊断（共 ${entries.length} 章 / ${totalAsk} 次提问）：`,
+    ...entries.map(e => {
+      const refs = Object.entries(e.refCounts || {}).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => `${k}(${v}次)`).join("、");
+      const rec = (e.recent || []).slice(-5).map(r => `  - ${r.label}`).join("\n");
+      return `\n## ${e.subject} · ${e.chapterTitle}（${e.askCount} 次）\n高频关联：${refs || "暂无"}\n近期卡点：\n${rec}`;
+    }),
+    `\n请指出跨科目共性底层漏洞（如高数微积分、复数运算、矢量投影等），并按考前投入产出比给出优先补救顺序。`
+  ];
+  document.getElementById("weakPromptOut").textContent = lines.join("\n");
+  document.getElementById("weakModal").classList.add("open");
+};
+document.getElementById("btnCloseWeak").onclick = () => document.getElementById("weakModal").classList.remove("open");
+document.getElementById("btnCopyWeak").onclick = async () => {
+  const txt = document.getElementById("weakPromptOut").textContent;
+  try { await navigator.clipboard.writeText(txt); alert("已复制全科薄弱点诊断提示词！"); } catch { alert("请手动选中框内文字复制"); }
+};
+
+renderFilters();
+renderCatalog();
+</script>
+</body>
+</html>

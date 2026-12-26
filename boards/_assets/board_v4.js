@@ -1,0 +1,1921 @@
+/* V4 全科无框原子流暗黑板 · 共享前端引擎
+ * 100% 离线，支持相对路径加载（禁止 type="module"），直接兼容 gemini_web_bridge_ext v1.1.0。
+ * 新增能力：
+ *  1) 全章多题无缝切换 + 搜索筛选 + ↩ 返回上一题历史栈
+ *  2) 🧠 薄弱点提炼与 AI 诊断抽屉（按 K/Q 排行 + 跨章汇总索引 routeA_v4_weak_index）
+ *  3) 🔮 预判+逆推开关（默认开启）：自动解析 NEXT_QUESTIONS 芯片与 SIBLING_EXAMS 四维兄弟考法 + 一键逆推本题兄弟题
+ *  4) 🔗 本地毫秒级关联扫描：自动揭示当前题后续步骤 + 跨题目自动标注跳转
+ */
+
+(() => {
+  const DATA = window.CHAPTER_DATA;
+  if (!DATA) return;
+
+  const STORE_KEY = "routeA_v4_" + DATA.chapterId;
+  const WEAK_INDEX_KEY = "routeA_v4_weak_index";
+  const API_KEY_STORE = "routeA_workbench_gemini_key";
+  const API_MODEL_STORE = "routeA_workbench_gemini_model";
+
+  const PROBLEMS = DATA.problems || [];
+  const PROB_MAP = new Map(PROBLEMS.map(p => [p.id, p]));
+  const FAMILIES = DATA.families || [];
+  const FAM_MAP = new Map(FAMILIES.map(f => [f.id, f]));
+  const CS_MAP = new Map((DATA.cheat_sheet || []).map(c => [c.id, c]));
+  const K_MAP = DATA.k_map || {};
+  const FIG_META = DATA.fig_meta || {};
+  const SVG_MAP = DATA.svgs || {};
+  const IS_VISUAL_SUBJECT = ["应用光学", "模拟电子技术基础"].includes(DATA.subject);
+
+  // V4.2 zoom modal & exam_predict problem_types drawer state
+  let zoomState = { mode: "fig", figId: "", spec: null, scale: 100 };
+  let ptMode = "all";
+  let ptSort = FAMILIES.some(x => x.star && x.star.stars > 0)
+    ? "star"
+    : (FAMILIES.some(x => x.key_count > 0) ? "priority" : "prob");
+  const famCollapsed = {};
+  let famInitForProb = "";
+
+  // Build fast concept keyword list from chapter K/Q titles + high-signal STEM terms
+  const GENERIC_TERMS = [
+    "留数", "极点", "围道", "约当引理", "欧拉公式", "傅里叶", "拉普拉斯", "卷积", "狄利克雷",
+    "奇延拓", "偶延拓", "分离变量", "本征值", "本征函数", "双曲函数", "特征方程", "重根",
+    "齐次化", "边界条件", "初始条件", "冲量", "波速", "勒让德", "贝塞尔", "柱函数", "变形贝塞尔",
+    "球坐标", "柱坐标", "梯度", "散度", "旋度", "高斯定理", "安培环路", "毕奥", "法拉第",
+    "动生电动势", "感生电场", "自感", "互感", "位移电流", "坡印廷", "趋肤深度", "极化", "驻波",
+    "布儒斯特", "菲涅尔", "全反射", "折射", "牛顿公式", "高斯公式", "主面", "焦距", "倍率",
+    "孔径光阑", "入瞳", "出瞳", "渐晕", "远心", "望远镜", "显微镜", "分辨", "像差", "棱镜",
+    "光楔", "平板", "屋脊", "二极管", "三极管", "静态工作点", "微变等效", "差分放大", "共模",
+    "负反馈", "深度负反馈", "运放", "滤波", "波特图", "截止频率", "比较器", "振荡", "功率放大",
+    "整流", "稳压", "光电效应", "康普顿", "德布罗意", "不确定", "薛定谔", "波函数", "量子数",
+    "能带", "相对论", "洛伦兹", "霍尔效应", "洛朗", "泰勒", "柯西", "级数"
+  ];
+  const CHAPTER_TERMS = (() => {
+    const s = new Set(GENERIC_TERMS);
+    Object.values(K_MAP).forEach(v => {
+      String(v || "").split(/[\s、，,·（）()：:\/]+/).forEach(w => {
+        if (w.length >= 2 && w.length <= 8) s.add(w);
+      });
+    });
+    return Array.from(s);
+  })();
+
+  function splitToAtomicLines(rawText, idPrefix) {
+    const src = String(rawText ?? "").replace(/\r\n/g, "\n");
+    const lines = [];
+    const re = /\$\$([\s\S]+?)\$\$/g;
+    let last = 0, m, idx = 0;
+    const pushText = chunk => {
+      chunk.split("\n").forEach(raw => {
+        const t = raw.trim();
+        if (!t) return;
+        lines.push({ id: `${idPrefix}::L${idx++}`, kind: "text", text: t });
+      });
+    };
+    while ((m = re.exec(src)) !== null) {
+      if (m.index > last) pushText(src.slice(last, m.index));
+      lines.push({ id: `${idPrefix}::L${idx++}`, kind: "formula", text: m[1].trim() });
+      last = m.index + m[0].length;
+    }
+    if (last < src.length) pushText(src.slice(last));
+    return lines;
+  }
+
+  function defaultState() {
+    return {
+      currentProbId: PROBLEMS[0] ? PROBLEMS[0].id : "",
+      probHistory: [],       // stack of { probId, stepIdx }
+      pinned: true,
+      onlyMain: false,
+      predictEnabled: true,  // default ON: 🔮 预判+逆推
+      drawMode: IS_VISUAL_SUBJECT, // default ON for 应用光学 & 模拟电子技术基础
+      figDark: true,
+      figFocusOn: true,
+      problemCollapsed: false,
+      activePath: [],
+      lastActivePath: [],
+      statuses: {},          // id -> "ok" | "stuck"
+      branches: {},          // anchorId -> BranchNode[]
+      highlights: {},        // lineId -> [{ hlId, snippet }]
+      askLog: [],            // [{ ts, probId, stepId, refs, anchorKind, depth, label }]
+      weakDiagAnswer: "",
+      basketExcluded: {},
+      globalNote: ""
+    };
+  }
+
+  function loadState() {
+    const def = defaultState();
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return def;
+      const p = JSON.parse(raw);
+      const st = Object.assign(def, p);
+      if (!PROB_MAP.has(st.currentProbId) && PROBLEMS[0]) st.currentProbId = PROBLEMS[0].id;
+      return st;
+    } catch { return def; }
+  }
+  let state = loadState();
+
+  function syncWeakIndex() {
+    try {
+      const raw = localStorage.getItem(WEAK_INDEX_KEY);
+      const idx = raw ? JSON.parse(raw) : {};
+      const refCounts = {};
+      (state.askLog || []).forEach(item => {
+        (item.refs || []).forEach(r => { refCounts[r] = (refCounts[r] || 0) + 1; });
+      });
+      if ((state.askLog || []).length > 0) {
+        idx[DATA.chapterId] = {
+          subject: DATA.subject,
+          chapterTitle: DATA.title,
+          href: DATA.fileName || "",
+          askCount: state.askLog.length,
+          refCounts,
+          recent: state.askLog.slice(-15),
+          updatedAt: Date.now()
+        };
+      } else {
+        delete idx[DATA.chapterId];
+      }
+      localStorage.setItem(WEAK_INDEX_KEY, JSON.stringify(idx));
+    } catch {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+    syncWeakIndex();
+  }
+
+  // Runtime transient state
+  let activeComposer = null;
+  let pendingSelection = null;
+  const nodeLiveStatus = new Map(); // nodeId -> { text, isError }
+  const LINE_TEXT_MAP = new Map();
+  const ANCHOR_META_MAP = new Map();
+  let flashStepId = null;
+  let activeFigState = { probId: "", figId: "", part: "", stateName: "" };
+
+  function splitFigRef(ref) {
+    const raw = String(ref || "").trim();
+    if (!raw) return { baseId: "", part: "", stateName: "" };
+    const atIdx = raw.indexOf("@");
+    const colIdx = raw.indexOf(":");
+    if (atIdx >= 0 && (colIdx < 0 || atIdx < colIdx)) {
+      const rest = raw.slice(atIdx + 1);
+      const rCol = rest.indexOf(":");
+      return rCol >= 0
+        ? { baseId: raw.slice(0, atIdx), stateName: rest.slice(0, rCol), part: rest.slice(rCol + 1) }
+        : { baseId: raw.slice(0, atIdx), stateName: rest, part: "" };
+    }
+    if (colIdx >= 0) {
+      return { baseId: raw.slice(0, colIdx), part: raw.slice(colIdx + 1), stateName: "" };
+    }
+    return { baseId: raw, part: "", stateName: "" };
+  }
+
+  function getProblemFigs(p) {
+    if (!p) return [];
+    const seen = new Set();
+    const list = [];
+    const pushRef = ref => {
+      const parsed = splitFigRef(ref);
+      if (!parsed.baseId || !SVG_MAP[parsed.baseId] || seen.has(parsed.baseId)) return;
+      seen.add(parsed.baseId);
+      const meta = FIG_META[parsed.baseId] || FIG_META[String(ref)] || {};
+      list.push({
+        baseId: parsed.baseId,
+        defaultPart: parsed.part,
+        defaultState: parsed.stateName,
+        title: meta.title || parsed.baseId,
+        cap: meta.cap || ""
+      });
+    };
+    if (p.fig_id) pushRef(p.fig_id);
+    (p.fig_links || []).forEach(pushRef);
+    (p.steps || []).forEach(st => (st.fig_links || []).forEach(pushRef));
+    return list;
+  }
+
+  function ensureActiveFigForProb(p) {
+    const figs = getProblemFigs(p);
+    if (!figs.length) { activeFigState = { probId: p ? p.id : "", figId: "", part: "", stateName: "" }; return null; }
+    if (activeFigState.probId !== p.id || !figs.some(f => f.baseId === activeFigState.figId)) {
+      const first = figs[0];
+      activeFigState = {
+        probId: p.id,
+        figId: first.baseId,
+        part: first.defaultPart || "",
+        stateName: first.defaultState || ""
+      };
+    }
+    return figs;
+  }
+
+  function applyFigHighlight(svgRoot, part, stateName, focusEnabled) {
+    if (!svgRoot) return { states: [], parts: [] };
+    const stateEls = Array.from(svgRoot.querySelectorAll("[data-state]"));
+    const states = Array.from(new Set(stateEls.map(el => el.getAttribute("data-state")).filter(Boolean)));
+    const activeSt = stateName && states.includes(stateName) ? stateName : (states[0] || "");
+    if (states.length) {
+      stateEls.forEach(el => {
+        el.classList.toggle("fig-state-hidden", el.getAttribute("data-state") !== activeSt);
+      });
+    }
+    const partEls = Array.from(svgRoot.querySelectorAll("[data-part]"));
+    const parts = Array.from(new Set(partEls.map(el => el.getAttribute("data-part")).filter(Boolean)));
+    partEls.forEach(el => {
+      el.classList.remove("fig-dimmed", "fig-focused");
+      if (focusEnabled && part) {
+        if (el.getAttribute("data-part") === part) el.classList.add("fig-focused");
+        else el.classList.add("fig-dimmed");
+      }
+    });
+    return { states, activeSt, parts };
+  }
+
+  function syncActiveFigFromStep(st) {
+    if (!st || !st.fig_links || !st.fig_links.length) return false;
+    for (const ref of st.fig_links) {
+      const parsed = splitFigRef(ref);
+      if (parsed.baseId && SVG_MAP[parsed.baseId]) {
+        activeFigState = {
+          probId: state.currentProbId,
+          figId: parsed.baseId,
+          part: parsed.part || "",
+          stateName: parsed.stateName || ""
+        };
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function renderProbFigStageHtml(p) {
+    const figs = ensureActiveFigForProb(p);
+    if (!figs || !figs.length) return "";
+    const cur = figs.find(f => f.baseId === activeFigState.figId) || figs[0];
+    const svgRaw = SVG_MAP[cur.baseId] || "";
+    const tabsHtml = figs.length > 1
+      ? `<div class="fig-tab-row">${figs.map(f =>
+          `<button class="fig-tab ${f.baseId === cur.baseId ? "active" : ""}" type="button" data-action="pick-fig" data-fig-id="${escapeHtml(f.baseId)}">${escapeHtml(stripTexShort(f.title, 16))}</button>`
+        ).join("")}</div>`
+      : "";
+    const focusBadge = activeFigState.stateName
+      ? `<span class="fig-focus-badge">状态：${escapeHtml(activeFigState.stateName)}</span>`
+      : (activeFigState.part && state.figFocusOn
+          ? `<span class="fig-focus-badge">当前聚焦：${escapeHtml(activeFigState.part)}</span>`
+          : "");
+    return `
+      <div class="fig-stage" id="probFigStage">
+        <div class="fig-stage-head">
+          <div class="fig-stage-title">📐 原题配图 · ${escapeHtml(stripTexShort(cur.title, 20))}${focusBadge}</div>
+          <div class="fig-stage-tools">
+            <button class="pill pill-sm ${state.figFocusOn ? "active" : ""}" type="button" data-action="toggle-fig-focus">${state.figFocusOn ? "👁 分步聚焦" : "👁 全图"}</button>
+            <button class="pill pill-sm" type="button" data-action="toggle-fig-theme">${state.figDark ? "☀️ 原色" : "🌙 暗底"}</button>
+            <button class="pill pill-sm" type="button" data-action="zoom-fig" data-fig-id="${escapeHtml(cur.baseId)}">🔍 放大</button>
+          </div>
+        </div>
+        ${tabsHtml}
+        <div class="fig-state-pills" id="probFigStatePills"></div>
+        <div class="fig-canvas ${state.figDark ? "is-dark" : ""}" id="probFigCanvas" data-action="zoom-fig" data-fig-id="${escapeHtml(cur.baseId)}">${svgRaw}</div>
+        ${cur.cap ? `<div class="fig-stage-cap">${renderRichText(cur.cap)}</div>` : ""}
+      </div>
+    `;
+  }
+
+  function hydrateDynamicVisuals() {
+    // 1. Apply active :part / @state focus to inlined textbook SVG stage
+    const canvas = document.getElementById("probFigCanvas");
+    if (canvas) {
+      const svg = canvas.querySelector("svg");
+      const info = applyFigHighlight(svg, activeFigState.part, activeFigState.stateName, state.figFocusOn);
+      const pillHost = document.getElementById("probFigStatePills");
+      if (pillHost && info.states.length > 1) {
+        pillHost.className = "fig-tab-row";
+        pillHost.innerHTML = info.states.map(sn =>
+          `<button class="fig-tab ${sn === info.activeSt ? "active" : ""}" type="button" data-action="pick-fig-state" data-state="${escapeHtml(sn)}">${escapeHtml(sn)}</button>`
+        ).join("");
+      } else if (pillHost) {
+        pillHost.innerHTML = "";
+      }
+    }
+    // 2. Render all parameterized === [DRAW_SPEC] === interactive SVGs
+    if (window.RouteADiagramEngine) {
+      document.querySelectorAll(".diag-mount[data-node-id]").forEach(host => {
+        const f = findBranchNode(host.dataset.nodeId);
+        if (f && f.node && f.node.drawSpec) {
+          window.RouteADiagramEngine.renderDiagramSpec(f.node.drawSpec, host);
+        }
+      });
+    }
+  }
+
+  function applyZoomScale() {
+    const pctEl = document.getElementById("figZoomPct");
+    if (pctEl) pctEl.textContent = `${zoomState.scale}%`;
+    const stage = document.getElementById("figZoomStage");
+    if (!stage) return;
+    if (zoomState.mode === "diag") {
+      const svg = stage.querySelector("svg.diag-svg");
+      if (svg) {
+        svg.style.width = `${zoomState.scale}%`;
+        svg.style.maxWidth = "none";
+      }
+    } else {
+      const svg = stage.querySelector("svg");
+      if (svg) {
+        svg.style.width = `${zoomState.scale}%`;
+        svg.style.maxWidth = zoomState.scale > 100 ? "none" : "100%";
+        svg.style.maxHeight = zoomState.scale > 100 ? "none" : "70vh";
+      }
+    }
+  }
+
+  function openFigZoom(figId) {
+    const modal = document.getElementById("figZoomModal");
+    const stage = document.getElementById("figZoomStage");
+    const title = document.getElementById("figZoomTitle");
+    const cap = document.getElementById("figZoomCap");
+    const themeBtn = document.getElementById("btnFigZoomTheme");
+    if (!modal || !stage) return;
+    const raw = SVG_MAP[figId];
+    if (!raw) return;
+    zoomState = { mode: "fig", figId, spec: null, scale: 100 };
+    if (themeBtn) themeBtn.style.display = "inline-flex";
+    const meta = FIG_META[figId] || {};
+    title.textContent = meta.title || figId;
+    stage.className = `fig-zoom-stage ${state.figDark ? "is-dark" : ""}`;
+    stage.innerHTML = raw;
+    const svg = stage.querySelector("svg");
+    if (svg) {
+      svg.classList.add("is-textbook");
+      applyFigHighlight(svg, activeFigState.part, activeFigState.stateName, state.figFocusOn);
+    }
+    cap.innerHTML = meta.cap ? renderRichText(meta.cap) : "";
+    applyZoomScale();
+    modal.classList.add("open");
+  }
+
+  function openDiagZoom(spec, initialStepIdx) {
+    const modal = document.getElementById("figZoomModal");
+    const stage = document.getElementById("figZoomStage");
+    const title = document.getElementById("figZoomTitle");
+    const cap = document.getElementById("figZoomCap");
+    const themeBtn = document.getElementById("btnFigZoomTheme");
+    if (!modal || !stage || !window.RouteADiagramEngine) return;
+    zoomState = { mode: "diag", figId: "", spec, scale: 100 };
+    if (themeBtn) themeBtn.style.display = "none";
+    title.textContent = `🎨 ${spec && spec.title ? spec.title : "参数化分步作图放大"}`;
+    stage.className = "fig-zoom-stage is-dark is-diag";
+    stage.innerHTML = "";
+    window.RouteADiagramEngine.renderDiagramSpec(spec, stage, {
+      initialStepIdx,
+      hideZoomBtn: true
+    });
+    cap.textContent = "提示：放大模式同样支持「◀ 上一步 / 下一步 ▶ / 全部显示」，点顶部「＋ / －」可继续缩放画幅。";
+    applyZoomScale();
+    modal.classList.add("open");
+  }
+  window.RouteABoardZoomDiagram = openDiagZoom;
+
+  function curProb() {
+    return PROB_MAP.get(state.currentProbId) || PROBLEMS[0];
+  }
+
+  function escapeHtml(s) {
+    return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function stripTexShort(s, maxLen = 22) {
+    const plain = String(s || "").replace(/\$/g, "").replace(/\\[a-zA-Z]+/g, "").replace(/[{}]/g, "").trim();
+    return plain.length > maxLen ? plain.slice(0, maxLen) + "…" : plain;
+  }
+
+  function renderTex(expr, displayMode) {
+    if (window.katex && typeof window.katex.renderToString === "function") {
+      try {
+        return window.katex.renderToString(expr, { displayMode: !!displayMode, output: "mathml", throwOnError: false });
+      } catch {}
+    }
+    return escapeHtml(expr);
+  }
+
+  function renderRichText(text, lineId) {
+    const src = String(text ?? "");
+    const slots = [];
+    const put = html => { const idx = slots.length; slots.push(html); return `\uE000${idx}\uE001`; };
+    let work = src.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => put(`<span class="math-inline">${renderTex(expr.trim(), true)}</span>`));
+    work = work.replace(/\$([^$\n]+?)\$/g, (_, expr) => put(`<span class="math-inline">${renderTex(expr.trim(), false)}</span>`));
+    work = escapeHtml(work);
+
+    const hls = lineId ? (state.highlights[lineId] || []) : [];
+    hls.forEach(hl => {
+      const escSnip = escapeHtml(hl.snippet);
+      if (escSnip && work.includes(escSnip)) {
+        const isExp = state.activePath.includes(hl.hlId);
+        const st = subtreeStats(hl.hlId);
+        work = work.replace(
+          escSnip,
+          `<mark class="hl-anchor" data-anchor-el="${escapeHtml(hl.hlId)}" data-action="open-anchor" data-anchor="${escapeHtml(hl.hlId)}">${escSnip}</mark><button class="inline-arrow ${isExp ? "expanded" : ""} ${st.pending ? "pending" : ""}" type="button" data-action="open-anchor" data-anchor="${escapeHtml(hl.hlId)}">${st.total ? `↪ ${st.total}` : "↪"}</button>`
+        );
+      }
+    });
+
+    work = work.replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
+    work = work.replace(/`([^`]+?)`/g, "<code>$1</code>");
+    work = work.replace(/\n/g, "<br>");
+    return work.replace(/\uE000(\d+)\uE001/g, (_, i) => slots[Number(i)]);
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function showStatus(id, msg, kind) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "status-msg show " + (kind || "ok");
+  }
+
+  function findBranchNode(nodeId) {
+    for (const [anchorId, list] of Object.entries(state.branches)) {
+      const idx = (list || []).findIndex(n => n.id === nodeId);
+      if (idx >= 0) return { node: list[idx], list, idx, anchorId };
+    }
+    return null;
+  }
+
+  function subtreeStats(anchorId) {
+    let total = 0, maxDepth = 0, pending = 0;
+    const seen = new Set();
+    function walk(aid, depth) {
+      if (seen.has(aid)) return;
+      seen.add(aid);
+      const list = state.branches[aid] || [];
+      if (!list.length) return;
+      if (depth > maxDepth) maxDepth = depth;
+      list.forEach(n => {
+        total++;
+        if (n.pending) pending++;
+        walk(n.id, depth + 1);
+        const prefix = n.id + "::";
+        Object.keys(state.branches).forEach(k => {
+          if (k.startsWith(prefix) || k.includes("gap:" + prefix) || k.includes("hl:" + prefix)) walk(k, depth + 1);
+        });
+      });
+    }
+    walk(anchorId, 1);
+    return { total, maxDepth, pending };
+  }
+
+  function inlineArrowHtml(anchorId, labelOverride, isExpanded) {
+    const st = subtreeStats(anchorId);
+    if (!st.total && !labelOverride) return "";
+    const txt = labelOverride || `↪ ${st.total}条${st.maxDepth > 1 ? `·深${st.maxDepth}层` : ""}`;
+    const cls = ["inline-arrow", isExpanded ? "expanded" : "", st.pending ? "pending" : ""].filter(Boolean).join(" ");
+    return `<button class="${cls}" type="button" data-action="open-anchor" data-anchor="${escapeHtml(anchorId)}">${escapeHtml(txt)}</button>`;
+  }
+
+  /* ---------------------------------------------------------------
+   * Structured response parser: splits main answer / NEXT_QUESTIONS / SIBLING_EXAMS
+   * --------------------------------------------------------------- */
+  const ANCHOR_HEADER_RE = /^\s*(?:#{1,6}\s*)?(?:\*\*|__|`)*===\s*\[([^\]]+)\]\s*===(?:\*\*|__|`)*\s*$/gm;
+  function stripAnchorHeaders(text) {
+    return String(text || "").replace(ANCHOR_HEADER_RE, "").trim();
+  }
+
+  function parseStructuredSections(rawText) {
+    const text = String(rawText || "").trim();
+    const out = { main: text, nextQuestions: [], siblingExams: "", drawSpec: "" };
+    if (!text) return out;
+
+    const markers = [];
+    const re = /^\s*(?:#{1,6}\s*)?(?:\*\*|__|`)*===\s*\[(NEXT_QUESTIONS|SIBLING_EXAMS|DRAW_SPEC)\]\s*===(?:\*\*|__|`)*\s*$/gm;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      markers.push({ tag: m[1], start: m.index, contentStart: m.index + m[0].length });
+    }
+    if (!markers.length) return out;
+    out.main = text.slice(0, markers[0].start).trim();
+    for (let i = 0; i < markers.length; i++) {
+      const end = i + 1 < markers.length ? markers[i + 1].start : text.length;
+      const body = text.slice(markers[i].contentStart, end).trim();
+      if (markers[i].tag === "NEXT_QUESTIONS") {
+        out.nextQuestions = body.split("\n")
+          .map(l => l.replace(/^\s*(?:[-*•]|\d+[.、)])\s*/, "").trim())
+          .filter(l => l.length >= 3 && l.length <= 120)
+          .slice(0, 4);
+      } else if (markers[i].tag === "SIBLING_EXAMS") {
+        out.siblingExams = body;
+      } else if (markers[i].tag === "DRAW_SPEC") {
+        out.drawSpec = body;
+      }
+    }
+    return out;
+  }
+
+  /* ---------------------------------------------------------------
+   * Local instant auto-relation engine:
+   *  - Reveals later steps in current problem sharing K/Q codes or concept terms
+   *  - Finds related problems in current chapter + exact target step
+   * --------------------------------------------------------------- */
+  function extractRefsAndTerms(text) {
+    const src = String(text || "");
+    const refs = new Set();
+    (src.match(/[KQ]\d+(?:\.\d+)?/g) || []).forEach(r => refs.add(r));
+    const terms = new Set();
+    CHAPTER_TERMS.forEach(t => { if (src.includes(t)) terms.add(t); });
+    return { refs: Array.from(refs), terms: Array.from(terms) };
+  }
+
+  function analyzeRelations(answerText, prob, currentStepIdx) {
+    const { refs, terms } = extractRefsAndTerms(answerText);
+    const laterSteps = [];
+    const crossProbs = [];
+    if (!prob || (!refs.length && !terms.length)) return { laterSteps, crossProbs };
+
+    // 1. Later steps in current problem
+    (prob.steps || []).forEach((st, idx) => {
+      if (currentStepIdx >= 0 && idx <= currentStepIdx) return;
+      const hay = `${st.title} ${st.main} ${st.explain} ${(st.refs || []).join(" ")}`;
+      const hitRefs = refs.filter(r => (st.refs || []).includes(r) || hay.includes(r));
+      const hitTerms = terms.filter(t => hay.includes(t));
+      const score = hitRefs.length * 3 + hitTerms.length;
+      if (score >= 2 || hitRefs.length >= 1) {
+        laterSteps.push({ idx, stepId: st.id, title: st.title, score, reason: hitRefs[0] || hitTerms[0] });
+      }
+    });
+    laterSteps.sort((a, b) => b.score - a.score);
+
+    // 2. Cross-problem lookup inside current chapter
+    PROBLEMS.forEach(other => {
+      if (other.id === prob.id) return;
+      const otherRefs = new Set(other.k_codes || []);
+      let hay = `${other.title} ${other.stem} `;
+      (other.steps || []).forEach(s => {
+        (s.refs || []).forEach(r => otherRefs.add(r));
+        hay += `${s.title} ${s.main} `;
+      });
+      const hitRefs = refs.filter(r => otherRefs.has(r));
+      const hitTerms = terms.filter(t => hay.includes(t));
+      let score = hitRefs.length * 3 + hitTerms.length;
+      if (prob.family && other.family && prob.family === other.family) score += 2;
+      if (score >= 3 || (hitRefs.length >= 1 && hitTerms.length >= 1)) {
+        // Locate first matching step in target problem
+        let targetStepIdx = 0;
+        let targetStepLabel = "Step 1";
+        for (let i = 0; i < (other.steps || []).length; i++) {
+          const s = other.steps[i];
+          const sh = `${s.title} ${s.main} ${(s.refs || []).join(" ")}`;
+          if (hitRefs.some(r => sh.includes(r)) || hitTerms.some(t => sh.includes(t))) {
+            targetStepIdx = i;
+            targetStepLabel = `Step ${i + 1}`;
+            break;
+          }
+        }
+        crossProbs.push({
+          probId: other.id,
+          title: other.title,
+          targetStepIdx,
+          targetStepLabel,
+          score,
+          reason: hitRefs[0] || hitTerms[0] || "同族变式"
+        });
+      }
+    });
+    crossProbs.sort((a, b) => b.score - a.score);
+
+    return {
+      laterSteps: laterSteps.slice(0, 3),
+      crossProbs: crossProbs.slice(0, 4)
+    };
+  }
+
+  function findContextStepForAnchor(anchorId) {
+    const p = curProb();
+    if (!p) return { step: null, stepIdx: -1 };
+    const clean = String(anchorId || "");
+    for (let i = 0; i < (p.steps || []).length; i++) {
+      const s = p.steps[i];
+      if (clean === s.id || clean.startsWith(s.id + "::") || clean.startsWith("gap:" + s.id + "::") || clean.startsWith("hl:" + s.id + "::")) {
+        return { step: s, stepIdx: i };
+      }
+    }
+    // Check if inside a branch node
+    let cur = clean;
+    for (let guard = 0; guard < 8; guard++) {
+      const f = findBranchNode(cur);
+      if (!f) break;
+      if (f.anchorId === cur) break;
+      cur = f.anchorId;
+      for (let i = 0; i < (p.steps || []).length; i++) {
+        const s = p.steps[i];
+        if (cur === s.id || cur.startsWith(s.id + "::") || cur.startsWith("gap:" + s.id + "::") || cur.startsWith("hl:" + s.id + "::")) {
+          return { step: s, stepIdx: i };
+        }
+      }
+    }
+    return { step: null, stepIdx: -1 };
+  }
+
+  function recordAskLog(node, depth) {
+    const p = curProb();
+    const ctx = findContextStepForAnchor(node.anchorId);
+    const refs = new Set();
+    if (ctx.step && ctx.step.refs) ctx.step.refs.forEach(r => refs.add(r));
+    extractRefsAndTerms(node.label + " " + (node.contextSnippet || "")).refs.forEach(r => refs.add(r));
+    state.askLog.push({
+      ts: Date.now(),
+      probId: p ? p.id : "",
+      probTitle: p ? p.title : "",
+      stepId: ctx.step ? ctx.step.id : "",
+      refs: Array.from(refs),
+      anchorKind: node.anchorKind || "line",
+      depth: depth || 1,
+      label: node.label
+    });
+    if (state.askLog.length > 200) state.askLog = state.askLog.slice(-200);
+  }
+
+  /* ---------------------------------------------------------------
+   * Chrome MV3 bridge extension client (silent background mode)
+   * --------------------------------------------------------------- */
+  const bridgeState = { connected: false, hasGeminiTab: false };
+  const bridgePending = new Map();
+
+  function updateBridgeUI() {
+    const btn = document.getElementById("btnBridge");
+    const mState = document.getElementById("bridgeModalState");
+    const selAskBtn = document.getElementById("btnSelAsk");
+    if (selAskBtn) selAskBtn.textContent = bridgeState.connected ? "⚡ 划词直问" : "➔ 追问此段";
+    if (btn) {
+      if (bridgeState.connected) {
+        btn.className = "pill pill-emerald";
+        btn.textContent = "🔌 网页版已连";
+      } else {
+        btn.className = "pill";
+        btn.textContent = "🔌 网页版插件";
+      }
+    }
+    if (mState) {
+      mState.style.color = bridgeState.connected ? "var(--emerald)" : "var(--gold)";
+      mState.textContent = bridgeState.connected
+        ? (bridgeState.hasGeminiTab ? "已连接，后台静默直发就绪" : "已连接（提问时后台静默开标签页）")
+        : "未检测到扩展（点下方步骤加载并开启「允许访问文件网址」）";
+    }
+  }
+
+  window.addEventListener("message", event => {
+    if (event.source !== window) return;
+    const data = event.data;
+    if (!data || data.source !== "ROUTEA_EXT") return;
+    if (data.type === "PONG") {
+      bridgeState.connected = !!data.connected;
+      bridgeState.hasGeminiTab = !!data.hasGeminiTab;
+      updateBridgeUI();
+      return;
+    }
+    const req = bridgePending.get(data.reqId);
+    if (!req) return;
+    if (data.type === "STATUS") { if (req.onStatus) req.onStatus(data.text || "处理中…"); return; }
+    if (data.type === "RESULT") { clearTimeout(req.timer); bridgePending.delete(data.reqId); req.resolve(String(data.answer || "")); return; }
+    if (data.type === "ERROR") { clearTimeout(req.timer); bridgePending.delete(data.reqId); req.reject(new Error(data.error || "桥接错误")); }
+  });
+
+  function pingBridge() { window.postMessage({ source: "ROUTEA_WB", type: "PING" }, "*"); }
+
+  function askGeminiWeb(promptText, onStatus) {
+    if (!bridgeState.connected) return Promise.reject(new Error("EXT_NOT_CONNECTED"));
+    const reqId = "wb_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 10000);
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        bridgePending.delete(reqId);
+        reject(new Error("等待后台网页版 Gemini 回复超时（180 秒）。"));
+      }, 180000);
+      bridgePending.set(reqId, { resolve, reject, onStatus, timer });
+      window.postMessage({ source: "ROUTEA_WB", type: "ASK_GEMINI_WEB", reqId, prompt: promptText }, "*");
+    });
+  }
+
+  async function callGeminiApi(promptText) {
+    const apiKey = (localStorage.getItem(API_KEY_STORE) || "").trim();
+    const model = localStorage.getItem(API_MODEL_STORE) || "gemini-2.5-flash";
+    if (!apiKey) throw new Error("NO_KEY");
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const resp = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: promptText }] }], generationConfig: { temperature: 0.2 } })
+    });
+    if (!resp.ok) {
+      const t = await resp.text().catch(() => "");
+      throw new Error(`HTTP ${resp.status} ${t.slice(0, 120)}`);
+    }
+    const json = await resp.json();
+    const out = (json?.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("\n").trim();
+    if (!out) throw new Error("接口未返回正文");
+    return out;
+  }
+
+  function preferredDirectMode() {
+    if (bridgeState.connected) return "web";
+    if ((localStorage.getItem(API_KEY_STORE) || "").trim()) return "api";
+    return "none";
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+      throw new Error("no clipboard");
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch {}
+      document.body.removeChild(ta); return ok;
+    }
+  }
+
+  /* ---------------------------------------------------------------
+   * Prompts: normal single ask + 🔮 predict+sibling + sibling-exam generator + weakness diagnosis
+   * --------------------------------------------------------------- */
+  function buildSinglePrompt(node) {
+    const p = curProb();
+    const lines = [
+      `我正在学习《${DATA.subject}》${DATA.title}。`,
+      `【当前题目】${p ? p.title : ""}：${p ? p.stem : ""}`,
+      node.contextSnippet ? `【定位上下文】${node.contextSnippet}` : "",
+      `【我的具体疑问】${node.label}`,
+      `\n【回答要求】`,
+      `- 零跳步逐符号推导，先写出依据的基础公式再代入；禁止使用“同理可得/易知/显然/略去”。`,
+      `- 独立公式请单独成行写 \`$$...$$\`，方便我的无框黑板自动拆成原子行。`
+    ].filter(Boolean);
+
+    if (state.drawMode || node.anchorKind === "draw") {
+      lines.push(
+        `- **参数化分步作图指令（严禁输出原始 <svg> 代码！）**：请在回答末尾额外输出：`,
+        `=== [DRAW_SPEC] ===`,
+        `\`\`\`json`,
+        `{"type":"optics_ray|circuit_flow|waveform_plot|vector_field","title":"图题","steps":[{"step":1,"note":"第1步画什么"},{"step":2,"note":"第2步补什么"}]}`,
+        `\`\`\``,
+        `字段说明（按题型选 1 种）：`,
+        `1) optics_ray：xRange:[-10,10], yRange:[-4.5,4.5], elements:[{type:"lens_pos|lens_neg|mirror_concave|mirror_convex|plane_mirror|aperture|object|image|point",x,y,h,f,label,dashed,step}], rays:[{mode:"parallel_then_focus|through_center|focus_then_parallel" 或 points:[[x,y],...],color:"cyan|pink|gold|emerald",dashed,label,step}]`,
+        `2) circuit_flow：cols:6, rows:3, components:[{type:"wire|resistor|capacitor|inductor|open|diode|bjt_npn|opamp|cccs|vsource|isource|ground|port|arrow",from:[c,r],to:[c,r],label,value,color,step}]`,
+        `3) waveform_plot：xRange:[0,12.56], yRange:[-2,2], xLabel, yLabel, waves:[{kind:"sin|cos|half_rect|full_rect|square|triangle|exp_decay|exp_charge|hysteresis|polyline",amp,freq,color,dashed,label,step,points}], thresholds:[{y,x,label,color,step}]`,
+        `4) vector_field：xRange:[-5,5], yRange:[-4,4], vectors:[{from:[x,y],to:[x,y],label,color,step}], projections:[{from:[x,y],to:[x,y],label,step}], points:[{x,y,label,step}], circles:[{cx,cy,r,label,step}], angles:[{vertex:[x,y],startDeg,endDeg,label,step}]`,
+        `用 step:1,2,3... 体现**画图先后顺序**，前端会自动渲染可单步回放的交互暗黑板矢量图。`
+      );
+    }
+
+    if (state.predictEnabled) {
+      const vHint = (DATA.variants || []).slice(0, 6).map(v => `${v.cat}(${v.swap})`).join("；");
+      const kHint = Object.keys(K_MAP).slice(0, 12).join("、");
+      lines.push(
+        `- 回答正文结束后，请额外严格输出以下两个锚点段落：`,
+        `=== [NEXT_QUESTIONS] ===`,
+        `（列出 2~3 条我看完这段后最容易接着卡住的追问，每行 1 条，简短具体）`,
+        `=== [SIBLING_EXAMS] ===`,
+        `（按「四维同级题池逆推法」：①对象同族 ②条件对称 ③操作逆向 ④工具边界限定于本章知识点[${kHint}]与变形界限[${vHint || "同难度同解法"}]，简述 2~3 道可能换考的同级兄弟考法，标明[B/C]证据级别，不编超纲怪题）`
+      );
+    }
+    return lines.join("\n");
+  }
+
+  function buildSiblingExamPrompt(prob) {
+    const vList = (DATA.variants || []).slice(0, 10).map(v => `- ${v.cat}：母题 ${v.base} → 变形 ${v.swap}`).join("\n");
+    const kList = Object.entries(K_MAP).slice(0, 16).map(([k, t]) => `${k}(${t})`).join("、");
+    return [
+      `我正在复习《${DATA.subject}》${DATA.title}，老师给的真题和作业样本很少。`,
+      `请你作为命题分析专家，严格依据「四维同级题池逆推法」，以这道题为种子逆推出**同一难度、同一解法层级**的全部可能兄弟考题：`,
+      `【种子题目】${prob.title}：${prob.stem}`,
+      `【本章已讲知识点边界（严禁超纲）】${kList}`,
+      vList ? `【本章已知变形维度】\n${vList}` : "",
+      `\n【请按以下四维输出】`,
+      `1. **对象同族轴**（换载体不换解法）`,
+      `2. **条件对称轴**（换边界/初值/正负号/正反系统）`,
+      `3. **操作逆向轴**（正算 ↔ 反推未知参数）`,
+      `4. **工具边界说明**（哪些看起来像但超纲，明确标为 D 级暂缓）`,
+      `每道候选兄弟题请写：题干简述 + 与原题的关键变化点 + 解题路径改哪一步 + 证据强弱[B/C/D]。独立公式单独成行写 \`$$...$$\`。`
+    ].filter(Boolean).join("\n");
+  }
+
+  function buildWeaknessStats() {
+    const refCounts = {};
+    const kindCounts = {};
+    let maxDepth = 0;
+    (state.askLog || []).forEach(it => {
+      kindCounts[it.anchorKind] = (kindCounts[it.anchorKind] || 0) + 1;
+      if (it.depth > maxDepth) maxDepth = it.depth;
+      (it.refs || []).forEach(r => { refCounts[r] = (refCounts[r] || 0) + 1; });
+    });
+    const rankedRefs = Object.entries(refCounts).sort((a, b) => b[1] - a[1]);
+    return { total: (state.askLog || []).length, rankedRefs, kindCounts, maxDepth };
+  }
+
+  function buildWeaknessPrompt() {
+    const ws = buildWeaknessStats();
+    const lines = [
+      `我正在复习《${DATA.subject}》${DATA.title}，下面是我在无框黑板刷题时亲手留下的 ${ws.total} 条真实卡点提问。`,
+      `请帮我做一次精准的**薄弱点根因诊断**（不要泛泛安慰，直接指出底层共性漏洞与补救顺序）：`,
+      ws.rankedRefs.length ? `【高频卡点编号】${ws.rankedRefs.map(([r, c]) => `${r}(${c}次${K_MAP[r] ? "·" + K_MAP[r] : ""})`).join("、")}` : "",
+      `\n【我的真实提问记录】`,
+      ...(state.askLog || []).slice(-30).map((it, i) =>
+        `${i + 1}. [${it.probTitle || "本题"}${it.stepId ? " / " + it.stepId : ""} · ${it.anchorKind} · 深${it.depth}层] ${it.label}`
+      ),
+      `\n【请输出 3 部分】`,
+      `1. 我反复卡住的 2~3 个**底层共性知识漏洞**（高数/代数/物理概念/方法选型）；`,
+      `2. 考前按投入产出比排序的**最优先补救清单**（先补哪 1 个能顺带打通最多题）；`,
+      `3. 针对我的最大漏洞，出 2 道 1 分钟微诊断小题让我自检。`
+    ].filter(Boolean);
+    return lines.join("\n");
+  }
+
+  /* ---------------------------------------------------------------
+   * Direct in-place ask (NEVER forces basket drawer open!)
+   * --------------------------------------------------------------- */
+  async function askNodeInPlace(node, requestedMode, overridePrompt) {
+    const mode = requestedMode === "auto" ? preferredDirectMode() : requestedMode;
+    if (mode === "none") {
+      nodeLiveStatus.set(node.id, {
+        text: "尚未连接问答通道：请点顶部「🔌 网页版插件」加载扩展，或在「🔑 API」填免费 Key，然后点下方重试。",
+        isError: true
+      });
+      renderBoard(false);
+      return;
+    }
+    const prompt = overridePrompt || buildSinglePrompt(node);
+    nodeLiveStatus.set(node.id, {
+      text: mode === "web" ? "[1/4] 正在后台静默发给网页版 Gemini（不会跳页）…" : "⏳ 正在请求 Gemini API（原位等待）…",
+      isError: false
+    });
+    renderBoard(false);
+    try {
+      const ans = mode === "web"
+        ? await askGeminiWeb(prompt, msg => { nodeLiveStatus.set(node.id, { text: msg, isError: false }); renderBoard(false); })
+        : await callGeminiApi(prompt);
+      const parsed = parseStructuredSections(ans);
+      node.answer = stripAnchorHeaders(parsed.main || ans);
+      node.nextQuestions = parsed.nextQuestions || [];
+      node.siblingExams = parsed.siblingExams || "";
+      node.drawSpec = parsed.drawSpec || "";
+      node.pending = false;
+      node.collapsed = false;
+      nodeLiveStatus.delete(node.id);
+      if (state.statuses[node.id] === "stuck") delete state.statuses[node.id];
+      saveState();
+      renderBoard(false);
+      renderBasketDrawer();
+      toast("✅ 回答已原位拆成无框原子行");
+    } catch (err) {
+      const msg = err.message === "EXT_NOT_CONNECTED"
+        ? "未检测到网页版 Gemini 桥接插件。请点顶部「🔌 网页版插件」确认已刷新插件并开启「允许访问文件网址」。"
+        : (err.message === "NO_KEY" ? "未填写 Gemini API Key。" : err.message);
+      nodeLiveStatus.set(node.id, { text: "⚠️ " + msg, isError: true });
+      renderBoard(false);
+    }
+  }
+
+  function buildPackPrompt(overrideItems) {
+    const picked = overrideItems || collectBasketItems().filter(it => !state.basketExcluded[it.id]);
+    const p = curProb();
+    const lines = [
+      `我正在学习《${DATA.subject}》${DATA.title}。`,
+      p ? `【当前题目】${p.title}：${p.stem}` : ""
+    ].filter(Boolean);
+    if (picked.length) {
+      lines.push(`\n【我主动勾选的 ${picked.length} 个卡点，请保留锚点标题逐条零跳步解答】`);
+      picked.forEach(it => {
+        lines.push(`\n=== [${it.id}] ===`);
+        if (it.context) lines.push(`上下文：${it.context}`);
+        lines.push(`疑问：${it.question}`);
+      });
+    }
+    if ((state.globalNote || "").trim()) lines.push(`\n【补充说明】${state.globalNote.trim()}`);
+    lines.push(`\n【输出约束】每段前单独一行写 \`=== [对应ID] ===\`；独立公式单独成行写 \`$$...$$\`；禁止跳步词。`);
+    return lines.join("\n");
+  }
+
+  function collectBasketItems() {
+    const items = [];
+    const seen = new Set();
+    Object.entries(state.statuses).forEach(([id, v]) => {
+      if (v !== "stuck" || seen.has(id)) return;
+      seen.add(id);
+      const f = findBranchNode(id);
+      if (f) {
+        items.push({ id, title: f.node.label, context: f.node.contextSnippet || "", question: f.node.label });
+      } else {
+        const txt = LINE_TEXT_MAP.get(id) || id;
+        items.push({ id, title: stripTexShort(txt, 26), context: txt, question: "这一行没看懂，请零跳步逐符号拆解。" });
+      }
+    });
+    return items;
+  }
+
+  /* ---------------------------------------------------------------
+   * Rendering (frameless dark blackboard)
+   * --------------------------------------------------------------- */
+  function renderComposerHtml(anchorKey) {
+    if (!activeComposer || activeComposer.afterElKey !== anchorKey) return "";
+    const c = activeComposer;
+    const mode = preferredDirectMode();
+    const enterHint = mode === "web"
+      ? "写下疑问，回车直接问后台网页版 Gemini（不跳页）"
+      : (mode === "api" ? "写下疑问，回车直接问 Gemini API" : "写下疑问（需先连插件或填 API Key）");
+    return `
+      <div class="inline-composer" id="inlineComposer">
+        ${c.contextSnippet ? `<div class="composer-ctx">${escapeHtml(c.contextSnippet)}</div>` : ""}
+        <input class="input" id="composerInput" type="text" value="${escapeHtml(c.defaultLabel || "")}" placeholder="${escapeHtml(enterHint)}">
+        <div class="composer-row">
+          <button class="pill pill-sm pill-primary" type="button" data-action="composer-submit" data-mode="auto">➔ 直接问 Gemini</button>
+          <button class="pill pill-sm pill-draw ${state.drawMode ? "active" : ""}" type="button" data-action="toggle-draw">🎨 画图${state.drawMode ? "✓" : ""}</button>
+          <button class="pill pill-sm pill-violet ${state.predictEnabled ? "active" : ""}" type="button" data-action="toggle-predict">🔮 预判+逆推${state.predictEnabled ? "✓" : ""}</button>
+          <button class="pill pill-sm" type="button" data-action="composer-cancel">取消</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAtomicSequence(lines, colLevel) {
+    if (!lines.length) return "";
+    const out = [];
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i];
+      LINE_TEXT_MAP.set(ln.id, ln.kind === "formula" ? `$$${ln.text}$$` : ln.text);
+      const isExpLine = state.activePath[colLevel] === ln.id;
+      const isStuck = state.statuses[ln.id] === "stuck";
+      const cls = ["atomic-line", ln.kind === "formula" ? "atomic-formula" : "", isExpLine ? "active-anchor" : ""].filter(Boolean).join(" ");
+      const inner = ln.kind === "formula" ? renderTex(ln.text, true) : renderRichText(ln.text, ln.id);
+      out.push(`
+        <div class="${cls}" data-line-id="${escapeHtml(ln.id)}" data-col-level="${colLevel}" data-anchor-el="${escapeHtml(ln.id)}">
+          ${inner}${inlineArrowHtml(ln.id, null, isExpLine)}
+          <span class="line-tools">
+            <button class="tiny-btn" type="button" data-action="compose-line" data-line-id="${escapeHtml(ln.id)}" data-level="${colLevel}" title="在此行向右直问">+</button>
+            <button class="tiny-btn stuck-btn ${isStuck ? "is-on" : ""}" type="button" data-action="toggle-stuck" data-id="${escapeHtml(ln.id)}" title="可选：记入提问篮">?</button>
+          </span>
+        </div>
+        ${renderComposerHtml(ln.id)}
+      `);
+      if (i < lines.length - 1) {
+        const nextLn = lines[i + 1];
+        const gapId = `gap:${ln.id}__${nextLn.id}`;
+        const gapSt = subtreeStats(gapId);
+        const isExpGap = state.activePath[colLevel] === gapId;
+        out.push(`
+          <div class="gap-slot ${gapSt.total ? "has-branch" : ""}" data-gap-id="${escapeHtml(gapId)}" data-prev-id="${escapeHtml(ln.id)}" data-next-id="${escapeHtml(nextLn.id)}" data-level="${colLevel}" data-anchor-el="${escapeHtml(gapId)}" data-action="compose-gap">
+            ${gapSt.total ? inlineArrowHtml(gapId, `↪ 变形 ${gapSt.total}条`, isExpGap) : `<span class="gap-lbl">+ 问这两行怎么变的</span>`}
+          </div>
+          ${renderComposerHtml(gapId)}
+        `);
+      }
+    }
+    return out.join("");
+  }
+
+  function renderMainColumnHtml() {
+    const p = curProb();
+    if (!p) return `<section class="col col-main" id="col_0"><div class="col-body">本章暂无题目。</div></section>`;
+    const probBody = state.problemCollapsed ? "none" : "block";
+    const stepsHtml = (p.steps || []).map((st, idx) => {
+      const isExp = state.activePath[0] === st.id;
+      const status = state.statuses[st.id] || "";
+      const headCls = [
+        "step-head-row",
+        isExp ? "active" : "",
+        status === "ok" ? "st-ok" : "",
+        status === "stuck" ? "st-stuck" : "",
+        flashStepId === st.id ? "flash-step" : ""
+      ].filter(Boolean).join(" ");
+      const stStats = subtreeStats(st.id);
+      const arrow = inlineArrowHtml(st.id, stStats.total ? `↪ ${stStats.total}条` : "↪ 拆解", isExp);
+      const sLines = splitToAtomicLines(st.main || "", `${st.id}::m`);
+      return `
+        <div class="${headCls}" id="stepHead_${escapeHtml(st.id)}" data-anchor-el="${escapeHtml(st.id)}" data-action="open-anchor" data-anchor="${escapeHtml(st.id)}" data-level="0">
+          <div style="min-width:0;flex:1;">
+            <span class="step-id">${escapeHtml(st.label || `Step ${idx + 1}`)}</span>
+            <span class="step-title">${renderRichText(st.title)}</span>
+            ${(st.fig_links && st.fig_links.length) ? `<span class="tag-mini" style="margin-left:4px;" title="点击此步自动联动高亮原图对应部位">📐 联动</span>` : ""}
+            ${arrow}
+          </div>
+          <span style="display:inline-flex;gap:3px;flex:0 0 auto;">
+            <button class="tiny-btn ok-btn ${status === "ok" ? "is-on" : ""}" type="button" data-action="status" data-id="${escapeHtml(st.id)}" data-val="ok" title="已懂">✓</button>
+            <button class="tiny-btn stuck-btn ${status === "stuck" ? "is-on" : ""}" type="button" data-action="status" data-id="${escapeHtml(st.id)}" data-val="stuck" title="可选：记入提问篮">?</button>
+          </span>
+        </div>
+        ${renderAtomicSequence(sLines, 0)}
+      `;
+    }).join("");
+
+    const kBadges = (p.k_codes || []).map(k => `<span class="tag-mini">${escapeHtml(k)}</span>`).join("");
+    const sibAnchor = `${p.id}::siblings`;
+    const sibStats = subtreeStats(sibAnchor);
+    return `
+      <section class="col col-main ${state.pinned ? "pinned" : ""}" id="col_0" data-col-level="0">
+        <div class="col-head">
+          <div class="col-head-meta">
+            <div class="col-badge">COL 0 · ${escapeHtml(DATA.subject)} · 无框主线</div>
+            <div class="col-title">第 ${PROBLEMS.findIndex(x => x.id === p.id) + 1}/${PROBLEMS.length} 题 · 悬停行尾[+] / 切缝 / 划词</div>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <button class="pill pill-sm" type="button" data-action="prev-prob" title="上一题">‹</button>
+            <button class="pill pill-sm" type="button" data-action="next-prob" title="下一题">›</button>
+          </div>
+        </div>
+        <div class="col-body" id="colBody_0">
+          <div class="problem-blk">
+            <div class="prob-meta-row">
+              ${p.family && FAM_MAP.has(p.family) ? `<button class="tag-mini fam-tag" type="button" data-action="open-prob-family" data-fam-id="${escapeHtml(p.family)}" title="点击在题型家族抽屉中定位本家族">📂 ${escapeHtml(stripTexShort(FAM_MAP.get(p.family).name, 16))}</button>` : ""}
+              ${p.star_label ? `<span class="tag-mini star">${escapeHtml(p.star_label)}</span>` : ""}
+              ${(p.tags || []).slice(0, 3).map(t => `<span class="tag-mini hw">${escapeHtml(t)}</span>`).join("")}
+              ${kBadges}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;cursor:pointer;" data-action="toggle-problem">
+              <h2 class="prob-title">${renderRichText(p.title)}</h2>
+              <span class="muted">${state.problemCollapsed ? "▸" : "▾"}</span>
+            </div>
+            <div style="display:${probBody};">
+              <div class="atomic-line" style="padding-right:8px;">${renderRichText(p.stem)}</div>
+              ${renderProbFigStageHtml(p)}
+              <div class="prob-actions">
+                <button class="pill pill-sm pill-draw ${IS_VISUAL_SUBJECT ? "active" : ""}" type="button" data-action="ask-draw-prob">🎨 问怎么画图</button>
+                <button class="pill pill-sm pill-violet" type="button" data-action="gen-siblings">🔮 逆推本题同级兄弟题${sibStats.total ? ` (${sibStats.total})` : ""}</button>
+                ${p.swap ? `<button class="pill pill-sm pill-gold" type="button" data-action="toggle-swap">🔄 查看换一换</button>` : ""}
+              </div>
+              ${p.swap ? `<div id="swapBox" class="erratum-line" style="display:none;">${renderRichText(p.swap)}</div>` : ""}
+            </div>
+          </div>
+          ${stepsHtml}
+          ${p.final_answer ? `<div class="erratum-line" style="margin-top:12px;border-left-color:var(--emerald);background:var(--emerald-soft);"><strong>最终结论：</strong>${renderRichText(p.final_answer)}</div>` : ""}
+        </div>
+      </section>
+    `;
+  }
+
+  function describeAnchor(anchorId) {
+    const p = curProb();
+    const st = p && (p.steps || []).find(x => x.id === anchorId);
+    if (st) return { badge: st.label || "步骤", title: st.title, step: st };
+    if (anchorId.endsWith("::siblings")) return { badge: "四维逆推", title: "本题同级兄弟考题" };
+    if (anchorId.endsWith("::draw")) return { badge: "分步作图", title: "本题怎么画图演示" };
+    const f = findBranchNode(anchorId);
+    if (f) return { badge: "深挖", title: stripTexShort(f.node.label, 20), node: f.node };
+    if (anchorId.startsWith("gap:")) return { badge: "切缝变形", title: "这两行之间怎么变的？" };
+    if (anchorId.startsWith("hl:")) {
+      const meta = ANCHOR_META_MAP.get(anchorId);
+      return { badge: "划词", title: meta ? `「${stripTexShort(meta.label, 14)}」` : "划词追问" };
+    }
+    return { badge: "行追问", title: stripTexShort(LINE_TEXT_MAP.get(anchorId) || anchorId.replace(/^prob-\d+-/, ""), 22) };
+  }
+
+  function renderRelationsForNode(n, colLevel) {
+    const p = curProb();
+    const ctx = findContextStepForAnchor(n.anchorId);
+    const rel = n.answer ? analyzeRelations(n.answer, p, ctx.stepIdx) : { laterSteps: [], crossProbs: [] };
+    const chunks = [];
+
+    if (n.nextQuestions && n.nextQuestions.length) {
+      chunks.push(`
+        <div class="rel-strip">
+          <div class="rel-label">⚡ 你可能还卡（点一下直接向右开列问）</div>
+          <div class="rel-chips">${n.nextQuestions.map(q =>
+            `<button class="next-q-chip" type="button" data-action="ask-suggested" data-parent-id="${escapeHtml(n.id)}" data-level="${colLevel}" data-q="${escapeHtml(q)}">⚡ ${escapeHtml(q)}</button>`
+          ).join("")}</div>
+        </div>
+      `);
+    }
+    if (rel.laterSteps.length) {
+      chunks.push(`
+        <div class="rel-strip" style="border-left-color:var(--emerald);background:rgba(62,224,168,0.04);">
+          <div class="rel-label">🔗 揭示本题后续步骤</div>
+          <div class="rel-chips">${rel.laterSteps.map(ls =>
+            `<button class="reveal-chip" type="button" data-action="jump-step" data-step-id="${escapeHtml(ls.stepId)}">${escapeHtml(ls.stepId.split("::").pop())} · ${escapeHtml(stripTexShort(ls.title, 18))} (${escapeHtml(ls.reason)})</button>`
+          ).join("")}</div>
+        </div>
+      `);
+    }
+    if (rel.crossProbs.length) {
+      chunks.push(`
+        <div class="rel-strip" style="border-left-color:var(--gold);background:rgba(244,185,66,0.04);">
+          <div class="rel-label">📚 关联题目可查看（点一下直达对应步骤）</div>
+          <div class="rel-chips">${rel.crossProbs.map(cp =>
+            `<button class="cross-prob-chip" type="button" data-action="jump-prob" data-prob-id="${escapeHtml(cp.probId)}" data-step-idx="${cp.targetStepIdx}">${escapeHtml(stripTexShort(cp.title, 18))} · ${escapeHtml(cp.targetStepLabel)} (${escapeHtml(cp.reason)})</button>`
+          ).join("")}</div>
+        </div>
+      `);
+    }
+    if (n.siblingExams) {
+      chunks.push(`
+        <details class="sibling-box">
+          <summary>🎯 同级候选兄弟考法（四维逆推 · 本章边界内）</summary>
+          <div style="margin-top:5px;">${renderAtomicSequence(splitToAtomicLines(n.siblingExams, n.id + "::sib"), colLevel)}</div>
+        </details>
+      `);
+    }
+    return chunks.join("");
+  }
+
+  function renderBranchColumnHtml(anchorId, colLevel) {
+    const desc = describeAnchor(anchorId);
+    const list = state.branches[anchorId] || [];
+    let topSection = "";
+
+    if (desc.step) {
+      const st = desc.step;
+      const csChips = (st.refs || []).filter(r => r.startsWith("Q") && CS_MAP.has(r)).map(cid =>
+        `<button class="cs-chip" type="button" data-action="open-cs" data-cs="${escapeHtml(cid)}">📋 ${escapeHtml(cid)} · ${escapeHtml(CS_MAP.get(cid).title)}</button>`
+      ).join("");
+      const detText = st.explain || st.main || "";
+      topSection = `
+        <div style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(74,212,247,0.14);">
+          <div style="font-size:11px;font-weight:700;color:var(--cyan);margin-bottom:4px;">本步思路与易错拆解（悬停任意行/缝隙或划词向右深挖）</div>
+          ${csChips ? `<div style="margin-bottom:4px;">${csChips}</div>` : ""}
+          ${renderAtomicSequence(splitToAtomicLines(detText, `${st.id}-det`), colLevel)}
+        </div>
+      `;
+    } else if (desc.node) {
+      topSection = `<div class="branch-ctx">来自父问题：${renderRichText(desc.node.label)}</div>`;
+    }
+
+    const branchesHtml = list.map((n, idx) => {
+      const isExp = state.activePath[colLevel] === n.id;
+      const st = state.statuses[n.id] || "";
+      const headCls = ["branch-head", n.pending ? "is-pending" : "", isExp ? "is-expanded" : ""].filter(Boolean).join(" ");
+      return `
+        <div class="branch-block ${n.collapsed ? "collapsed" : ""}" data-node-id="${escapeHtml(n.id)}" data-anchor-el="${escapeHtml(n.id)}">
+          <div class="${headCls}" data-action="toggle-branch" data-id="${escapeHtml(n.id)}">
+            <div class="branch-q">
+              <span style="color:var(--muted);margin-right:4px;">${n.collapsed ? "▸" : "▾"}</span>
+              <span style="color:var(--cyan);font-family:ui-monospace,monospace;font-size:11px;margin-right:4px;">Q${idx + 1}</span>
+              ${renderRichText(n.label)}
+              ${n.collapsed ? inlineArrowHtml(n.id, null, isExp) : ""}
+            </div>
+          </div>
+          <div class="branch-body">
+            ${n.contextSnippet ? `<div class="branch-ctx">${renderRichText(n.contextSnippet)}</div>` : ""}
+            ${n.answer
+              ? renderAtomicSequence(splitToAtomicLines(n.answer, n.id), colLevel)
+              : (() => {
+                  const live = nodeLiveStatus.get(n.id);
+                  if (live && live.isError) {
+                    return `<div class="inline-status is-err">${escapeHtml(live.text)}<div style="display:flex;gap:6px;margin-top:6px;"><button class="pill pill-sm pill-primary" type="button" data-action="retry-node" data-id="${escapeHtml(n.id)}">🔄 重试</button><button class="pill pill-sm" type="button" data-action="copy-node-prompt" data-id="${escapeHtml(n.id)}">📋 复制</button></div></div>`;
+                  }
+                  if (live) return `<div class="inline-status"><span class="pulse-dot"></span>${escapeHtml(live.text)}</div>`;
+                  return `<div class="inline-status is-err" style="color:var(--muted);border-left-color:var(--line-strong);background:transparent;">尚未生成回答。</div>`;
+                })()}
+            ${n.drawSpec ? `<div class="diag-mount" data-node-id="${escapeHtml(n.id)}"></div>` : ""}
+            ${renderRelationsForNode(n, colLevel)}
+            <div class="branch-foot">
+              <button class="pill pill-sm ${st === "ok" ? "active" : ""}" style="${st === "ok" ? "border-color:var(--emerald);color:var(--emerald);background:var(--emerald-soft);" : ""}" type="button" data-action="status" data-id="${escapeHtml(n.id)}" data-val="ok">✓ 懂</button>
+              <button class="pill pill-sm ${st === "stuck" ? "pill-pink" : ""}" type="button" data-action="status" data-id="${escapeHtml(n.id)}" data-val="stuck">? 记入篮</button>
+              ${n.pending ? `<button class="pill pill-sm pill-primary" type="button" data-action="retry-node" data-id="${escapeHtml(n.id)}">➔ 直接问 Gemini</button>` : ""}
+              <button class="pill pill-sm" type="button" data-action="compose-branch" data-id="${escapeHtml(n.id)}" data-level="${colLevel}">+ 向右追问 ➔</button>
+              ${!n.collapsed ? inlineArrowHtml(n.id, null, isExp) : ""}
+              <button class="pill pill-sm" type="button" data-action="del-node" data-id="${escapeHtml(n.id)}">删</button>
+            </div>
+            ${renderComposerHtml(n.id)}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <section class="col" id="col_${colLevel}" data-col-level="${colLevel}" data-anchor-id="${escapeHtml(anchorId)}">
+        <div class="col-head">
+          <div class="col-head-meta">
+            <div class="col-badge">COL ${colLevel} · ${escapeHtml(desc.badge)}</div>
+            <div class="col-title">${escapeHtml(desc.title)}</div>
+          </div>
+          <button class="pill pill-sm" type="button" data-action="collapse-col" data-level="${colLevel}">◀ 收起</button>
+        </div>
+        <div class="col-body" id="colBody_${colLevel}">
+          ${topSection}
+          ${branchesHtml || `<div class="muted" style="padding:4px 2px;">暂无追问。悬停行尾 <code>+</code>、切缝虚线、划词，或在下方直接发问。</div>`}
+          <div style="margin-top:10px;padding-top:8px;border-top:1px dashed rgba(74,212,247,0.22);display:flex;gap:5px;align-items:center;">
+            <input class="input col-add-input" id="colAddInput_${colLevel}" data-level="${colLevel}" data-anchor-id="${escapeHtml(anchorId)}" type="text" placeholder="+ 直接在本列问一个问题（回车原位出答案）…">
+            <button class="pill pill-sm pill-draw ${state.drawMode ? "active" : ""}" type="button" data-action="toggle-draw" title="让 AI 附带参数化分步作图指令">🎨</button>
+            <button class="pill pill-sm pill-primary" type="button" data-action="col-add-q" data-level="${colLevel}" data-anchor-id="${escapeHtml(anchorId)}">➔ 问</button>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderHeader() {
+    document.getElementById("appTitle").textContent = `${DATA.subject} · ${DATA.title}`;
+    document.getElementById("appSub").textContent = `共 ${PROBLEMS.length} 题 · V4.1 双轨配图 · 全科无框原子流暗黑板`;
+    const backBtn = document.getElementById("btnBackProb");
+    if (backBtn) backBtn.style.display = state.probHistory.length ? "inline-flex" : "none";
+    document.getElementById("btnBasket").textContent = `📦 提问篮 (${collectBasketItems().length})`;
+    document.getElementById("btnWeak").textContent = `🧠 薄弱点 (${(state.askLog || []).length})`;
+    const predBtn = document.getElementById("btnPredict");
+    if (predBtn) {
+      predBtn.classList.toggle("active", !!state.predictEnabled);
+      predBtn.textContent = `🔮 预判+逆推${state.predictEnabled ? " 开" : " 关"}`;
+    }
+    const pinBtn = document.getElementById("btnPin");
+    pinBtn.classList.toggle("active", !!state.pinned);
+    pinBtn.textContent = state.pinned ? "📌 钉主线" : "📌 未钉";
+    const mainBtn = document.getElementById("btnOnlyMain");
+    mainBtn.classList.toggle("active", !!state.onlyMain);
+    mainBtn.textContent = state.onlyMain ? "👁 恢复分支" : "👁 仅主线";
+
+    const bar = document.getElementById("crumbBar");
+    const p = curProb();
+    const parts = [`<span class="crumb-lbl">路径：</span>`];
+    parts.push(`<button class="crumb ${state.activePath.length ? "" : "current"}" type="button" data-action="crumb-idx" data-idx="-1">${escapeHtml(p ? stripTexShort(p.title, 14) : "主线")}</button>`);
+    state.activePath.forEach((aid, idx) => {
+      const d = describeAnchor(aid);
+      parts.push(`<span class="crumb-sep">➔</span>`);
+      parts.push(`<button class="crumb ${idx === state.activePath.length - 1 ? "current" : ""}" type="button" data-action="crumb-idx" data-idx="${idx}">Col ${idx + 1} · ${escapeHtml(stripTexShort(d.title, 14))}</button>`);
+    });
+    bar.innerHTML = parts.join("");
+  }
+
+  function renderBoard(autoScrollRight = false) {
+    const savedV = {};
+    document.querySelectorAll(".col-body").forEach(el => { savedV[el.id] = el.scrollTop; });
+    const sc = document.getElementById("boardScroll");
+    const savedH = sc.scrollLeft;
+
+    LINE_TEXT_MAP.clear();
+    const colsHtml = state.activePath.map((aid, idx) => renderBranchColumnHtml(aid, idx + 1)).join("");
+    document.getElementById("boardTrack").innerHTML = renderMainColumnHtml() + colsHtml;
+    hydrateDynamicVisuals();
+
+    document.querySelectorAll(".col-body").forEach(el => { if (savedV[el.id] != null) el.scrollTop = savedV[el.id]; });
+    sc.scrollLeft = savedH;
+    renderHeader();
+
+    if (autoScrollRight && state.activePath.length) {
+      const target = document.getElementById(`col_${state.activePath.length}`);
+      if (target) {
+        const needed = Math.max(0, target.offsetLeft + target.offsetWidth - sc.clientWidth + 48);
+        if (needed > sc.scrollLeft || state.activePath.length >= 2) sc.scrollTo({ left: needed, behavior: "smooth" });
+      }
+    }
+    drawConnectors();
+    scheduleConnectors();
+    if (activeComposer) {
+      const inp = document.getElementById("composerInput");
+      if (inp) inp.focus();
+    }
+  }
+
+  let rafId = null;
+  function scheduleConnectors() { if (rafId) cancelAnimationFrame(rafId); rafId = requestAnimationFrame(drawConnectors); }
+
+  function drawConnectors() {
+    rafId = null;
+    const svg = document.getElementById("connectorSvg");
+    const stage = document.getElementById("boardStage");
+    if (!svg || !stage) return;
+    svg.querySelectorAll("path.conn-path, circle.conn-dot").forEach(n => n.remove());
+    const stageRect = stage.getBoundingClientRect();
+    const col0 = document.getElementById("col_0");
+    const col0Right = col0 ? col0.getBoundingClientRect().right - stageRect.left : 0;
+    const NS = "http://www.w3.org/2000/svg";
+
+    state.activePath.forEach((aid, i) => {
+      const parentEl = document.querySelector(`#col_${i} [data-anchor-el="${CSS.escape(aid)}"]`);
+      const targetCol = document.getElementById(`col_${i + 1}`);
+      if (!parentEl || !targetCol) return;
+      const pRect = parentEl.getBoundingClientRect();
+      const tRect = targetCol.getBoundingClientRect();
+      const x1 = (i === 0 && state.pinned && window.innerWidth > 900) ? col0Right : (pRect.right - stageRect.left);
+      const y1 = Math.max(48, Math.min(stageRect.height - 18, pRect.top + pRect.height * 0.5 - stageRect.top));
+      const x2 = tRect.left - stageRect.left;
+      const y2 = 54;
+      if (i >= 1 && x1 < col0Right - 2) return;
+      if (x2 < 8 || x1 > stageRect.width + 20 || x2 < x1 - 4) return;
+      const dx = Math.max(24, (x2 - x1) * 0.58);
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("class", "conn-path");
+      path.setAttribute("d", `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)}, ${(x2 - 2).toFixed(1)} ${y2.toFixed(1)}`);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", "#4ad4f7");
+      path.setAttribute("stroke-width", "1.9");
+      path.setAttribute("stroke-opacity", "0.86");
+      path.setAttribute("filter", "url(#glowLine)");
+      path.setAttribute("marker-end", "url(#arrowCyan)");
+      svg.appendChild(path);
+      const dot = document.createElementNS(NS, "circle");
+      dot.setAttribute("class", "conn-dot");
+      dot.setAttribute("cx", x1.toFixed(1)); dot.setAttribute("cy", y1.toFixed(1));
+      dot.setAttribute("r", "3.2"); dot.setAttribute("fill", "#f2f5fa"); dot.setAttribute("stroke", "#4ad4f7"); dot.setAttribute("stroke-width", "1.6");
+      svg.appendChild(dot);
+    });
+  }
+
+  function openAnchorColumn(anchorId, sourceLevel) {
+    state.onlyMain = false;
+    if (typeof sourceLevel === "number") state.activePath = state.activePath.slice(0, sourceLevel);
+    else {
+      const idx = state.activePath.indexOf(anchorId);
+      if (idx >= 0) { state.activePath = state.activePath.slice(0, idx + 1); saveState(); renderBoard(true); return; }
+      const p = curProb();
+      if ((p && (p.steps || []).some(s => s.id === anchorId)) || anchorId.endsWith("::siblings") || anchorId.endsWith("::draw")) {
+        if (p) {
+          const hitStep = (p.steps || []).find(s => s.id === anchorId);
+          if (hitStep) syncActiveFigFromStep(hitStep);
+        }
+        state.activePath = [anchorId]; saveState(); renderBoard(true); return;
+      }
+      let placed = false;
+      for (let lvl = state.activePath.length; lvl >= 1; lvl--) {
+        if (document.querySelector(`#col_${lvl} [data-anchor-el="${CSS.escape(anchorId)}"]`)) {
+          state.activePath = state.activePath.slice(0, lvl); placed = true; break;
+        }
+      }
+      if (!placed) state.activePath = state.activePath.slice(0, 1);
+    }
+    state.activePath.push(anchorId);
+    const pCur = curProb();
+    if (pCur) {
+      const hitSt = (pCur.steps || []).find(s => s.id === anchorId);
+      if (hitSt) syncActiveFigFromStep(hitSt);
+    }
+    saveState();
+    renderBoard(true);
+  }
+
+  function switchProblem(targetProbId, stepIdx = -1, pushHistory = true) {
+    const target = PROB_MAP.get(targetProbId);
+    if (!target) return;
+    if (pushHistory && state.currentProbId && state.currentProbId !== targetProbId) {
+      state.probHistory.push({ probId: state.currentProbId });
+      if (state.probHistory.length > 20) state.probHistory.shift();
+    }
+    state.currentProbId = targetProbId;
+    state.activePath = [];
+    state.onlyMain = false;
+    activeComposer = null;
+    flashStepId = (stepIdx >= 0 && target.steps && target.steps[stepIdx]) ? target.steps[stepIdx].id : null;
+    saveState();
+    renderBoard(false);
+    document.getElementById("boardScroll").scrollLeft = 0;
+    if (flashStepId) {
+      setTimeout(() => {
+        const el = document.getElementById("stepHead_" + flashStepId);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => { flashStepId = null; document.querySelectorAll(".flash-step").forEach(x => x.classList.remove("flash-step")); }, 1800);
+      }, 60);
+    } else {
+      const b0 = document.getElementById("colBody_0");
+      if (b0) b0.scrollTop = 0;
+    }
+  }
+
+  /* ---------------------------------------------------------------
+   * Drawers: Problem switcher, Cheat sheet, Weakness diagnosis, Basket, API, Bridge
+   * --------------------------------------------------------------- */
+  function renderProblemDrawer(focusFamId) {
+    const q = (document.getElementById("probSearchInput").value || "").trim().toLowerCase();
+    const cur = curProb();
+    const curFamId = focusFamId || (cur ? cur.family : "");
+    if (famInitForProb !== (cur ? cur.id : "") && !focusFamId) {
+      famInitForProb = cur ? cur.id : "";
+      FAMILIES.forEach(f => { famCollapsed[f.id] = f.id !== curFamId; });
+    }
+    if (focusFamId) famCollapsed[focusFamId] = false;
+
+    const modes = [
+      ["all", "全部题型"],
+      ...(FAMILIES.some(x => x.key_count > 0) ? [["core_overlap", "含重中之重原题"]] : []),
+      ["hot", "支持度较高（≥70）"],
+      ["reuse_hi", "🔁 多考点综合(≥65)"],
+      ["flex_hi", "🔴 高变形灵活度"],
+      ["math_risk", "🧮 含高数/三角二级结论"],
+      ["calc", "📐 计算大题向"],
+      ["obj", "📝 选填客观向"],
+      ["short", "✍️ 简答/思考向"],
+      ["draw", "📊 作图/波形向"]
+    ];
+    const sorts = [
+      ...(FAMILIES.some(x => x.star && x.star.stars > 0) ? [["star", "按星级"]] : []),
+      ...(FAMILIES.some(x => x.key_count > 0) ? [["priority", "按重点原题数"]] : []),
+      ["prob", "按证据支持度"],
+      ["reuse", "按复用度"],
+      ["flex", "按变形灵活度"],
+      ["hw", "按作业+真题密度"],
+      ["orig", "按原章节顺序"]
+    ];
+
+    const modeBar = document.getElementById("ptModeBar");
+    const sortBar = document.getElementById("ptSortBar");
+    if (modeBar) {
+      modeBar.innerHTML = `<span class="pt-bar-lbl">筛选：</span>` +
+        modes.map(([k, lbl]) => `<button class="pt-pill ${ptMode === k ? "on" : ""}" type="button" data-action="pt-mode" data-val="${k}">${lbl}</button>`).join("");
+    }
+    if (sortBar) {
+      sortBar.innerHTML = `<span class="pt-bar-lbl">排序：</span>` +
+        sorts.map(([k, lbl]) => `<button class="pt-pill ${ptSort === k ? "on" : ""}" type="button" data-action="pt-sort" data-val="${k}">⇅ ${lbl}</button>`).join("");
+    }
+
+    const activeFilterOrSearch = ptMode !== "all" || !!q;
+    let list = FAMILIES.map(f => {
+      const probs = (f.prob_ids || []).map(pid => PROB_MAP.get(pid)).filter(Boolean);
+      const qMatchFam = !q || `${f.name} ${(f.k_codes || []).join(" ")} ${(f.math_risks || []).map(r => r.name + " " + r.cat).join(" ")}`.toLowerCase().includes(q);
+      const matchedProbs = !q || qMatchFam
+        ? probs
+        : probs.filter(p => `${p.title} ${p.stem} ${(p.k_codes || []).join(" ")} ${(p.tags || []).join(" ")}`.toLowerCase().includes(q));
+      return { f, matchedProbs, qMatchFam };
+    }).filter(({ f, matchedProbs }) => {
+      if (!matchedProbs.length) return false;
+      const qt = f.qtype_share || {};
+      if (ptMode === "core_overlap" && !(f.key_count > 0)) return false;
+      if (ptMode === "hot" && !(f.support_score >= 70)) return false;
+      if (ptMode === "reuse_hi" && !(((f.reuse && f.reuse.score) || 0) >= 65)) return false;
+      if (ptMode === "flex_hi" && !((f.flex && f.flex.level) === "high")) return false;
+      if (ptMode === "math_risk" && !(f.math_risks && f.math_risks.length > 0)) return false;
+      if (ptMode === "calc" && !((qt.calc || 0) >= 40)) return false;
+      if (ptMode === "obj" && !((qt.obj || 0) >= 35)) return false;
+      if (ptMode === "short" && !((qt.short || 0) >= 25)) return false;
+      if (ptMode === "draw" && !((qt.draw || 0) >= 20)) return false;
+      return true;
+    });
+
+    list.sort((a, b) => {
+      const fa = a.f, fb = b.f;
+      if (ptSort === "star") return ((fb.star && fb.star.score) || 0) - ((fa.star && fa.star.score) || 0) || fb.real_count - fa.real_count || fa.orig_order - fb.orig_order;
+      if (ptSort === "priority") return (fb.key_count || 0) - (fa.key_count || 0) || ((fb.reuse && fb.reuse.score) || 0) - ((fa.reuse && fa.reuse.score) || 0);
+      if (ptSort === "reuse") return ((fb.reuse && fb.reuse.score) || 0) - ((fa.reuse && fa.reuse.score) || 0) || fb.support_score - fa.support_score;
+      if (ptSort === "flex") return ((fb.flex && fb.flex.score) || 0) - ((fa.flex && fa.flex.score) || 0) || fb.support_score - fa.support_score;
+      if (ptSort === "hw") return ((fb.hw_count || 0) + (fb.exam_count || 0)) - ((fa.hw_count || 0) + (fa.exam_count || 0)) || fb.support_score - fa.support_score;
+      if (ptSort === "orig") return fa.orig_order - fb.orig_order;
+      return (fb.support_score || 0) - (fa.support_score || 0) || fb.real_count - fa.real_count;
+    });
+
+    const totalShownProbs = list.reduce((s, it) => s + it.matchedProbs.length, 0);
+    const sumEl = document.getElementById("ptSummary");
+    if (sumEl) {
+      sumEl.textContent = `当前显示 ${list.length} / ${FAMILIES.length} 个题型家族 · 共 ${totalShownProbs} / ${PROBLEMS.length} 道题 · 本班出题概率待估`;
+    }
+
+    const body = document.getElementById("probListBody");
+    body.innerHTML = list.map(({ f, matchedProbs }) => {
+      const hasCur = matchedProbs.some(p => p.id === state.currentProbId);
+      const isCollapsed = activeFilterOrSearch ? false : !!famCollapsed[f.id];
+      const starsN = (f.star && f.star.stars) || 0;
+      const starStr = starsN > 0 ? `${"★".repeat(starsN)}${"☆".repeat(Math.max(0, 4 - starsN))} ${escapeHtml((f.star && f.star.label) || "")}` : "";
+      const riskN = (f.math_risks || []).length;
+      return `
+        <div class="fam-group ${hasCur ? "has-active" : ""} ${isCollapsed ? "collapsed" : ""}" data-fam-id="${escapeHtml(f.id)}">
+          <div class="fam-head" data-action="toggle-fam" data-fam-id="${escapeHtml(f.id)}">
+            <div class="fam-title-row">
+              <div class="fam-title">${isCollapsed ? "▸" : "▾"} ${escapeHtml(f.name)}</div>
+              <span class="muted" style="flex:0 0 auto;">${matchedProbs.length} 题</span>
+            </div>
+            <div class="fam-metrics">
+              ${starStr ? `<span class="fam-chip star" title="${escapeHtml((f.star && f.star.tip) || "")}">${starStr}</span>` : ""}
+              ${Number.isFinite(f.support_score) ? `<span class="fam-chip prob">支持度 ${Math.round(f.support_score)}/100</span>` : ""}
+              <span class="fam-chip">${escapeHtml(f.topic_audit || "题域待核")}</span>
+              ${(f.reuse && f.reuse.score > 0) ? `<span class="fam-chip reuse">复用 ${f.reuse.score}</span>` : ""}
+              ${(f.flex && f.flex.score > 0) ? `<span class="fam-chip">灵活 ${f.flex.score}</span>` : ""}
+              ${(f.hw_count || f.exam_count) ? `<span class="fam-chip">作业 ${f.hw_count} / 真题 ${f.exam_count}</span>` : ""}
+              ${riskN ? `<span class="fam-chip risk">二级结论 ${riskN}</span>` : ""}
+            </div>
+          </div>
+          <div class="fam-probs">
+            ${matchedProbs.map((p, i) => `
+              <div class="prob-list-item ${p.id === state.currentProbId ? "active" : ""}" data-action="pick-prob" data-prob-id="${escapeHtml(p.id)}">
+                <div style="font-weight:600;color:var(--ivory);">${i + 1}. ${escapeHtml(p.title)}</div>
+                <div class="muted" style="margin-top:2px;">${(p.k_codes || []).slice(0, 4).join(" · ")}${p.tags && p.tags.length ? " | " + p.tags.slice(0, 2).join(" ") : ""}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }).join("") || `<div class="muted" style="padding:14px;">当前筛选条件下无匹配题型家族或习题，点「全部题型」恢复。</div>`;
+
+    const tgBtn = document.getElementById("btnToggleAllFam");
+    if (tgBtn) {
+      const allOpen = list.length > 0 && list.every(({ f }) => !famCollapsed[f.id]);
+      tgBtn.textContent = allOpen ? "全部折叠" : "全部展开";
+    }
+    if (focusFamId) {
+      const el = body.querySelector(`.fam-group[data-fam-id="${CSS.escape(focusFamId)}"]`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function renderCheatSheet(flashId) {
+    document.getElementById("cheatBody").innerHTML = (DATA.cheat_sheet || []).map(c => `
+      <div class="cs-item" id="cs_${escapeHtml(c.id)}">
+        <div style="font-size:12.5px;font-weight:700;color:var(--gold);">${escapeHtml(c.id)} · ${renderRichText(c.title)}</div>
+        ${c.main ? `<div style="font-size:12.5px;margin-top:3px;">${renderRichText(c.main)}</div>` : ""}
+        ${c.explain ? `<div class="muted" style="margin-top:3px;">${renderRichText(c.explain)}</div>` : ""}
+      </div>
+    `).join("") || `<div class="muted">本章暂无前置小抄条目。</div>`;
+    if (flashId) {
+      const el = document.getElementById("cs_" + flashId);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  function renderWeakDrawer() {
+    const ws = buildWeaknessStats();
+    const maxCnt = ws.rankedRefs.length ? ws.rankedRefs[0][1] : 1;
+    const barsHtml = ws.rankedRefs.slice(0, 8).map(([r, c]) => `
+      <div class="weak-bar-row">
+        <span style="width:92px;color:var(--pink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r)}</span>
+        <div class="weak-bar-track"><div class="weak-bar-fill" style="width:${Math.round((c / maxCnt) * 100)}%"></div></div>
+        <span class="muted">${c}次</span>
+      </div>
+    `).join("") || `<div class="muted">尚未积累足够的提问记录。在黑板任意行尾/切缝/划词发问后，这里会自动统计你的高频薄弱点。</div>`;
+
+    document.getElementById("weakStatsBody").innerHTML = `
+      <div class="muted">本章已记录 <strong style="color:var(--cyan);">${ws.total}</strong> 次提问（最深追问 ${ws.maxDepth} 层）。同时已同步至总目录跨章薄弱点汇总。</div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">${barsHtml}</div>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:5px;max-height:180px;overflow-y:auto;">
+        ${(state.askLog || []).slice().reverse().slice(0, 12).map(it =>
+          `<div style="font-size:12px;border-left:2px solid var(--violet);padding:3px 8px;background:rgba(183,148,246,0.05);">
+            <span class="muted">[${escapeHtml(it.anchorKind)}·深${it.depth}层]</span> ${escapeHtml(it.label)}
+          </div>`
+        ).join("")}
+      </div>
+    `;
+    document.getElementById("weakPromptPreview").textContent = buildWeaknessPrompt();
+    const ansEl = document.getElementById("weakDiagResult");
+    ansEl.innerHTML = state.weakDiagAnswer
+      ? renderAtomicSequence(splitToAtomicLines(state.weakDiagAnswer, "weakdiag"), 0)
+      : `<div class="muted">点击「➔ 直接让 Gemini 诊断」后，AI 的诊断报告将在这里按原子行展开。</div>`;
+  }
+
+  function renderBasketDrawer() {
+    const items = collectBasketItems();
+    const checked = items.filter(it => !state.basketExcluded[it.id]);
+    document.getElementById("basketCount").textContent = `(已勾 ${checked.length}/${items.length})`;
+    document.getElementById("basketList").innerHTML = items.length ? items.map(it => `
+      <label class="basket-item">
+        <input type="checkbox" data-action="basket-chk" data-id="${escapeHtml(it.id)}" ${!state.basketExcluded[it.id] ? "checked" : ""} style="margin-top:3px;">
+        <div style="min-width:0;flex:1;"><strong>[${escapeHtml(it.id)}]</strong> ${renderRichText(it.title)}</div>
+      </label>
+    `).join("") : `<div class="muted">暂无主动记入篮的卡点（普通直问不会进这里，只有你点 <code>?</code> 才会收进来）。</div>`;
+    document.getElementById("promptPreview").textContent = buildPackPrompt();
+  }
+
+  function parseAndAutoInsert(rawText) {
+    const text = String(rawText || "").trim();
+    if (!text) return { count: 0, ids: [] };
+    ANCHOR_HEADER_RE.lastIndex = 0;
+    const marks = []; let m;
+    while ((m = ANCHOR_HEADER_RE.exec(text)) !== null) {
+      marks.push({ id: m[1].trim(), start: m.index, contentStart: m.index + m[0].length });
+    }
+    const ids = []; let lastAnchor = null;
+    if (marks.length) {
+      for (let i = 0; i < marks.length; i++) {
+        const end = i + 1 < marks.length ? marks[i + 1].start : text.length;
+        const body = text.slice(marks[i].contentStart, end).trim();
+        if (!body) continue;
+        const f = findBranchNode(marks[i].id);
+        if (f) {
+          const parsed = parseStructuredSections(body);
+          f.node.answer = parsed.main || body;
+          f.node.pending = false;
+          ids.push(marks[i].id);
+          lastAnchor = f.anchorId;
+        } else {
+          if (!state.branches[marks[i].id]) state.branches[marks[i].id] = [];
+          const parsed = parseStructuredSections(body);
+          state.branches[marks[i].id].push({
+            id: `${marks[i].id}-r${Date.now().toString(36).slice(-3)}`,
+            label: `AI 原位解答`, answer: parsed.main || body, nextQuestions: parsed.nextQuestions, siblingExams: parsed.siblingExams, drawSpec: parsed.drawSpec || "",
+            pending: false, collapsed: false, anchorId: marks[i].id, anchorKind: "line", contextSnippet: ""
+          });
+          ids.push(marks[i].id);
+          lastAnchor = marks[i].id;
+        }
+        if (state.statuses[marks[i].id] === "stuck") delete state.statuses[marks[i].id];
+      }
+    }
+    if (lastAnchor) {
+      state.activePath = [lastAnchor];
+      saveState(); renderBoard(true); renderBasketDrawer();
+    }
+    return { count: ids.length, ids };
+  }
+
+  async function createAndAsk(anchorId, anchorKind, label, contextSnippet, sourceLevel, mode, overridePrompt) {
+    if (!state.branches[anchorId]) state.branches[anchorId] = [];
+    const nid = `${anchorId}-q${Date.now().toString(36).slice(-3)}${Math.floor(Math.random() * 90 + 10)}`;
+    const node = { id: nid, label, answer: "", pending: true, collapsed: false, anchorId, anchorKind, contextSnippet: contextSnippet || "" };
+    state.branches[anchorId].push(node);
+    recordAskLog(node, (sourceLevel || 0) + 1);
+    activeComposer = null;
+    saveState();
+    openAnchorColumn(anchorId, sourceLevel);
+    await askNodeInPlace(node, mode || "auto", overridePrompt);
+  }
+
+  /* Free text selection popover */
+  const selPop = document.getElementById("selPopover");
+  function hideSelPop() { selPop.classList.remove("open"); }
+  document.addEventListener("mouseup", e => {
+    if (e.target.closest("#selPopover") || e.target.closest(".inline-composer")) return;
+    setTimeout(() => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed) { hideSelPop(); return; }
+      const txt = sel.toString().trim();
+      if (!txt || txt.length > 60) { hideSelPop(); return; }
+      const node = sel.anchorNode;
+      const lineEl = node ? (node.nodeType === 1 ? node : node.parentElement)?.closest(".atomic-line[data-line-id]") : null;
+      if (!lineEl) { hideSelPop(); return; }
+      const rect = sel.getRangeAt(0).getBoundingClientRect();
+      pendingSelection = { lineId: lineEl.dataset.lineId, level: Number(lineEl.dataset.colLevel || 0), snippet: txt };
+      selPop.style.left = Math.min(window.innerWidth - 190, Math.max(8, rect.left + rect.width * 0.5 - 70)) + "px";
+      selPop.style.top = Math.max(8, rect.top - 40) + "px";
+      selPop.classList.add("open");
+    }, 10);
+  });
+
+  document.getElementById("btnSelAsk").onclick = () => {
+    if (!pendingSelection) return;
+    const { lineId, level, snippet } = pendingSelection;
+    if (!state.highlights[lineId]) state.highlights[lineId] = [];
+    let hl = state.highlights[lineId].find(h => h.snippet === snippet);
+    if (!hl) { hl = { hlId: `hl:${lineId}::${Date.now().toString(36).slice(-3)}`, snippet }; state.highlights[lineId].push(hl); }
+    ANCHOR_META_MAP.set(hl.hlId, { label: snippet, kind: "highlight" });
+    pendingSelection = null; hideSelPop(); window.getSelection()?.removeAllRanges();
+    createAndAsk(hl.hlId, "highlight", `「${snippet}」这里是什么意思？`, `划词引用：${snippet}`, level, "auto");
+  };
+
+  /* Event delegation */
+  document.addEventListener("click", async e => {
+    const el = e.target.closest("[data-action]");
+    if (!el) return;
+    const act = el.dataset.action;
+
+    if (act === "toggle-problem") { state.problemCollapsed = !state.problemCollapsed; saveState(); renderBoard(false); return; }
+    if (act === "toggle-swap") { const b = document.getElementById("swapBox"); if (b) b.style.display = b.style.display === "none" ? "block" : "none"; return; }
+    if (act === "toggle-predict") { state.predictEnabled = !state.predictEnabled; saveState(); renderBoard(false); return; }
+    if (act === "toggle-draw") {
+      state.drawMode = !state.drawMode;
+      saveState();
+      renderBoard(false);
+      toast(state.drawMode ? "🎨 已开启画图模式：提问会自动附带参数化分步作图指令" : "已关闭画图模式");
+      return;
+    }
+    if (act === "toggle-fig-theme") { state.figDark = !state.figDark; saveState(); renderBoard(false); return; }
+    if (act === "toggle-fig-focus") { state.figFocusOn = !state.figFocusOn; saveState(); renderBoard(false); return; }
+    if (act === "pick-fig") {
+      const p = curProb();
+      activeFigState = { probId: p ? p.id : "", figId: el.dataset.figId, part: "", stateName: "" };
+      renderBoard(false); return;
+    }
+    if (act === "pick-fig-state") {
+      activeFigState.stateName = el.dataset.state || "";
+      hydrateDynamicVisuals();
+      return;
+    }
+    if (act === "zoom-fig") { openFigZoom(el.dataset.figId); return; }
+    if (act === "ask-draw-prob") {
+      const p = curProb(); if (!p) return;
+      state.drawMode = true;
+      await createAndAsk(`${p.id}::draw`, "draw", "这道题的图应该怎么一步步画出来？每一步画什么、为什么这样画？", `题干：${stripTexShort(p.title, 40)}`, 0, "auto");
+      return;
+    }
+    if (act === "prev-prob") { const i = PROBLEMS.findIndex(x => x.id === state.currentProbId); if (i > 0) switchProblem(PROBLEMS[i - 1].id); return; }
+    if (act === "next-prob") { const i = PROBLEMS.findIndex(x => x.id === state.currentProbId); if (i < PROBLEMS.length - 1) switchProblem(PROBLEMS[i + 1].id); return; }
+    if (act === "pick-prob") { document.getElementById("probDrawer").classList.remove("open"); switchProblem(el.dataset.probId); return; }
+    if (act === "open-prob-family") {
+      document.getElementById("probDrawer").classList.add("open");
+      renderProblemDrawer(el.dataset.famId);
+      return;
+    }
+    if (act === "toggle-fam") {
+      const fid = el.dataset.famId;
+      famCollapsed[fid] = !famCollapsed[fid];
+      renderProblemDrawer();
+      return;
+    }
+    if (act === "pt-mode") { ptMode = el.dataset.val || "all"; renderProblemDrawer(); return; }
+    if (act === "pt-sort") { ptSort = el.dataset.val || "prob"; renderProblemDrawer(); return; }
+    if (act === "jump-prob") { switchProblem(el.dataset.probId, Number(el.dataset.stepIdx || 0)); toast("已跳转到关联题目，点顶部「↩ 返回上一题」可秒回"); return; }
+    if (act === "jump-step") {
+      flashStepId = el.dataset.stepId;
+      renderBoard(false);
+      const t = document.getElementById("stepHead_" + flashStepId);
+      if (t) t.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => { flashStepId = null; document.querySelectorAll(".flash-step").forEach(x => x.classList.remove("flash-step")); }, 1800);
+      return;
+    }
+    if (act === "gen-siblings") {
+      const p = curProb(); if (!p) return;
+      await createAndAsk(`${p.id}::siblings`, "siblings", "逆推本题同级全部可能兄弟考题（四维逆推）", `种子题：${p.title}`, 0, "auto", buildSiblingExamPrompt(p));
+      return;
+    }
+    if (act === "ask-suggested") {
+      await createAndAsk(el.dataset.parentId, "suggested", el.dataset.q, "预判追问芯片触发", Number(el.dataset.level || 1), "auto");
+      return;
+    }
+    if (act === "status") {
+      e.stopPropagation();
+      const id = el.dataset.id, val = el.dataset.val;
+      if (state.statuses[id] === val) delete state.statuses[id]; else state.statuses[id] = val;
+      if (val === "stuck") delete state.basketExcluded[id];
+      saveState(); renderBoard(false); renderBasketDrawer(); return;
+    }
+    if (act === "toggle-stuck") {
+      e.stopPropagation();
+      const id = el.dataset.id;
+      if (state.statuses[id] === "stuck") delete state.statuses[id];
+      else { state.statuses[id] = "stuck"; delete state.basketExcluded[id]; toast("已记入提问篮"); }
+      saveState(); renderBoard(false); renderBasketDrawer(); return;
+    }
+    if (act === "open-anchor") { e.stopPropagation(); openAnchorColumn(el.dataset.anchor, el.dataset.level !== undefined ? Number(el.dataset.level) : undefined); return; }
+    if (act === "compose-line") {
+      e.stopPropagation();
+      const lineId = el.dataset.lineId;
+      activeComposer = { anchorId: lineId, anchorKind: "line", sourceLevel: Number(el.dataset.level || 0), afterElKey: lineId, contextSnippet: `针对此行：${stripTexShort(LINE_TEXT_MAP.get(lineId) || "", 40)}`, defaultLabel: "" };
+      renderBoard(false); return;
+    }
+    if (act === "compose-gap") {
+      e.stopPropagation();
+      const gapId = el.dataset.gapId;
+      activeComposer = {
+        anchorId: gapId, anchorKind: "gap", sourceLevel: Number(el.dataset.level || 0), afterElKey: gapId,
+        contextSnippet: `切缝：${stripTexShort(LINE_TEXT_MAP.get(el.dataset.prevId) || "", 26)} ⟶ ${stripTexShort(LINE_TEXT_MAP.get(el.dataset.nextId) || "", 26)}`,
+        defaultLabel: "上一行是怎么变到下一行的？"
+      };
+      renderBoard(false); return;
+    }
+    if (act === "compose-branch") {
+      e.stopPropagation();
+      activeComposer = { anchorId: el.dataset.id, anchorKind: "branch", sourceLevel: Number(el.dataset.level || 1), afterElKey: el.dataset.id, contextSnippet: "", defaultLabel: "" };
+      renderBoard(false); return;
+    }
+    if (act === "composer-cancel") { activeComposer = null; renderBoard(false); return; }
+    if (act === "composer-submit") {
+      if (!activeComposer) return;
+      const inp = document.getElementById("composerInput");
+      const label = (inp ? inp.value : "").trim() || activeComposer.defaultLabel || "请零跳步拆解这里";
+      await createAndAsk(activeComposer.anchorId, activeComposer.anchorKind, label, activeComposer.contextSnippet, activeComposer.sourceLevel, el.dataset.mode);
+      return;
+    }
+    if (act === "col-add-q") {
+      const lvl = Number(el.dataset.level), aid = el.dataset.anchorId;
+      const inp = document.getElementById(`colAddInput_${lvl}`);
+      const txt = (inp ? inp.value : "").trim();
+      if (!txt) { toast("先写下你的疑问"); return; }
+      inp.value = "";
+      await createAndAsk(aid, "col", txt, "", lvl - 1, "auto");
+      return;
+    }
+    if (act === "retry-node") { const f = findBranchNode(el.dataset.id); if (f) await askNodeInPlace(f.node, "auto"); return; }
+    if (act === "copy-node-prompt") { const f = findBranchNode(el.dataset.id); if (f) { toast(await copyText(buildSinglePrompt(f.node)) ? "✅ 已复制提示词" : "复制失败"); } return; }
+    if (act === "toggle-branch") { const f = findBranchNode(el.dataset.id); if (f) { f.node.collapsed = !f.node.collapsed; saveState(); renderBoard(false); } return; }
+    if (act === "collapse-col") { const lvl = Number(el.dataset.level || 1); state.activePath = state.activePath.slice(0, Math.max(0, lvl - 1)); saveState(); renderBoard(false); return; }
+    if (act === "crumb-idx") {
+      const idx = Number(el.dataset.idx);
+      const sc = document.getElementById("boardScroll");
+      if (idx < 0) sc.scrollTo({ left: 0, behavior: "smooth" });
+      else { const col = document.getElementById(`col_${idx + 1}`); if (col) sc.scrollTo({ left: Math.max(0, col.offsetLeft - (state.pinned ? 436 : 16)), behavior: "smooth" }); }
+      return;
+    }
+    if (act === "del-node") {
+      e.stopPropagation();
+      const f = findBranchNode(el.dataset.id);
+      if (f) { f.list.splice(f.idx, 1); const pi = state.activePath.indexOf(el.dataset.id); if (pi >= 0) state.activePath = state.activePath.slice(0, pi); delete state.statuses[el.dataset.id]; saveState(); renderBoard(false); }
+      return;
+    }
+    if (act === "open-cs") { document.getElementById("cheatDrawer").classList.add("open"); renderCheatSheet(el.dataset.cs); return; }
+  });
+
+  document.addEventListener("keydown", async e => {
+    if (e.key === "Enter" && e.target.id === "composerInput") {
+      e.preventDefault();
+      if (!activeComposer) return;
+      const label = e.target.value.trim() || activeComposer.defaultLabel || "请零跳步拆解这里";
+      await createAndAsk(activeComposer.anchorId, activeComposer.anchorKind, label, activeComposer.contextSnippet, activeComposer.sourceLevel, "auto");
+    }
+    if (e.key === "Enter" && e.target.classList && e.target.classList.contains("col-add-input")) {
+      e.preventDefault();
+      const btn = document.querySelector(`button[data-action="col-add-q"][data-level="${e.target.dataset.level}"]`);
+      if (btn) btn.click();
+    }
+    if (e.key === "Escape" && activeComposer) { activeComposer = null; renderBoard(false); }
+  });
+
+  document.addEventListener("change", e => {
+    const chk = e.target.closest("[data-action='basket-chk']");
+    if (chk) { if (chk.checked) delete state.basketExcluded[chk.dataset.id]; else state.basketExcluded[chk.dataset.id] = true; saveState(); renderBasketDrawer(); }
+  });
+
+  // Topbar bindings
+  document.getElementById("btnProbs").onclick = () => { renderProblemDrawer(); document.getElementById("probDrawer").classList.add("open"); };
+  document.getElementById("btnCloseProb").onclick = () => document.getElementById("probDrawer").classList.remove("open");
+  document.getElementById("probDrawer").onclick = e => { if (e.target.id === "probDrawer") e.target.classList.remove("open"); };
+  document.getElementById("probSearchInput").oninput = () => renderProblemDrawer();
+  const btnToggleAllFam = document.getElementById("btnToggleAllFam");
+  if (btnToggleAllFam) {
+    btnToggleAllFam.onclick = () => {
+      const allOpen = FAMILIES.length > 0 && FAMILIES.every(f => !famCollapsed[f.id]);
+      FAMILIES.forEach(f => { famCollapsed[f.id] = allOpen; });
+      renderProblemDrawer();
+    };
+  }
+  document.getElementById("btnBackProb").onclick = () => {
+    const prev = state.probHistory.pop();
+    if (prev) switchProblem(prev.probId, -1, false);
+  };
+  document.getElementById("btnPredict").onclick = () => { state.predictEnabled = !state.predictEnabled; saveState(); renderHeader(); toast(state.predictEnabled ? "🔮 已开启：提问将自动附带预判追问 + 同级兄弟题" : "已关闭预判+逆推"); };
+  document.getElementById("btnPin").onclick = () => { state.pinned = !state.pinned; saveState(); renderBoard(false); };
+  document.getElementById("btnOnlyMain").onclick = () => {
+    if (!state.onlyMain) { state.lastActivePath = [...state.activePath]; state.activePath = []; state.onlyMain = true; }
+    else { state.activePath = state.lastActivePath && state.lastActivePath.length ? [...state.lastActivePath] : []; state.onlyMain = false; }
+    saveState(); renderBoard(false);
+  };
+  document.getElementById("btnCheat").onclick = () => { renderCheatSheet(null); document.getElementById("cheatDrawer").classList.add("open"); };
+  document.getElementById("btnCloseCheat").onclick = () => document.getElementById("cheatDrawer").classList.remove("open");
+  document.getElementById("cheatDrawer").onclick = e => { if (e.target.id === "cheatDrawer") e.target.classList.remove("open"); };
+
+  document.getElementById("btnWeak").onclick = () => { renderWeakDrawer(); document.getElementById("weakDrawer").classList.add("open"); };
+  document.getElementById("btnCloseWeak").onclick = () => document.getElementById("weakDrawer").classList.remove("open");
+  document.getElementById("weakDrawer").onclick = e => { if (e.target.id === "weakDrawer") e.target.classList.remove("open"); };
+  document.getElementById("btnCopyWeakPrompt").onclick = async () => {
+    showStatus("weakStatus", await copyText(buildWeaknessPrompt()) ? "✅ 已复制薄弱点诊断提示词！" : "复制失败", "ok");
+  };
+  document.getElementById("btnAskWeakGemini").onclick = async () => {
+    const mode = preferredDirectMode();
+    if (mode === "none") { showStatus("weakStatus", "请先连上网页版插件或在「🔑 API」填 Key，或直接点复制。", "warn"); return; }
+    showStatus("weakStatus", "⏳ 正在请 Gemini 诊断你的薄弱点…", "ok");
+    try {
+      const ans = mode === "web"
+        ? await askGeminiWeb(buildWeaknessPrompt(), msg => showStatus("weakStatus", msg, "ok"))
+        : await callGeminiApi(buildWeaknessPrompt());
+      state.weakDiagAnswer = ans; saveState(); renderWeakDrawer();
+      showStatus("weakStatus", "✅ 薄弱点诊断已生成！", "ok");
+    } catch (err) {
+      showStatus("weakStatus", "⚠️ 诊断失败：" + err.message, "err");
+    }
+  };
+
+  document.getElementById("btnBasket").onclick = () => { renderBasketDrawer(); document.getElementById("basketDrawer").classList.add("open"); };
+  document.getElementById("btnCloseBasket").onclick = () => document.getElementById("basketDrawer").classList.remove("open");
+  document.getElementById("basketDrawer").onclick = e => { if (e.target.id === "basketDrawer") e.target.classList.remove("open"); };
+  document.getElementById("btnCopyPrompt").onclick = async () => showStatus("basketStatus", await copyText(buildPackPrompt()) ? "✅ 已复制锚点提示词！" : "复制失败", "ok");
+  document.getElementById("btnAutoInsert").onclick = () => {
+    const res = parseAndAutoInsert(document.getElementById("pasteReplyInput").value);
+    showStatus("pasteStatus", res.count ? `✅ 已按锚点回插 ${res.count} 段` : "未匹配到锚点", res.count ? "ok" : "warn");
+  };
+
+  document.getElementById("btnBridge").onclick = () => { pingBridge(); updateBridgeUI(); document.getElementById("bridgeModal").classList.add("open"); };
+  document.getElementById("btnCloseBridge").onclick = () => document.getElementById("bridgeModal").classList.remove("open");
+  document.getElementById("bridgeModal").onclick = e => { if (e.target.id === "bridgeModal") e.target.classList.remove("open"); };
+  document.getElementById("btnPingBridge").onclick = () => { pingBridge(); setTimeout(updateBridgeUI, 350); toast("已重发检测信号"); };
+
+  document.getElementById("btnApi").onclick = () => {
+    document.getElementById("apiKeyInput").value = localStorage.getItem(API_KEY_STORE) || "";
+    document.getElementById("apiModelSelect").value = localStorage.getItem(API_MODEL_STORE) || "gemini-2.5-flash";
+    document.getElementById("apiModal").classList.add("open");
+  };
+  document.getElementById("btnCloseApi").onclick = () => document.getElementById("apiModal").classList.remove("open");
+  document.getElementById("apiModal").onclick = e => { if (e.target.id === "apiModal") e.target.classList.remove("open"); };
+  const btnCloseFigZoom = document.getElementById("btnCloseFigZoom");
+  if (btnCloseFigZoom) btnCloseFigZoom.onclick = () => document.getElementById("figZoomModal").classList.remove("open");
+  const figZoomModal = document.getElementById("figZoomModal");
+  if (figZoomModal) figZoomModal.onclick = e => { if (e.target.id === "figZoomModal") e.target.classList.remove("open"); };
+  const btnFigZoomTheme = document.getElementById("btnFigZoomTheme");
+  if (btnFigZoomTheme) btnFigZoomTheme.onclick = () => {
+    if (zoomState.mode !== "fig") return;
+    state.figDark = !state.figDark; saveState();
+    const stg = document.getElementById("figZoomStage");
+    if (stg) stg.className = `fig-zoom-stage ${state.figDark ? "is-dark" : ""}`;
+    renderBoard(false);
+  };
+  const btnFigZoomOut = document.getElementById("btnFigZoomOut");
+  if (btnFigZoomOut) btnFigZoomOut.onclick = () => { zoomState.scale = Math.max(80, zoomState.scale - 20); applyZoomScale(); };
+  const btnFigZoomIn = document.getElementById("btnFigZoomIn");
+  if (btnFigZoomIn) btnFigZoomIn.onclick = () => { zoomState.scale = Math.min(220, zoomState.scale + 20); applyZoomScale(); };
+  document.getElementById("btnSaveApi").onclick = () => {
+    const k = document.getElementById("apiKeyInput").value.trim();
+    if (k) localStorage.setItem(API_KEY_STORE, k); else localStorage.removeItem(API_KEY_STORE);
+    localStorage.setItem(API_MODEL_STORE, document.getElementById("apiModelSelect").value);
+    showStatus("apiStatus", k ? "✅ 已保存到本机浏览器。" : "已清空密钥。", "ok");
+  };
+
+  document.getElementById("btnReset").onclick = () => {
+    if (!confirm("重置本章黑板的全部提问、划词与薄弱点记录吗？")) return;
+    state = defaultState(); activeComposer = null; nodeLiveStatus.clear(); saveState(); renderBoard(false); toast("已重置");
+  };
+
+  const boardScroll = document.getElementById("boardScroll");
+  boardScroll.addEventListener("wheel", e => { if (e.shiftKey && Math.abs(e.deltaY) > 0) { boardScroll.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+  boardScroll.addEventListener("scroll", () => { hideSelPop(); scheduleConnectors(); }, { passive: true });
+  document.getElementById("boardTrack").addEventListener("scroll", () => { hideSelPop(); scheduleConnectors(); }, { capture: true, passive: true });
+  window.addEventListener("resize", scheduleConnectors);
+
+  // Initial paint
+  renderBoard(false);
+  updateBridgeUI();
+  pingBridge();
+  setTimeout(pingBridge, 500);
+})();
