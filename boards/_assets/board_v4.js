@@ -26,13 +26,12 @@
   const SVG_MAP = DATA.svgs || {};
   const IS_VISUAL_SUBJECT = ["应用光学", "模拟电子技术基础"].includes(DATA.subject);
 
-  // V4.2 zoom modal & exam_predict problem_types drawer state
+  // V4.2 zoom modal & decoupled 考点题池 / 卷面形式 drawer state
   let zoomState = { mode: "fig", figId: "", spec: null, scale: 100 };
   let ptMode = "all";
-  let ptSort = FAMILIES.some(x => x.star && x.star.stars > 0)
-    ? "star"
-    : (FAMILIES.some(x => x.key_count > 0) ? "priority" : "prob");
+  let ptSort = "t14";
   const famCollapsed = {};
+  const famFormFilter = {}; // famId -> "" | "选择" | "填空" | "判断" | "简答" | "作图" | "综合计算"
   let famInitForProb = "";
 
   // Build fast concept keyword list from chapter K/Q titles + high-signal STEM terms
@@ -1375,6 +1374,40 @@
   /* ---------------------------------------------------------------
    * Drawers: Problem switcher, Cheat sheet, Weakness diagnosis, Basket, API, Bridge
    * --------------------------------------------------------------- */
+  function detectPaperForm(p) {
+    const tags = Array.isArray(p.tags) ? p.tags.join(" ") : "";
+    const txt = `${tags} ${p.title || ""}`;
+    if (/作图|画图|光路图|波形图|画波形/.test(txt)) return "作图";
+    if (/判断/.test(txt)) return "判断";
+    if (/选择|单选|多选/.test(txt)) return "选择";
+    if (/填空/.test(txt)) return "填空";
+    if (/简答|思考|论述|概念|问答|辨析/.test(txt)) return "简答";
+    return "综合计算";
+  }
+
+  function famReuseCount(f) {
+    const kset = new Set(f.k_codes || []);
+    if (!kset.size) return 0;
+    const myOrder = Number.isFinite(f.orig_order) ? f.orig_order : 0;
+    let cnt = 0;
+    for (const o of FAMILIES) {
+      if ((Number.isFinite(o.orig_order) ? o.orig_order : 0) <= myOrder) continue;
+      if ((o.k_codes || []).some(k => kset.has(k))) cnt += 1;
+    }
+    return cnt;
+  }
+
+  function famT14Tier(f) {
+    const hasT2 = (f.hw_count || 0) > 0 || (f.key_count || 0) > 0;
+    const hasT3 = (f.exam_count || 0) > 0;
+    if (hasT2 && hasT3) return { rank: 0, label: "已证实·T2+T3" };
+    if (hasT2 && !hasT3) return { rank: 1, label: "真·高危·T2有/T3无" };
+    if (!hasT2 && hasT3) return { rank: 2, label: "已证实·仅T3" };
+    return { rank: 3, label: "T4练习/待核" };
+  }
+
+  const PAPER_FORM_ORDER = ["选择", "填空", "判断", "简答", "作图", "综合计算"];
+
   function renderProblemDrawer(focusFamId) {
     const q = (document.getElementById("probSearchInput").value || "").trim().toLowerCase();
     const cur = curProb();
@@ -1386,24 +1419,13 @@
     if (focusFamId) famCollapsed[focusFamId] = false;
 
     const modes = [
-      ["all", "全部题型"],
-      ...(FAMILIES.some(x => x.key_count > 0) ? [["core_overlap", "含重中之重原题"]] : []),
-      ["hot", "支持度较高（≥70）"],
-      ["reuse_hi", "🔁 多考点综合(≥65)"],
-      ["flex_hi", "🔴 高变形灵活度"],
-      ["math_risk", "🧮 含高数/三角二级结论"],
-      ["calc", "📐 计算大题向"],
-      ["obj", "📝 选填客观向"],
-      ["short", "✍️ 简答/思考向"],
-      ["draw", "📊 作图/波形向"]
+      ["all", "全部考点题池"],
+      ...(FAMILIES.some(x => x.key_count > 0) ? [["core_overlap", "含重点原题"]] : []),
+      ["math_risk", "🧮 含高数/三角二级结论"]
     ];
     const sorts = [
-      ...(FAMILIES.some(x => x.star && x.star.stars > 0) ? [["star", "按星级"]] : []),
-      ...(FAMILIES.some(x => x.key_count > 0) ? [["priority", "按重点原题数"]] : []),
-      ["prob", "按证据支持度"],
+      ["t14", "按 T1-T4 优先级"],
       ["reuse", "按复用度"],
-      ["flex", "按变形灵活度"],
-      ["hw", "按作业+真题密度"],
       ["orig", "按原章节顺序"]
     ];
 
@@ -1425,46 +1447,45 @@
       const matchedProbs = !q || qMatchFam
         ? probs
         : probs.filter(p => `${p.title} ${p.stem} ${(p.k_codes || []).join(" ")} ${(p.tags || []).join(" ")}`.toLowerCase().includes(q));
-      return { f, matchedProbs, qMatchFam };
+      return { f, matchedProbs, qMatchFam, reuseCnt: famReuseCount(f), t14: famT14Tier(f) };
     }).filter(({ f, matchedProbs }) => {
       if (!matchedProbs.length) return false;
-      const qt = f.qtype_share || {};
       if (ptMode === "core_overlap" && !(f.key_count > 0)) return false;
-      if (ptMode === "hot" && !(f.support_score >= 70)) return false;
-      if (ptMode === "reuse_hi" && !(((f.reuse && f.reuse.score) || 0) >= 65)) return false;
-      if (ptMode === "flex_hi" && !((f.flex && f.flex.level) === "high")) return false;
       if (ptMode === "math_risk" && !(f.math_risks && f.math_risks.length > 0)) return false;
-      if (ptMode === "calc" && !((qt.calc || 0) >= 40)) return false;
-      if (ptMode === "obj" && !((qt.obj || 0) >= 35)) return false;
-      if (ptMode === "short" && !((qt.short || 0) >= 25)) return false;
-      if (ptMode === "draw" && !((qt.draw || 0) >= 20)) return false;
       return true;
     });
 
     list.sort((a, b) => {
-      const fa = a.f, fb = b.f;
-      if (ptSort === "star") return ((fb.star && fb.star.score) || 0) - ((fa.star && fa.star.score) || 0) || fb.real_count - fa.real_count || fa.orig_order - fb.orig_order;
-      if (ptSort === "priority") return (fb.key_count || 0) - (fa.key_count || 0) || ((fb.reuse && fb.reuse.score) || 0) - ((fa.reuse && fa.reuse.score) || 0);
-      if (ptSort === "reuse") return ((fb.reuse && fb.reuse.score) || 0) - ((fa.reuse && fa.reuse.score) || 0) || fb.support_score - fa.support_score;
-      if (ptSort === "flex") return ((fb.flex && fb.flex.score) || 0) - ((fa.flex && fa.flex.score) || 0) || fb.support_score - fa.support_score;
-      if (ptSort === "hw") return ((fb.hw_count || 0) + (fb.exam_count || 0)) - ((fa.hw_count || 0) + (fa.exam_count || 0)) || fb.support_score - fa.support_score;
-      if (ptSort === "orig") return fa.orig_order - fb.orig_order;
-      return (fb.support_score || 0) - (fa.support_score || 0) || fb.real_count - fa.real_count;
+      if (ptSort === "reuse") return b.reuseCnt - a.reuseCnt || a.t14.rank - b.t14.rank || a.f.orig_order - b.f.orig_order;
+      if (ptSort === "orig") return a.f.orig_order - b.f.orig_order;
+      return a.t14.rank - b.t14.rank || (b.f.hw_count + b.f.exam_count) - (a.f.hw_count + a.f.exam_count) || b.reuseCnt - a.reuseCnt || a.f.orig_order - b.f.orig_order;
     });
 
     const totalShownProbs = list.reduce((s, it) => s + it.matchedProbs.length, 0);
     const sumEl = document.getElementById("ptSummary");
     if (sumEl) {
-      sumEl.textContent = `当前显示 ${list.length} / ${FAMILIES.length} 个题型家族 · 共 ${totalShownProbs} / ${PROBLEMS.length} 道题 · 本班出题概率待估`;
+      sumEl.textContent = `当前显示 ${list.length} / ${FAMILIES.length} 个考点题池 · 共 ${totalShownProbs} / ${PROBLEMS.length} 道题（点开题池可按卷面形式筛选）`;
     }
 
     const body = document.getElementById("probListBody");
-    body.innerHTML = list.map(({ f, matchedProbs }) => {
+    body.innerHTML = list.map(({ f, matchedProbs, reuseCnt, t14 }) => {
       const hasCur = matchedProbs.some(p => p.id === state.currentProbId);
       const isCollapsed = activeFilterOrSearch ? false : !!famCollapsed[f.id];
-      const starsN = (f.star && f.star.stars) || 0;
-      const starStr = starsN > 0 ? `${"★".repeat(starsN)}${"☆".repeat(Math.max(0, 4 - starsN))} ${escapeHtml((f.star && f.star.label) || "")}` : "";
       const riskN = (f.math_risks || []).length;
+      const formCounts = {};
+      matchedProbs.forEach(p => {
+        const fm = detectPaperForm(p);
+        formCounts[fm] = (formCounts[fm] || 0) + 1;
+      });
+      const activeForm = famFormFilter[f.id] || "";
+      const visibleProbs = activeForm && formCounts[activeForm]
+        ? matchedProbs.filter(p => detectPaperForm(p) === activeForm)
+        : matchedProbs;
+      const formBarHtml = PAPER_FORM_ORDER
+        .filter(fm => formCounts[fm] > 0)
+        .map(fm => `<button class="form-chip ${activeForm === fm ? "on" : ""}" type="button" data-action="fam-form" data-fam-id="${escapeHtml(f.id)}" data-form="${fm}" title="点击只看「${fm}」，再点恢复全部">${fm} ${formCounts[fm]}</button>`)
+        .join("");
+
       return `
         <div class="fam-group ${hasCur ? "has-active" : ""} ${isCollapsed ? "collapsed" : ""}" data-fam-id="${escapeHtml(f.id)}">
           <div class="fam-head" data-action="toggle-fam" data-fam-id="${escapeHtml(f.id)}">
@@ -1473,26 +1494,24 @@
               <span class="muted" style="flex:0 0 auto;">${matchedProbs.length} 题</span>
             </div>
             <div class="fam-metrics">
-              ${starStr ? `<span class="fam-chip star" title="${escapeHtml((f.star && f.star.tip) || "")}">${starStr}</span>` : ""}
-              ${Number.isFinite(f.support_score) ? `<span class="fam-chip prob">支持度 ${Math.round(f.support_score)}/100</span>` : ""}
-              <span class="fam-chip">${escapeHtml(f.topic_audit || "题域待核")}</span>
-              ${(f.reuse && f.reuse.score > 0) ? `<span class="fam-chip reuse">复用 ${f.reuse.score}</span>` : ""}
-              ${(f.flex && f.flex.score > 0) ? `<span class="fam-chip">灵活 ${f.flex.score}</span>` : ""}
+              <span class="fam-chip ${t14.rank === 0 ? "prob" : (t14.rank === 1 ? "star" : "")}">${escapeHtml(t14.label)}</span>
+              ${reuseCnt > 0 ? `<span class="fam-chip reuse">被 ${reuseCnt} 个后续题池复用</span>` : ""}
               ${(f.hw_count || f.exam_count) ? `<span class="fam-chip">作业 ${f.hw_count} / 真题 ${f.exam_count}</span>` : ""}
               ${riskN ? `<span class="fam-chip risk">二级结论 ${riskN}</span>` : ""}
             </div>
           </div>
           <div class="fam-probs">
-            ${matchedProbs.map((p, i) => `
+            ${formBarHtml ? `<div class="fam-form-bar"><span class="muted" style="font-size:10.5px;">卷面形式：</span>${formBarHtml}</div>` : ""}
+            ${visibleProbs.map((p, i) => `
               <div class="prob-list-item ${p.id === state.currentProbId ? "active" : ""}" data-action="pick-prob" data-prob-id="${escapeHtml(p.id)}">
-                <div style="font-weight:600;color:var(--ivory);">${i + 1}. ${escapeHtml(p.title)}</div>
+                <div style="font-weight:600;color:var(--ivory);">${i + 1}. ${escapeHtml(p.title)} <span class="muted" style="font-weight:400;font-size:10.5px;">[${detectPaperForm(p)}]</span></div>
                 <div class="muted" style="margin-top:2px;">${(p.k_codes || []).slice(0, 4).join(" · ")}${p.tags && p.tags.length ? " | " + p.tags.slice(0, 2).join(" ") : ""}</div>
               </div>
             `).join("")}
           </div>
         </div>
       `;
-    }).join("") || `<div class="muted" style="padding:14px;">当前筛选条件下无匹配题型家族或习题，点「全部题型」恢复。</div>`;
+    }).join("") || `<div class="muted" style="padding:14px;">当前筛选条件下无匹配考点题池或习题，点「全部考点题池」恢复。</div>`;
 
     const tgBtn = document.getElementById("btnToggleAllFam");
     if (tgBtn) {
@@ -1696,8 +1715,15 @@
       renderProblemDrawer();
       return;
     }
+    if (act === "fam-form") {
+      const fid = el.dataset.famId;
+      const fm = el.dataset.form || "";
+      famFormFilter[fid] = famFormFilter[fid] === fm ? "" : fm;
+      renderProblemDrawer(fid);
+      return;
+    }
     if (act === "pt-mode") { ptMode = el.dataset.val || "all"; renderProblemDrawer(); return; }
-    if (act === "pt-sort") { ptSort = el.dataset.val || "prob"; renderProblemDrawer(); return; }
+    if (act === "pt-sort") { ptSort = el.dataset.val || "t14"; renderProblemDrawer(); return; }
     if (act === "jump-prob") { switchProblem(el.dataset.probId, Number(el.dataset.stepIdx || 0)); toast("已跳转到关联题目，点顶部「↩ 返回上一题」可秒回"); return; }
     if (act === "jump-step") {
       flashStepId = el.dataset.stepId;
