@@ -1030,11 +1030,12 @@
         <div class="col-body" id="colBody_0">
           <div class="problem-blk">
             <div class="prob-meta-row">
-              ${p.family && FAM_MAP.has(p.family) ? `<button class="tag-mini fam-tag" type="button" data-action="open-prob-family" data-fam-id="${escapeHtml(p.family)}" title="点击在题型家族抽屉中定位本家族">📂 ${escapeHtml(stripTexShort(FAM_MAP.get(p.family).name, 16))}</button>` : ""}
+              ${p.family && FAM_MAP.has(p.family) ? `<button class="tag-mini fam-tag" type="button" data-action="open-prob-family" data-fam-id="${escapeHtml(p.family)}" title="点击在考点题池抽屉中定位本池">📂 ${escapeHtml(stripTexShort(FAM_MAP.get(p.family).name, 16))}</button>` : ""}
               ${p.star_label ? `<span class="tag-mini star">${escapeHtml(p.star_label)}</span>` : ""}
-              ${(p.tags || []).slice(0, 3).map(t => `<span class="tag-mini hw">${escapeHtml(t)}</span>`).join("")}
+              ${renderPrioritySourceTags(p)}
               ${kBadges}
             </div>
+            ${renderPrereqBasicBar(p)}
             <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;cursor:pointer;" data-action="toggle-problem">
               <h2 class="prob-title">${renderRichText(p.title)}</h2>
               <span class="muted">${state.problemCollapsed ? "▸" : "▾"}</span>
@@ -1461,6 +1462,109 @@
     return "";
   }
 
+  function cleanPriorityTags(p) {
+    const title = String(p.title || "");
+    const raw = Array.isArray(p.tags) ? p.tags : [];
+    const hasEx = /例/.test(title);
+    const hasHw = /习题/.test(title);
+    const out = [];
+    const seen = new Set();
+    for (const t0 of raw) {
+      const t = String(t0 || "").trim();
+      if (!t || t === "计算题" || t === "综合计算") continue;
+      if (hasEx && t === "教材例题") continue;
+      if (hasHw && t === "课本习题") continue;
+      if (/^作业$/.test(t) || t === "作业/PPT母题变式") {
+        if (!seen.has("作业") && /^作业$/.test(t)) { out.push({ label: "作业", cls: "src-hw" }); seen.add("作业"); }
+        continue;
+      }
+      if (/历年真题|真题克隆|外校参考卷/.test(t) || t === "真题") {
+        if (!seen.has("真题")) { out.push({ label: "真题", cls: "src-exam" }); seen.add("真题"); }
+        continue;
+      }
+      if (/课堂例题|^PPT/.test(t)) {
+        if (!seen.has("PPT例题")) { out.push({ label: "PPT例题", cls: "src-ppt" }); seen.add("PPT例题"); }
+        continue;
+      }
+      if (/^(选择题|填空题|判断题|简答题|证明题|作图题|思考题|变形变式|网课|网课变形|外校同家族)/.test(t)) continue;
+      if (!seen.has(t) && out.length < 3) { out.push({ label: t, cls: "" }); seen.add(t); }
+    }
+    return out;
+  }
+
+  function renderPrioritySourceTags(p) {
+    return cleanPriorityTags(p).map(t => `<span class="tag-mini ${t.cls || "hw"}">${escapeHtml(t.label)}</span>`).join("");
+  }
+
+  function computePoolProfile(f, matchedProbs, formCounts, reuseCnt) {
+    const nm = String(f.name || "");
+    const sliceHint = poolSliceHint(f, formCounts);
+    const proofHint = poolProofHint(f, formCounts);
+    const isBasicOp = /复数|代数|坐标变换|常矢量|梯度|散度|旋度|方向导数|通量|环流|幂级数|泰勒|收敛|奇点|留数计算|基本初等|拉氏变换|三大性质|傅里叶级数|奇延拓|偶延拓|延拓|δ|常点|递推|微元|库仑|点电荷|欧姆|电阻|电容|高斯公式|牛顿公式|单球面|单系统|半导体|直流模型|偏置|组态|频率响应/.test(nm);
+    const isBasic = reuseCnt >= 2 || isBasicOp;
+    const isObj = (formCounts["选择"] || 0) > 0 || (formCounts["填空"] || 0) > 0 || !!sliceHint;
+    const isProof = (formCounts["简答"] || 0) > 0 || (formCounts["证明"] || 0) > 0 || !!proofHint;
+    const isMajorPattern = /边值|定解|波动|热传导|输运|拉普拉斯|亥姆霍兹|围线|广义积分|约当|小半圆|微分方程|方程组|圆膜|球域|勒让德|贝塞尔|镜像|分离|法拉第|麦克斯韦|边界条件|坡印廷|趋肤|反射|极化|厚透镜|望远镜|显微镜|光阑|共轴|负反馈|反馈|振荡|比较|稳压|整流|功放|OCL|OTL|运算|滤波|安培环路|毕奥|电磁感应|薛定谔|洛伦兹|相对论/.test(nm);
+    const isMajor = (formCounts["综合计算"] || 0) >= 2 && (isMajorPattern || (f.exam_count || 0) > 0 || (f.hw_count || 0) > 0 || !isBasic);
+
+    const roles = [];
+    if (isBasic) roles.push({ label: "基本功", cls: "role-basic" });
+    if (isMajor) roles.push({ label: "独立大题", cls: "role-major" });
+    if (isObj) roles.push({ label: "可出选填", cls: "role-obj" });
+    if (isProof) roles.push({ label: "简答/证明", cls: "role-proof" });
+    if (!roles.length) roles.push({ label: "基本功", cls: "role-basic" });
+
+    let style = "";
+    if (isBasic && isObj && !isMajor) style = sliceHint ? `多作为大题第 1 步出现，也常单独出选填（${sliceHint}）` : "多作为大题前置步骤出现，也常直接考选择或填空";
+    else if (isBasic && isMajor && isObj) style = sliceHint ? `既是后续大题基本功，也可独立出大题或截断考选填（${sliceHint}）` : "既是后续题池基本功，也可独立出大题或考选填";
+    else if (isMajor && isObj) style = sliceHint ? `通常独立出计算大题，也常截断考一步选填（${sliceHint}）` : "通常独立出计算大题，卷面也有选填考法";
+    else if (isMajor && isProof) style = proofHint ? `通常出计算大题，且${proofHint}` : "通常独立出计算大题，也可能考物理意义简答或证明";
+    else if (isMajor) style = "通常独立出计算大题，需写全推导步骤与边界/单位";
+    else if (isProof && isObj) style = "常考选择/填空概念辨析，或简答/定理证明";
+    else if (isProof) style = proofHint ? `${proofHint}` : "常考定理推导、物理意义或定性解释";
+    else if (isBasic) style = "底层算子/前置工具，多作为后续大题的关键步骤复用";
+    else style = "常以选填或单步小题形式直接考查";
+
+    return { roles, isBasic, isMajor, isObj, isProof, style, sliceHint, proofHint };
+  }
+
+  function findPrereqBasicPools(p) {
+    if (!p || !p.family || !FAM_MAP.has(p.family)) return [];
+    const myFam = FAM_MAP.get(p.family);
+    const myProbs = (myFam.prob_ids || []).map(pid => PROB_MAP.get(pid)).filter(Boolean);
+    const myFc = {};
+    myProbs.forEach(x => { const fm = detectPaperForm(x); myFc[fm] = (myFc[fm] || 0) + 1; });
+    const myProf = computePoolProfile(myFam, myProbs, myFc, famReuseCount(myFam));
+    if (!myProf.isMajor) return [];
+
+    const myK = new Set([...(p.k_codes || []), ...(myFam.k_codes || [])]);
+    const myOrder = Number.isFinite(myFam.orig_order) ? myFam.orig_order : 999;
+    const out = [];
+    for (const o of FAMILIES) {
+      if (o.id === myFam.id) continue;
+      if ((Number.isFinite(o.orig_order) ? o.orig_order : 999) >= myOrder) continue;
+      const ov = (o.k_codes || []).filter(k => myK.has(k)).length;
+      if (!ov) continue;
+      const oProbs = (o.prob_ids || []).map(pid => PROB_MAP.get(pid)).filter(Boolean);
+      const oFc = {};
+      oProbs.forEach(x => { const fm = detectPaperForm(x); oFc[fm] = (oFc[fm] || 0) + 1; });
+      const oReuse = famReuseCount(o);
+      const oProf = computePoolProfile(o, oProbs, oFc, oReuse);
+      if (oProf.isBasic) out.push({ fam: o, ov, oReuse });
+    }
+    out.sort((a, b) => b.ov - a.ov || b.oReuse - a.oReuse);
+    return out.slice(0, 2);
+  }
+
+  function renderPrereqBasicBar(p) {
+    const pre = findPrereqBasicPools(p);
+    if (!pre.length) return "";
+    const links = pre.map(({ fam }) =>
+      `<button class="prereq-link" type="button" data-action="open-prob-family" data-fam-id="${escapeHtml(fam.id)}" title="点击展开该前置基本功池快练">${escapeHtml(stripTexShort(fam.name, 20))}</button>`
+    ).join("、");
+    return `<div class="prereq-bar">前置基本功：${links}</div>`;
+  }
+
   function renderProblemDrawer(focusFamId) {
     const q = (document.getElementById("probSearchInput").value || "").trim().toLowerCase();
     const cur = curProb();
@@ -1473,6 +1577,7 @@
 
     const modes = [
       ["all", "全部考点题池"],
+      ["basic_reuse", "基本功（按复用度）"],
       ...(FAMILIES.some(x => x.key_count > 0) ? [["core_overlap", "含重点原题"]] : []),
       ["math_risk", "🧮 含高数/三角二级结论"]
     ];
@@ -1500,16 +1605,24 @@
       const matchedProbs = !q || qMatchFam
         ? probs
         : probs.filter(p => `${p.title} ${p.stem} ${(p.k_codes || []).join(" ")} ${(p.tags || []).join(" ")}`.toLowerCase().includes(q));
-      return { f, matchedProbs, qMatchFam, reuseCnt: famReuseCount(f), t14: famT14Tier(f) };
-    }).filter(({ f, matchedProbs }) => {
+      const formCounts = {};
+      matchedProbs.forEach(p => {
+        const fm = detectPaperForm(p);
+        formCounts[fm] = (formCounts[fm] || 0) + 1;
+      });
+      const reuseCnt = famReuseCount(f);
+      const prof = computePoolProfile(f, matchedProbs, formCounts, reuseCnt);
+      return { f, matchedProbs, qMatchFam, formCounts, reuseCnt, t14: famT14Tier(f), prof };
+    }).filter(({ f, matchedProbs, prof }) => {
       if (!matchedProbs.length) return false;
+      if (ptMode === "basic_reuse" && !prof.isBasic) return false;
       if (ptMode === "core_overlap" && !(f.key_count > 0)) return false;
       if (ptMode === "math_risk" && !(f.math_risks && f.math_risks.length > 0)) return false;
       return true;
     });
 
     list.sort((a, b) => {
-      if (ptSort === "reuse") return b.reuseCnt - a.reuseCnt || a.t14.rank - b.t14.rank || a.f.orig_order - b.f.orig_order;
+      if (ptMode === "basic_reuse" || ptSort === "reuse") return b.reuseCnt - a.reuseCnt || a.t14.rank - b.t14.rank || a.f.orig_order - b.f.orig_order;
       if (ptSort === "orig") return a.f.orig_order - b.f.orig_order;
       return a.t14.rank - b.t14.rank || (b.f.hw_count + b.f.exam_count) - (a.f.hw_count + a.f.exam_count) || b.reuseCnt - a.reuseCnt || a.f.orig_order - b.f.orig_order;
     });
@@ -1517,36 +1630,28 @@
     const totalShownProbs = list.reduce((s, it) => s + it.matchedProbs.length, 0);
     const sumEl = document.getElementById("ptSummary");
     if (sumEl) {
-      sumEl.textContent = `当前显示 ${list.length} / ${FAMILIES.length} 个考点题池 · 共 ${totalShownProbs} / ${PROBLEMS.length} 道题（点开题池可按卷面形式筛选）`;
+      sumEl.textContent = `当前显示 ${list.length} / ${FAMILIES.length} 个考点题池 · 共 ${totalShownProbs} / ${PROBLEMS.length} 道题（已隐藏 [综合计算] 冗余标签）`;
     }
 
     const body = document.getElementById("probListBody");
-    body.innerHTML = list.map(({ f, matchedProbs, reuseCnt, t14 }) => {
+    body.innerHTML = list.map(({ f, matchedProbs, formCounts, reuseCnt, t14, prof }) => {
       const hasCur = matchedProbs.some(p => p.id === state.currentProbId);
       const isCollapsed = activeFilterOrSearch ? false : !!famCollapsed[f.id];
       const riskN = (f.math_risks || []).length;
-      const formCounts = {};
-      matchedProbs.forEach(p => {
-        const fm = detectPaperForm(p);
-        formCounts[fm] = (formCounts[fm] || 0) + 1;
-      });
       const activeForm = famFormFilter[f.id] || "";
       const visibleProbs = activeForm && formCounts[activeForm]
         ? matchedProbs.filter(p => detectPaperForm(p) === activeForm)
         : matchedProbs;
+      // Hide 综合计算 badge completely per user requirement!
       const formBarHtml = PAPER_FORM_ORDER
-        .filter(fm => formCounts[fm] > 0)
+        .filter(fm => fm !== "综合计算" && formCounts[fm] > 0)
         .map(fm => `<button class="form-chip ${activeForm === fm ? "on" : ""}" type="button" data-action="fam-form" data-fam-id="${escapeHtml(f.id)}" data-form="${fm}" title="点击只看「${fm}」，再点恢复全部">${fm} ${formCounts[fm]}</button>`)
         .join("");
 
-      const sliceHint = poolSliceHint(f, formCounts);
-      const proofHint = poolProofHint(f, formCounts);
-      const sliceBadge = sliceHint
-        ? `<span class="fam-chip slice" title="原题为综合计算，考场常截断考：${escapeHtml(sliceHint)}">可转写：选/填</span>`
-        : "";
-      const proofBadge = proofHint
-        ? `<span class="fam-chip proof" title="${escapeHtml(proofHint)}">可转写：简答/证明</span>`
-        : "";
+      const roleChipsHtml = prof.roles
+        .map(r => `<span class="fam-chip ${r.cls}">${escapeHtml(r.label)}</span>`)
+        .join("");
+
       return `
         <div class="fam-group ${hasCur ? "has-active" : ""} ${isCollapsed ? "collapsed" : ""}" data-fam-id="${escapeHtml(f.id)}">
           <div class="fam-head" data-action="toggle-fam" data-fam-id="${escapeHtml(f.id)}">
@@ -1556,19 +1661,24 @@
             </div>
             <div class="fam-metrics">
               <span class="fam-chip ${t14.rank === 0 ? "prob" : (t14.rank === 1 ? "star" : "")}">${escapeHtml(t14.label)}</span>
-              ${reuseCnt > 0 ? `<span class="fam-chip reuse">被 ${reuseCnt} 个后续题池复用</span>` : ""}
+              ${roleChipsHtml}
+              ${reuseCnt > 0 ? `<span class="fam-chip reuse">复用 ${reuseCnt} 处</span>` : ""}
               ${(f.hw_count || f.exam_count) ? `<span class="fam-chip">作业 ${f.hw_count} / 真题 ${f.exam_count}</span>` : ""}
               ${riskN ? `<span class="fam-chip risk">二级结论 ${riskN}</span>` : ""}
             </div>
-            ${(formBarHtml || sliceBadge || proofBadge) ? `<div class="fam-form-bar fam-form-head"><span class="muted" style="font-size:10.5px;">卷面形式：</span>${formBarHtml}${sliceBadge}${proofBadge}</div>` : ""}
+            <div class="exam-style-line"><strong>考场出法：</strong>${escapeHtml(prof.style)}</div>
+            ${formBarHtml ? `<div class="fam-form-bar fam-form-head"><span class="muted" style="font-size:10.5px;">筛选形式：</span>${formBarHtml}</div>` : ""}
           </div>
           <div class="fam-probs">
-            ${visibleProbs.map((p, i) => `
-              <div class="prob-list-item ${p.id === state.currentProbId ? "active" : ""}" data-action="pick-prob" data-prob-id="${escapeHtml(p.id)}">
-                <div style="font-weight:600;color:var(--ivory);">${i + 1}. ${escapeHtml(p.title)} <span class="muted" style="font-weight:400;font-size:10.5px;">[${detectPaperForm(p)}]</span></div>
-                <div class="muted" style="margin-top:2px;">${(p.k_codes || []).slice(0, 4).join(" · ")}${p.tags && p.tags.length ? " | " + p.tags.slice(0, 2).join(" ") : ""}</div>
-              </div>
-            `).join("")}
+            ${visibleProbs.map((p, i) => {
+              const fm = detectPaperForm(p);
+              const fmTag = fm !== "综合计算" ? ` <span class="muted" style="font-weight:400;font-size:10.5px;">[${fm}]</span>` : "";
+              const pTags = cleanPriorityTags(p).map(t => `<span class="mini-src ${t.cls}">${escapeHtml(t.label)}</span>`).join(" ");
+              return `<div class="prob-list-item ${p.id === state.currentProbId ? "active" : ""}" data-action="pick-prob" data-prob-id="${escapeHtml(p.id)}">
+                <div style="font-weight:600;color:var(--ivory);">${i + 1}. ${escapeHtml(p.title)}${fmTag}</div>
+                <div class="muted" style="margin-top:2px;">${(p.k_codes || []).slice(0, 4).join(" · ")}${pTags ? " " + pTags : ""}</div>
+              </div>`;
+            }).join("")}
           </div>
         </div>
       `;
