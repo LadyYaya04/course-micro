@@ -136,6 +136,8 @@
     scan(spec.thresholds);
     scan(spec.regions);
     scan(spec.vectors);
+    scan(spec.radials);
+    scan(spec.curves);
     scan(spec.points);
     scan(spec.projections);
     scan(spec.circles);
@@ -617,6 +619,56 @@
         "stroke-dasharray": c.dashed ? "5,4" : null
       }, svg);
       if (c.label) textEl(sx((c.cx ?? 0) + c.r * 0.72), sy((c.cy ?? 0) + c.r * 0.72) - 5, c.label, { fill: resolveColor(c.color, PALETTE.muted), "font-size": 11 }, svg);
+    });
+
+    // Radial field lines (e.g. positive/negative point charge electric field lines)
+    (spec.radials || []).forEach(rd => {
+      const v = visAttrs(rd.step, curStep);
+      if (!v.show) return;
+      const cx = Number(rd.cx ?? 0), cy = Number(rd.cy ?? 0);
+      const r1 = Number(rd.r1 ?? 0.35), r2 = Number(rd.r2 ?? 2.2);
+      const count = Math.max(4, Math.min(24, Number(rd.count ?? 8)));
+      const inward = String(rd.dir || "out").toLowerCase() === "in";
+      const colName = rd.color || (inward ? "cyan" : "pink");
+      const col = resolveColor(colName, inward ? PALETTE.cyan : PALETTE.pink);
+      const g = el("g", { opacity: v.active ? 1 : 0.8 }, svg);
+      if (v.active) g.setAttribute("filter", `url(#${uid}_glow)`);
+      for (let i = 0; i < count; i++) {
+        const th = (2 * Math.PI * i) / count;
+        const p1 = [sx(cx + r1 * Math.cos(th)), sy(cy + r1 * Math.sin(th))];
+        const p2 = [sx(cx + r2 * Math.cos(th)), sy(cy + r2 * Math.sin(th))];
+        const [fromPt, toPt] = inward ? [p2, p1] : [p1, p2];
+        el("line", {
+          x1: fromPt[0].toFixed(1), y1: fromPt[1].toFixed(1),
+          x2: toPt[0].toFixed(1), y2: toPt[1].toFixed(1),
+          stroke: col, "stroke-width": v.active ? 2.1 : 1.7,
+          "marker-end": arrowMarkerId(uid, colName)
+        }, g);
+      }
+      el("circle", { cx: sx(cx), cy: sy(cy), r: 10, fill: "#0a121e", stroke: col, "stroke-width": 2.2 }, g);
+      textEl(sx(cx), sy(cy) + 4.5, rd.sign || (inward ? "−" : "+"), { fill: col, "font-size": 14, "font-weight": 800, "text-anchor": "middle" }, g);
+      if (rd.label) textEl(sx(cx), sy(cy - r2) + 18, rd.label, { fill: col, "font-size": 11.5, "font-weight": 700, "text-anchor": "middle" }, g);
+    });
+
+    // General curves / contours (e.g. dipole field lines, complex integration contours)
+    (spec.curves || []).forEach(cv => {
+      const v = visAttrs(cv.step, curStep);
+      if (!v.show || !Array.isArray(cv.points) || cv.points.length < 2) return;
+      const colName = cv.color || "emerald";
+      const col = resolveColor(colName, PALETTE.emerald);
+      const pts = cv.points.map(p => [sx(p[0]), sy(p[1])]);
+      const d = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ") + (cv.closed ? " Z" : "");
+      const path = el("path", Object.assign({
+        d, fill: "none",
+        "stroke-dasharray": cv.dashed ? "5,4" : null,
+        "marker-mid": cv.arrow ? `url(#${uid}_arr_mid)` : null,
+        "marker-end": cv.arrow !== false ? arrowMarkerId(uid, colName) : null
+      }, styleFor(v.active, colName, 2.0)), svg);
+      if (v.active) path.setAttribute("filter", `url(#${uid}_glow)`);
+      if (cv.label) {
+        const mp = pts[Math.floor(pts.length / 2)];
+        textEl(mp[0] + 6, mp[1] - 6, cv.label, { fill: col, "font-size": 11.5, "font-weight": 600 }, svg);
+      }
     });
 
     (spec.projections || []).forEach(pr => {

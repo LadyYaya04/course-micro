@@ -594,20 +594,31 @@
     while ((m = re.exec(text)) !== null) {
       markers.push({ tag: mapTag(m[1] || m[2]), start: m.index, contentStart: m.index + m[0].length });
     }
-    if (!markers.length) return out;
-    out.main = text.slice(0, markers[0].start).trim();
-    for (let i = 0; i < markers.length; i++) {
-      const end = i + 1 < markers.length ? markers[i + 1].start : text.length;
-      const body = text.slice(markers[i].contentStart, end).trim();
-      if (markers[i].tag === "NEXT_QUESTIONS") {
-        out.nextQuestions = body.split("\n")
-          .map(l => l.replace(/^\s*(?:[-*•]|\d+[.、)])\s*/, "").trim())
-          .filter(l => l.length >= 3 && l.length <= 120)
-          .slice(0, 4);
-      } else if (markers[i].tag === "SIBLING_EXAMS") {
-        out.siblingExams = body;
-      } else if (markers[i].tag === "DRAW_SPEC") {
-        out.drawSpec = body;
+    if (markers.length) {
+      out.main = text.slice(0, markers[0].start).trim();
+      for (let i = 0; i < markers.length; i++) {
+        const end = i + 1 < markers.length ? markers[i + 1].start : text.length;
+        const body = text.slice(markers[i].contentStart, end).trim();
+        if (markers[i].tag === "NEXT_QUESTIONS") {
+          out.nextQuestions = body.split("\n")
+            .map(l => l.replace(/^\s*(?:[-*•]|\d+[.、)])\s*/, "").trim())
+            .filter(l => l.length >= 3 && l.length <= 120)
+            .slice(0, 4);
+        } else if (markers[i].tag === "SIBLING_EXAMS") {
+          out.siblingExams = body;
+        } else if (markers[i].tag === "DRAW_SPEC") {
+          out.drawSpec = body;
+        }
+      }
+    }
+
+    // Fallback: if AI embedded a diagram JSON fence inside main text without the section heading, auto-extract it!
+    if (!out.drawSpec && out.main) {
+      const jsonFenceRe = /```(?:json|JSON)?\s*(\{[\s\S]*?"type"\s*:\s*"(?:optics_ray|circuit_flow|waveform_plot|vector_field)"[\s\S]*?\})\s*```/;
+      const jm = jsonFenceRe.exec(out.main);
+      if (jm) {
+        out.drawSpec = jm[1].trim();
+        out.main = (out.main.slice(0, jm.index) + "\n" + out.main.slice(jm.index + jm[0].length)).replace(/\n{3,}/g, "\n\n").trim();
       }
     }
     return out;
@@ -898,16 +909,22 @@
       `请结合上面这道题目详细解答：先说明原理或依据的基础公式，再一步步代入讲清楚（不要跳步）。独立公式请单独占一行用 \`$$...$$\` 写。`
     ].filter(Boolean);
 
-    if (state.drawMode || node.anchorKind === "draw") {
-      lines.push(
-        `\n另外请用 JSON 描述一下画图先后顺序（不用写原始 SVG 代码），放在回答末尾的「### 分步作图参数」下面：`,
-        `### 分步作图参数`,
-        `\`\`\`json`,
-        `{"type":"optics_ray|circuit_flow|waveform_plot|vector_field","title":"图题","steps":[{"step":1,"note":"第1步画什么"},{"step":2,"note":"第2步补什么"}]}`,
-        `\`\`\``,
-        `（按题型选 1 种：optics_ray 含 xRange/yRange/elements/rays；circuit_flow 含 cols/rows/components；waveform_plot 含 xRange/yRange/xLabel/yLabel/waves/thresholds；vector_field 含 xRange/yRange/vectors/projections/points/circles/angles，各元素用 step:1,2,3 标先后顺序。）`
-      );
-    }
+    const forceDraw = !!(state.drawMode || node.anchorKind === "draw");
+    lines.push(
+      `注意：我这边只显示文字和内置画板，**看不到外部图片**，请不要插入网图或写“见上图”。`,
+      forceDraw
+        ? `请务必在回答末尾的「### 分步作图参数」下输出一段 JSON 画图指令（不要写 SVG 代码），我的页面会自动渲染成可单步回放的示意图：`
+        : `如果这个问题配示意图更直观（如电场线/磁感线/矢量、光路、电路、波形、围道等），请在回答末尾的「### 分步作图参数」下输出一段 JSON 画图指令（不要写 SVG 代码），我的页面会自动画出可单步回放的图；如果纯文字公式已够清楚可省略该小节：`,
+      `### 分步作图参数`,
+      `\`\`\`json`,
+      `{"type":"vector_field|optics_ray|circuit_flow|waveform_plot","title":"图题","steps":[{"step":1,"note":"第1步画什么"},{"step":2,"note":"第2步画什么"}]}`,
+      `\`\`\``,
+      `字段速查（选 1 种 type，各元素用 step:1,2,3 标画图顺序，颜色可用 cyan/pink/gold/emerald/violet）：`,
+      `- vector_field（电磁场/大物/数理）：xRange:[-5,5], yRange:[-3.5,3.5], radials:[{cx,cy,r1,r2,count:8,dir:"out|in",sign:"+|-",color,label,step}], vectors:[{from:[x,y],to:[x,y],label,color,step}], curves:[{points:[[x,y],...],arrow:true,dashed,label,color,step}], circles:[{cx,cy,r,dashed,label,step}], points:[{x,y,label,color,step}], projections:[{from:[x,y],to:[x,y],label,step}], angles:[{vertex:[x,y],startDeg,endDeg,label,step}]`,
+      `- optics_ray（应用光学）：xRange:[-10,10], yRange:[-4.5,4.5], elements:[{type:"lens_pos|lens_neg|mirror_concave|mirror_convex|plane_mirror|aperture|object|image|point",x,y,h,f,label,dashed,step}], rays:[{mode:"parallel_then_focus|through_center|focus_then_parallel" 或 points:[[x,y],...],color,dashed,label,step}]`,
+      `- circuit_flow（模电）：cols:6, rows:3, components:[{type:"wire|resistor|capacitor|inductor|open|diode|bjt_npn|opamp|cccs|vsource|isource|ground|port|arrow",from:[c,r],to:[c,r],label,value,color,step}]`,
+      `- waveform_plot（波形）：xRange:[0,12.56], yRange:[-2,2], xLabel, yLabel, waves:[{kind:"sin|cos|half_rect|full_rect|square|triangle|exp_decay|exp_charge|hysteresis|polyline",amp,freq,color,dashed,label,step,points}], thresholds:[{y,x,label,color,step}]`
+    );
 
     if (state.predictEnabled) {
       const kNames = (p && p.k_codes ? p.k_codes : []).map(k => K_MAP[k] ? `${k}(${K_MAP[k]})` : k).slice(0, 4).join("、");
@@ -1083,7 +1100,7 @@
         <input class="input" id="composerInput" type="text" value="${escapeHtml(c.defaultLabel || "")}" placeholder="${escapeHtml(enterHint)}">
         <div class="composer-row">
           <button class="pill pill-sm pill-primary" type="button" data-action="composer-submit" data-mode="auto">➔ 直接问 Gemini</button>
-          <button class="pill pill-sm pill-draw ${state.drawMode ? "active" : ""}" type="button" data-action="toggle-draw">🎨 画图${state.drawMode ? "✓" : ""}</button>
+          <button class="pill pill-sm pill-draw ${state.drawMode ? "active" : ""}" type="button" data-action="toggle-draw" title="默认按需自动配图；点亮则强制本次必配示意图">${state.drawMode ? "🎨 必画图✓" : "🎨 按需画图"}</button>
           <button class="pill pill-sm pill-violet ${state.predictEnabled ? "active" : ""}" type="button" data-action="toggle-predict">🔮 预判+逆推${state.predictEnabled ? "✓" : ""}</button>
           <button class="pill pill-sm" type="button" data-action="composer-cancel">取消</button>
         </div>
@@ -1339,6 +1356,7 @@
               <button class="pill pill-sm ${st === "ok" ? "active" : ""}" style="${st === "ok" ? "border-color:var(--emerald);color:var(--emerald);background:var(--emerald-soft);" : ""}" type="button" data-action="status" data-id="${escapeHtml(n.id)}" data-val="ok">✓ 懂</button>
               <button class="pill pill-sm ${st === "stuck" ? "pill-pink" : ""}" type="button" data-action="status" data-id="${escapeHtml(n.id)}" data-val="stuck">? 记入篮</button>
               <button class="pill pill-sm ${n.pending || isModelRefusal(n.answer) ? "pill-primary" : ""}" type="button" data-action="retry-node" data-id="${escapeHtml(n.id)}">${n.pending ? "➔ 直接问 Gemini" : "🔄 重问"}</button>
+              <button class="pill pill-sm pill-draw" type="button" data-action="draw-for-node" data-id="${escapeHtml(n.id)}" data-level="${colLevel}" title="让 AI 针对这里画一张可单步回放的交互示意图">🎨 补画图</button>
               <button class="pill pill-sm" type="button" data-action="compose-branch" data-id="${escapeHtml(n.id)}" data-level="${colLevel}">+ 向右追问 ➔</button>
               ${!n.collapsed ? inlineArrowHtml(n.id, null, isExp) : ""}
               <button class="pill pill-sm" type="button" data-action="del-node" data-id="${escapeHtml(n.id)}">删</button>
@@ -2010,7 +2028,7 @@
       state.drawMode = !state.drawMode;
       saveState();
       renderBoard(false);
-      toast(state.drawMode ? "🎨 已开启画图模式：提问会自动附带参数化分步作图指令" : "已关闭画图模式");
+      toast(state.drawMode ? "🎨 已切为「必画图」：每次提问强制返回交互矢量图" : "🎨 已切回「按需画图」：AI 会在需要画图辅助时自动返回矢量图指令");
       return;
     }
     if (act === "toggle-fig-theme") { state.figDark = !state.figDark; saveState(); renderBoard(false); return; }
@@ -2156,6 +2174,21 @@
       return;
     }
     if (act === "retry-node") { const f = findBranchNode(el.dataset.id); if (f) await askNodeInPlace(f.node, "auto"); return; }
+    if (act === "draw-for-node") {
+      e.stopPropagation();
+      const f = findBranchNode(el.dataset.id);
+      if (!f) return;
+      const lvl = Number(el.dataset.level || 1);
+      await createAndAsk(
+        f.node.id,
+        "draw",
+        `请把上面讲的内容画成可分步演示的示意图`,
+        `为回答补画示意图：${stripTexShort(f.node.label, 32)}`,
+        lvl,
+        "auto"
+      );
+      return;
+    }
     if (act === "copy-node-prompt") { const f = findBranchNode(el.dataset.id); if (f) { toast(await copyText(buildSinglePrompt(f.node)) ? "✅ 已复制提示词" : "复制失败"); } return; }
     if (act === "toggle-branch") { const f = findBranchNode(el.dataset.id); if (f) { f.node.collapsed = !f.node.collapsed; saveState(); renderBoard(false); } return; }
     if (act === "collapse-col") { const lvl = Number(el.dataset.level || 1); state.activePath = state.activePath.slice(0, Math.max(0, lvl - 1)); saveState(); renderBoard(false); return; }
