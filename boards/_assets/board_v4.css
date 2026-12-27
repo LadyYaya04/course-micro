@@ -29,12 +29,33 @@ html, body {
   line-height: 1.6;
 }
 button, input, textarea, select { font: inherit; color: inherit; }
+/* KaTeX HTML + MathML fallback: crisp scalar vs bold-vector visual distinction */
+.katex {
+  font-size: 1.04em;
+  color: var(--ivory);
+  line-height: 1.3;
+}
+.atomic-formula .katex { font-size: 1.08em; }
+.katex-display { margin: 0 !important; display: inline-block; max-width: none; }
+/* Bold vectors (\boldsymbol, \mathbf) stand out immediately from light italic scalars! */
+.katex .boldsymbol,
+.katex .mathbf,
+.katex .textbf {
+  color: #7ee7ff;
+  text-shadow: 0 0 10px rgba(74, 212, 247, 0.28);
+}
+.katex .accent > .accent-body { color: #7ee7ff; }
+/* MathML fallback bold rules in case CSS font is unavailable */
 math {
   font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", serif;
   font-size: 1.0em; color: var(--ivory);
 }
-.atomic-formula math { font-size: 0.96em; }
+math [mathvariant="bold-italic"], math [mathvariant="bold"] {
+  font-weight: 800 !important;
+  color: #7ee7ff;
+}
 .math-inline { display: inline; }
+.math-inline .katex { white-space: nowrap; }
 code {
   background: rgba(255, 255, 255, 0.08);
   padding: 1px 5px; border-radius: 4px;
@@ -282,10 +303,13 @@ a:hover { text-decoration: underline; }
 .atomic-line:hover { background: rgba(74, 212, 247, 0.055); border-left-color: rgba(74, 212, 247, 0.38); }
 .atomic-line.active-anchor { background: rgba(74, 212, 247, 0.10); border-left-color: var(--cyan); }
 .atomic-line.atomic-formula {
-  text-align: center; overflow-x: auto; overflow-y: visible;
-  padding: 8px 44px 8px 10px;
-  text-shadow: 0 0 18px rgba(74, 212, 247, 0.22);
+  display: flex; align-items: center; justify-content: safe center;
+  overflow-x: auto; overflow-y: visible;
+  padding: 8px 46px 8px 12px;
+  text-shadow: 0 0 18px rgba(74, 212, 247, 0.16);
 }
+.atomic-line.atomic-formula > .katex,
+.atomic-line.atomic-formula > .katex-display { flex: 0 0 auto; }
 .atomic-line.muted-line { color: var(--muted); font-size: 12px; }
 
 .line-tools {

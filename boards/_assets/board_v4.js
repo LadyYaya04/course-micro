@@ -61,8 +61,14 @@
     return Array.from(s);
   })();
 
+  function normalizeMathDelimiters(text) {
+    return String(text ?? "")
+      .replace(/\\\[([\s\S]+?)\\\]/g, (_, e) => `$$${e.trim()}$$`)
+      .replace(/\\\(([^\n]+?)\\\)/g, (_, e) => `$${e.trim()}$`);
+  }
+
   function splitToAtomicLines(rawText, idPrefix) {
-    const src = String(rawText ?? "").replace(/\r\n/g, "\n");
+    const src = normalizeMathDelimiters(rawText).replace(/\r\n/g, "\n");
     const lines = [];
     const re = /\$\$([\s\S]+?)\$\$/g;
     let last = 0, m, idx = 0;
@@ -98,6 +104,7 @@
       statuses: {},          // id -> "ok" | "stuck"
       branches: {},          // anchorId -> BranchNode[]
       highlights: {},        // lineId -> [{ hlId, snippet }]
+      anchorMeta: {},        // hlId -> { label, kind } (persisted across reloads)
       askLog: [],            // [{ ts, probId, stepId, refs, anchorKind, depth, label }]
       weakDiagAnswer: "",
       basketExcluded: {},
@@ -112,6 +119,7 @@
       if (!raw) return def;
       const p = JSON.parse(raw);
       const st = Object.assign(def, p);
+      if (!st.anchorMeta || typeof st.anchorMeta !== "object") st.anchorMeta = {};
       if (!PROB_MAP.has(st.currentProbId) && PROBLEMS[0]) st.currentProbId = PROBLEMS[0].id;
       return st;
     } catch { return def; }
@@ -143,17 +151,38 @@
     } catch {}
   }
 
+  let quotaWarned = false;
   function saveState() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (err) {
+      // Auto-trim askLog if localStorage quota is tight, and notify user if still full
+      try {
+        if ((state.askLog || []).length > 60) {
+          state.askLog = state.askLog.slice(-60);
+          localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        } else if (!quotaWarned) {
+          quotaWarned = true;
+          toast("⚠️ 浏览器本地存储空间已满，请清理部分旧章节记录以免新笔记丢失");
+        }
+      } catch {
+        if (!quotaWarned) {
+          quotaWarned = true;
+          toast("⚠️ 浏览器本地存储空间已满，新提问刷新后可能无法保存");
+        }
+      }
+    }
     syncWeakIndex();
   }
 
-  // Runtime transient state
+  // Runtime transient state & caches
   let activeComposer = null;
   let pendingSelection = null;
   const nodeLiveStatus = new Map(); // nodeId -> { text, isError }
   const LINE_TEXT_MAP = new Map();
-  const ANCHOR_META_MAP = new Map();
+  const ANCHOR_META_MAP = new Map(Object.entries(state.anchorMeta || {}));
+  const TEX_CACHE = new Map();
+  const REL_CACHE = new Map();
   let flashStepId = null;
   let activeFigState = { probId: "", figId: "", part: "", stateName: "" };
   let activeResize = null;
@@ -475,38 +504,113 @@
     return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  function toBoldItalicUnicode(str) {
+    let out = "";
+    for (const ch of String(str || "")) {
+      const c = ch.codePointAt(0);
+      if (c >= 65 && c <= 90) out += String.fromCodePoint(0x1D468 + (c - 65));       // A-Z -> 𝑨-𝒁
+      else if (c >= 97 && c <= 122) out += String.fromCodePoint(0x1D482 + (c - 97)); // a-z -> 𝒂-𝒛
+      else out += ch;
+    }
+    return out;
+  }
+
+  function toBoldUnicode(str) {
+    let out = "";
+    for (const ch of String(str || "")) {
+      const c = ch.codePointAt(0);
+      if (c >= 65 && c <= 90) out += String.fromCodePoint(0x1D400 + (c - 65));       // A-Z -> 𝐀-𝐙
+      else if (c >= 97 && c <= 122) out += String.fromCodePoint(0x1D41A + (c - 97)); // a-z -> 𝐚-𝐳
+      else out += ch;
+    }
+    return out;
+  }
+
   function stripTexShort(s, maxLen = 22) {
-    const plain = String(s || "").replace(/\$/g, "").replace(/\\[a-zA-Z]+/g, "").replace(/[{}]/g, "").trim();
+    const symMap = {
+      alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", varepsilon: "ε",
+      theta: "θ", lambda: "λ", mu: "μ", nu: "ν", pi: "π", rho: "ρ", sigma: "σ",
+      tau: "τ", phi: "φ", varphi: "φ", psi: "ψ", omega: "ω",
+      Delta: "Δ", Omega: "Ω", Phi: "Φ", Psi: "Ψ", Sigma: "Σ",
+      nabla: "∇", partial: "∂", infty: "∞", times: "×", cdot: "·", pm: "±",
+      circ: "°", prime: "′", leq: "≤", geq: "≥", neq: "≠", approx: "≈",
+      to: "→", rightarrow: "→", Rightarrow: "⇒", implies: "⇒",
+      lvert: "|", rvert: "|", lVert: "‖", rVert: "‖", mid: "|"
+    };
+    let plain = normalizeMathDelimiters(s).replace(/\$/g, "");
+    // Preserve vector distinction (bold italic / bold / arrow) and fractions & absolute values!
+    plain = plain.replace(/\\(?:boldsymbol|bm)\{([^{}]+)\}/g, (_, g) => toBoldItalicUnicode(g));
+    plain = plain.replace(/\\mathbf\{([^{}]+)\}/g, (_, g) => toBoldUnicode(g));
+    plain = plain.replace(/\\(?:vec|overrightarrow)\{([^{}]+)\}/g, (_, g) => g + "\u20D7");
+    plain = plain.replace(/\\hat\{([^{}]+)\}/g, (_, g) => g + "\u0302");
+    plain = plain.replace(/\\d?frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)");
+    plain = plain.replace(/\\(?:mathrm|text|operatorname)\{([^{}]+)\}/g, "$1");
+    plain = plain.replace(/\\(?:left|right)([()\[\]|.])/g, (_, d) => (d === "." ? "" : d));
+    plain = plain.replace(/\\([a-zA-Z]+)/g, (_, name) => (symMap[name] !== undefined ? symMap[name] : ""));
+    plain = plain.replace(/[{}]/g, "").replace(/\s+/g, " ").trim();
     return plain.length > maxLen ? plain.slice(0, maxLen) + "…" : plain;
   }
 
+  function safeTruncateTex(s, maxLen = 260) {
+    const src = String(s || "").trim();
+    if (src.length <= maxLen) return src;
+    let out = "", i = 0;
+    while (i < src.length && out.length < maxLen) {
+      if (src[i] === "$") {
+        const isDisp = src[i + 1] === "$";
+        const delim = isDisp ? "$$" : "$";
+        const end = src.indexOf(delim, i + delim.length);
+        if (end > i) {
+          const tok = src.slice(i, end + delim.length);
+          if (out.length + tok.length <= maxLen + 80) {
+            out += tok;
+            i = end + delim.length;
+            continue;
+          }
+          break;
+        }
+      }
+      out += src[i++];
+    }
+    return out.trim() + (i < src.length ? "…" : "");
+  }
+
   function renderTex(expr, displayMode) {
+    const key = (displayMode ? "D:" : "I:") + expr;
+    const hit = TEX_CACHE.get(key);
+    if (hit !== undefined) return hit;
+    let out;
     if (window.katex && typeof window.katex.renderToString === "function") {
       try {
-        return window.katex.renderToString(expr, { displayMode: !!displayMode, output: "mathml", throwOnError: false });
-      } catch {}
+        out = window.katex.renderToString(expr, { displayMode: !!displayMode, output: "html", throwOnError: false });
+      } catch {
+        out = escapeHtml(expr);
+      }
+    } else {
+      out = escapeHtml(expr);
     }
-    return escapeHtml(expr);
+    if (TEX_CACHE.size > 2500) TEX_CACHE.clear();
+    TEX_CACHE.set(key, out);
+    return out;
   }
 
   function renderRichText(text, lineId) {
-    const src = String(text ?? "");
+    const src = normalizeMathDelimiters(text);
     const slots = [];
     const put = html => { const idx = slots.length; slots.push(html); return `\uE000${idx}\uE001`; };
     let work = src.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => put(`<span class="math-inline">${renderTex(expr.trim(), true)}</span>`));
     work = work.replace(/\$([^$\n]+?)\$/g, (_, expr) => put(`<span class="math-inline">${renderTex(expr.trim(), false)}</span>`));
     work = escapeHtml(work);
 
+    // Protect highlight replacements via slots so subsequent short snippets NEVER corrupt <mark>/<button> HTML attributes!
     const hls = lineId ? (state.highlights[lineId] || []) : [];
     hls.forEach(hl => {
       const escSnip = escapeHtml(hl.snippet);
       if (escSnip && work.includes(escSnip)) {
         const isExp = state.activePath.includes(hl.hlId);
         const st = subtreeStats(hl.hlId);
-        work = work.replace(
-          escSnip,
-          `<mark class="hl-anchor" data-anchor-el="${escapeHtml(hl.hlId)}" data-action="open-anchor" data-anchor="${escapeHtml(hl.hlId)}">${escSnip}</mark><button class="inline-arrow ${isExp ? "expanded" : ""} ${st.pending ? "pending" : ""}" type="button" data-action="open-anchor" data-anchor="${escapeHtml(hl.hlId)}">${st.total ? `↪ ${st.total}` : "↪"}</button>`
-        );
+        const hlHtml = `<mark class="hl-anchor" data-anchor-el="${escapeHtml(hl.hlId)}" data-action="open-anchor" data-anchor="${escapeHtml(hl.hlId)}">${escSnip}</mark><button class="inline-arrow ${isExp ? "expanded" : ""} ${st.pending ? "pending" : ""}" type="button" data-action="open-anchor" data-anchor="${escapeHtml(hl.hlId)}">${st.total ? `↪ ${st.total}` : "↪"}</button>`;
+        work = work.replace(escSnip, put(hlHtml));
       }
     });
 
@@ -648,10 +752,18 @@
   }
 
   function analyzeRelations(answerText, prob, currentStepIdx) {
+    if (!prob || !answerText) return { laterSteps: [], crossProbs: [] };
+    const cacheKey = `${prob.id}|${currentStepIdx}|${answerText.length}|${answerText.slice(0, 48)}`;
+    const cached = REL_CACHE.get(cacheKey);
+    if (cached) return cached;
     const { refs, terms } = extractRefsAndTerms(answerText);
     const laterSteps = [];
     const crossProbs = [];
-    if (!prob || (!refs.length && !terms.length)) return { laterSteps, crossProbs };
+    if (!refs.length && !terms.length) {
+      const empty = { laterSteps, crossProbs };
+      REL_CACHE.set(cacheKey, empty);
+      return empty;
+    }
 
     // 1. Later steps in current problem
     (prob.steps || []).forEach((st, idx) => {
@@ -704,10 +816,13 @@
     });
     crossProbs.sort((a, b) => b.score - a.score);
 
-    return {
+    const res = {
       laterSteps: laterSteps.slice(0, 3),
       crossProbs: crossProbs.slice(0, 4)
     };
+    if (REL_CACHE.size > 400) REL_CACHE.clear();
+    REL_CACHE.set(cacheKey, res);
+    return res;
   }
 
   function findContextStepForAnchor(anchorId) {
@@ -804,6 +919,31 @@
     }
   }
 
+  const bridgeFetchResolvers = new Map();
+
+  function ackBridgeReq(reqId) {
+    if (!reqId) return;
+    window.postMessage({ source: "ROUTEA_WB", type: "ACK_REQ", reqId }, "*");
+  }
+
+  function pollBridgeReq(reqId) {
+    if (!reqId) return;
+    window.postMessage({ source: "ROUTEA_WB", type: "POLL_REQ", reqId }, "*");
+  }
+
+  function fetchLatestFromGemini() {
+    if (!bridgeState.connected) return Promise.reject(new Error("EXT_NOT_CONNECTED"));
+    const reqId = "grab_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 10000);
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        bridgeFetchResolvers.delete(reqId);
+        reject(new Error("补拉超时，请确认 Gemini 标签页已打开并刷新插件到 v1.3.0。"));
+      }, 12000);
+      bridgeFetchResolvers.set(reqId, { resolve, reject, timer });
+      window.postMessage({ source: "ROUTEA_WB", type: "FETCH_LATEST_GEMINI", reqId }, "*");
+    });
+  }
+
   window.addEventListener("message", event => {
     if (event.source !== window) return;
     const data = event.data;
@@ -820,8 +960,9 @@
           bridgeProbeResolvers = [];
           list.forEach(fn => fn(true));
         }
+        // Immediately poll all in-flight requests upon reconnect
+        bridgePending.forEach((_, rid) => pollBridgeReq(rid));
       } else {
-        // Ignore stale invalidated PONG if a fresh bridge just connected within 1s
         if (data.invalidated && Date.now() - bridgeState.lastConnectedAt < 1000) return;
         bridgeState.connected = false;
         bridgeState.invalidated = !!data.invalidated;
@@ -830,11 +971,42 @@
       }
       return;
     }
+    if (data.type === "FETCH_LATEST_RES") {
+      const f = bridgeFetchResolvers.get(data.reqId);
+      if (f) {
+        clearTimeout(f.timer);
+        bridgeFetchResolvers.delete(data.reqId);
+        if (data.ok && data.answer) f.resolve(String(data.answer));
+        else f.reject(new Error(data.error || "未能从 Gemini 页面抓到回答"));
+      }
+      return;
+    }
     const req = bridgePending.get(data.reqId);
     if (!req) return;
-    if (data.type === "STATUS") { if (req.onStatus) req.onStatus(data.text || "处理中…"); return; }
-    if (data.type === "RESULT") { clearTimeout(req.timer); bridgePending.delete(data.reqId); req.resolve(String(data.answer || "")); return; }
-    if (data.type === "ERROR") { clearTimeout(req.timer); bridgePending.delete(data.reqId); req.reject(new Error(data.error || "桥接错误")); }
+    if (data.type === "POLL_RES") {
+      const rec = data.record;
+      if (!rec) return;
+      if (rec.status === "done" && rec.answer) {
+        req.finishOk(String(rec.answer));
+      } else if (rec.status === "error") {
+        req.finishErr(new Error(rec.error || "桥接错误"));
+      } else if (rec.text && req.onStatus) {
+        req.onStatus(rec.text);
+      }
+      return;
+    }
+    if (data.type === "STATUS") {
+      req.touch();
+      if (req.onStatus) req.onStatus(data.text || "处理中…");
+      return;
+    }
+    if (data.type === "RESULT") {
+      req.finishOk(String(data.answer || ""));
+      return;
+    }
+    if (data.type === "ERROR") {
+      req.finishErr(new Error(data.error || "桥接错误"));
+    }
   });
 
   function pingBridge() { window.postMessage({ source: "ROUTEA_WB", type: "PING" }, "*"); }
@@ -860,13 +1032,49 @@
 
   function askGeminiWeb(promptText, onStatus) {
     if (!bridgeState.connected) return Promise.reject(new Error("EXT_NOT_CONNECTED"));
-    const reqId = "wb_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 10000);
+    const reqId = (typeof crypto !== "undefined" && crypto.randomUUID)
+      ? ("wb_" + crypto.randomUUID().slice(0, 12))
+      : ("wb_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 100000));
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => {
+      let settled = false;
+      const HARD_TIMEOUT_MS = 210000; // Strictly longer than content_gemini 155s cap!
+      const cleanup = () => {
+        clearTimeout(hardTimer);
+        clearInterval(pollTimer);
         bridgePending.delete(reqId);
-        reject(new Error("等待后台网页版 Gemini 回复超时（180 秒）。"));
-      }, 180000);
-      bridgePending.set(reqId, { resolve, reject, onStatus, timer });
+      };
+      const finishOk = ans => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        ackBridgeReq(reqId);
+        resolve(ans);
+      };
+      const finishErr = err => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        ackBridgeReq(reqId);
+        reject(err);
+      };
+      // Poll chrome.storage.local every 2.5s so even if SW slept & push missed, answer arrives immediately!
+      const pollTimer = setInterval(() => {
+        if (!settled) pollBridgeReq(reqId);
+      }, 2500);
+      const hardTimer = setTimeout(() => {
+        if (settled) return;
+        // One final poll before timing out
+        pollBridgeReq(reqId);
+        setTimeout(() => {
+          finishErr(new Error("等待后台网页版 Gemini 回复超过 210 秒。如果 Gemini 页面已经生成完，直接点下方「📥 补拉最新回答」即可秒取回。"));
+        }, 700);
+      }, HARD_TIMEOUT_MS);
+      bridgePending.set(reqId, {
+        finishOk,
+        finishErr,
+        onStatus,
+        touch: () => {}
+      });
       window.postMessage({ source: "ROUTEA_WB", type: "ASK_GEMINI_WEB", reqId, prompt: promptText }, "*");
     });
   }
@@ -914,18 +1122,20 @@
    * Prompts: normal single ask + 🔮 predict+sibling + sibling-exam generator + weakness diagnosis
    * --------------------------------------------------------------- */
   function buildSinglePrompt(node) {
-    const p = curProb();
+    // Bind strictly to node's originating problem to prevent cross-problem mixup if user switches problems mid-flight!
+    const p = (node.probId && PROB_MAP.get(node.probId)) || curProb();
     const stemClean = p ? String(p.stem || "").trim() : "";
     const ctx = findContextStepForAnchor(node.anchorId);
+    // Keep ORIGINAL LaTeX intact (NEVER run stripTexShort on step math sent to AI!)
     const stepLine = (ctx && ctx.step && node.anchorKind !== "problem")
-      ? `当前解答步骤（${ctx.step.label || ""} ${ctx.step.title || ""}）：${stripTexShort(ctx.step.main || "", 120)}`
+      ? `当前解答步骤（${ctx.step.label || ""} ${ctx.step.title || ""}）：${safeTruncateTex(ctx.step.main || "", 260)}`
       : "";
     const lines = [
       p ? `【题目】《${DATA.subject}》${DATA.title} · ${p.title}：${stemClean}` : `【课程】《${DATA.subject}》${DATA.title}`,
       stepLine,
       node.contextSnippet ? `【卡住的位置】${node.contextSnippet}` : "",
       `【我的问题】${node.label}`,
-      `请结合上面这道题目详细解答：先说明原理或依据的基础公式，再一步步代入讲清楚（不要跳步）。独立公式请单独占一行用 \`$$...$$\` 写。`
+      `请结合上面这道题目详细解答：先说明原理或依据的基础公式，再一步步代入讲清楚（不要跳步）。矢量请用 \\boldsymbol{} 或 \\vec{} 与标量严格区分；独立公式请单独占一行用 \`$$...$$\` 写。`
     ].filter(Boolean);
 
     const forceDraw = !!(state.drawMode || node.anchorKind === "draw");
@@ -1007,23 +1217,65 @@
     return lines.join("\n");
   }
 
+  function renderLiveStatusHtml(nodeId) {
+    const live = nodeLiveStatus.get(nodeId);
+    if (!live) return "";
+    if (live.isError) {
+      return `<div class="inline-status is-err" data-live-status="${escapeHtml(nodeId)}">${escapeHtml(live.text)}<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;"><button class="pill pill-sm pill-primary" type="button" data-action="retry-node" data-id="${escapeHtml(nodeId)}">🔄 重试</button><button class="pill pill-sm pill-emerald" type="button" data-action="pull-latest-node" data-id="${escapeHtml(nodeId)}" title="若 Gemini 页面已生成完，直接一键抓回原位">📥 补拉最新回答</button><button class="pill pill-sm" type="button" data-action="copy-node-prompt" data-id="${escapeHtml(nodeId)}">📋 复制</button></div></div>`;
+    }
+    return `<div class="inline-status" data-live-status="${escapeHtml(nodeId)}"><span class="pulse-dot"></span><span class="live-txt">${escapeHtml(live.text)}</span></div>`;
+  }
+
+  // Incremental DOM-only status updater: NEVER rebuilds boardTrack during streaming (zero lag, zero input loss!)
+  function updateNodeLiveStatusDom(nodeId) {
+    const block = document.querySelector(`.branch-block[data-node-id="${CSS.escape(nodeId)}"]`);
+    if (!block) return;
+    const slot = block.querySelector(`[data-live-slot="${CSS.escape(nodeId)}"]`);
+    if (slot) {
+      slot.innerHTML = renderLiveStatusHtml(nodeId);
+      scheduleConnectors();
+    }
+  }
+
+  function applyAnswerToNode(node, rawAnswer) {
+    const parsed = parseStructuredSections(rawAnswer);
+    node.answer = stripAnchorHeaders(parsed.main || rawAnswer);
+    node.nextQuestions = parsed.nextQuestions || [];
+    node.siblingExams = parsed.siblingExams || "";
+    node.drawSpec = parsed.drawSpec || "";
+    node.pending = false;
+    node.collapsed = false;
+    nodeLiveStatus.delete(node.id);
+    if (state.statuses[node.id] === "stuck") delete state.statuses[node.id];
+    saveState();
+    if (!node.probId || node.probId === state.currentProbId) {
+      renderBoard(false);
+    }
+    renderBasketDrawer();
+    toast("✅ 回答已原位拆成无框原子行");
+  }
+
+  let globalReqSeq = 0;
+
   /* ---------------------------------------------------------------
-   * Direct in-place ask (NEVER forces basket drawer open!)
+   * Direct in-place ask (NEVER forces basket drawer open; incremental status updates!)
    * --------------------------------------------------------------- */
   async function askNodeInPlace(node, requestedMode, overridePrompt) {
+    const mySeq = ++globalReqSeq;
+    node._reqSeq = mySeq;
+    if (!node.probId) node.probId = state.currentProbId;
+
     let mode = requestedMode === "auto" ? preferredDirectMode() : requestedMode;
     if (mode === "none" || (mode === "web" && !bridgeState.connected)) {
       nodeLiveStatus.set(node.id, { text: "🔌 正在探测网页版插件连接…", isError: false });
-      renderBoard(false);
-      await probeBridge(800);
+      updateNodeLiveStatusDom(node.id);
+      await probeBridge(1600);
+      if (node._reqSeq !== mySeq) return;
       mode = requestedMode === "auto" ? preferredDirectMode() : requestedMode;
     }
     if (mode === "none") {
-      nodeLiveStatus.set(node.id, {
-        text: bridgeDisconnectHint(),
-        isError: true
-      });
-      renderBoard(false);
+      nodeLiveStatus.set(node.id, { text: bridgeDisconnectHint(), isError: true });
+      updateNodeLiveStatusDom(node.id);
       return;
     }
     const prompt = overridePrompt || buildSinglePrompt(node);
@@ -1031,30 +1283,24 @@
       text: mode === "web" ? "[1/4] 正在后台静默发给网页版 Gemini（不会跳页）…" : "⏳ 正在请求 Gemini API（原位等待）…",
       isError: false
     });
-    renderBoard(false);
+    updateNodeLiveStatusDom(node.id);
     try {
       const ans = mode === "web"
-        ? await askGeminiWeb(prompt, msg => { nodeLiveStatus.set(node.id, { text: msg, isError: false }); renderBoard(false); })
+        ? await askGeminiWeb(prompt, msg => {
+            if (node._reqSeq !== mySeq) return;
+            nodeLiveStatus.set(node.id, { text: msg, isError: false });
+            updateNodeLiveStatusDom(node.id);
+          })
         : await callGeminiApi(prompt);
-      const parsed = parseStructuredSections(ans);
-      node.answer = stripAnchorHeaders(parsed.main || ans);
-      node.nextQuestions = parsed.nextQuestions || [];
-      node.siblingExams = parsed.siblingExams || "";
-      node.drawSpec = parsed.drawSpec || "";
-      node.pending = false;
-      node.collapsed = false;
-      nodeLiveStatus.delete(node.id);
-      if (state.statuses[node.id] === "stuck") delete state.statuses[node.id];
-      saveState();
-      renderBoard(false);
-      renderBasketDrawer();
-      toast("✅ 回答已原位拆成无框原子行");
+      if (node._reqSeq !== mySeq) return;
+      applyAnswerToNode(node, ans);
     } catch (err) {
+      if (node._reqSeq !== mySeq) return;
       const msg = err.message === "EXT_NOT_CONNECTED"
         ? "未检测到网页版 Gemini 桥接插件。请点顶部「🔌 网页版插件」确认已刷新插件并开启「允许访问文件网址」。"
         : (err.message === "NO_KEY" ? "未填写 Gemini API Key。" : err.message);
       nodeLiveStatus.set(node.id, { text: "⚠️ " + msg, isError: true });
-      renderBoard(false);
+      updateNodeLiveStatusDom(node.id);
     }
   }
 
@@ -1355,14 +1601,7 @@
           </div>
           <div class="branch-body">
             ${n.contextSnippet ? `<div class="branch-ctx">${renderRichText(n.contextSnippet)}</div>` : ""}
-            ${(() => {
-              const live = nodeLiveStatus.get(n.id);
-              if (live && live.isError) {
-                return `<div class="inline-status is-err">${escapeHtml(live.text)}<div style="display:flex;gap:6px;margin-top:6px;"><button class="pill pill-sm pill-primary" type="button" data-action="retry-node" data-id="${escapeHtml(n.id)}">🔄 重试</button><button class="pill pill-sm" type="button" data-action="copy-node-prompt" data-id="${escapeHtml(n.id)}">📋 复制</button></div></div>`;
-              }
-              if (live) return `<div class="inline-status"><span class="pulse-dot"></span>${escapeHtml(live.text)}</div>`;
-              return "";
-            })()}
+            <div data-live-slot="${escapeHtml(n.id)}">${renderLiveStatusHtml(n.id)}</div>
             ${n.answer
               ? renderAtomicSequence(splitToAtomicLines(n.answer, n.id), colLevel) +
                 (isModelRefusal(n.answer)
@@ -1461,10 +1700,13 @@
   }
 
   function makeAnswerExcerptHtml(answerText, maxPlainLen = 110) {
-    // Keep inline math intact for crisp KaTeX rendering in thumbnail previews; convert block $$..$$ to inline $..$
-    let src = String(answerText || "")
+    // Keep safe inline math for crisp KaTeX rendering; replace multi-line block environments safely with [公式]
+    let src = normalizeMathDelimiters(answerText)
       .replace(/```[\s\S]*?```/g, " [图/代码] ")
-      .replace(/\$\$([\s\S]+?)\$\$/g, (_, e) => ` $${e.replace(/\s+/g, " ").trim()}$ `.replace("$$", "$"))
+      .replace(/\$\$([\s\S]+?)\$\$/g, (_, e) => {
+        if (/\\begin\{|\\\\|\\tag\b/.test(e)) return " [公式] ";
+        return ` $${e.replace(/\s+/g, " ").trim()}$ `.replace("$$", "$");
+      })
       .replace(/\n+/g, " ")
       .replace(/\s{2,}/g, " ")
       .trim();
@@ -1509,15 +1751,8 @@
       if (!Array.isArray(list) || !list.length) return;
       const loc = describeAnchorLocation(aid);
       list.forEach((node, idx) => {
+        // subtreeStats(node.id) already recursively counts both direct & node.id:: line children (no double-counting!)
         const sub = subtreeStats(node.id);
-        // Also count sub-questions attached to atomic lines inside this node
-        const prefix = node.id + "::";
-        let extraSub = 0;
-        Object.keys(state.branches).forEach(k => {
-          if (k.startsWith(prefix) || k.includes("gap:" + prefix) || k.includes("hl:" + prefix)) {
-            extraSub += subtreeStats(k).total;
-          }
-        });
         items.push({
           colLevel,
           anchorId: aid,
@@ -1528,7 +1763,7 @@
           excerptHtml: node.answer ? makeAnswerExcerptHtml(node.answer, 110) : "",
           pending: !!node.pending,
           hasDraw: !!node.drawSpec,
-          subTotal: sub.total + extraSub
+          subTotal: sub.total
         });
       });
     });
@@ -1663,7 +1898,11 @@
     hydrateColumnQaOverviews();
 
     document.querySelectorAll(".col-body").forEach(el => { if (savedV[el.id] != null) el.scrollTop = savedV[el.id]; });
+    // Restore horizontal scroll instantaneously without smooth-scroll bounce jitter
+    const prevBeh = sc.style.scrollBehavior;
+    sc.style.scrollBehavior = "auto";
     sc.scrollLeft = savedH;
+    sc.style.scrollBehavior = prevBeh;
     renderHeader();
 
     if (autoScrollRight && state.activePath.length) {
@@ -1769,6 +2008,8 @@
     state.activePath = [];
     state.onlyMain = false;
     activeComposer = null;
+    previewHiddenForKey = "";
+    Object.keys(qaStripOpen).forEach(k => { delete qaStripOpen[k]; });
     flashStepId = (stepIdx >= 0 && target.steps && target.steps[stepIdx]) ? target.steps[stepIdx].id : null;
     saveState();
     renderBoard(false);
@@ -2063,7 +2304,7 @@
         <div class="fam-group ${hasCur ? "has-active" : ""} ${isCollapsed ? "collapsed" : ""}" data-fam-id="${escapeHtml(f.id)}">
           <div class="fam-head" data-action="toggle-fam" data-fam-id="${escapeHtml(f.id)}">
             <div class="fam-title-row">
-              <div class="fam-title">${isCollapsed ? "▸" : "▾"} ${escapeHtml(f.name)}</div>
+              <div class="fam-title">${isCollapsed ? "▸" : "▾"} ${renderRichText(f.name)}</div>
               <span class="muted" style="flex:0 0 auto;">${matchedProbs.length} 题</span>
             </div>
             <div class="fam-metrics">
@@ -2082,7 +2323,7 @@
               const fmTag = fm !== "综合计算" ? ` <span class="muted" style="font-weight:400;font-size:10.5px;">[${fm}]</span>` : "";
               const pTags = cleanPriorityTags(p).map(t => `<span class="mini-src ${t.cls}">${escapeHtml(t.label)}</span>`).join(" ");
               return `<div class="prob-list-item ${p.id === state.currentProbId ? "active" : ""}" data-action="pick-prob" data-prob-id="${escapeHtml(p.id)}">
-                <div style="font-weight:600;color:var(--ivory);">${i + 1}. ${escapeHtml(p.title)}${fmTag}</div>
+                <div style="font-weight:600;color:var(--ivory);">${i + 1}. ${renderRichText(p.title)}${fmTag}</div>
                 <div class="muted" style="margin-top:2px;">${(p.k_codes || []).slice(0, 4).join(" · ")}${pTags ? " " + pTags : ""}</div>
               </div>`;
             }).join("")}
@@ -2203,7 +2444,7 @@
   async function createAndAsk(anchorId, anchorKind, label, contextSnippet, sourceLevel, mode, overridePrompt) {
     if (!state.branches[anchorId]) state.branches[anchorId] = [];
     const nid = `${anchorId}-q${Date.now().toString(36).slice(-3)}${Math.floor(Math.random() * 90 + 10)}`;
-    const node = { id: nid, label, answer: "", pending: true, collapsed: false, anchorId, anchorKind, contextSnippet: contextSnippet || "" };
+    const node = { id: nid, probId: state.currentProbId, label, answer: "", pending: true, collapsed: false, anchorId, anchorKind, contextSnippet: contextSnippet || "" };
     state.branches[anchorId].push(node);
     recordAskLog(node, (sourceLevel || 0) + 1);
     activeComposer = null;
@@ -2240,7 +2481,10 @@
     if (!state.highlights[lineId]) state.highlights[lineId] = [];
     let hl = state.highlights[lineId].find(h => h.snippet === snippet);
     if (!hl) { hl = { hlId: `hl:${lineId}::${Date.now().toString(36).slice(-3)}`, snippet }; state.highlights[lineId].push(hl); }
-    ANCHOR_META_MAP.set(hl.hlId, { label: snippet, kind: "highlight" });
+    const metaObj = { label: snippet, kind: "highlight" };
+    ANCHOR_META_MAP.set(hl.hlId, metaObj);
+    if (!state.anchorMeta) state.anchorMeta = {};
+    state.anchorMeta[hl.hlId] = metaObj;
     pendingSelection = null; hideSelPop(); window.getSelection()?.removeAllRanges();
     createAndAsk(hl.hlId, "highlight", `「${snippet}」这里是什么意思？`, `划词引用：${snippet}`, level, "auto");
   };
@@ -2276,7 +2520,7 @@
     if (act === "zoom-fig") { openFigZoom(el.dataset.figId); return; }
     if (act === "ask-draw-prob") {
       const p = curProb(); if (!p) return;
-      state.drawMode = true;
+      // Do NOT mutate global state.drawMode; anchorKind === "draw" already forces diagram generation for this ask!
       await createAndAsk(`${p.id}::draw`, "draw", "这道题的图应该怎么一步步画出来？每一步画什么、为什么这样画？", `题干：${stripTexShort(p.title, 40)}`, 0, "auto");
       return;
     }
@@ -2448,6 +2692,22 @@
       return;
     }
     if (act === "retry-node") { const f = findBranchNode(el.dataset.id); if (f) await askNodeInPlace(f.node, "auto"); return; }
+    if (act === "pull-latest-node") {
+      e.stopPropagation();
+      const f = findBranchNode(el.dataset.id);
+      if (!f) return;
+      nodeLiveStatus.set(f.node.id, { text: "📥 正在从后台 Gemini 页面抓取最新回答…", isError: false });
+      updateNodeLiveStatusDom(f.node.id);
+      try {
+        await probeBridge(1200);
+        const ans = await fetchLatestFromGemini();
+        applyAnswerToNode(f.node, ans);
+      } catch (err) {
+        nodeLiveStatus.set(f.node.id, { text: "⚠️ 补拉失败：" + (err && err.message ? err.message : String(err)), isError: true });
+        updateNodeLiveStatusDom(f.node.id);
+      }
+      return;
+    }
     if (act === "draw-for-node") {
       e.stopPropagation();
       const f = findBranchNode(el.dataset.id);
@@ -2488,6 +2748,8 @@
   });
 
   document.addEventListener("keydown", async e => {
+    // Never submit while Chinese/Japanese IME is composing candidate words!
+    if (e.isComposing || e.keyCode === 229) return;
     if (e.key === "Enter" && e.target.id === "composerInput") {
       e.preventDefault();
       if (!activeComposer) return;

@@ -35,10 +35,37 @@
     return node;
   }
 
+  function cleanMathLabel(txt) {
+    let s = String(txt ?? "").replace(/\$/g, "");
+    const greek = {
+      alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", varepsilon: "ε",
+      zeta: "ζ", eta: "η", theta: "θ", lambda: "λ", mu: "μ", nu: "ν", pi: "π",
+      rho: "ρ", sigma: "σ", tau: "τ", phi: "φ", varphi: "φ", psi: "ψ", omega: "ω",
+      Delta: "Δ", Omega: "Ω", Phi: "Φ", Psi: "Ψ", Sigma: "Σ", nabla: "∇", partial: "∂",
+      infty: "∞", times: "×", cdot: "·", pm: "±", circ: "°", prime: "′"
+    };
+    s = s.replace(/\\(?:boldsymbol|mathbf|vec|bm)\{([^{}]+)\}/g, "$1⃗");
+    s = s.replace(/\\(?:mathrm|text)\{([^{}]+)\}/g, "$1");
+    s = s.replace(/\\([a-zA-Z]+)/g, (_, name) => greek[name] || name);
+    return s.replace(/[{}]/g, "").trim();
+  }
+
+  function finiteNum(val, fallback) {
+    const n = Number(val);
+    return Number.isFinite(n) ? n : fallback;
+  }
+
+  function finiteRange(arr, defMin, defMax) {
+    let a = finiteNum(Array.isArray(arr) ? arr[0] : undefined, defMin);
+    let b = finiteNum(Array.isArray(arr) ? arr[1] : undefined, defMax);
+    if (a === b) { a = defMin; b = defMax; }
+    return a < b ? [a, b] : [b, a];
+  }
+
   function textEl(x, y, txt, attrs = {}, parent = null) {
     const t = el("text", Object.assign({
-      x: Number(x).toFixed(1),
-      y: Number(y).toFixed(1),
+      x: finiteNum(x, 0).toFixed(1),
+      y: finiteNum(y, 0).toFixed(1),
       fill: PALETTE.ivory,
       "font-size": 13,
       "font-family": '"PingFang SC","Microsoft YaHei",system-ui,sans-serif',
@@ -47,7 +74,7 @@
       "stroke-linejoin": "round",
       "paint-order": "stroke"
     }, attrs), parent);
-    t.textContent = String(txt ?? "");
+    t.textContent = cleanMathLabel(txt);
     return t;
   }
 
@@ -93,26 +120,53 @@
     return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
-  /* Tolerant JSON parser for AI-generated === [DRAW_SPEC] === blocks */
+  /* Tolerant JSON parser + strict validator for AI-generated draw specs */
+  const VALID_TYPES = new Set(["optics_ray", "circuit_flow", "waveform_plot", "vector_field"]);
+
+  function stripJsonComments(src) {
+    let out = "", inStr = false, esc = false;
+    for (let i = 0; i < src.length; i++) {
+      const ch = src[i];
+      if (inStr) {
+        out += ch;
+        if (esc) esc = false;
+        else if (ch === "\\") esc = true;
+        else if (ch === '"') inStr = false;
+      } else {
+        if (ch === '"') { inStr = true; out += ch; }
+        else if (ch === "/" && src[i + 1] === "/") {
+          while (i < src.length && src[i] !== "\n") i++;
+          out += "\n";
+        } else out += ch;
+      }
+    }
+    return out;
+  }
+
   function parseDrawSpec(input) {
-    if (input && typeof input === "object") return { ok: true, spec: input };
+    if (input && typeof input === "object" && !Array.isArray(input)) {
+      const t = String(input.type || "").trim().toLowerCase();
+      if (!VALID_TYPES.has(t)) return { ok: false, error: `不支持的图种：${t || "未指定"}`, raw: JSON.stringify(input).slice(0, 400) };
+      return { ok: true, spec: input };
+    }
     let raw = String(input || "").trim();
     if (!raw) return { ok: false, error: "空的画图指令", raw: "" };
-    // Strip markdown code fences
     raw = raw.replace(/^```(?:json|JSON)?\s*/gm, "").replace(/```\s*$/gm, "").trim();
-    // Extract outermost {...} or [...]
     const firstBrace = raw.indexOf("{");
     const lastBrace = raw.lastIndexOf("}");
     if (firstBrace >= 0 && lastBrace > firstBrace) {
       raw = raw.slice(firstBrace, lastBrace + 1);
     }
-    // Remove single-line // comments outside quotes (conservative) and trailing commas
-    const cleaned = raw
-      .replace(/^\s*\/\/.*$/gm, "")
-      .replace(/,\s*([}\]])/g, "$1");
+    const cleaned = stripJsonComments(raw).replace(/,\s*([}\]])/g, "$1");
     try {
       const obj = JSON.parse(cleaned);
-      if (!obj || typeof obj !== "object") throw new Error("JSON 根节点必须是对象");
+      if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
+        throw new Error("JSON 根节点必须是普通对象");
+      }
+      const t = String(obj.type || "").trim().toLowerCase();
+      if (!VALID_TYPES.has(t)) {
+        throw new Error(`未知画图类型 "${obj.type || ""}"（仅支持 vector_field/optics_ray/circuit_flow/waveform_plot）`);
+      }
       return { ok: true, spec: obj };
     } catch (err) {
       return { ok: false, error: err.message || "JSON 解析失败", raw: String(input || "") };
@@ -184,21 +238,19 @@
     const W = 580, H = 285;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
-    const xMin = Number(spec.xRange?.[0] ?? -10);
-    const xMax = Number(spec.xRange?.[1] ?? 10);
-    const yMin = Number(spec.yRange?.[0] ?? -4.6);
-    const yMax = Number(spec.yRange?.[1] ?? 4.6);
+    const [xMin, xMax] = finiteRange(spec.xRange, -10, 10);
+    const [yMin, yMax] = finiteRange(spec.yRange, -4.6, 4.6);
     const padX = 36, padY = 26;
-    const sx = x => padX + ((x - xMin) / Math.max(1e-6, xMax - xMin)) * (W - padX * 2);
-    const sy = y => H - padY - ((y - yMin) / Math.max(1e-6, yMax - yMin)) * (H - padY * 2);
+    const sx = x => padX + ((finiteNum(x, 0) - xMin) / Math.max(1e-6, xMax - xMin)) * (W - padX * 2);
+    const sy = y => H - padY - ((finiteNum(y, 0) - yMin) / Math.max(1e-6, yMax - yMin)) * (H - padY * 2);
 
     // Optical axis (always visible)
     const ay = sy(0);
     el("line", { x1: 18, y1: ay, x2: W - 18, y2: ay, stroke: PALETTE.axis, "stroke-width": 1.3, "stroke-dasharray": "6,4" }, svg);
     textEl(W - 22, ay + 15, spec.axisLabel || "光轴", { fill: PALETTE.muted, "font-size": 10.5, "text-anchor": "end" }, svg);
 
-    const elements = Array.isArray(spec.elements) ? spec.elements : [];
-    const primaryLens = elements.find(e => ["lens_pos", "lens_neg", "mirror_concave", "mirror_convex", "plane_mirror"].includes(e.type));
+    const elements = (Array.isArray(spec.elements) ? spec.elements : []).slice(0, 60);
+    const primaryLens = elements.find(e => e && ["lens_pos", "lens_neg"].includes(e.type));
 
     elements.forEach(item => {
       const v = visAttrs(item.step, curStep);
@@ -348,10 +400,10 @@
   function drawCircuitFlow(svg, spec, curStep, uid) {
     const W = 580, H = 285;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    const cols = Math.max(2, Number(spec.cols ?? 6));
-    const rows = Math.max(1, Number(spec.rows ?? 3));
-    const gx = c => 58 + (c / cols) * (W - 116);
-    const gy = r => 52 + (r / rows) * (H - 104);
+    const cols = Math.max(2, Math.min(18, Math.round(finiteNum(spec.cols, 6))));
+    const rows = Math.max(1, Math.min(10, Math.round(finiteNum(spec.rows, 3))));
+    const gx = c => 58 + (finiteNum(c, 0) / cols) * (W - 116);
+    const gy = r => 52 + (finiteNum(r, 0) / rows) * (H - 104);
 
     // Subtle faint grid dots for orientation
     for (let c = 0; c <= cols; c++) {
@@ -360,8 +412,8 @@
       }
     }
 
-    const items = [...(Array.isArray(spec.wires) ? spec.wires.map(w => Object.assign({ type: "wire" }, w)) : []),
-                   ...(Array.isArray(spec.components) ? spec.components : [])];
+    const items = [...(Array.isArray(spec.wires) ? spec.wires.slice(0, 80).map(w => Object.assign({ type: "wire" }, w)) : []),
+                   ...(Array.isArray(spec.components) ? spec.components.slice(0, 80) : [])];
 
     items.forEach(item => {
       const v = visAttrs(item.step, curStep);
@@ -492,12 +544,15 @@
     const W = 580, H = 265;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const padL = 50, padR = 32, padT = 26, padB = 34;
-    const xMin = Number(spec.xRange?.[0] ?? 0);
-    const xMax = Number(spec.xRange?.[1] ?? 12.56);
-    const yMin = Number(spec.yRange?.[0] ?? -1.6);
-    const yMax = Number(spec.yRange?.[1] ?? 1.6);
-    const sx = x => padL + ((x - xMin) / Math.max(1e-6, xMax - xMin)) * (W - padL - padR);
-    const sy = y => H - padB - ((y - yMin) / Math.max(1e-6, yMax - yMin)) * (H - padT - padB);
+    const [xMin, xMax] = finiteRange(spec.xRange, 0, 12.56);
+    const [yMin, yMax] = finiteRange(spec.yRange, -1.6, 1.6);
+    const sx = x => padL + ((finiteNum(x, 0) - xMin) / Math.max(1e-6, xMax - xMin)) * (W - padL - padR);
+    const sy = y => H - padB - ((finiteNum(y, 0) - yMin) / Math.max(1e-6, yMax - yMin)) * (H - padT - padB);
+
+    const defs = svg.querySelector("defs") || el("defs", {}, svg);
+    const clip = el("clipPath", { id: `${uid}_wclip` }, defs);
+    el("rect", { x: padL - 2, y: padT - 4, width: W - padL - padR + 4, height: H - padT - padB + 8 }, clip);
+    const waveLayer = el("g", { "clip-path": `url(#${uid}_wclip)` }, svg);
 
     // Subtle grid
     for (let i = 0; i <= 4; i++) {
@@ -580,7 +635,7 @@
       const d = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
       const pEl = el("path", Object.assign({
         d, fill: "none", "stroke-dasharray": w.dashed ? "6,4" : null
-      }, styleFor(v.active, colName, 2.1)), svg);
+      }, styleFor(v.active, colName, 2.1)), waveLayer);
       if (v.active) pEl.setAttribute("filter", `url(#${uid}_glow)`);
       if (w.label) {
         const lp = pts[Math.floor(pts.length * 0.18)] || pts[0];
@@ -590,18 +645,23 @@
   }
 
   /* =================================================================
-   * 4) vector_field — 矢量 / 投影 / 圆弧 / 角度关系
+   * 4) vector_field — 矢量 / 投影 / 放射场线 / 曲线 / 圆弧 / 角度（严格等比例坐标）
    * ================================================================= */
   function drawVectorField(svg, spec, curStep, uid) {
-    const W = 580, H = 285;
+    const W = 580, H = 300;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    const xMin = Number(spec.xRange?.[0] ?? -5), xMax = Number(spec.xRange?.[1] ?? 5);
-    const yMin = Number(spec.yRange?.[0] ?? -3.5), yMax = Number(spec.yRange?.[1] ?? 3.5);
-    const pad = 42;
-    const sx = x => pad + ((x - xMin) / Math.max(1e-6, xMax - xMin)) * (W - pad * 2);
-    const sy = y => H - pad - ((y - yMin) / Math.max(1e-6, yMax - yMin)) * (H - pad * 2);
-    const scaleX = (W - pad * 2) / Math.max(1e-6, xMax - xMin);
-    const scaleY = (H - pad * 2) / Math.max(1e-6, yMax - yMin);
+    const [xMin, xMax] = finiteRange(spec.xRange, -5, 5);
+    const [yMin, yMax] = finiteRange(spec.yRange, -3.5, 3.5);
+    const pad = 40;
+    // Equal-aspect mapping so circles stay circular and perpendicular vectors stay 90 deg!
+    const rawScaleX = (W - pad * 2) / Math.max(1e-6, xMax - xMin);
+    const rawScaleY = (H - pad * 2) / Math.max(1e-6, yMax - yMin);
+    const uniScale = Math.min(rawScaleX, rawScaleY);
+    const xMid = (xMin + xMax) / 2, yMid = (yMin + yMax) / 2;
+    const sx = x => W / 2 + (finiteNum(x, 0) - xMid) * uniScale;
+    const sy = y => H / 2 - (finiteNum(y, 0) - yMid) * uniScale;
+    const scaleX = uniScale;
+    const scaleY = uniScale;
 
     const ox = Math.max(pad, Math.min(W - pad, sx(0)));
     const oy = Math.max(pad, Math.min(H - pad, sy(0)));
@@ -793,11 +853,16 @@
     function draw() {
       const curStep = stepList[idx];
       svg.innerHTML = "";
-      ensureDefs(svg, uid);
-      if (type === "circuit_flow") drawCircuitFlow(svg, spec, curStep, uid);
-      else if (type === "waveform_plot") drawWaveformPlot(svg, spec, curStep, uid);
-      else if (type === "vector_field") drawVectorField(svg, spec, curStep, uid);
-      else drawOpticsRay(svg, spec, curStep, uid);
+      try {
+        ensureDefs(svg, uid);
+        if (type === "circuit_flow") drawCircuitFlow(svg, spec, curStep, uid);
+        else if (type === "waveform_plot") drawWaveformPlot(svg, spec, curStep, uid);
+        else if (type === "vector_field") drawVectorField(svg, spec, curStep, uid);
+        else drawOpticsRay(svg, spec, curStep, uid);
+      } catch (err) {
+        containerEl.innerHTML = `<div class="diag-fallback"><div class="diag-fb-head">⚠️ 渲染此示意图时发生异常（${escapeHtml(err && err.message || String(err))}），不影响正文阅读。</div></div>`;
+        return;
+      }
 
       badgeEl.textContent = `步骤 ${idx + 1}/${stepList.length}`;
       btnPrev.disabled = idx <= 0;

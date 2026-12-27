@@ -100,6 +100,10 @@ function renderFilters() {
   });
 }
 
+function esc(s) {
+  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
 function renderCatalog() {
   const q = document.getElementById("searchInput").value.trim().toLowerCase();
   const weak = loadWeak();
@@ -115,12 +119,12 @@ function renderCatalog() {
     const probSum = list.reduce((a, b) => a + b.probCount, 0);
     return `
       <section class="sec">
-        <div class="sec-head"><span>${sub}</span><span class="sub" style="margin:0;">${list.length} 章 · ${probSum} 题</span></div>
+        <div class="sec-head"><span>${esc(sub)}</span><span class="sub" style="margin:0;">${list.length} 章 · ${probSum} 题</span></div>
         <div class="grid">
           ${list.map(c => {
             const w = weak[c.chapterId];
-            return `<a class="ch-link" href="${c.fileName}">
-              <div class="ch-title">${c.shortTitle}</div>
+            return `<a class="ch-link" href="${encodeURI(c.fileName)}">
+              <div class="ch-title">${esc(c.shortTitle)}</div>
               <div class="ch-meta">${c.probCount} 道题 · ${c.familyCount || 0} 个家族 · ${c.stepCount} 个拆解步 · ${c.svgCount || 0} 张配图 · ${c.prereqCount} 条小抄</div>
               ${w && w.askCount ? `<div class="ch-weak">🧠 已记录 ${w.askCount} 次提问卡点</div>` : ""}
             </a>`;
