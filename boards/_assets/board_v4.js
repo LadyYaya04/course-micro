@@ -158,6 +158,9 @@
   let activeFigState = { probId: "", figId: "", part: "", stateName: "" };
   let activeResize = null;
   let lastResizeEndAt = 0;
+  let flashAnchorTimer = null;
+  const qaStripOpen = {}; // colLevel -> boolean
+  let previewHiddenForKey = ""; // allow temporary dismiss of right-side preview column for current leaf column
 
   function loadLayoutWidths() {
     try {
@@ -1235,8 +1238,8 @@
               ${renderAtomicSequence(stemLines, 0)}
               ${renderProbFigStageHtml(p)}
               <div class="prob-actions">
-                <button class="pill pill-sm pill-draw ${IS_VISUAL_SUBJECT ? "active" : ""}" type="button" data-action="ask-draw-prob">🎨 问怎么画图</button>
-                <button class="pill pill-sm pill-violet" type="button" data-action="gen-siblings">🔮 逆推本题同级兄弟题${sibStats.total ? ` (${sibStats.total})` : ""}</button>
+                <button class="pill pill-sm pill-draw ${IS_VISUAL_SUBJECT ? "active" : ""}" type="button" data-action="ask-draw-prob" data-anchor-el="${escapeHtml(p.id)}::draw">🎨 问怎么画图</button>
+                <button class="pill pill-sm pill-violet" type="button" data-action="gen-siblings" data-anchor-el="${escapeHtml(sibAnchor)}">🔮 逆推本题同级兄弟题${sibStats.total ? ` (${sibStats.total})` : ""}</button>
                 ${p.swap ? `<button class="pill pill-sm pill-gold" type="button" data-action="toggle-swap">🔄 查看换一换</button>` : ""}
               </div>
               ${p.swap ? `<div id="swapBox" class="erratum-line" style="display:none;">${renderRichText(p.swap)}</div>` : ""}
@@ -1437,6 +1440,216 @@
     bar.innerHTML = parts.join("");
   }
 
+  function describeAnchorLocation(anchorId) {
+    const p = curProb();
+    const st = p && (p.steps || []).find(x => x.id === anchorId);
+    if (st) return `${st.label || "步骤"} · ${stripTexShort(st.title, 12)}`;
+    if (anchorId.endsWith("::prob")) return "题干整体";
+    if (anchorId.endsWith("::draw")) return "本题画图";
+    if (anchorId.endsWith("::siblings")) return "兄弟题逆推";
+    if (anchorId.includes("::stem::")) return anchorId.startsWith("hl:") ? "题干划词" : (anchorId.startsWith("gap:") ? "题干切缝" : "题干某行");
+    if (anchorId.startsWith("hl:")) {
+      const meta = ANCHOR_META_MAP.get(anchorId);
+      return meta ? `划词「${stripTexShort(meta.label, 10)}」` : "划词追问";
+    }
+    if (anchorId.startsWith("gap:")) return "行间切缝";
+    const stepCtx = findContextStepForAnchor(anchorId);
+    if (stepCtx && stepCtx.step) return `${stepCtx.step.label || "步骤"} · 行内`;
+    const f = findBranchNode(anchorId);
+    if (f) return `追问「${stripTexShort(f.node.label, 10)}」`;
+    return "行内追问";
+  }
+
+  function makeAnswerExcerptHtml(answerText, maxPlainLen = 110) {
+    // Keep inline math intact for crisp KaTeX rendering in thumbnail previews; convert block $$..$$ to inline $..$
+    let src = String(answerText || "")
+      .replace(/```[\s\S]*?```/g, " [图/代码] ")
+      .replace(/\$\$([\s\S]+?)\$\$/g, (_, e) => ` $${e.replace(/\s+/g, " ").trim()}$ `.replace("$$", "$"))
+      .replace(/\n+/g, " ")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+    if (!src) return "";
+    // Truncate cleanly without splitting an inline $...$ token
+    let out = "";
+    let plainCount = 0;
+    let i = 0;
+    while (i < src.length && plainCount < maxPlainLen) {
+      if (src[i] === "$") {
+        const end = src.indexOf("$", i + 1);
+        if (end > i) {
+          const tok = src.slice(i, end + 1);
+          if (tok.length <= 90) {
+            out += tok;
+            plainCount += 12;
+          } else {
+            out += " [公式] ";
+            plainCount += 4;
+          }
+          i = end + 1;
+          continue;
+        }
+      }
+      out += src[i++];
+      plainCount++;
+    }
+    if (i < src.length) out += "…";
+    return renderRichText(out);
+  }
+
+  function collectColumnQuestionsFromDom(colLevel) {
+    const colEl = document.getElementById(`col_${colLevel}`);
+    if (!colEl) return [];
+    const seenAnchors = new Set();
+    const items = [];
+    colEl.querySelectorAll("[data-anchor-el]").forEach(el => {
+      const aid = el.getAttribute("data-anchor-el");
+      if (!aid || seenAnchors.has(aid)) return;
+      seenAnchors.add(aid);
+      const list = state.branches[aid];
+      if (!Array.isArray(list) || !list.length) return;
+      const loc = describeAnchorLocation(aid);
+      list.forEach((node, idx) => {
+        const sub = subtreeStats(node.id);
+        // Also count sub-questions attached to atomic lines inside this node
+        const prefix = node.id + "::";
+        let extraSub = 0;
+        Object.keys(state.branches).forEach(k => {
+          if (k.startsWith(prefix) || k.includes("gap:" + prefix) || k.includes("hl:" + prefix)) {
+            extraSub += subtreeStats(k).total;
+          }
+        });
+        items.push({
+          colLevel,
+          anchorId: aid,
+          nodeId: node.id,
+          idxInAnchor: idx,
+          loc,
+          label: node.label || "追问",
+          excerptHtml: node.answer ? makeAnswerExcerptHtml(node.answer, 110) : "",
+          pending: !!node.pending,
+          hasDraw: !!node.drawSpec,
+          subTotal: sub.total + extraSub
+        });
+      });
+    });
+    return items;
+  }
+
+  function renderQaCardHtml(it, activeAnchorId) {
+    const isAct = activeAnchorId === it.anchorId;
+    const ansHtml = it.excerptHtml
+      ? `<div class="qa-preview-ans">${it.excerptHtml}</div>`
+      : `<div class="qa-preview-ans is-pending">${it.pending ? "⏳ 待回答（点击展开或重试）" : "（暂无回答正文）"}</div>`;
+    return `
+      <div class="qa-preview-card ${isAct ? "is-active" : ""}" data-action="qa-jump-open" data-source-level="${it.colLevel}" data-anchor="${escapeHtml(it.anchorId)}" data-node-id="${escapeHtml(it.nodeId)}" data-hover-level="${it.colLevel}" data-hover-anchor="${escapeHtml(it.anchorId)}">
+        <div class="qa-preview-meta">
+          <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;min-width:0;">
+            <span class="qa-loc-tag">📍 ${escapeHtml(it.loc)}</span>
+            ${it.hasDraw ? `<span class="qa-diag-tag">🎨 含图</span>` : ""}
+            ${it.subTotal > 0 ? `<span class="qa-sub-tag">↪ 下层 ${it.subTotal} 条</span>` : ""}
+          </div>
+          <button class="pill pill-sm" type="button" data-action="qa-locate" data-source-level="${it.colLevel}" data-anchor="${escapeHtml(it.anchorId)}" title="仅滚动高亮原文中该问题的提问位置">🎯 定位</button>
+        </div>
+        <div class="qa-preview-q">${escapeHtml(stripTexShort(it.label, 52))}</div>
+        ${ansHtml}
+      </div>
+    `;
+  }
+
+  function locateSourceAnchor(colLevel, anchorId) {
+    const colEl = document.getElementById(`col_${colLevel}`);
+    if (!colEl) return false;
+    const target = colEl.querySelector(`[data-anchor-el="${CSS.escape(anchorId)}"]`);
+    if (!target) return false;
+    document.querySelectorAll(".flash-anchor").forEach(x => x.classList.remove("flash-anchor"));
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    target.classList.add("flash-anchor");
+    clearTimeout(flashAnchorTimer);
+    flashAnchorTimer = setTimeout(() => {
+      document.querySelectorAll(".flash-anchor").forEach(x => x.classList.remove("flash-anchor"));
+    }, 1800);
+    // Also ensure the column itself is visible horizontally
+    const sc = document.getElementById("boardScroll");
+    if (sc && colLevel > 0) {
+      const col0El = document.getElementById("col_0");
+      const pinOffset = (state.pinned && col0El) ? (col0El.offsetWidth + 16) : 16;
+      const targetLeft = Math.max(0, colEl.offsetLeft - pinOffset);
+      if (sc.scrollLeft > targetLeft || sc.scrollLeft + sc.clientWidth < colEl.offsetLeft + 120) {
+        sc.scrollTo({ left: targetLeft, behavior: "smooth" });
+      }
+    }
+    scheduleConnectors();
+    return true;
+  }
+
+  function hydrateColumnQaOverviews() {
+    const track = document.getElementById("boardTrack");
+    if (!track) return;
+    // Remove stale preview col & strips before rebuilding
+    const oldPrev = document.getElementById("col_preview");
+    if (oldPrev) oldPrev.remove();
+    track.querySelectorAll(".col-qa-strip").forEach(el => el.remove());
+
+    const totalCols = state.activePath.length + 1;
+    let leafItems = [];
+    const leafLevel = state.activePath.length;
+    const leafKey = `${state.currentProbId}::${leafLevel}::${state.activePath[leafLevel - 1] || "root"}`;
+
+    for (let lvl = 0; lvl < totalCols; lvl++) {
+      const items = collectColumnQuestionsFromDom(lvl);
+      if (lvl === leafLevel) leafItems = items;
+      if (!items.length) continue;
+
+      const colEl = document.getElementById(`col_${lvl}`);
+      const headEl = colEl ? colEl.querySelector(".col-head") : null;
+      if (!colEl || !headEl) continue;
+
+      const uniqueLocs = new Set(items.map(x => x.anchorId)).size;
+      const isOpen = !!qaStripOpen[lvl];
+      const activeAid = state.activePath[lvl] || "";
+      const strip = document.createElement("div");
+      strip.className = `col-qa-strip ${isOpen ? "open" : ""}`;
+      strip.dataset.colLevel = String(lvl);
+      strip.innerHTML = `
+        <div class="col-qa-strip-bar" data-action="toggle-qa-strip" data-level="${lvl}">
+          <span>📌 本栏已有 <strong>${items.length}</strong> 个追问（${uniqueLocs} 处位置）</span>
+          <span class="muted">${isOpen ? "收起 ▴" : "缩略速览 ▾"}</span>
+        </div>
+        <div class="col-qa-strip-list">
+          ${items.map(it => renderQaCardHtml(it, activeAid)).join("")}
+        </div>
+      `;
+      headEl.insertAdjacentElement("afterend", strip);
+    }
+
+    // If not in "onlyMain" mode and the rightmost column has next-layer questions, auto-show a thumbnail overview column!
+    if (!state.onlyMain && leafItems.length > 0 && previewHiddenForKey !== leafKey) {
+      const uniqueLocs = new Set(leafItems.map(x => x.anchorId)).size;
+      const sec = document.createElement("section");
+      sec.className = "col col-preview";
+      sec.id = "col_preview";
+      sec.dataset.colLevel = "preview";
+      const savedPrevW = Number(layoutWidths.cols["preview"]);
+      if (Number.isFinite(savedPrevW) && savedPrevW >= COL_MIN_W) {
+        sec.style.setProperty("--this-col-w", `${clampColWidth(savedPrevW)}px`);
+      }
+      sec.innerHTML = `
+        <div class="col-head">
+          <div class="col-head-meta">
+            <div class="col-badge">🗂️ 下一层追问缩略 · 共 ${leafItems.length} 问（${uniqueLocs} 处）</div>
+            <div class="col-title">点卡片定位原文并展开完整回答</div>
+          </div>
+          <button class="pill pill-sm" type="button" data-action="hide-preview-col" data-key="${escapeHtml(leafKey)}" title="暂时隐藏缩略总览列">隐藏</button>
+        </div>
+        <div class="col-body" id="colBody_preview" style="display:flex;flex-direction:column;gap:8px;">
+          ${leafItems.map(it => renderQaCardHtml(it, "")).join("")}
+        </div>
+        <div class="col-resizer" data-resize-col="preview" role="separator" aria-orientation="vertical" aria-label="调整缩略总览栏宽度" title="拖动调整此栏宽度（双击恢复默认）"></div>
+      `;
+      track.appendChild(sec);
+    }
+  }
+
   function renderBoard(autoScrollRight = false) {
     const savedV = {};
     document.querySelectorAll(".col-body").forEach(el => { savedV[el.id] = el.scrollTop; });
@@ -1447,6 +1660,7 @@
     const colsHtml = state.activePath.map((aid, idx) => renderBranchColumnHtml(aid, idx + 1)).join("");
     document.getElementById("boardTrack").innerHTML = renderMainColumnHtml() + colsHtml;
     hydrateDynamicVisuals();
+    hydrateColumnQaOverviews();
 
     document.querySelectorAll(".col-body").forEach(el => { if (savedV[el.id] != null) el.scrollTop = savedV[el.id]; });
     sc.scrollLeft = savedH;
@@ -2123,6 +2337,50 @@
       else { state.statuses[id] = "stuck"; delete state.basketExcluded[id]; toast("已记入提问篮"); }
       saveState(); renderBoard(false); renderBasketDrawer(); return;
     }
+    if (act === "toggle-qa-strip") {
+      const lvl = Number(el.dataset.level || 0);
+      qaStripOpen[lvl] = !qaStripOpen[lvl];
+      const strip = el.closest(".col-qa-strip");
+      if (strip) {
+        strip.classList.toggle("open", qaStripOpen[lvl]);
+        const hint = strip.querySelector(".col-qa-strip-bar .muted");
+        if (hint) hint.textContent = qaStripOpen[lvl] ? "收起 ▴" : "缩略速览 ▾";
+      }
+      scheduleConnectors();
+      return;
+    }
+    if (act === "hide-preview-col") {
+      previewHiddenForKey = el.dataset.key || "";
+      const prev = document.getElementById("col_preview");
+      if (prev) prev.remove();
+      return;
+    }
+    if (act === "qa-locate") {
+      e.stopPropagation();
+      locateSourceAnchor(Number(el.dataset.sourceLevel || 0), el.dataset.anchor);
+      return;
+    }
+    if (act === "qa-jump-open") {
+      e.stopPropagation();
+      const srcLvl = Number(el.dataset.sourceLevel || 0);
+      const aid = el.dataset.anchor;
+      const nid = el.dataset.nodeId;
+      if (nid) {
+        const f = findBranchNode(nid);
+        if (f && f.node) f.node.collapsed = false;
+      }
+      previewHiddenForKey = "";
+      openAnchorColumn(aid, srcLvl);
+      setTimeout(() => {
+        locateSourceAnchor(srcLvl, aid);
+        if (nid) {
+          const targetCol = document.getElementById(`col_${srcLvl + 1}`);
+          const nodeEl = targetCol ? targetCol.querySelector(`.branch-block[data-node-id="${CSS.escape(nid)}"]`) : null;
+          if (nodeEl) nodeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }, 45);
+      return;
+    }
     if (act === "open-anchor") { e.stopPropagation(); openAnchorColumn(el.dataset.anchor, el.dataset.level !== undefined ? Number(el.dataset.level) : undefined); return; }
     if (act === "compose-prob") {
       e.stopPropagation();
@@ -2341,6 +2599,21 @@
       saveLayoutWidths();
       toast("已恢复侧栏默认宽度");
     }
+  });
+
+  // Hovering a Q&A thumbnail card softly highlights its linked source position in the parent column
+  document.addEventListener("pointerover", e => {
+    const card = e.target.closest(".qa-preview-card[data-hover-anchor]");
+    if (!card) return;
+    const colEl = document.getElementById(`col_${card.dataset.hoverLevel}`);
+    const target = colEl ? colEl.querySelector(`[data-anchor-el="${CSS.escape(card.dataset.hoverAnchor)}"]`) : null;
+    if (target) target.classList.add("qa-hover-linked");
+  });
+  document.addEventListener("pointerout", e => {
+    const card = e.target.closest(".qa-preview-card[data-hover-anchor]");
+    if (!card) return;
+    if (e.relatedTarget && card.contains(e.relatedTarget)) return;
+    document.querySelectorAll(".qa-hover-linked").forEach(x => x.classList.remove("qa-hover-linked"));
   });
 
   // Topbar bindings
