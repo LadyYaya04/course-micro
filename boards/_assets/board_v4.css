@@ -118,13 +118,13 @@ a:hover { text-decoration: underline; }
 #connectorSvg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 12; overflow: visible; }
 
 .col {
-  flex: 0 0 var(--col-w); width: var(--col-w); height: 100%;
+  flex: 0 0 var(--this-col-w, var(--col-w)); width: var(--this-col-w, var(--col-w)); height: 100%;
   display: flex; flex-direction: column; min-height: 0; position: relative;
   border-right: 1px solid rgba(74, 212, 247, 0.10);
   background: linear-gradient(180deg, rgba(10, 16, 26, 0.24), rgba(7, 11, 17, 0.08));
 }
 .col-main {
-  flex: 0 0 var(--col0-w); width: var(--col0-w);
+  flex: 0 0 var(--this-col-w, var(--col0-w)); width: var(--this-col-w, var(--col0-w));
   background: linear-gradient(180deg, rgba(8, 13, 21, 0.96), rgba(7, 11, 17, 0.96));
   border-right: 1px solid rgba(74, 212, 247, 0.18);
   box-shadow: 10px 0 28px rgba(0, 0, 0, 0.42);
@@ -347,7 +347,8 @@ mark.hl-anchor {
 .overlay.left { justify-content: flex-start; }
 .overlay.center { align-items: center; justify-content: center; padding: 14px; }
 .drawer {
-  width: min(500px, 95vw); height: 100%;
+  position: relative;
+  width: var(--drawer-w, min(500px, 95vw)); max-width: 96vw; height: 100%;
   background: rgba(9, 15, 24, 0.97); border-left: 1px solid rgba(74, 212, 247, 0.26);
   box-shadow: -16px 0 42px rgba(0, 0, 0, 0.65); display: flex; flex-direction: column;
 }
@@ -474,7 +475,7 @@ mark.hl-anchor {
 .diag-svg-box.zoomable:hover { outline: 1px dashed rgba(74, 212, 247, 0.45); border-radius: 6px; }
 
 /* V4.2 Problem drawer grouped by family + exam_predict filter/sort pills */
-.overlay.left .drawer.prob-drawer { width: min(640px, 96vw); }
+.overlay.left .drawer.prob-drawer { width: var(--drawer-w, min(640px, 96vw)); max-width: 96vw; }
 .pt-bar {
   display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
   padding: 2px 0;
@@ -610,8 +611,54 @@ mark.hl-anchor {
   box-shadow: 0 0 12px rgba(62, 224, 168, 0.28);
 }
 
+/* Column & drawer edge drag resizers */
+.col-resizer, .drawer-resizer {
+  position: absolute; top: 0; bottom: 0; width: 14px;
+  cursor: col-resize; touch-action: none; user-select: none;
+}
+.col-resizer { right: -8px; z-index: 24; }
+.overlay.left .drawer .drawer-resizer { right: -7px; z-index: 30; }
+.overlay.right .drawer .drawer-resizer { left: -7px; z-index: 30; }
+.col-resizer::before, .drawer-resizer::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 6px; width: 2px;
+  background: transparent; transition: background .15s, box-shadow .15s;
+}
+.col-resizer::after, .drawer-resizer::after {
+  content: ""; position: absolute; top: 50%; left: 5px; width: 4px; height: 34px;
+  transform: translateY(-50%); border-radius: var(--pill);
+  background: rgba(141, 162, 190, 0.24);
+  transition: background .15s, height .15s, box-shadow .15s;
+}
+.col-resizer:hover::before, .col-resizer.dragging::before,
+.drawer-resizer:hover::before, .drawer-resizer.dragging::before {
+  background: rgba(74, 212, 247, 0.78);
+  box-shadow: 0 0 10px rgba(74, 212, 247, 0.55);
+}
+.col-resizer:hover::after, .col-resizer.dragging::after,
+.drawer-resizer:hover::after, .drawer-resizer.dragging::after {
+  height: 54px; background: var(--cyan);
+  box-shadow: 0 0 12px rgba(74, 212, 247, 0.75);
+}
+body.is-resizing, body.is-resizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+#resizeBadge {
+  position: fixed; z-index: 95; display: none; pointer-events: none;
+  padding: 3px 9px; border-radius: var(--pill);
+  font-family: ui-monospace, Consolas, monospace; font-size: 11px; font-weight: 700;
+  color: var(--cyan); background: rgba(8, 15, 25, 0.94);
+  border: 1px solid rgba(74, 212, 247, 0.62);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 10px rgba(74, 212, 247, 0.28);
+  transform: translate(-50%, -100%);
+}
+#resizeBadge.show { display: block; }
+
 @media (max-width: 900px) {
   :root { --col0-w: 90vw; --col-w: 90vw; --col-gap: 18px; }
+  .col, .col-main { flex: 0 0 var(--col-w) !important; width: var(--col-w) !important; }
+  .drawer, .overlay.left .drawer.prob-drawer { width: 95vw !important; }
+  .col-resizer, .drawer-resizer { display: none; }
   .title-main, .title-sub { max-width: 82vw; }
   .topbar { padding: 7px 10px 6px; }
   #boardScroll { scroll-snap-type: x mandatory; }

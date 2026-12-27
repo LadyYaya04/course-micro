@@ -13,8 +13,11 @@
 
   const STORE_KEY = "routeA_v4_" + DATA.chapterId;
   const WEAK_INDEX_KEY = "routeA_v4_weak_index";
+  const LAYOUT_WIDTH_KEY = "routeA_v4_layout_widths";
   const API_KEY_STORE = "routeA_workbench_gemini_key";
   const API_MODEL_STORE = "routeA_workbench_gemini_model";
+  const COL_MIN_W = 260;
+  const DRAWER_MIN_W = 300;
 
   const PROBLEMS = DATA.problems || [];
   const PROB_MAP = new Map(PROBLEMS.map(p => [p.id, p]));
@@ -153,6 +156,90 @@
   const ANCHOR_META_MAP = new Map();
   let flashStepId = null;
   let activeFigState = { probId: "", figId: "", part: "", stateName: "" };
+  let activeResize = null;
+  let lastResizeEndAt = 0;
+
+  function loadLayoutWidths() {
+    try {
+      const raw = localStorage.getItem(LAYOUT_WIDTH_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return {
+        cols: (parsed && typeof parsed.cols === "object" && parsed.cols) ? parsed.cols : {},
+        drawers: (parsed && typeof parsed.drawers === "object" && parsed.drawers) ? parsed.drawers : {}
+      };
+    } catch {
+      return { cols: {}, drawers: {} };
+    }
+  }
+  let layoutWidths = loadLayoutWidths();
+
+  function saveLayoutWidths() {
+    try { localStorage.setItem(LAYOUT_WIDTH_KEY, JSON.stringify(layoutWidths)); } catch {}
+  }
+
+  function clampColWidth(w) {
+    const maxW = Math.max(640, Math.min(1280, Math.floor(window.innerWidth * 0.88)));
+    return Math.max(COL_MIN_W, Math.min(maxW, Math.round(w)));
+  }
+
+  function clampDrawerWidth(w) {
+    const maxW = Math.max(420, Math.floor(window.innerWidth * 0.94));
+    return Math.max(DRAWER_MIN_W, Math.min(maxW, Math.round(w)));
+  }
+
+  function colWidthAttr(level) {
+    const w = Number(layoutWidths.cols[String(level)]);
+    if (Number.isFinite(w) && w >= COL_MIN_W) {
+      return ` style="--this-col-w:${clampColWidth(w)}px;"`;
+    }
+    return "";
+  }
+
+  function ensureResizeBadge() {
+    let badge = document.getElementById("resizeBadge");
+    if (!badge) {
+      badge = document.createElement("div");
+      badge.id = "resizeBadge";
+      document.body.appendChild(badge);
+    }
+    return badge;
+  }
+
+  function showResizeBadge(widthPx, clientX, clientY) {
+    const badge = ensureResizeBadge();
+    badge.textContent = `${Math.round(widthPx)} px`;
+    badge.style.left = `${Math.min(window.innerWidth - 46, Math.max(46, clientX))}px`;
+    badge.style.top = `${Math.max(42, clientY - 12)}px`;
+    badge.classList.add("show");
+  }
+
+  function hideResizeBadge() {
+    const badge = document.getElementById("resizeBadge");
+    if (badge) badge.classList.remove("show");
+  }
+
+  function initDrawerResizers() {
+    document.querySelectorAll(".overlay.left > .drawer, .overlay.right > .drawer").forEach(drawer => {
+      const overlay = drawer.parentElement;
+      if (!overlay || !overlay.id) return;
+      const side = overlay.classList.contains("left") ? "left" : "right";
+      const savedW = Number(layoutWidths.drawers[overlay.id]);
+      if (Number.isFinite(savedW) && savedW >= DRAWER_MIN_W) {
+        drawer.style.setProperty("--drawer-w", `${clampDrawerWidth(savedW)}px`);
+      }
+      if (!drawer.querySelector(".drawer-resizer")) {
+        const handle = document.createElement("div");
+        handle.className = "drawer-resizer";
+        handle.dataset.resizeDrawer = overlay.id;
+        handle.dataset.resizeSide = side;
+        handle.setAttribute("role", "separator");
+        handle.setAttribute("aria-orientation", "vertical");
+        handle.setAttribute("aria-label", "调整侧栏宽度");
+        handle.title = "拖动调整此栏宽度（双击恢复默认）";
+        drawer.appendChild(handle);
+      }
+    });
+  }
 
   function splitFigRef(ref) {
     const raw = String(ref || "").trim();
@@ -1016,7 +1103,7 @@
     const sibAnchor = `${p.id}::siblings`;
     const sibStats = subtreeStats(sibAnchor);
     return `
-      <section class="col col-main ${state.pinned ? "pinned" : ""}" id="col_0" data-col-level="0">
+      <section class="col col-main ${state.pinned ? "pinned" : ""}" id="col_0" data-col-level="0"${colWidthAttr(0)}>
         <div class="col-head">
           <div class="col-head-meta">
             <div class="col-badge">COL 0 · ${escapeHtml(DATA.subject)} · 无框主线</div>
@@ -1054,6 +1141,7 @@
           ${stepsHtml}
           ${p.final_answer ? `<div class="erratum-line" style="margin-top:12px;border-left-color:var(--emerald);background:var(--emerald-soft);"><strong>最终结论：</strong>${renderRichText(p.final_answer)}</div>` : ""}
         </div>
+        <div class="col-resizer" data-resize-col="0" role="separator" aria-orientation="vertical" aria-label="调整主线栏宽度" title="拖动调整此栏宽度（双击恢复默认）"></div>
       </section>
     `;
   }
@@ -1186,7 +1274,7 @@
     }).join("");
 
     return `
-      <section class="col" id="col_${colLevel}" data-col-level="${colLevel}" data-anchor-id="${escapeHtml(anchorId)}">
+      <section class="col" id="col_${colLevel}" data-col-level="${colLevel}" data-anchor-id="${escapeHtml(anchorId)}"${colWidthAttr(colLevel)}>
         <div class="col-head">
           <div class="col-head-meta">
             <div class="col-badge">COL ${colLevel} · ${escapeHtml(desc.badge)}</div>
@@ -1203,6 +1291,7 @@
             <button class="pill pill-sm pill-primary" type="button" data-action="col-add-q" data-level="${colLevel}" data-anchor-id="${escapeHtml(anchorId)}">➔ 问</button>
           </div>
         </div>
+        <div class="col-resizer" data-resize-col="${colLevel}" role="separator" aria-orientation="vertical" aria-label="调整第 ${colLevel} 栏宽度" title="拖动调整此栏宽度（双击恢复默认）"></div>
       </section>
     `;
   }
@@ -1803,7 +1892,8 @@
   const selPop = document.getElementById("selPopover");
   function hideSelPop() { selPop.classList.remove("open"); }
   document.addEventListener("mouseup", e => {
-    if (e.target.closest("#selPopover") || e.target.closest(".inline-composer")) return;
+    if (activeResize || Date.now() - lastResizeEndAt < 250) { hideSelPop(); return; }
+    if (e.target.closest("#selPopover") || e.target.closest(".inline-composer") || e.target.closest(".col-resizer, .drawer-resizer")) return;
     setTimeout(() => {
       const sel = window.getSelection();
       if (!sel || sel.isCollapsed) { hideSelPop(); return; }
@@ -1970,7 +2060,12 @@
       const idx = Number(el.dataset.idx);
       const sc = document.getElementById("boardScroll");
       if (idx < 0) sc.scrollTo({ left: 0, behavior: "smooth" });
-      else { const col = document.getElementById(`col_${idx + 1}`); if (col) sc.scrollTo({ left: Math.max(0, col.offsetLeft - (state.pinned ? 436 : 16)), behavior: "smooth" }); }
+      else {
+        const col = document.getElementById(`col_${idx + 1}`);
+        const col0El = document.getElementById("col_0");
+        const pinOffset = (state.pinned && col0El) ? (col0El.offsetWidth + 16) : 16;
+        if (col) sc.scrollTo({ left: Math.max(0, col.offsetLeft - pinOffset), behavior: "smooth" });
+      }
       return;
     }
     if (act === "del-node") {
@@ -2002,10 +2097,104 @@
     if (chk) { if (chk.checked) delete state.basketExcluded[chk.dataset.id]; else state.basketExcluded[chk.dataset.id] = true; saveState(); renderBasketDrawer(); }
   });
 
+  // Column & drawer edge drag resizing
+  document.addEventListener("pointerdown", e => {
+    const handle = e.target.closest(".col-resizer, .drawer-resizer");
+    if (!handle) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (window.innerWidth <= 900) return;
+
+    const isCol = handle.classList.contains("col-resizer");
+    const targetEl = isCol ? handle.closest(".col") : handle.closest(".drawer");
+    if (!targetEl) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    hideSelPop();
+
+    const startWidth = targetEl.getBoundingClientRect().width;
+    activeResize = {
+      kind: isCol ? "col" : "drawer",
+      key: isCol ? String(handle.dataset.resizeCol) : String(handle.dataset.resizeDrawer),
+      side: handle.dataset.resizeSide || "left",
+      handle,
+      targetEl,
+      startX: e.clientX,
+      startWidth,
+      currentWidth: startWidth,
+      pointerId: e.pointerId
+    };
+    try { handle.setPointerCapture(e.pointerId); } catch {}
+    handle.classList.add("dragging");
+    document.body.classList.add("is-resizing");
+    showResizeBadge(startWidth, e.clientX, e.clientY);
+  });
+
+  window.addEventListener("pointermove", e => {
+    if (!activeResize) return;
+    const dx = e.clientX - activeResize.startX;
+    let nextW;
+    if (activeResize.kind === "col") {
+      nextW = clampColWidth(activeResize.startWidth + dx);
+      activeResize.targetEl.style.setProperty("--this-col-w", `${nextW}px`);
+      scheduleConnectors();
+    } else {
+      const rawW = activeResize.side === "left" ? (activeResize.startWidth + dx) : (activeResize.startWidth - dx);
+      nextW = clampDrawerWidth(rawW);
+      activeResize.targetEl.style.setProperty("--drawer-w", `${nextW}px`);
+    }
+    activeResize.currentWidth = nextW;
+    showResizeBadge(nextW, e.clientX, e.clientY);
+  });
+
+  function finishResize() {
+    if (!activeResize) return;
+    const r = activeResize;
+    activeResize = null;
+    lastResizeEndAt = Date.now();
+    try { r.handle.releasePointerCapture(r.pointerId); } catch {}
+    r.handle.classList.remove("dragging");
+    document.body.classList.remove("is-resizing");
+    hideResizeBadge();
+    if (r.kind === "col") {
+      layoutWidths.cols[r.key] = Math.round(r.currentWidth);
+      saveLayoutWidths();
+      scheduleConnectors();
+    } else {
+      layoutWidths.drawers[r.key] = Math.round(r.currentWidth);
+      saveLayoutWidths();
+    }
+  }
+  window.addEventListener("pointerup", finishResize);
+  window.addEventListener("pointercancel", finishResize);
+
+  document.addEventListener("dblclick", e => {
+    const handle = e.target.closest(".col-resizer, .drawer-resizer");
+    if (!handle) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (handle.classList.contains("col-resizer")) {
+      const key = String(handle.dataset.resizeCol);
+      delete layoutWidths.cols[key];
+      const colEl = handle.closest(".col");
+      if (colEl) colEl.style.removeProperty("--this-col-w");
+      saveLayoutWidths();
+      scheduleConnectors();
+      toast("已恢复此栏默认宽度");
+    } else {
+      const key = String(handle.dataset.resizeDrawer);
+      delete layoutWidths.drawers[key];
+      const drawerEl = handle.closest(".drawer");
+      if (drawerEl) drawerEl.style.removeProperty("--drawer-w");
+      saveLayoutWidths();
+      toast("已恢复侧栏默认宽度");
+    }
+  });
+
   // Topbar bindings
   document.getElementById("btnProbs").onclick = () => { renderProblemDrawer(); document.getElementById("probDrawer").classList.add("open"); };
   document.getElementById("btnCloseProb").onclick = () => document.getElementById("probDrawer").classList.remove("open");
-  document.getElementById("probDrawer").onclick = e => { if (e.target.id === "probDrawer") e.target.classList.remove("open"); };
+  document.getElementById("probDrawer").onclick = e => { if (Date.now() - lastResizeEndAt < 250) return; if (e.target.id === "probDrawer") e.target.classList.remove("open"); };
   document.getElementById("probSearchInput").oninput = () => renderProblemDrawer();
   const btnToggleAllFam = document.getElementById("btnToggleAllFam");
   if (btnToggleAllFam) {
@@ -2028,11 +2217,11 @@
   };
   document.getElementById("btnCheat").onclick = () => { renderCheatSheet(null); document.getElementById("cheatDrawer").classList.add("open"); };
   document.getElementById("btnCloseCheat").onclick = () => document.getElementById("cheatDrawer").classList.remove("open");
-  document.getElementById("cheatDrawer").onclick = e => { if (e.target.id === "cheatDrawer") e.target.classList.remove("open"); };
+  document.getElementById("cheatDrawer").onclick = e => { if (Date.now() - lastResizeEndAt < 250) return; if (e.target.id === "cheatDrawer") e.target.classList.remove("open"); };
 
   document.getElementById("btnWeak").onclick = () => { renderWeakDrawer(); document.getElementById("weakDrawer").classList.add("open"); };
   document.getElementById("btnCloseWeak").onclick = () => document.getElementById("weakDrawer").classList.remove("open");
-  document.getElementById("weakDrawer").onclick = e => { if (e.target.id === "weakDrawer") e.target.classList.remove("open"); };
+  document.getElementById("weakDrawer").onclick = e => { if (Date.now() - lastResizeEndAt < 250) return; if (e.target.id === "weakDrawer") e.target.classList.remove("open"); };
   document.getElementById("btnCopyWeakPrompt").onclick = async () => {
     showStatus("weakStatus", await copyText(buildWeaknessPrompt()) ? "✅ 已复制薄弱点诊断提示词！" : "复制失败", "ok");
   };
@@ -2053,7 +2242,7 @@
 
   document.getElementById("btnBasket").onclick = () => { renderBasketDrawer(); document.getElementById("basketDrawer").classList.add("open"); };
   document.getElementById("btnCloseBasket").onclick = () => document.getElementById("basketDrawer").classList.remove("open");
-  document.getElementById("basketDrawer").onclick = e => { if (e.target.id === "basketDrawer") e.target.classList.remove("open"); };
+  document.getElementById("basketDrawer").onclick = e => { if (Date.now() - lastResizeEndAt < 250) return; if (e.target.id === "basketDrawer") e.target.classList.remove("open"); };
   document.getElementById("btnCopyPrompt").onclick = async () => showStatus("basketStatus", await copyText(buildPackPrompt()) ? "✅ 已复制锚点提示词！" : "复制失败", "ok");
   document.getElementById("btnAutoInsert").onclick = () => {
     const res = parseAndAutoInsert(document.getElementById("pasteReplyInput").value);
@@ -2107,6 +2296,7 @@
   window.addEventListener("resize", scheduleConnectors);
 
   // Initial paint
+  initDrawerResizers();
   renderBoard(false);
   updateBridgeUI();
   pingBridge();
