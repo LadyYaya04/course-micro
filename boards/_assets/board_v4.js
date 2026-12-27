@@ -886,12 +886,16 @@
   function buildSinglePrompt(node) {
     const p = curProb();
     const stemClean = p ? String(p.stem || "").trim() : "";
+    const ctx = findContextStepForAnchor(node.anchorId);
+    const stepLine = (ctx && ctx.step && node.anchorKind !== "problem")
+      ? `当前解答步骤（${ctx.step.label || ""} ${ctx.step.title || ""}）：${stripTexShort(ctx.step.main || "", 120)}`
+      : "";
     const lines = [
-      `我正在自学大学课程《${DATA.subject}》的「${DATA.title}」，看下面这道教材例题/习题时有个地方没想通，想请教一下：`,
-      p ? `题目：${p.title} ${stemClean}` : "",
-      node.contextSnippet ? `我卡住的这一步：${node.contextSnippet}` : "",
-      `我的问题：${node.label}`,
-      `\n麻烦帮我详细讲解一下：先说明原理或依据的基础公式，再一步步代入解释清楚（尽量不要跳步）。独立公式麻烦单独占一行用 \`$$...$$\` 来写。`
+      p ? `【题目】《${DATA.subject}》${DATA.title} · ${p.title}：${stemClean}` : `【课程】《${DATA.subject}》${DATA.title}`,
+      stepLine,
+      node.contextSnippet ? `【卡住的位置】${node.contextSnippet}` : "",
+      `【我的问题】${node.label}`,
+      `请结合上面这道题目详细解答：先说明原理或依据的基础公式，再一步步代入讲清楚（不要跳步）。独立公式请单独占一行用 \`$$...$$\` 写。`
     ].filter(Boolean);
 
     if (state.drawMode || node.anchorKind === "draw") {
