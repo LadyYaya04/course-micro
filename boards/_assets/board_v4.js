@@ -735,6 +735,22 @@
    * --------------------------------------------------------------- */
   const bridgeState = { connected: false, hasGeminiTab: false };
   const bridgePending = new Map();
+  let bridgeProbeResolvers = [];
+
+  function bridgeDisconnectHint() {
+    const proto = window.location.protocol;
+    const host = window.location.hostname;
+    if (proto === "file:") {
+      return "尚未连接问答通道（本地文件模式）：请到 chrome://extensions 确认插件已启用并点刷新，且在「详情」打开「允许访问文件网址」，然后按 F5 刷新本页；或在顶部「🔑 API」填免费 Key。";
+    }
+    if (host === "ladyyaya04.github.io") {
+      return "尚未连接问答通道（GitHub Pages 在线版）：请到 chrome://extensions 点一下桥接插件的「🔄 刷新」升级到 v1.2.0（已支持在线版），再按 F5 刷新本页；或在顶部「🔑 API」填免费 Key。";
+    }
+    if (host && host !== "localhost" && host !== "127.0.0.1") {
+      return `尚未连接问答通道（当前地址 ${host} 不在扩展白名单）：请改用本地文件、http://127.0.0.1 或 GitHub Pages 打开，或在顶部「🔑 API」填免费 Key。`;
+    }
+    return "尚未连接问答通道：请点顶部「🔌 网页版插件」加载或刷新扩展后按 F5 刷新本页，或在「🔑 API」填免费 Key，然后点下方重试。";
+  }
 
   function updateBridgeUI() {
     const btn = document.getElementById("btnBridge");
@@ -752,9 +768,10 @@
     }
     if (mState) {
       mState.style.color = bridgeState.connected ? "var(--emerald)" : "var(--gold)";
+      const locInfo = `${window.location.protocol}//${window.location.host || "本地文件"}`;
       mState.textContent = bridgeState.connected
-        ? (bridgeState.hasGeminiTab ? "已连接，后台静默直发就绪" : "已连接（提问时后台静默开标签页）")
-        : "未检测到扩展（点下方步骤加载并开启「允许访问文件网址」）";
+        ? (bridgeState.hasGeminiTab ? `已连接（${locInfo}），后台静默直发就绪` : `已连接（${locInfo}，提问时后台静默开标签页）`)
+        : `未检测到扩展（当前：${locInfo}）。若已安装请到 chrome://extensions 点刷新，本地文件需开启「允许访问文件网址」，再刷新本页。`;
     }
   }
 
@@ -766,6 +783,11 @@
       bridgeState.connected = !!data.connected;
       bridgeState.hasGeminiTab = !!data.hasGeminiTab;
       updateBridgeUI();
+      if (bridgeState.connected && bridgeProbeResolvers.length) {
+        const list = bridgeProbeResolvers;
+        bridgeProbeResolvers = [];
+        list.forEach(fn => fn(true));
+      }
       return;
     }
     const req = bridgePending.get(data.reqId);
@@ -776,6 +798,23 @@
   });
 
   function pingBridge() { window.postMessage({ source: "ROUTEA_WB", type: "PING" }, "*"); }
+
+  function probeBridge(timeoutMs = 750) {
+    if (bridgeState.connected) return Promise.resolve(true);
+    return new Promise(resolve => {
+      let done = false;
+      const finish = ok => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        bridgeProbeResolvers = bridgeProbeResolvers.filter(fn => fn !== finish);
+        resolve(!!ok);
+      };
+      bridgeProbeResolvers.push(finish);
+      const timer = setTimeout(() => finish(bridgeState.connected), timeoutMs);
+      pingBridge();
+    });
+  }
 
   function askGeminiWeb(promptText, onStatus) {
     if (!bridgeState.connected) return Promise.reject(new Error("EXT_NOT_CONNECTED"));
@@ -927,10 +966,16 @@
    * Direct in-place ask (NEVER forces basket drawer open!)
    * --------------------------------------------------------------- */
   async function askNodeInPlace(node, requestedMode, overridePrompt) {
-    const mode = requestedMode === "auto" ? preferredDirectMode() : requestedMode;
+    let mode = requestedMode === "auto" ? preferredDirectMode() : requestedMode;
+    if (mode === "none" || (mode === "web" && !bridgeState.connected)) {
+      nodeLiveStatus.set(node.id, { text: "🔌 正在探测网页版插件连接…", isError: false });
+      renderBoard(false);
+      await probeBridge(800);
+      mode = requestedMode === "auto" ? preferredDirectMode() : requestedMode;
+    }
     if (mode === "none") {
       nodeLiveStatus.set(node.id, {
-        text: "尚未连接问答通道：请点顶部「🔌 网页版插件」加载扩展，或在「🔑 API」填免费 Key，然后点下方重试。",
+        text: bridgeDisconnectHint(),
         isError: true
       });
       renderBoard(false);
@@ -2226,8 +2271,13 @@
     showStatus("weakStatus", await copyText(buildWeaknessPrompt()) ? "✅ 已复制薄弱点诊断提示词！" : "复制失败", "ok");
   };
   document.getElementById("btnAskWeakGemini").onclick = async () => {
-    const mode = preferredDirectMode();
-    if (mode === "none") { showStatus("weakStatus", "请先连上网页版插件或在「🔑 API」填 Key，或直接点复制。", "warn"); return; }
+    let mode = preferredDirectMode();
+    if (mode === "none") {
+      showStatus("weakStatus", "🔌 正在探测网页版插件连接…", "ok");
+      await probeBridge(800);
+      mode = preferredDirectMode();
+    }
+    if (mode === "none") { showStatus("weakStatus", bridgeDisconnectHint(), "warn"); return; }
     showStatus("weakStatus", "⏳ 正在请 Gemini 诊断你的薄弱点…", "ok");
     try {
       const ans = mode === "web"
@@ -2295,10 +2345,14 @@
   document.getElementById("boardTrack").addEventListener("scroll", () => { hideSelPop(); scheduleConnectors(); }, { capture: true, passive: true });
   window.addEventListener("resize", scheduleConnectors);
 
-  // Initial paint
+  // Initial paint & multi-stage bridge handshake (plus reconnect on tab focus)
   initDrawerResizers();
   renderBoard(false);
   updateBridgeUI();
   pingBridge();
   setTimeout(pingBridge, 500);
+  setTimeout(pingBridge, 1500);
+  setTimeout(pingBridge, 3500);
+  window.addEventListener("focus", pingBridge);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) pingBridge(); });
 })();
