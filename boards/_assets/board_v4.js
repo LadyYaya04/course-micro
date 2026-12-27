@@ -1304,7 +1304,7 @@
   }
 
   function collectProblemDeepTree(p) {
-    if (!p) return { items: [], maxDepth: 0 };
+    if (!p) return { items: [], maxDepth: 0, byDepth: new Map() };
     const items = [];
     for (const [aid, list] of Object.entries(state.branches)) {
       if (!Array.isArray(list) || !list.length) continue;
@@ -1339,8 +1339,13 @@
       if (a.depth !== b.depth) return b.depth - a.depth;
       return a.fullPath.join("/").localeCompare(b.fullPath.join("/"));
     });
+    const byDepth = new Map();
+    items.forEach(it => {
+      if (!byDepth.has(it.depth)) byDepth.set(it.depth, []);
+      byDepth.get(it.depth).push(it);
+    });
     const maxDepth = items.reduce((m, it) => Math.max(m, it.depth), 0);
-    return { items, maxDepth };
+    return { items, maxDepth, byDepth };
   }
 
   function jumpToDeepNode(nodeId, probIdHint) {
@@ -1945,24 +1950,33 @@
 
     if (deep.items.length > 0 || unreadList.length > 0 || runningList.length > 0) {
       parts.push(`<span class="crumb-spacer"></span>`);
-      // Unread freshly-answered deep nodes (highest priority!)
+      // Unread freshly-answered cross-problem or deep nodes
       unreadList.slice(0, 2).forEach(u => {
         const crossPrefix = (p && u.probId && u.probId !== p.id) ? "跨题·" : "";
-        parts.push(`<button class="crumb-new-btn" type="button" data-action="jump-deep-node" data-node-id="${escapeHtml(u.nodeId)}" data-prob-id="${escapeHtml(u.probId)}" title="刚生成完答案，点一下立刻展开直达该栏目">✨ 新答·${crossPrefix}Col ${u.depth} · ${escapeHtml(stripTexShort(u.label, 12))}</button>`);
+        parts.push(`<button class="crumb-new-btn" type="button" data-action="jump-deep-node" data-node-id="${escapeHtml(u.nodeId)}" data-prob-id="${escapeHtml(u.probId)}" title="刚生成完答案，点一下立刻展开直达该栏目">✨ 新答·${crossPrefix}Col ${u.depth} · ${escapeHtml(stripTexShort(u.label, 10))}</button>`);
       });
-      // Currently generating nodes not at the active rightmost column
-      runningList.slice(0, 2).forEach(r => {
-        parts.push(`<button class="crumb-live-btn" type="button" data-action="jump-deep-node" data-node-id="${escapeHtml(r.nodeId)}" data-prob-id="${escapeHtml(r.probId)}" title="正在后台生成中，点此直达该栏">⏳ Col ${r.depth} · ${escapeHtml(stripTexShort(r.label, 10))}</button>`);
-      });
-      // Quick jump to deepest existing column if user is currently on a shallower column
-      if (deep.maxDepth > state.activePath.length) {
-        const deepest = deep.items.find(it => it.depth === deep.maxDepth);
-        if (deepest) {
-          parts.push(`<button class="crumb-deep-btn" type="button" data-action="jump-deep-node" data-node-id="${escapeHtml(deepest.nodeId)}" data-prob-id="${escapeHtml(deepest.probId)}" title="一键展开并跳到本题最深栏目">⤵️ 直达最深 Col ${deep.maxDepth}</button>`);
+      // Per-column depth summary strip: shows exact max depth & question count per column!
+      if (deep.maxDepth > 0) {
+        const depthPills = [];
+        for (let d = 1; d <= deep.maxDepth; d++) {
+          const dItems = deep.byDepth.get(d) || [];
+          const cnt = dItems.length;
+          if (!cnt) continue;
+          const hasNew = dItems.some(x => x.isUnread);
+          const hasRun = dItems.some(x => x.isRunning);
+          const isCur = d <= state.activePath.length;
+          const cls = ["crumb-depth-pill", isCur ? "is-cur" : "", hasNew ? "has-new" : (hasRun ? "has-run" : "")].filter(Boolean).join(" ");
+          const mark = hasNew ? " ✨" : (hasRun ? " ⏳" : "");
+          depthPills.push(`<button class="${cls}" type="button" data-action="jump-depth-col" data-depth="${d}" title="第 ${d} 栏共有 ${cnt} 个问题，点击直达">${`Col ${d} · ${cnt}问${mark}`}</button>`);
+        }
+        if (depthPills.length) {
+          const behindCols = Math.max(0, deep.maxDepth - state.activePath.length);
+          const lbl = behindCols > 0 ? `后有${behindCols}栏(深Col ${deep.maxDepth})：` : `共深Col ${deep.maxDepth}：`;
+          parts.push(`<span class="crumb-depth-group"><span class="crumb-lbl">${lbl}</span>${depthPills.join("")}</span>`);
         }
       }
-      // Always-available full deep tree thumbnail overview trigger
-      parts.push(`<button class="crumb-deep-btn" id="btnDeepTree" type="button" data-action="toggle-deep-tree" title="列出本题直到最深栏目的全部提问缩略">🌳 深栏缩略 (${deep.items.length}问·深Col ${deep.maxDepth})</button>`);
+      // Full deep tree popover toggle
+      parts.push(`<button class="crumb-deep-btn" id="btnDeepTree" type="button" data-action="toggle-deep-tree" title="查看全题各栏全部追问缩略列表">🌳 全部 (${deep.items.length})</button>`);
     }
     bar.innerHTML = parts.join("");
   }
@@ -2105,13 +2119,30 @@
     return true;
   }
 
+  function renderMiniDepthCardHtml(it) {
+    const cls = ["qa-preview-card", it.isUnread ? "is-active" : ""].filter(Boolean).join(" ");
+    const ansHtml = it.isRunning
+      ? `<div class="qa-preview-ans" style="color:var(--gold);">${escapeHtml(it.liveText)}</div>`
+      : (it.excerptHtml
+          ? `<div class="qa-preview-ans">${it.excerptHtml}</div>`
+          : `<div class="qa-preview-ans is-pending">${it.pending ? "⏳ 待回答" : "（暂无正文）"}</div>`);
+    return `
+      <div class="${cls}" data-action="jump-deep-node" data-node-id="${escapeHtml(it.nodeId)}" data-prob-id="${escapeHtml(it.probId)}" title="点击展开整条路径直达 Col ${it.depth}">
+        <div class="qa-preview-meta">
+          <span class="qa-loc-tag">📍 ${escapeHtml(it.loc)}</span>
+          ${it.isUnread ? `<span class="deep-status-new">✨ 新答</span>` : (it.isRunning ? `<span class="deep-status-run">⏳ 生成中</span>` : (it.hasDraw ? `<span class="qa-diag-tag">🎨</span>` : ""))}
+        </div>
+        <div class="qa-preview-q">${escapeHtml(stripTexShort(it.label, 38))}</div>
+        ${ansHtml}
+      </div>
+    `;
+  }
+
   function hydrateColumnQaOverviews() {
     const track = document.getElementById("boardTrack");
     if (!track) return;
-    // Remove stale preview col & strips before rebuilding
-    const oldPrev = document.getElementById("col_preview");
-    if (oldPrev) oldPrev.remove();
-    track.querySelectorAll(".col-qa-strip").forEach(el => el.remove());
+    // Remove stale preview & deep mini columns + strips before rebuilding
+    track.querySelectorAll("#col_preview, .col-depth-mini, .col-qa-strip").forEach(el => el.remove());
 
     const totalCols = state.activePath.length + 1;
     let leafItems = [];
@@ -2145,8 +2176,14 @@
       headEl.insertAdjacentElement("afterend", strip);
     }
 
-    // If not in "onlyMain" mode and the rightmost column has next-layer questions, auto-show a thumbnail overview column!
-    if (!state.onlyMain && leafItems.length > 0 && previewHiddenForKey !== leafKey) {
+    if (state.onlyMain) return;
+
+    // 1. Immediate next layer column (#col_preview) for questions attached to the current rightmost column
+    const nextDepth = leafLevel + 1;
+    const deep = collectProblemDeepTree(curProb());
+    const nextDepthAll = deep.byDepth.get(nextDepth) || [];
+
+    if ((leafItems.length > 0 || nextDepthAll.length > 0) && previewHiddenForKey !== leafKey) {
       const uniqueLocs = new Set(leafItems.map(x => x.anchorId)).size;
       const sec = document.createElement("section");
       sec.className = "col col-preview";
@@ -2156,20 +2193,59 @@
       if (Number.isFinite(savedPrevW) && savedPrevW >= COL_MIN_W) {
         sec.style.setProperty("--this-col-w", `${clampColWidth(savedPrevW)}px`);
       }
+      const otherInSameDepth = nextDepthAll.filter(x => !leafItems.some(l => l.nodeId === x.nodeId));
+      const totalAtNext = leafItems.length + otherInSameDepth.length;
+      const badgeTitle = leafItems.length
+        ? `COL ${nextDepth} 缩略 · 共 ${totalAtNext} 问（当前栏 ${leafItems.length} 问 / ${uniqueLocs} 处）`
+        : `COL ${nextDepth} 缩略 · 共 ${totalAtNext} 问（其他分支）`;
       sec.innerHTML = `
         <div class="col-head">
           <div class="col-head-meta">
-            <div class="col-badge">🗂️ 下一层追问缩略 · 共 ${leafItems.length} 问（${uniqueLocs} 处）</div>
+            <div class="col-badge">🗂️ ${badgeTitle}</div>
             <div class="col-title">点卡片定位原文并展开完整回答</div>
           </div>
           <button class="pill pill-sm" type="button" data-action="hide-preview-col" data-key="${escapeHtml(leafKey)}" title="暂时隐藏缩略总览列">隐藏</button>
         </div>
         <div class="col-body" id="colBody_preview" style="display:flex;flex-direction:column;gap:8px;">
           ${leafItems.map(it => renderQaCardHtml(it, "")).join("")}
+          ${otherInSameDepth.length ? `<div class="muted" style="font-size:11px;margin-top:4px;border-top:1px dashed var(--line);padding-top:6px;">同属 Col ${nextDepth} 的其他分支追问（${otherInSameDepth.length} 问）：</div>${otherInSameDepth.map(renderMiniDepthCardHtml).join("")}` : ""}
         </div>
         <div class="col-resizer" data-resize-col="preview" role="separator" aria-orientation="vertical" aria-label="调整缩略总览栏宽度" title="拖动调整此栏宽度（双击恢复默认）"></div>
       `;
       track.appendChild(sec);
+    }
+
+    // 2. Render compact thumbnail columns for EVERY deeper column (Col leafLevel+2 ... Col maxDepth)
+    //    so the user sees at a glance how many deeper columns exist and how many questions are in each!
+    if (previewHiddenForKey !== leafKey && deep.maxDepth > nextDepth) {
+      for (let d = nextDepth + 1; d <= deep.maxDepth; d++) {
+        const dItems = deep.byDepth.get(d) || [];
+        if (!dItems.length) continue;
+        const newCnt = dItems.filter(x => x.isUnread).length;
+        const runCnt = dItems.filter(x => x.isRunning).length;
+        const mini = document.createElement("section");
+        mini.className = "col col-preview col-depth-mini";
+        mini.id = `col_depth_${d}`;
+        mini.dataset.colLevel = `depth_${d}`;
+        const savedW = Number(layoutWidths.cols[`depth_${d}`]);
+        if (Number.isFinite(savedW) && savedW >= 180) {
+          mini.style.setProperty("--this-col-w", `${clampColWidth(savedW)}px`);
+        }
+        const statusTag = newCnt ? ` · ✨${newCnt}新` : (runCnt ? ` · ⏳${runCnt}中` : "");
+        mini.innerHTML = `
+          <div class="col-head">
+            <div class="col-head-meta">
+              <div class="col-badge">COL ${d} · ${dItems.length} 问${statusTag}</div>
+              <div class="col-title">第 ${d} 层缩略 · 点任意条直达</div>
+            </div>
+          </div>
+          <div class="col-body" id="colBody_depth_${d}" style="display:flex;flex-direction:column;gap:6px;">
+            ${dItems.map(renderMiniDepthCardHtml).join("")}
+          </div>
+          <div class="col-resizer" data-resize-col="depth_${d}" role="separator" aria-orientation="vertical" aria-label="调整第 ${d} 缩略栏宽度" title="拖动调整此栏宽度（双击恢复默认）"></div>
+        `;
+        track.appendChild(mini);
+      }
     }
   }
 
@@ -2880,6 +2956,17 @@
       renderDeepTreePopover();
       return;
     }
+    if (act === "jump-depth-col") {
+      e.stopPropagation();
+      const targetDepth = Number(el.dataset.depth || 1);
+      const deep = collectProblemDeepTree(curProb());
+      const dItems = deep.byDepth.get(targetDepth) || [];
+      if (!dItems.length) return;
+      // Pick highest priority item in that column (unread -> running -> first)
+      const best = dItems[0];
+      jumpToDeepNode(best.nodeId, best.probId);
+      return;
+    }
     if (act === "jump-deep-node") {
       e.stopPropagation();
       jumpToDeepNode(el.dataset.nodeId, el.dataset.probId);
@@ -2899,8 +2986,7 @@
     }
     if (act === "hide-preview-col") {
       previewHiddenForKey = el.dataset.key || "";
-      const prev = document.getElementById("col_preview");
-      if (prev) prev.remove();
+      document.querySelectorAll("#col_preview, .col-depth-mini").forEach(n => n.remove());
       return;
     }
     if (act === "qa-locate") {
