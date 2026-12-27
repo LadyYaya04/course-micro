@@ -189,7 +189,7 @@
   let lastResizeEndAt = 0;
   let flashAnchorTimer = null;
   const qaStripOpen = {}; // colLevel -> boolean
-  let previewHiddenForKey = ""; // allow temporary dismiss of right-side preview column for current leaf column
+  const expandedDepthSlivers = new Set(); // depth numbers currently unfolded in right-side sliver dock
   const unreadAnswerNodes = new Map(); // nodeId -> { nodeId, anchorId, probId, label, depth, ts }
   let deepTreeOpen = false;
 
@@ -1315,6 +1315,7 @@
         const live = nodeLiveStatus.get(node.id);
         const isRunning = !!(live && !live.isError);
         const isUnread = unreadAnswerNodes.has(node.id);
+        const sub = subtreeStats(node.id);
         items.push({
           nodeId: node.id,
           anchorId: aid,
@@ -1323,9 +1324,11 @@
           fullPath,
           loc: describeAnchorLocation(aid),
           label: node.label || "追问",
-          excerptHtml: node.answer ? makeAnswerExcerptHtml(node.answer, 92) : "",
+          excerptHtml: node.answer ? makeAnswerExcerptHtml(node.answer, 110) : "",
+          hasAnswer: !!(node.answer && String(node.answer).trim()),
           pending: !!node.pending,
           hasDraw: !!node.drawSpec,
+          subTotal: sub.total,
           isRunning,
           liveText: isRunning ? live.text : "",
           isUnread
@@ -1360,6 +1363,7 @@
     const fullPath = resolveFullPathForAnchor(f.anchorId, p);
     node.collapsed = false;
     unreadAnswerNodes.delete(node.id);
+    expandedDepthSlivers.delete(fullPath.length);
     deepTreeOpen = false;
     const pop = document.getElementById("deepTreePopover");
     if (pop) pop.classList.remove("open");
@@ -2125,14 +2129,19 @@
       ? `<div class="qa-preview-ans" style="color:var(--gold);">${escapeHtml(it.liveText)}</div>`
       : (it.excerptHtml
           ? `<div class="qa-preview-ans">${it.excerptHtml}</div>`
-          : `<div class="qa-preview-ans is-pending">${it.pending ? "⏳ 待回答" : "（暂无正文）"}</div>`);
+          : `<div class="qa-preview-ans is-pending">${it.pending ? "⏳ 待回答（点击展开或重试）" : "（暂无正文）"}</div>`);
     return `
       <div class="${cls}" data-action="jump-deep-node" data-node-id="${escapeHtml(it.nodeId)}" data-prob-id="${escapeHtml(it.probId)}" title="点击展开整条路径直达 Col ${it.depth}">
         <div class="qa-preview-meta">
-          <span class="qa-loc-tag">📍 ${escapeHtml(it.loc)}</span>
-          ${it.isUnread ? `<span class="deep-status-new">✨ 新答</span>` : (it.isRunning ? `<span class="deep-status-run">⏳ 生成中</span>` : (it.hasDraw ? `<span class="qa-diag-tag">🎨</span>` : ""))}
+          <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;min-width:0;">
+            <span class="qa-loc-tag">📍 ${escapeHtml(it.loc)}</span>
+            ${it.hasDraw ? `<span class="qa-diag-tag">🎨 含图</span>` : ""}
+            ${it.subTotal > 0 ? `<span class="qa-sub-tag">↪ 下层 ${it.subTotal} 条</span>` : ""}
+            ${it.isUnread ? `<span class="deep-status-new">✨ 新答</span>` : (it.isRunning ? `<span class="deep-status-run">⏳ 生成中</span>` : "")}
+          </div>
+          <span class="muted" style="font-size:10.5px;">直达 ➔</span>
         </div>
-        <div class="qa-preview-q">${escapeHtml(stripTexShort(it.label, 38))}</div>
+        <div class="qa-preview-q">${escapeHtml(stripTexShort(it.label, 52))}</div>
         ${ansHtml}
       </div>
     `;
@@ -2141,13 +2150,12 @@
   function hydrateColumnQaOverviews() {
     const track = document.getElementById("boardTrack");
     if (!track) return;
-    // Remove stale preview & deep mini columns + strips before rebuilding
-    track.querySelectorAll("#col_preview, .col-depth-mini, .col-qa-strip").forEach(el => el.remove());
+    // Remove stale sliver dock & per-column strips before rebuilding
+    track.querySelectorAll("#depthSliversDock, .col-qa-strip").forEach(el => el.remove());
 
     const totalCols = state.activePath.length + 1;
     let leafItems = [];
     const leafLevel = state.activePath.length;
-    const leafKey = `${state.currentProbId}::${leafLevel}::${state.activePath[leafLevel - 1] || "root"}`;
 
     for (let lvl = 0; lvl < totalCols; lvl++) {
       const items = collectColumnQuestionsFromDom(lvl);
@@ -2178,75 +2186,86 @@
 
     if (state.onlyMain) return;
 
-    // 1. Immediate next layer column (#col_preview) for questions attached to the current rightmost column
-    const nextDepth = leafLevel + 1;
+    // Render pull-out narrow vertical slivers right beside the rightmost open column's vertical border:
+    // one narrow sliver per deeper column (Col leafLevel+1 .. Col maxDepth)!
     const deep = collectProblemDeepTree(curProb());
-    const nextDepthAll = deep.byDepth.get(nextDepth) || [];
+    const startDepth = leafLevel + 1;
+    if (deep.maxDepth < startDepth) return;
 
-    if ((leafItems.length > 0 || nextDepthAll.length > 0) && previewHiddenForKey !== leafKey) {
-      const uniqueLocs = new Set(leafItems.map(x => x.anchorId)).size;
-      const sec = document.createElement("section");
-      sec.className = "col col-preview";
-      sec.id = "col_preview";
-      sec.dataset.colLevel = "preview";
-      const savedPrevW = Number(layoutWidths.cols["preview"]);
-      if (Number.isFinite(savedPrevW) && savedPrevW >= COL_MIN_W) {
-        sec.style.setProperty("--this-col-w", `${clampColWidth(savedPrevW)}px`);
+    const dock = document.createElement("div");
+    dock.id = "depthSliversDock";
+    dock.className = "depth-slivers-dock";
+
+    let sliverCount = 0;
+    for (let d = startDepth; d <= deep.maxDepth; d++) {
+      const dItems = deep.byDepth.get(d) || [];
+      if (!dItems.length) continue;
+      sliverCount++;
+
+      const isNextDepth = (d === startDepth);
+      const ansCnt = dItems.filter(x => x.hasAnswer).length;
+      const newCnt = dItems.filter(x => x.isUnread).length;
+      const runCnt = dItems.filter(x => x.isRunning).length;
+      const isOpen = expandedDepthSlivers.has(d);
+
+      const sliver = document.createElement("section");
+      sliver.id = `depthSliver_${d}`;
+      sliver.dataset.depth = String(d);
+      sliver.className = [
+        "depth-sliver",
+        isOpen ? "is-open" : "",
+        newCnt ? "has-new" : (runCnt ? "has-run" : "")
+      ].filter(Boolean).join(" ");
+
+      const vText = ansCnt === dItems.length
+        ? `第 ${d} 栏 · ${ansCnt} 条回答`
+        : `第 ${d} 栏 · ${ansCnt} 答 / ${dItems.length} 问`;
+      const statusIcon = newCnt ? "✨" : (runCnt ? "⏳" : "");
+      const statusBadge = newCnt ? ` · ✨${newCnt}新` : (runCnt ? ` · ⏳${runCnt}中` : "");
+
+      let bodyHtml = "";
+      if (isNextDepth && leafItems.length) {
+        const otherInSame = dItems.filter(x => !leafItems.some(l => l.nodeId === x.nodeId));
+        bodyHtml = leafItems.map(it => renderQaCardHtml(it, "")).join("") +
+          (otherInSame.length
+            ? `<div class="muted" style="font-size:11px;margin-top:4px;border-top:1px dashed var(--line);padding-top:6px;">同属 Col ${d} 的其他分支（${otherInSame.length} 问）：</div>${otherInSame.map(renderMiniDepthCardHtml).join("")}`
+            : "");
+      } else {
+        bodyHtml = dItems.map(renderMiniDepthCardHtml).join("");
       }
-      const otherInSameDepth = nextDepthAll.filter(x => !leafItems.some(l => l.nodeId === x.nodeId));
-      const totalAtNext = leafItems.length + otherInSameDepth.length;
-      const badgeTitle = leafItems.length
-        ? `COL ${nextDepth} 缩略 · 共 ${totalAtNext} 问（当前栏 ${leafItems.length} 问 / ${uniqueLocs} 处）`
-        : `COL ${nextDepth} 缩略 · 共 ${totalAtNext} 问（其他分支）`;
-      sec.innerHTML = `
-        <div class="col-head">
-          <div class="col-head-meta">
-            <div class="col-badge">🗂️ ${badgeTitle}</div>
-            <div class="col-title">点卡片定位原文并展开完整回答</div>
-          </div>
-          <button class="pill pill-sm" type="button" data-action="hide-preview-col" data-key="${escapeHtml(leafKey)}" title="暂时隐藏缩略总览列">隐藏</button>
-        </div>
-        <div class="col-body" id="colBody_preview" style="display:flex;flex-direction:column;gap:8px;">
-          ${leafItems.map(it => renderQaCardHtml(it, "")).join("")}
-          ${otherInSameDepth.length ? `<div class="muted" style="font-size:11px;margin-top:4px;border-top:1px dashed var(--line);padding-top:6px;">同属 Col ${nextDepth} 的其他分支追问（${otherInSameDepth.length} 问）：</div>${otherInSameDepth.map(renderMiniDepthCardHtml).join("")}` : ""}
-        </div>
-        <div class="col-resizer" data-resize-col="preview" role="separator" aria-orientation="vertical" aria-label="调整缩略总览栏宽度" title="拖动调整此栏宽度（双击恢复默认）"></div>
-      `;
-      track.appendChild(sec);
-    }
 
-    // 2. Render compact thumbnail columns for EVERY deeper column (Col leafLevel+2 ... Col maxDepth)
-    //    so the user sees at a glance how many deeper columns exist and how many questions are in each!
-    if (previewHiddenForKey !== leafKey && deep.maxDepth > nextDepth) {
-      for (let d = nextDepth + 1; d <= deep.maxDepth; d++) {
-        const dItems = deep.byDepth.get(d) || [];
-        if (!dItems.length) continue;
-        const newCnt = dItems.filter(x => x.isUnread).length;
-        const runCnt = dItems.filter(x => x.isRunning).length;
-        const mini = document.createElement("section");
-        mini.className = "col col-preview col-depth-mini";
-        mini.id = `col_depth_${d}`;
-        mini.dataset.colLevel = `depth_${d}`;
-        const savedW = Number(layoutWidths.cols[`depth_${d}`]);
-        if (Number.isFinite(savedW) && savedW >= 180) {
-          mini.style.setProperty("--this-col-w", `${clampColWidth(savedW)}px`);
-        }
-        const statusTag = newCnt ? ` · ✨${newCnt}新` : (runCnt ? ` · ⏳${runCnt}中` : "");
-        mini.innerHTML = `
+      const savedW = Number(layoutWidths.cols[`sliver_${d}`]);
+      const panelStyle = (Number.isFinite(savedW) && savedW >= COL_MIN_W)
+        ? ` style="--this-col-w:${clampColWidth(savedW)}px;"`
+        : "";
+
+      sliver.innerHTML = `
+        <button class="depth-sliver-tab" type="button" data-action="toggle-depth-sliver" data-depth="${d}" aria-expanded="${isOpen ? "true" : "false"}" title="第 ${d} 栏：共 ${dItems.length} 问 / ${ansCnt} 条已回答（点击${isOpen ? "收成窄条" : "展开查看全部回答内容"}）">
+          <span class="sliver-arrow">${isOpen ? "◂" : "▸"}</span>
+          <span class="sliver-col">C${d}</span>
+          <span class="sliver-count">${dItems.length}问</span>
+          ${statusIcon ? `<span class="sliver-status">${statusIcon}</span>` : ""}
+          <span class="sliver-vlabel">${escapeHtml(vText)}</span>
+          <span class="sliver-grip" aria-hidden="true"></span>
+        </button>
+        <div class="depth-sliver-panel" id="depthSliverPanel_${d}"${panelStyle}>
           <div class="col-head">
             <div class="col-head-meta">
-              <div class="col-badge">COL ${d} · ${dItems.length} 问${statusTag}</div>
-              <div class="col-title">第 ${d} 层缩略 · 点任意条直达</div>
+              <div class="col-badge">COL ${d} · 共 ${dItems.length} 问 · ${ansCnt} 条回答${statusBadge}</div>
+              <div class="col-title">点任意卡片进入该栏完整问答</div>
             </div>
+            <button class="pill pill-sm" type="button" data-action="toggle-depth-sliver" data-depth="${d}" title="收成窄条">◀ 收窄</button>
           </div>
-          <div class="col-body" id="colBody_depth_${d}" style="display:flex;flex-direction:column;gap:6px;">
-            ${dItems.map(renderMiniDepthCardHtml).join("")}
+          <div class="col-body" id="colBody_sliver_${d}">
+            ${bodyHtml}
           </div>
-          <div class="col-resizer" data-resize-col="depth_${d}" role="separator" aria-orientation="vertical" aria-label="调整第 ${d} 缩略栏宽度" title="拖动调整此栏宽度（双击恢复默认）"></div>
-        `;
-        track.appendChild(mini);
-      }
+          <div class="col-resizer" data-resize-col="sliver_${d}" role="separator" aria-orientation="vertical" aria-label="调整第 ${d} 栏展开宽度" title="拖动调整展开宽度（双击恢复默认）"></div>
+        </div>
+      `;
+      dock.appendChild(sliver);
     }
+
+    if (sliverCount > 0) track.appendChild(dock);
   }
 
   function renderBoard(autoScrollRight = false) {
@@ -2372,7 +2391,7 @@
     state.activePath = [];
     state.onlyMain = false;
     activeComposer = null;
-    previewHiddenForKey = "";
+    expandedDepthSlivers.clear();
     Object.keys(qaStripOpen).forEach(k => { delete qaStripOpen[k]; });
     flashStepId = (stepIdx >= 0 && target.steps && target.steps[stepIdx]) ? target.steps[stepIdx].id : null;
     saveState();
@@ -2984,9 +3003,30 @@
       scheduleConnectors();
       return;
     }
-    if (act === "hide-preview-col") {
-      previewHiddenForKey = el.dataset.key || "";
-      document.querySelectorAll("#col_preview, .col-depth-mini").forEach(n => n.remove());
+    if (act === "toggle-depth-sliver") {
+      e.stopPropagation();
+      const d = Number(el.dataset.depth || 1);
+      const sliver = document.getElementById(`depthSliver_${d}`);
+      const willOpen = !expandedDepthSlivers.has(d);
+      if (willOpen) expandedDepthSlivers.add(d);
+      else expandedDepthSlivers.delete(d);
+      if (sliver) {
+        sliver.classList.toggle("is-open", willOpen);
+        const tab = sliver.querySelector(".depth-sliver-tab");
+        if (tab) {
+          tab.setAttribute("aria-expanded", willOpen ? "true" : "false");
+          const arr = tab.querySelector(".sliver-arrow");
+          if (arr) arr.textContent = willOpen ? "◂" : "▸";
+        }
+        if (willOpen) {
+          const sc = document.getElementById("boardScroll");
+          if (sc) {
+            const needed = Math.max(0, sliver.offsetLeft + sliver.offsetWidth - sc.clientWidth + 32);
+            if (needed > sc.scrollLeft) sc.scrollTo({ left: needed, behavior: "smooth" });
+          }
+        }
+      }
+      scheduleConnectors();
       return;
     }
     if (act === "qa-locate") {
@@ -3003,7 +3043,7 @@
         const f = findBranchNode(nid);
         if (f && f.node) f.node.collapsed = false;
       }
-      previewHiddenForKey = "";
+      expandedDepthSlivers.delete(srcLvl + 1);
       openAnchorColumn(aid, srcLvl);
       setTimeout(() => {
         locateSourceAnchor(srcLvl, aid);
@@ -3167,7 +3207,7 @@
     if (window.innerWidth <= 900) return;
 
     const isCol = handle.classList.contains("col-resizer");
-    const targetEl = isCol ? handle.closest(".col") : handle.closest(".drawer");
+    const targetEl = isCol ? handle.closest(".col, .depth-sliver-panel") : handle.closest(".drawer");
     if (!targetEl) return;
 
     e.preventDefault();
@@ -3238,7 +3278,7 @@
     if (handle.classList.contains("col-resizer")) {
       const key = String(handle.dataset.resizeCol);
       delete layoutWidths.cols[key];
-      const colEl = handle.closest(".col");
+      const colEl = handle.closest(".col, .depth-sliver-panel");
       if (colEl) colEl.style.removeProperty("--this-col-w");
       saveLayoutWidths();
       scheduleConnectors();
