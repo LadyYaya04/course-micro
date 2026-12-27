@@ -756,18 +756,21 @@
   /* ---------------------------------------------------------------
    * Chrome MV3 bridge extension client (silent background mode)
    * --------------------------------------------------------------- */
-  const bridgeState = { connected: false, hasGeminiTab: false };
+  const bridgeState = { connected: false, hasGeminiTab: false, invalidated: false, lastConnectedAt: 0 };
   const bridgePending = new Map();
   let bridgeProbeResolvers = [];
 
   function bridgeDisconnectHint() {
+    if (bridgeState.invalidated) {
+      return "插件刚刚在 Chrome 里重载过，请按一下 F5 刷新当前刷题台页面即可秒连上，再点重试。";
+    }
     const proto = window.location.protocol;
     const host = window.location.hostname;
     if (proto === "file:") {
       return "尚未连接问答通道（本地文件模式）：请到 chrome://extensions 确认插件已启用并点刷新，且在「详情」打开「允许访问文件网址」，然后按 F5 刷新本页；或在顶部「🔑 API」填免费 Key。";
     }
     if (host === "ladyyaya04.github.io") {
-      return "尚未连接问答通道（GitHub Pages 在线版）：请到 chrome://extensions 点一下桥接插件的「🔄 刷新」升级到 v1.2.0（已支持在线版），再按 F5 刷新本页；或在顶部「🔑 API」填免费 Key。";
+      return "尚未连接问答通道（GitHub Pages 在线版）：请先按 Ctrl+F5 刷新本页；若仍未连上，请到 chrome://extensions 确认桥接插件已启用并点刷新（v1.2.2+），再刷新本页。";
     }
     if (host && host !== "localhost" && host !== "127.0.0.1") {
       return `尚未连接问答通道（当前地址 ${host} 不在扩展白名单）：请改用本地文件、http://127.0.0.1 或 GitHub Pages 打开，或在顶部「🔑 API」填免费 Key。`;
@@ -803,13 +806,24 @@
     const data = event.data;
     if (!data || data.source !== "ROUTEA_EXT") return;
     if (data.type === "PONG") {
-      bridgeState.connected = !!data.connected;
-      bridgeState.hasGeminiTab = !!data.hasGeminiTab;
-      updateBridgeUI();
-      if (bridgeState.connected && bridgeProbeResolvers.length) {
-        const list = bridgeProbeResolvers;
-        bridgeProbeResolvers = [];
-        list.forEach(fn => fn(true));
+      if (data.connected) {
+        bridgeState.connected = true;
+        bridgeState.invalidated = false;
+        bridgeState.hasGeminiTab = !!data.hasGeminiTab;
+        bridgeState.lastConnectedAt = Date.now();
+        updateBridgeUI();
+        if (bridgeProbeResolvers.length) {
+          const list = bridgeProbeResolvers;
+          bridgeProbeResolvers = [];
+          list.forEach(fn => fn(true));
+        }
+      } else {
+        // Ignore stale invalidated PONG if a fresh bridge just connected within 1s
+        if (data.invalidated && Date.now() - bridgeState.lastConnectedAt < 1000) return;
+        bridgeState.connected = false;
+        bridgeState.invalidated = !!data.invalidated;
+        bridgeState.hasGeminiTab = false;
+        updateBridgeUI();
       }
       return;
     }
@@ -822,7 +836,7 @@
 
   function pingBridge() { window.postMessage({ source: "ROUTEA_WB", type: "PING" }, "*"); }
 
-  function probeBridge(timeoutMs = 750) {
+  function probeBridge(timeoutMs = 1600) {
     if (bridgeState.connected) return Promise.resolve(true);
     return new Promise(resolve => {
       let done = false;
@@ -830,10 +844,12 @@
         if (done) return;
         done = true;
         clearTimeout(timer);
+        clearTimeout(retryTimer);
         bridgeProbeResolvers = bridgeProbeResolvers.filter(fn => fn !== finish);
         resolve(!!ok);
       };
       bridgeProbeResolvers.push(finish);
+      const retryTimer = setTimeout(() => { if (!done && !bridgeState.connected) pingBridge(); }, 500);
       const timer = setTimeout(() => finish(bridgeState.connected), timeoutMs);
       pingBridge();
     });
