@@ -1065,9 +1065,17 @@
     const enterHint = mode === "web"
       ? "写下疑问，回车直接问后台网页版 Gemini（不跳页）"
       : (mode === "api" ? "写下疑问，回车直接问 Gemini API" : "写下疑问（需先连插件或填 API Key）");
+    const quickChipsHtml = c.anchorKind === "problem" ? `
+      <div class="composer-quick-row">
+        <button class="quick-ask-chip" type="button" data-action="composer-quick" data-q="这道题的题干我有点看蒙了，请用大白话翻译一下已知条件和到底要求什么">💡 大白话翻译题干</button>
+        <button class="quick-ask-chip" type="button" data-action="composer-quick" data-q="拿到这道题，第一步应该怎么思考和破题？为什么想到用这个方法？">🧭 第一步怎么破题</button>
+        <button class="quick-ask-chip" type="button" data-action="composer-quick" data-q="做这道题最容易审错题、漏条件或算错的坑有哪些？">⚠️ 最容易踩什么坑</button>
+      </div>
+    ` : "";
     return `
       <div class="inline-composer" id="inlineComposer">
         ${c.contextSnippet ? `<div class="composer-ctx">${escapeHtml(c.contextSnippet)}</div>` : ""}
+        ${quickChipsHtml}
         <input class="input" id="composerInput" type="text" value="${escapeHtml(c.defaultLabel || "")}" placeholder="${escapeHtml(enterHint)}">
         <div class="composer-row">
           <button class="pill pill-sm pill-primary" type="button" data-action="composer-submit" data-mode="auto">➔ 直接问 Gemini</button>
@@ -1150,14 +1158,16 @@
     }).join("");
 
     const kBadges = (p.k_codes || []).map(k => `<span class="tag-mini">${escapeHtml(k)}</span>`).join("");
+    const probAnchor = `${p.id}::prob`;
     const sibAnchor = `${p.id}::siblings`;
     const sibStats = subtreeStats(sibAnchor);
+    const stemLines = splitToAtomicLines(p.stem || "", `${p.id}::stem`);
     return `
       <section class="col col-main ${state.pinned ? "pinned" : ""}" id="col_0" data-col-level="0"${colWidthAttr(0)}>
         <div class="col-head">
           <div class="col-head-meta">
             <div class="col-badge">COL 0 · ${escapeHtml(DATA.subject)} · 无框主线</div>
-            <div class="col-title">第 ${PROBLEMS.findIndex(x => x.id === p.id) + 1}/${PROBLEMS.length} 题 · 悬停行尾[+] / 切缝 / 划词</div>
+            <div class="col-title">第 ${PROBLEMS.findIndex(x => x.id === p.id) + 1}/${PROBLEMS.length} 题 · 点题目旁[💬问这题] / 行尾[+] / 划词</div>
           </div>
           <div style="display:flex;gap:4px;">
             <button class="pill pill-sm" type="button" data-action="prev-prob" title="上一题">‹</button>
@@ -1173,12 +1183,19 @@
               ${kBadges}
             </div>
             ${renderPrereqBasicBar(p)}
-            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;cursor:pointer;" data-action="toggle-problem">
-              <h2 class="prob-title">${renderRichText(p.title)}</h2>
-              <span class="muted">${state.problemCollapsed ? "▸" : "▾"}</span>
+            <div class="prob-title-row" data-anchor-el="${escapeHtml(probAnchor)}" data-action="toggle-problem">
+              <div style="display:flex;align-items:baseline;gap:6px;min-width:0;flex:1;">
+                <h2 class="prob-title">${renderRichText(p.title)}</h2>
+                <span class="muted">${state.problemCollapsed ? "▸" : "▾"}</span>
+              </div>
+              <div class="prob-title-tools">
+                <button class="pill pill-sm pill-primary" type="button" data-action="compose-prob" title="看不懂题干或不知怎么破题？点这里直接提问">💬 问这题</button>
+                ${inlineArrowHtml(probAnchor, null, state.activePath[0] === probAnchor)}
+              </div>
             </div>
+            ${renderComposerHtml(probAnchor)}
             <div style="display:${probBody};">
-              <div class="atomic-line" style="padding-right:8px;">${renderRichText(p.stem)}</div>
+              ${renderAtomicSequence(stemLines, 0)}
               ${renderProbFigStageHtml(p)}
               <div class="prob-actions">
                 <button class="pill pill-sm pill-draw ${IS_VISUAL_SUBJECT ? "active" : ""}" type="button" data-action="ask-draw-prob">🎨 问怎么画图</button>
@@ -1200,6 +1217,7 @@
     const p = curProb();
     const st = p && (p.steps || []).find(x => x.id === anchorId);
     if (st) return { badge: st.label || "步骤", title: st.title, step: st };
+    if (anchorId.endsWith("::prob")) return { badge: "题干提问", title: "本题题干与破题理解" };
     if (anchorId.endsWith("::siblings")) return { badge: "四维逆推", title: "本题同级兄弟考题" };
     if (anchorId.endsWith("::draw")) return { badge: "分步作图", title: "本题怎么画图演示" };
     const f = findBranchNode(anchorId);
@@ -1463,7 +1481,7 @@
       const idx = state.activePath.indexOf(anchorId);
       if (idx >= 0) { state.activePath = state.activePath.slice(0, idx + 1); saveState(); renderBoard(true); return; }
       const p = curProb();
-      if ((p && (p.steps || []).some(s => s.id === anchorId)) || anchorId.endsWith("::siblings") || anchorId.endsWith("::draw")) {
+      if ((p && (p.steps || []).some(s => s.id === anchorId)) || anchorId.endsWith("::prob") || anchorId.endsWith("::siblings") || anchorId.endsWith("::draw")) {
         if (p) {
           const hitStep = (p.steps || []).find(s => s.id === anchorId);
           if (hitStep) syncActiveFigFromStep(hitStep);
@@ -1471,7 +1489,7 @@
         state.activePath = [anchorId]; saveState(); renderBoard(true); return;
       }
       let placed = false;
-      for (let lvl = state.activePath.length; lvl >= 1; lvl--) {
+      for (let lvl = state.activePath.length; lvl >= 0; lvl--) {
         if (document.querySelector(`#col_${lvl} [data-anchor-el="${CSS.escape(anchorId)}"]`)) {
           state.activePath = state.activePath.slice(0, lvl); placed = true; break;
         }
@@ -2068,6 +2086,33 @@
       saveState(); renderBoard(false); renderBasketDrawer(); return;
     }
     if (act === "open-anchor") { e.stopPropagation(); openAnchorColumn(el.dataset.anchor, el.dataset.level !== undefined ? Number(el.dataset.level) : undefined); return; }
+    if (act === "compose-prob") {
+      e.stopPropagation();
+      const p = curProb(); if (!p) return;
+      const probAnchor = `${p.id}::prob`;
+      if (activeComposer && activeComposer.afterElKey === probAnchor) {
+        activeComposer = null;
+      } else {
+        activeComposer = {
+          anchorId: probAnchor,
+          anchorKind: "problem",
+          sourceLevel: 0,
+          afterElKey: probAnchor,
+          contextSnippet: `针对整道题：${stripTexShort(p.title, 26)} — ${stripTexShort(p.stem, 42)}`,
+          defaultLabel: ""
+        };
+      }
+      renderBoard(false);
+      return;
+    }
+    if (act === "composer-quick") {
+      e.stopPropagation();
+      if (!activeComposer) return;
+      const qTxt = (el.dataset.q || "").trim();
+      if (!qTxt) return;
+      await createAndAsk(activeComposer.anchorId, activeComposer.anchorKind, qTxt, activeComposer.contextSnippet, activeComposer.sourceLevel, "auto");
+      return;
+    }
     if (act === "compose-line") {
       e.stopPropagation();
       const lineId = el.dataset.lineId;

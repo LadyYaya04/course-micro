@@ -153,7 +153,19 @@ a:hover { text-decoration: underline; }
 }
 .tag-mini.star { border-color: rgba(244, 185, 66, 0.48); color: var(--gold); background: var(--gold-soft); }
 .tag-mini.hw { border-color: rgba(62, 224, 168, 0.48); color: var(--emerald); background: var(--emerald-soft); }
-.prob-title { font-size: 14px; font-weight: 700; color: var(--ivory); margin: 0 0 4px; }
+.prob-title-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  cursor: pointer; margin: 2px 0 4px;
+}
+.prob-title-tools { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.prob-title { font-size: 14px; font-weight: 700; color: var(--ivory); margin: 0; }
+.composer-quick-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.quick-ask-chip {
+  font-size: 11px; padding: 2px 8px; border-radius: var(--pill); cursor: pointer;
+  border: 1px solid rgba(74, 212, 247, 0.36); background: rgba(74, 212, 247, 0.08);
+  color: var(--cyan); transition: border-color .14s, background .14s, color .14s;
+}
+.quick-ask-chip:hover { border-color: var(--cyan); background: rgba(74, 212, 247, 0.22); color: #fff; }
 .prob-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
 .erratum-line {
   margin-top: 6px; padding: 5px 9px; border-left: 2px solid var(--gold);
