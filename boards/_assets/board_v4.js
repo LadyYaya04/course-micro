@@ -190,6 +190,8 @@
   let flashAnchorTimer = null;
   const qaStripOpen = {}; // colLevel -> boolean
   let previewHiddenForKey = ""; // allow temporary dismiss of right-side preview column for current leaf column
+  const unreadAnswerNodes = new Map(); // nodeId -> { nodeId, anchorId, probId, label, depth, ts }
+  let deepTreeOpen = false;
 
   function loadLayoutWidths() {
     try {
@@ -621,13 +623,19 @@
   }
 
   let toastTimer = null;
-  function toast(msg) {
+  let toastClickFn = null;
+  function toast(msg, onClick) {
     const el = document.getElementById("toast");
     if (!el) return;
     el.textContent = msg;
+    toastClickFn = typeof onClick === "function" ? onClick : null;
+    el.classList.toggle("clickable", !!toastClickFn);
+    el.onclick = toastClickFn
+      ? () => { const fn = toastClickFn; toastClickFn = null; el.classList.remove("show", "clickable"); fn(); }
+      : null;
     el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    toastTimer = setTimeout(() => { el.classList.remove("show", "clickable"); toastClickFn = null; }, toastClickFn ? 5500 : 2600);
   }
 
   function showStatus(id, msg, kind) {
@@ -1229,12 +1237,228 @@
   // Incremental DOM-only status updater: NEVER rebuilds boardTrack during streaming (zero lag, zero input loss!)
   function updateNodeLiveStatusDom(nodeId) {
     const block = document.querySelector(`.branch-block[data-node-id="${CSS.escape(nodeId)}"]`);
-    if (!block) return;
-    const slot = block.querySelector(`[data-live-slot="${CSS.escape(nodeId)}"]`);
-    if (slot) {
-      slot.innerHTML = renderLiveStatusHtml(nodeId);
-      scheduleConnectors();
+    if (block) {
+      const slot = block.querySelector(`[data-live-slot="${CSS.escape(nodeId)}"]`);
+      if (slot) {
+        slot.innerHTML = renderLiveStatusHtml(nodeId);
+        scheduleConnectors();
+      }
     }
+    // Keep topbar live/deep pills fresh without touching boardTrack DOM
+    renderHeader();
+    if (deepTreeOpen) renderDeepTreePopover();
+  }
+
+  function resolveFullPathForAnchor(anchorId, probObj) {
+    const p = probObj || curProb();
+    const path = [];
+    const seen = new Set();
+    let cur = String(anchorId || "");
+    for (let guard = 0; guard < 12 && cur && !seen.has(cur); guard++) {
+      seen.add(cur);
+      path.unshift(cur);
+      // 1. Direct child of a branch node MUST be checked BEFORE Col 0 prefix checks
+      //    (because a branch node id looks like "<prob>::stem::L0-qabc12"!)
+      const direct = findBranchNode(cur);
+      if (direct && direct.anchorId && direct.anchorId !== cur) {
+        cur = direct.anchorId;
+        continue;
+      }
+      // 2. Attached to an atomic line / gap / highlight inside a branch node
+      const stripped = cur.replace(/^(?:gap:|hl:)/, "");
+      let bestOwner = null;
+      for (const list of Object.values(state.branches)) {
+        for (const n of (list || [])) {
+          if (stripped.startsWith(n.id + "::") && (!bestOwner || n.id.length > bestOwner.id.length)) {
+            bestOwner = n;
+          }
+        }
+      }
+      if (bestOwner) {
+        const f = findBranchNode(bestOwner.id);
+        if (f && f.anchorId && f.anchorId !== cur) {
+          cur = f.anchorId;
+          continue;
+        }
+      }
+      // 3. Step detail lines inside Col 1 (format: <stepId>-det::L...)
+      if (p) {
+        const detStep = (p.steps || []).find(s => stripped.startsWith(`${s.id}-det::`));
+        if (detStep && detStep.id !== cur) {
+          cur = detStep.id;
+          continue;
+        }
+      }
+      // 4. Reached Col 0 root anchor
+      break;
+    }
+    return path;
+  }
+
+  function belongsToProblem(anchorId, node, p) {
+    if (!p) return false;
+    if (node && node.probId) return node.probId === p.id;
+    const s = String(anchorId || "");
+    if (s.includes(p.id + "::") || s.includes(p.id + "-")) return true;
+    return (p.steps || []).some(st => s === st.id || s.includes(st.id + "::") || s.includes(st.id + "-"));
+  }
+
+  function collectProblemDeepTree(p) {
+    if (!p) return { items: [], maxDepth: 0 };
+    const items = [];
+    for (const [aid, list] of Object.entries(state.branches)) {
+      if (!Array.isArray(list) || !list.length) continue;
+      list.forEach(node => {
+        if (!belongsToProblem(aid, node, p)) return;
+        const fullPath = resolveFullPathForAnchor(aid, p);
+        const depth = fullPath.length; // Col 1 -> 1, Col 2 -> 2, ...
+        const live = nodeLiveStatus.get(node.id);
+        const isRunning = !!(live && !live.isError);
+        const isUnread = unreadAnswerNodes.has(node.id);
+        items.push({
+          nodeId: node.id,
+          anchorId: aid,
+          probId: node.probId || p.id,
+          depth,
+          fullPath,
+          loc: describeAnchorLocation(aid),
+          label: node.label || "追问",
+          excerptHtml: node.answer ? makeAnswerExcerptHtml(node.answer, 92) : "",
+          pending: !!node.pending,
+          hasDraw: !!node.drawSpec,
+          isRunning,
+          liveText: isRunning ? live.text : "",
+          isUnread
+        });
+      });
+    }
+    // Sort: unread first, then running, then deeper / path order
+    items.sort((a, b) => {
+      if (a.isUnread !== b.isUnread) return a.isUnread ? -1 : 1;
+      if (a.isRunning !== b.isRunning) return a.isRunning ? -1 : 1;
+      if (a.depth !== b.depth) return b.depth - a.depth;
+      return a.fullPath.join("/").localeCompare(b.fullPath.join("/"));
+    });
+    const maxDepth = items.reduce((m, it) => Math.max(m, it.depth), 0);
+    return { items, maxDepth };
+  }
+
+  function jumpToDeepNode(nodeId, probIdHint) {
+    const f = findBranchNode(nodeId);
+    if (!f || !f.node) return;
+    const node = f.node;
+    const targetProbId = node.probId || probIdHint || state.currentProbId;
+    if (targetProbId && targetProbId !== state.currentProbId && PROB_MAP.has(targetProbId)) {
+      switchProblem(targetProbId, -1, true);
+    }
+    const p = curProb();
+    const fullPath = resolveFullPathForAnchor(f.anchorId, p);
+    node.collapsed = false;
+    unreadAnswerNodes.delete(node.id);
+    deepTreeOpen = false;
+    const pop = document.getElementById("deepTreePopover");
+    if (pop) pop.classList.remove("open");
+    state.onlyMain = false;
+    state.activePath = fullPath;
+    saveState();
+    renderBoard(true);
+
+    const targetColLevel = fullPath.length;
+    setTimeout(() => {
+      const targetCol = document.getElementById(`col_${targetColLevel}`);
+      const sc = document.getElementById("boardScroll");
+      if (targetCol && sc) {
+        const col0El = document.getElementById("col_0");
+        const pinOffset = (state.pinned && col0El) ? (col0El.offsetWidth + 16) : 16;
+        sc.scrollTo({ left: Math.max(0, targetCol.offsetLeft - pinOffset), behavior: "smooth" });
+        const block = targetCol.querySelector(`.branch-block[data-node-id="${CSS.escape(node.id)}"]`);
+        if (block) {
+          document.querySelectorAll(".flash-anchor").forEach(x => x.classList.remove("flash-anchor"));
+          block.scrollIntoView({ behavior: "smooth", block: "center" });
+          block.classList.add("flash-anchor");
+          clearTimeout(flashAnchorTimer);
+          flashAnchorTimer = setTimeout(() => {
+            document.querySelectorAll(".flash-anchor").forEach(x => x.classList.remove("flash-anchor"));
+          }, 1800);
+        }
+      }
+      scheduleConnectors();
+    }, 60);
+  }
+
+  function ensureDeepTreePopover() {
+    let pop = document.getElementById("deepTreePopover");
+    if (!pop) {
+      pop = document.createElement("div");
+      pop.id = "deepTreePopover";
+      pop.setAttribute("role", "dialog");
+      pop.setAttribute("aria-label", "全题深栏缩略总览");
+      document.body.appendChild(pop);
+    }
+    return pop;
+  }
+
+  function renderDeepTreePopover() {
+    const pop = ensureDeepTreePopover();
+    if (!deepTreeOpen) { pop.classList.remove("open"); return; }
+    const p = curProb();
+    const { items, maxDepth } = collectProblemDeepTree(p);
+    // Also surface any unread answers from other problems at top!
+    const otherUnread = Array.from(unreadAnswerNodes.values()).filter(u => u.probId && p && u.probId !== p.id);
+
+    const otherHtml = otherUnread.map(u => {
+      const op = PROB_MAP.get(u.probId);
+      return `
+        <div class="deep-item is-unread" data-action="jump-deep-node" data-node-id="${escapeHtml(u.nodeId)}" data-prob-id="${escapeHtml(u.probId)}">
+          <div class="deep-item-meta">
+            <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
+              <span class="deep-col-badge lvl-deep">跨题 · Col ${u.depth}</span>
+              <span class="qa-loc-tag">${escapeHtml(op ? stripTexShort(op.title, 14) : u.probId)}</span>
+              <span class="deep-status-new">✨ 刚出答案</span>
+            </div>
+          </div>
+          <div class="qa-preview-q">${escapeHtml(stripTexShort(u.label, 52))}</div>
+        </div>
+      `;
+    }).join("");
+
+    const curHtml = items.map(it => {
+      const cls = ["deep-item", it.isUnread ? "is-unread" : "", it.isRunning ? "is-running" : ""].filter(Boolean).join(" ");
+      const ansHtml = it.isRunning
+        ? `<div class="qa-preview-ans" style="color:var(--gold);">${escapeHtml(it.liveText)}</div>`
+        : (it.excerptHtml ? `<div class="qa-preview-ans">${it.excerptHtml}</div>` : `<div class="qa-preview-ans is-pending">⏳ 待回答</div>`);
+      return `
+        <div class="${cls}" style="margin-left:${Math.min(3, it.depth - 1) * 10}px;" data-action="jump-deep-node" data-node-id="${escapeHtml(it.nodeId)}" data-prob-id="${escapeHtml(it.probId)}">
+          <div class="deep-item-meta">
+            <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
+              <span class="deep-col-badge ${it.depth >= 2 ? "lvl-deep" : ""}">Col ${it.depth}</span>
+              <span class="qa-loc-tag">📍 ${escapeHtml(it.loc)}</span>
+              ${it.hasDraw ? `<span class="qa-diag-tag">🎨 含图</span>` : ""}
+              ${it.isUnread ? `<span class="deep-status-new">✨ 刚出答案</span>` : ""}
+              ${it.isRunning ? `<span class="deep-status-run">⏳ 生成中</span>` : ""}
+            </div>
+            <span class="muted" style="font-size:10.5px;">直达 ➔</span>
+          </div>
+          <div class="qa-preview-q">${escapeHtml(stripTexShort(it.label, 52))}</div>
+          ${ansHtml}
+        </div>
+      `;
+    }).join("");
+
+    pop.innerHTML = `
+      <div class="deep-pop-head">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:#e2ceff;">🌳 深栏追问缩略（共 ${items.length} 问 · 最深 Col ${maxDepth}）</div>
+          <div class="muted" style="font-size:11px;">点任意条目直接展开整条深层路径并高亮该回答</div>
+        </div>
+        <button class="pill pill-sm" type="button" data-action="close-deep-tree">关闭</button>
+      </div>
+      <div class="deep-pop-body">
+        ${otherHtml}
+        ${curHtml || `<div class="muted" style="padding:10px;">本题暂无深层追问。</div>`}
+      </div>
+    `;
+    pop.classList.add("open");
   }
 
   function applyAnswerToNode(node, rawAnswer) {
@@ -1247,12 +1471,40 @@
     node.collapsed = false;
     nodeLiveStatus.delete(node.id);
     if (state.statuses[node.id] === "stuck") delete state.statuses[node.id];
+
+    const probObj = (node.probId && PROB_MAP.get(node.probId)) || curProb();
+    const fullPath = resolveFullPathForAnchor(node.anchorId, probObj);
+    const depth = fullPath.length;
+    const isCurrentlyVisible = (!node.probId || node.probId === state.currentProbId)
+      && state.activePath.includes(node.anchorId);
+
+    if (!isCurrentlyVisible) {
+      unreadAnswerNodes.set(node.id, {
+        nodeId: node.id,
+        anchorId: node.anchorId,
+        probId: node.probId || (probObj ? probObj.id : ""),
+        label: node.label || "追问",
+        depth,
+        ts: Date.now()
+      });
+    } else {
+      unreadAnswerNodes.delete(node.id);
+    }
+
     saveState();
     if (!node.probId || node.probId === state.currentProbId) {
       renderBoard(false);
+    } else {
+      renderHeader();
     }
+    if (deepTreeOpen) renderDeepTreePopover();
     renderBasketDrawer();
-    toast("✅ 回答已原位拆成无框原子行");
+
+    if (!isCurrentlyVisible) {
+      toast(`✨ Col ${depth}「${stripTexShort(node.label, 14)}」刚出答案 · 点此直达 ➔`, () => jumpToDeepNode(node.id, node.probId));
+    } else {
+      toast("✅ 回答已原位拆成无框原子行");
+    }
   }
 
   let globalReqSeq = 0;
@@ -1676,6 +1928,42 @@
       parts.push(`<span class="crumb-sep">➔</span>`);
       parts.push(`<button class="crumb ${idx === state.activePath.length - 1 ? "current" : ""}" type="button" data-action="crumb-idx" data-idx="${idx}">Col ${idx + 1} · ${escapeHtml(stripTexShort(d.title, 14))}</button>`);
     });
+
+    // Deep-column quick overview & live/new-answer instant-jump pills
+    const deep = collectProblemDeepTree(p);
+    const unreadList = Array.from(unreadAnswerNodes.values()).sort((a, b) => b.ts - a.ts);
+    const runningList = [];
+    nodeLiveStatus.forEach((st, nid) => {
+      if (st && !st.isError) {
+        const f = findBranchNode(nid);
+        if (f && f.node) {
+          const fp = resolveFullPathForAnchor(f.anchorId, (f.node.probId && PROB_MAP.get(f.node.probId)) || p);
+          runningList.push({ nodeId: nid, probId: f.node.probId || (p ? p.id : ""), depth: fp.length, label: f.node.label || "追问" });
+        }
+      }
+    });
+
+    if (deep.items.length > 0 || unreadList.length > 0 || runningList.length > 0) {
+      parts.push(`<span class="crumb-spacer"></span>`);
+      // Unread freshly-answered deep nodes (highest priority!)
+      unreadList.slice(0, 2).forEach(u => {
+        const crossPrefix = (p && u.probId && u.probId !== p.id) ? "跨题·" : "";
+        parts.push(`<button class="crumb-new-btn" type="button" data-action="jump-deep-node" data-node-id="${escapeHtml(u.nodeId)}" data-prob-id="${escapeHtml(u.probId)}" title="刚生成完答案，点一下立刻展开直达该栏目">✨ 新答·${crossPrefix}Col ${u.depth} · ${escapeHtml(stripTexShort(u.label, 12))}</button>`);
+      });
+      // Currently generating nodes not at the active rightmost column
+      runningList.slice(0, 2).forEach(r => {
+        parts.push(`<button class="crumb-live-btn" type="button" data-action="jump-deep-node" data-node-id="${escapeHtml(r.nodeId)}" data-prob-id="${escapeHtml(r.probId)}" title="正在后台生成中，点此直达该栏">⏳ Col ${r.depth} · ${escapeHtml(stripTexShort(r.label, 10))}</button>`);
+      });
+      // Quick jump to deepest existing column if user is currently on a shallower column
+      if (deep.maxDepth > state.activePath.length) {
+        const deepest = deep.items.find(it => it.depth === deep.maxDepth);
+        if (deepest) {
+          parts.push(`<button class="crumb-deep-btn" type="button" data-action="jump-deep-node" data-node-id="${escapeHtml(deepest.nodeId)}" data-prob-id="${escapeHtml(deepest.probId)}" title="一键展开并跳到本题最深栏目">⤵️ 直达最深 Col ${deep.maxDepth}</button>`);
+        }
+      }
+      // Always-available full deep tree thumbnail overview trigger
+      parts.push(`<button class="crumb-deep-btn" id="btnDeepTree" type="button" data-action="toggle-deep-tree" title="列出本题直到最深栏目的全部提问缩略">🌳 深栏缩略 (${deep.items.length}问·深Col ${deep.maxDepth})</button>`);
+    }
     bar.innerHTML = parts.join("");
   }
 
@@ -1683,19 +1971,19 @@
     const p = curProb();
     const st = p && (p.steps || []).find(x => x.id === anchorId);
     if (st) return `${st.label || "步骤"} · ${stripTexShort(st.title, 12)}`;
+    const f = findBranchNode(anchorId);
+    if (f) return `追问「${stripTexShort(f.node.label, 12)}」`;
     if (anchorId.endsWith("::prob")) return "题干整体";
     if (anchorId.endsWith("::draw")) return "本题画图";
     if (anchorId.endsWith("::siblings")) return "兄弟题逆推";
-    if (anchorId.includes("::stem::")) return anchorId.startsWith("hl:") ? "题干划词" : (anchorId.startsWith("gap:") ? "题干切缝" : "题干某行");
     if (anchorId.startsWith("hl:")) {
       const meta = ANCHOR_META_MAP.get(anchorId);
       return meta ? `划词「${stripTexShort(meta.label, 10)}」` : "划词追问";
     }
     if (anchorId.startsWith("gap:")) return "行间切缝";
+    if (anchorId.includes("::stem::")) return "题干某行";
     const stepCtx = findContextStepForAnchor(anchorId);
     if (stepCtx && stepCtx.step) return `${stepCtx.step.label || "步骤"} · 行内`;
-    const f = findBranchNode(anchorId);
-    if (f) return `追问「${stripTexShort(f.node.label, 10)}」`;
     return "行内追问";
   }
 
@@ -2581,6 +2869,22 @@
       else { state.statuses[id] = "stuck"; delete state.basketExcluded[id]; toast("已记入提问篮"); }
       saveState(); renderBoard(false); renderBasketDrawer(); return;
     }
+    if (act === "toggle-deep-tree") {
+      e.stopPropagation();
+      deepTreeOpen = !deepTreeOpen;
+      renderDeepTreePopover();
+      return;
+    }
+    if (act === "close-deep-tree") {
+      deepTreeOpen = false;
+      renderDeepTreePopover();
+      return;
+    }
+    if (act === "jump-deep-node") {
+      e.stopPropagation();
+      jumpToDeepNode(el.dataset.nodeId, el.dataset.probId);
+      return;
+    }
     if (act === "toggle-qa-strip") {
       const lvl = Number(el.dataset.level || 0);
       qaStripOpen[lvl] = !qaStripOpen[lvl];
@@ -2876,6 +3180,13 @@
     if (!card) return;
     if (e.relatedTarget && card.contains(e.relatedTarget)) return;
     document.querySelectorAll(".qa-hover-linked").forEach(x => x.classList.remove("qa-hover-linked"));
+  });
+
+  document.addEventListener("click", e => {
+    if (deepTreeOpen && !e.target.closest("#deepTreePopover") && !e.target.closest("#btnDeepTree")) {
+      deepTreeOpen = false;
+      renderDeepTreePopover();
+    }
   });
 
   // Topbar bindings

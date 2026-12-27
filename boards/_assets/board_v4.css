@@ -127,6 +127,68 @@ a:hover { text-decoration: underline; }
 .crumb:hover { border-color: var(--cyan); color: var(--ivory); }
 .crumb.current { border-color: rgba(74, 212, 247, 0.55); background: var(--cyan-soft); color: var(--cyan); font-weight: 600; }
 .crumb-sep { color: rgba(74, 212, 247, 0.5); font-size: 11px; flex: 0 0 auto; }
+.crumb-spacer { flex: 1 1 8px; }
+.crumb-deep-btn {
+  flex: 0 0 auto; border: 1px solid rgba(183, 148, 246, 0.52); background: var(--violet-soft);
+  color: #e0ccff; padding: 1px 9px; border-radius: var(--pill); cursor: pointer;
+  white-space: nowrap; font-weight: 600; font-size: 11px;
+}
+.crumb-deep-btn:hover { border-color: var(--violet); color: #fff; box-shadow: 0 0 10px rgba(183, 148, 246, 0.3); }
+.crumb-new-btn {
+  flex: 0 0 auto; border: 1px solid rgba(62, 224, 168, 0.65); background: rgba(62, 224, 168, 0.16);
+  color: var(--emerald); padding: 1px 9px; border-radius: var(--pill); cursor: pointer;
+  white-space: nowrap; font-weight: 700; font-size: 11px; max-width: 240px;
+  overflow: hidden; text-overflow: ellipsis;
+  box-shadow: 0 0 12px rgba(62, 224, 168, 0.28);
+}
+.crumb-new-btn:hover { background: rgba(62, 224, 168, 0.28); color: #fff; }
+.crumb-live-btn {
+  flex: 0 0 auto; border: 1px solid rgba(244, 185, 66, 0.58); background: var(--gold-soft);
+  color: var(--gold); padding: 1px 9px; border-radius: var(--pill); cursor: pointer;
+  white-space: nowrap; font-size: 11px; max-width: 210px;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.crumb-live-btn:hover { border-color: var(--gold); color: #fff; }
+
+/* Deep-column overview popover */
+#deepTreePopover {
+  position: fixed; top: 82px; right: 16px; width: min(460px, 94vw); max-height: 70vh;
+  display: none; flex-direction: column; z-index: 75;
+  background: rgba(9, 16, 27, 0.98); backdrop-filter: blur(12px);
+  border: 1px solid rgba(183, 148, 246, 0.48); border-radius: 11px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72), 0 0 20px rgba(183, 148, 246, 0.16);
+}
+#deepTreePopover.open { display: flex; }
+.deep-pop-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 12px; border-bottom: 1px solid var(--line);
+}
+.deep-pop-body {
+  overflow-y: auto; padding: 8px 10px 12px; display: flex; flex-direction: column; gap: 6px;
+}
+.deep-item {
+  padding: 6px 9px; border-left: 2.5px solid rgba(183, 148, 246, 0.55);
+  background: rgba(13, 22, 36, 0.76); border-radius: 0 7px 7px 0; cursor: pointer;
+  transition: background .14s, border-color .14s;
+}
+.deep-item:hover { background: rgba(74, 212, 247, 0.11); border-left-color: var(--cyan); }
+.deep-item.is-unread { border-left-color: var(--emerald); background: rgba(62, 224, 168, 0.08); }
+.deep-item.is-running { border-left-color: var(--gold); background: rgba(244, 185, 66, 0.07); }
+.deep-item-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 2px; }
+.deep-col-badge {
+  font-family: ui-monospace, Consolas, monospace; font-size: 10px; font-weight: 800;
+  padding: 0 6px; border-radius: var(--pill);
+  border: 1px solid rgba(74, 212, 247, 0.45); background: var(--cyan-soft); color: var(--cyan);
+}
+.deep-col-badge.lvl-deep { border-color: rgba(183, 148, 246, 0.58); background: var(--violet-soft); color: #e2ceff; }
+.deep-status-new {
+  font-size: 10px; font-weight: 700; padding: 0 6px; border-radius: var(--pill);
+  background: rgba(62, 224, 168, 0.18); color: var(--emerald); border: 1px solid rgba(62, 224, 168, 0.5);
+}
+.deep-status-run {
+  font-size: 10px; font-weight: 600; padding: 0 6px; border-radius: var(--pill);
+  background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(244, 185, 66, 0.48);
+}
 
 /* Stage */
 #boardStage {
@@ -518,6 +580,8 @@ mark.hl-anchor {
   transition: opacity .2s, transform .2s; z-index: 90;
 }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#toast.clickable { pointer-events: auto; cursor: pointer; border-color: rgba(62, 224, 168, 0.72); }
+#toast.clickable:hover { background: rgba(16, 34, 48, 0.98); box-shadow: 0 8px 28px rgba(62, 224, 168, 0.28); }
 
 /* V4.1 Dual-track diagram stage & parameterized drawing engine */
 .fig-stage {
