@@ -583,10 +583,16 @@
     if (!text) return out;
 
     const markers = [];
-    const re = /^\s*(?:#{1,6}\s*)?(?:\*\*|__|`)*===\s*\[(NEXT_QUESTIONS|SIBLING_EXAMS|DRAW_SPEC)\]\s*===(?:\*\*|__|`)*\s*$/gm;
+    const re = /^\s*(?:#{1,6}\s*)?(?:\*\*|__|`)*(?:===\s*\[(NEXT_QUESTIONS|SIBLING_EXAMS|DRAW_SPEC)\]\s*===|(延伸追问|同类变式练习|分步作图参数))(?:\*\*|__|`|：|:)*\s*$/gm;
+    const mapTag = raw => {
+      if (raw === "延伸追问") return "NEXT_QUESTIONS";
+      if (raw === "同类变式练习") return "SIBLING_EXAMS";
+      if (raw === "分步作图参数") return "DRAW_SPEC";
+      return raw;
+    };
     let m;
     while ((m = re.exec(text)) !== null) {
-      markers.push({ tag: m[1], start: m.index, contentStart: m.index + m[0].length });
+      markers.push({ tag: mapTag(m[1] || m[2]), start: m.index, contentStart: m.index + m[0].length });
     }
     if (!markers.length) return out;
     out.main = text.slice(0, markers[0].start).trim();
@@ -605,6 +611,12 @@
       }
     }
     return out;
+  }
+
+  function isModelRefusal(text) {
+    const t = String(text || "").trim();
+    if (!t || t.length > 160) return false;
+    return /请恕我爱莫能助|我只是一个语言模型|不能理解或回复你的这个问题|无法回答这个问题|I'm just a language model|I cannot help with that/i.test(t);
   }
 
   /* ---------------------------------------------------------------
@@ -873,41 +885,34 @@
    * --------------------------------------------------------------- */
   function buildSinglePrompt(node) {
     const p = curProb();
+    const stemClean = p ? String(p.stem || "").trim() : "";
     const lines = [
-      `我正在学习《${DATA.subject}》${DATA.title}。`,
-      `【当前题目】${p ? p.title : ""}：${p ? p.stem : ""}`,
-      node.contextSnippet ? `【定位上下文】${node.contextSnippet}` : "",
-      `【我的具体疑问】${node.label}`,
-      `\n【回答要求】`,
-      `- 零跳步逐符号推导，先写出依据的基础公式再代入；禁止使用“同理可得/易知/显然/略去”。`,
-      `- 独立公式请单独成行写 \`$$...$$\`，方便我的无框黑板自动拆成原子行。`
+      `我正在自学大学课程《${DATA.subject}》的「${DATA.title}」，看下面这道教材例题/习题时有个地方没想通，想请教一下：`,
+      p ? `题目：${p.title} ${stemClean}` : "",
+      node.contextSnippet ? `我卡住的这一步：${node.contextSnippet}` : "",
+      `我的问题：${node.label}`,
+      `\n麻烦帮我详细讲解一下：先说明原理或依据的基础公式，再一步步代入解释清楚（尽量不要跳步）。独立公式麻烦单独占一行用 \`$$...$$\` 来写。`
     ].filter(Boolean);
 
     if (state.drawMode || node.anchorKind === "draw") {
       lines.push(
-        `- **参数化分步作图指令（严禁输出原始 <svg> 代码！）**：请在回答末尾额外输出：`,
-        `=== [DRAW_SPEC] ===`,
+        `\n另外请用 JSON 描述一下画图先后顺序（不用写原始 SVG 代码），放在回答末尾的「### 分步作图参数」下面：`,
+        `### 分步作图参数`,
         `\`\`\`json`,
         `{"type":"optics_ray|circuit_flow|waveform_plot|vector_field","title":"图题","steps":[{"step":1,"note":"第1步画什么"},{"step":2,"note":"第2步补什么"}]}`,
         `\`\`\``,
-        `字段说明（按题型选 1 种）：`,
-        `1) optics_ray：xRange:[-10,10], yRange:[-4.5,4.5], elements:[{type:"lens_pos|lens_neg|mirror_concave|mirror_convex|plane_mirror|aperture|object|image|point",x,y,h,f,label,dashed,step}], rays:[{mode:"parallel_then_focus|through_center|focus_then_parallel" 或 points:[[x,y],...],color:"cyan|pink|gold|emerald",dashed,label,step}]`,
-        `2) circuit_flow：cols:6, rows:3, components:[{type:"wire|resistor|capacitor|inductor|open|diode|bjt_npn|opamp|cccs|vsource|isource|ground|port|arrow",from:[c,r],to:[c,r],label,value,color,step}]`,
-        `3) waveform_plot：xRange:[0,12.56], yRange:[-2,2], xLabel, yLabel, waves:[{kind:"sin|cos|half_rect|full_rect|square|triangle|exp_decay|exp_charge|hysteresis|polyline",amp,freq,color,dashed,label,step,points}], thresholds:[{y,x,label,color,step}]`,
-        `4) vector_field：xRange:[-5,5], yRange:[-4,4], vectors:[{from:[x,y],to:[x,y],label,color,step}], projections:[{from:[x,y],to:[x,y],label,step}], points:[{x,y,label,step}], circles:[{cx,cy,r,label,step}], angles:[{vertex:[x,y],startDeg,endDeg,label,step}]`,
-        `用 step:1,2,3... 体现**画图先后顺序**，前端会自动渲染可单步回放的交互暗黑板矢量图。`
+        `（按题型选 1 种：optics_ray 含 xRange/yRange/elements/rays；circuit_flow 含 cols/rows/components；waveform_plot 含 xRange/yRange/xLabel/yLabel/waves/thresholds；vector_field 含 xRange/yRange/vectors/projections/points/circles/angles，各元素用 step:1,2,3 标先后顺序。）`
       );
     }
 
     if (state.predictEnabled) {
-      const vHint = (DATA.variants || []).slice(0, 6).map(v => `${v.cat}(${v.swap})`).join("；");
-      const kHint = Object.keys(K_MAP).slice(0, 12).join("、");
+      const kNames = (p && p.k_codes ? p.k_codes : []).map(k => K_MAP[k] ? `${k}(${K_MAP[k]})` : k).slice(0, 4).join("、");
       lines.push(
-        `- 回答正文结束后，请额外严格输出以下两个锚点段落：`,
-        `=== [NEXT_QUESTIONS] ===`,
-        `（列出 2~3 条我看完这段后最容易接着卡住的追问，每行 1 条，简短具体）`,
-        `=== [SIBLING_EXAMS] ===`,
-        `（按「四维同级题池逆推法」：①对象同族 ②条件对称 ③操作逆向 ④工具边界限定于本章知识点[${kHint}]与变形界限[${vHint || "同难度同解法"}]，简述 2~3 道可能换考的同级兄弟考法，标明[B/C]证据级别，不编超纲怪题）`
+        `\n如果方便，讲解结束后请在末尾补充两个简短小节帮助我巩固自学：`,
+        `### 延伸追问`,
+        `（列出 2~3 个初学者看完这段后最容易接着问的简短小问题，每行 1 条）`,
+        `### 同类变式练习`,
+        `（在本章${kNames ? `「${kNames}」` : ""}知识范围内，举 2 道同难度的常见练习变化方向，简要说明换了什么条件、解题哪一步会变）`
       );
     }
     return lines.join("\n");
@@ -1292,22 +1297,26 @@
           </div>
           <div class="branch-body">
             ${n.contextSnippet ? `<div class="branch-ctx">${renderRichText(n.contextSnippet)}</div>` : ""}
+            ${(() => {
+              const live = nodeLiveStatus.get(n.id);
+              if (live && live.isError) {
+                return `<div class="inline-status is-err">${escapeHtml(live.text)}<div style="display:flex;gap:6px;margin-top:6px;"><button class="pill pill-sm pill-primary" type="button" data-action="retry-node" data-id="${escapeHtml(n.id)}">🔄 重试</button><button class="pill pill-sm" type="button" data-action="copy-node-prompt" data-id="${escapeHtml(n.id)}">📋 复制</button></div></div>`;
+              }
+              if (live) return `<div class="inline-status"><span class="pulse-dot"></span>${escapeHtml(live.text)}</div>`;
+              return "";
+            })()}
             ${n.answer
-              ? renderAtomicSequence(splitToAtomicLines(n.answer, n.id), colLevel)
-              : (() => {
-                  const live = nodeLiveStatus.get(n.id);
-                  if (live && live.isError) {
-                    return `<div class="inline-status is-err">${escapeHtml(live.text)}<div style="display:flex;gap:6px;margin-top:6px;"><button class="pill pill-sm pill-primary" type="button" data-action="retry-node" data-id="${escapeHtml(n.id)}">🔄 重试</button><button class="pill pill-sm" type="button" data-action="copy-node-prompt" data-id="${escapeHtml(n.id)}">📋 复制</button></div></div>`;
-                  }
-                  if (live) return `<div class="inline-status"><span class="pulse-dot"></span>${escapeHtml(live.text)}</div>`;
-                  return `<div class="inline-status is-err" style="color:var(--muted);border-left-color:var(--line-strong);background:transparent;">尚未生成回答。</div>`;
-                })()}
+              ? renderAtomicSequence(splitToAtomicLines(n.answer, n.id), colLevel) +
+                (isModelRefusal(n.answer)
+                  ? `<div class="inline-status is-err">⚠️ 网页版 Gemini 本次返回了系统误拒答（常见于旧对话上下文干扰或误触发安全拦截）。建议切到 Gemini 标签页点一下左上角「发起新对话」，再点下方「🔄 重问」。</div>`
+                  : "")
+              : (!nodeLiveStatus.has(n.id) ? `<div class="inline-status is-err" style="color:var(--muted);border-left-color:var(--line-strong);background:transparent;">尚未生成回答。</div>` : "")}
             ${n.drawSpec ? `<div class="diag-mount" data-node-id="${escapeHtml(n.id)}"></div>` : ""}
             ${renderRelationsForNode(n, colLevel)}
             <div class="branch-foot">
               <button class="pill pill-sm ${st === "ok" ? "active" : ""}" style="${st === "ok" ? "border-color:var(--emerald);color:var(--emerald);background:var(--emerald-soft);" : ""}" type="button" data-action="status" data-id="${escapeHtml(n.id)}" data-val="ok">✓ 懂</button>
               <button class="pill pill-sm ${st === "stuck" ? "pill-pink" : ""}" type="button" data-action="status" data-id="${escapeHtml(n.id)}" data-val="stuck">? 记入篮</button>
-              ${n.pending ? `<button class="pill pill-sm pill-primary" type="button" data-action="retry-node" data-id="${escapeHtml(n.id)}">➔ 直接问 Gemini</button>` : ""}
+              <button class="pill pill-sm ${n.pending || isModelRefusal(n.answer) ? "pill-primary" : ""}" type="button" data-action="retry-node" data-id="${escapeHtml(n.id)}">${n.pending ? "➔ 直接问 Gemini" : "🔄 重问"}</button>
               <button class="pill pill-sm" type="button" data-action="compose-branch" data-id="${escapeHtml(n.id)}" data-level="${colLevel}">+ 向右追问 ➔</button>
               ${!n.collapsed ? inlineArrowHtml(n.id, null, isExp) : ""}
               <button class="pill pill-sm" type="button" data-action="del-node" data-id="${escapeHtml(n.id)}">删</button>
