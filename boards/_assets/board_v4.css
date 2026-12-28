@@ -942,6 +942,77 @@ body.is-resizing, body.is-resizing * {
 }
 #resizeBadge.show { display: block; }
 
+/* Problem-type overview (all-askable atomic layout) */
+.ov-tag {
+  border-color: rgba(183, 148, 246, 0.5) !important;
+  background: rgba(183, 148, 246, 0.14) !important;
+  color: var(--violet) !important;
+  cursor: pointer;
+}
+.ov-tag:hover { border-color: var(--violet) !important; color: #fff !important; background: rgba(183, 148, 246, 0.28) !important; }
+.ov-mini-btn {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  font-size: 11px;
+  border-color: rgba(183, 148, 246, 0.45);
+  color: var(--violet);
+  background: rgba(183, 148, 246, 0.1);
+}
+.ov-mini-btn:hover { border-color: var(--violet); color: #fff; background: rgba(183, 148, 246, 0.25); }
+.ov-hero { padding-bottom: 10px; border-bottom: 1px solid rgba(74, 212, 247, 0.18); margin-bottom: 12px; }
+.ov-section { margin-bottom: 16px; }
+.ov-sec-head {
+  font-size: 12.5px; font-weight: 700; color: var(--cyan);
+  padding: 4px 0 4px 9px; margin-bottom: 6px;
+  border-left: 2.5px solid var(--cyan);
+  background: linear-gradient(90deg, rgba(74, 212, 247, 0.1), transparent 72%);
+}
+.ov-step-row, .ov-diff-group {
+  margin: 6px 0 9px; padding-left: 9px;
+  border-left: 2px solid rgba(141, 162, 190, 0.22);
+}
+.ov-step-lbl { font-size: 11.5px; font-weight: 700; color: var(--gold); margin-bottom: 3px; }
+.ov-var-row {
+  margin: 4px 0 6px; padding: 3px 0 3px 8px;
+  border-left: 2px solid rgba(74, 212, 247, 0.28);
+}
+.ov-var-head { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.ov-prob-jump {
+  border: 1px solid rgba(74, 212, 247, 0.38); background: rgba(74, 212, 247, 0.1);
+  color: var(--cyan); border-radius: var(--pill); padding: 1px 8px; font-size: 11px;
+  font-weight: 600; cursor: pointer;
+}
+.ov-prob-jump:hover { border-color: var(--cyan); background: rgba(74, 212, 247, 0.22); color: #fff; }
+.ov-prob-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+.ov-tier-title {
+  font-size: 11.5px; font-weight: 700; margin: 10px 0 4px;
+  padding: 2px 8px; border-radius: 6px; display: inline-block;
+}
+.ov-tier-title.is-mother { color: var(--gold); background: rgba(244, 185, 66, 0.12); }
+.ov-tier-title.is-high { color: var(--pink); background: rgba(255, 107, 157, 0.12); }
+.ov-tier-title.is-bridge { color: var(--emerald); background: rgba(62, 224, 168, 0.1); }
+.ov-plan-item {
+  margin: 4px 0 7px; padding: 5px 8px;
+  border-left: 2.5px solid rgba(141, 162, 190, 0.26);
+  background: rgba(12, 20, 32, 0.42);
+}
+.ov-plan-item.is-mother { border-left-color: var(--gold); }
+.ov-plan-item.is-high { border-left-color: var(--pink); }
+.ov-plan-item.is-bridge { border-left-color: var(--emerald); }
+.ov-plan-item.is-skip { border-left-color: rgba(141, 162, 190, 0.24); opacity: 0.85; }
+.ov-plan-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 2px; }
+.ov-plan-title {
+  border: 0; background: transparent; padding: 0; color: var(--ivory);
+  font-size: 12.5px; font-weight: 700; text-align: left; cursor: pointer;
+}
+.ov-plan-title:hover { color: var(--cyan); text-decoration: underline; }
+.ov-plan-tags { display: inline-flex; gap: 3px; flex-wrap: wrap; }
+.ov-skip-box {
+  margin-top: 8px; padding: 6px 8px;
+  border: 1px dashed rgba(141, 162, 190, 0.26); border-radius: 8px;
+}
+.ov-skip-box > summary { cursor: pointer; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
 @media (max-width: 900px) {
   :root { --col0-w: 90vw; --col-w: 90vw; --col-gap: 18px; }
   .col, .col-main { flex: 0 0 var(--col-w) !important; width: var(--col-w) !important; }

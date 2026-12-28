@@ -25,6 +25,7 @@
   const FAM_MAP = new Map(FAMILIES.map(f => [f.id, f]));
   const CS_MAP = new Map((DATA.cheat_sheet || []).map(c => [c.id, c]));
   const K_MAP = DATA.k_map || {};
+  const K_DETAILS = DATA.k_details || {};
   const FIG_META = DATA.fig_meta || {};
   const SVG_MAP = DATA.svgs || {};
   const IS_VISUAL_SUBJECT = ["应用光学", "模拟电子技术基础"].includes(DATA.subject);
@@ -91,6 +92,7 @@
   function defaultState() {
     return {
       currentProbId: PROBLEMS[0] ? PROBLEMS[0].id : "",
+      overviewFamId: "",     // non-empty -> Col 0 renders askable Problem-Type Overview
       probHistory: [],       // stack of { probId, stepIdx }
       pinned: true,
       onlyMain: false,
@@ -121,6 +123,7 @@
       const st = Object.assign(def, p);
       if (!st.anchorMeta || typeof st.anchorMeta !== "object") st.anchorMeta = {};
       if (!PROB_MAP.has(st.currentProbId) && PROBLEMS[0]) st.currentProbId = PROBLEMS[0].id;
+      if (st.overviewFamId && !FAM_MAP.has(st.overviewFamId)) st.overviewFamId = "";
       return st;
     } catch { return def; }
   }
@@ -1130,6 +1133,31 @@
    * Prompts: normal single ask + 🔮 predict+sibling + sibling-exam generator + weakness diagnosis
    * --------------------------------------------------------------- */
   function buildSinglePrompt(node) {
+    // Handle Problem-Type Overview anchors strictly bound to the overview's family!
+    const isOv = String(node.anchorId || "").startsWith("ov:") || node.anchorKind === "overview";
+    if (isOv) {
+      const mOv = String(node.anchorId || "").match(/^ov:([^:]+)::/);
+      const fam = (mOv && FAM_MAP.get(mOv[1])) || (state.overviewFamId && FAM_MAP.get(state.overviewFamId)) || null;
+      const kList = fam ? (fam.k_codes || []).map(k => K_MAP[k] ? `${k}(${K_MAP[k]})` : k).slice(0, 8).join("、") : "";
+      const motherSteps = fam ? (fam.compare_rows || []).map(r => `- ${stripTexShort(r.step, 24)}：${safeTruncateTex(r.mother || "", 120)}`).join("\n") : "";
+      const ovLines = [
+        fam ? `【考点题池总览】《${DATA.subject}》${DATA.title} · ${fam.name}` : `【课程】《${DATA.subject}》${DATA.title}`,
+        kList ? `涉及知识点：${kList}` : "",
+        motherSteps ? `母题计算主线：\n${motherSteps}` : "",
+        node.contextSnippet ? `【卡住的位置】${node.contextSnippet}` : "",
+        `【我的问题】${node.label}`,
+        `请结合上面这类题型的整体思路与计算步骤详细解答：先说本质与判别方法，再讲具体怎么算、不同变形之间差哪一步、考场容易在哪里丢分。矢量请用 \\boldsymbol{} 或 \\vec{} 与标量严格区分；独立公式请单独占一行用 \`$$...$$\` 写。`
+      ].filter(Boolean);
+      const forceDrawOv = !!(state.drawMode || node.anchorKind === "draw");
+      ovLines.push(
+        `注意：我这边只显示文字和内置画板，**看不到外部图片**，请不要插入网图或写“见上图”。`,
+        forceDrawOv
+          ? `请务必在回答末尾的「### 分步作图参数」下输出一段 JSON 画图指令（不要写 SVG 代码），我的页面会自动渲染成可单步回放的示意图。`
+          : `如果配示意图更直观（如矢量/场线、光路、电路、波形、围道等），请在回答末尾的「### 分步作图参数」下输出 JSON 画图指令（不要写 SVG 代码）；纯文字公式够清楚可省略。`
+      );
+      return ovLines.join("\n");
+    }
+
     // Bind strictly to node's originating problem to prevent cross-problem mixup if user switches problems mid-flight!
     const p = (node.probId && PROB_MAP.get(node.probId)) || curProb();
     const stemClean = p ? String(p.stem || "").trim() : "";
@@ -1618,7 +1646,13 @@
         <button class="quick-ask-chip" type="button" data-action="composer-quick" data-q="拿到这道题，第一步应该怎么思考和破题？为什么想到用这个方法？">🧭 第一步怎么破题</button>
         <button class="quick-ask-chip" type="button" data-action="composer-quick" data-q="做这道题最容易审错题、漏条件或算错的坑有哪些？">⚠️ 最容易踩什么坑</button>
       </div>
-    ` : "";
+    ` : (c.anchorKind === "overview" ? `
+      <div class="composer-quick-row">
+        <button class="quick-ask-chip" type="button" data-action="composer-quick" data-q="请用大白话讲透这类题到底在考什么物理/数学本质，怎么一眼认出是这一类题？">💡 大白话讲透本质</button>
+        <button class="quick-ask-chip" type="button" data-action="composer-quick" data-q="考场上遇到这一类题，从审题到选公式的通用判断流程是什么？">🧭 怎么判断用哪套步骤</button>
+        <button class="quick-ask-chip" type="button" data-action="composer-quick" data-q="如果我时间不够，这类题抓哪 1~2 个核心变形最划算？最容易在哪里丢分？">⚠️ 怎么抢分避坑</button>
+      </div>
+    ` : "");
     return `
       <div class="inline-composer" id="inlineComposer">
         ${c.contextSnippet ? `<div class="composer-ctx">${escapeHtml(c.contextSnippet)}</div>` : ""}
@@ -1670,7 +1704,287 @@
     return out.join("");
   }
 
+  function computeFamilyStudyPlan(f) {
+    const probs = (f.prob_ids || []).map(pid => PROB_MAP.get(pid)).filter(Boolean);
+    const cmpRows = Array.isArray(f.compare_rows) ? f.compare_rows : [];
+    const diffByPid = new Map();
+    const diffByLabel = new Map();
+
+    cmpRows.forEach(cr => {
+      const stepLbl = stripTexShort(cr.step || "", 20);
+      (cr.variants || []).forEach(v => {
+        const rec = {
+          step: stepLbl,
+          same: !!v.same,
+          cause: String(v.cause || "").trim(),
+          diff: String(v.diff || "").trim(),
+          label: String(v.label || "").trim(),
+          anchor: String(v.anchor || "").trim()
+        };
+        if (v.anchor) {
+          if (!diffByPid.has(v.anchor)) diffByPid.set(v.anchor, []);
+          diffByPid.get(v.anchor).push(rec);
+        }
+        if (rec.label) {
+          if (!diffByLabel.has(rec.label)) diffByLabel.set(rec.label, []);
+          diffByLabel.get(rec.label).push(rec);
+        }
+      });
+    });
+
+    const enriched = probs.map(p => {
+      let recs = diffByPid.get(p.id) || [];
+      if (!recs.length) {
+        for (const [lbl, list] of diffByLabel.entries()) {
+          if (lbl && String(p.title || "").includes(lbl)) { recs = list; break; }
+        }
+      }
+      const changed = recs.filter(r => !r.same && (r.diff || r.cause));
+      const sameOnly = recs.length > 0 && changed.length === 0;
+      const tagsStr = (p.tags || []).join(" ") + " " + String(p.title || "");
+      const isMother = (f.mother_prob_id && p.id === f.mother_prob_id) || (sameOnly && recs.some(r => r.same));
+      const isExam = p.priority_tier === "tier2_exam" || /真题/.test(tagsStr);
+      const isHw = /作业/.test(tagsStr);
+      const isPpt = /PPT|课堂|例题/.test(tagsStr);
+      const isVar = !!p.is_variant || p.priority_tier === "tier4_var";
+      const hasCause = changed.some(r => r.cause);
+
+      let score = 0;
+      const reasons = [];
+      if (isMother) { reasons.push("母题 · 覆盖完整步骤"); score += 100; }
+      if (isExam) { reasons.push("真题同源"); score += 40; }
+      if (isHw) { reasons.push("老师作业"); score += 25; }
+      if (isPpt && !isHw) { reasons.push("PPT例题"); score += 15; }
+      if (changed.length > 0) {
+        reasons.push(`改 ${changed.length} 步`);
+        score += Math.min(changed.length * 6, 18);
+      }
+      if (hasCause) score += 8;
+      if (isVar) { reasons.push("变式补充"); score -= 10; }
+
+      const sig = changed.map(r => `${r.step}:${stripTexShort(r.cause || r.diff, 14)}`).join("|");
+      return { p, changed, sameOnly, isMother, isExam, isHw, isPpt, isVar, hasCause, score, reasons, sig };
+    });
+
+    const motherItems = enriched.filter(x => x.isMother);
+    let mother = motherItems[0] || null;
+    if (!mother && enriched.length) {
+      mother = [...enriched].sort((a, b) => (b.p.steps || []).length - (a.p.steps || []).length || b.score - a.score)[0];
+      mother = Object.assign({}, mother, { isMother: true, reasons: ["代表母题 · 步骤最全", ...mother.reasons] });
+    }
+    const motherId = mother ? mother.p.id : "";
+    const rest = enriched.filter(x => x.p.id !== motherId).sort((a, b) => b.score - a.score);
+
+    const high = [];
+    const bridge = [];
+    const skip = [];
+    const seenSigs = new Set();
+
+    rest.forEach(item => {
+      if ((item.isExam || item.isHw || (item.isPpt && item.changed.length >= 2)) && high.length < 3) {
+        high.push(item);
+        if (item.sig) seenSigs.add(item.sig);
+      } else if (item.changed.length > 0 && (!item.sig || !seenSigs.has(item.sig))) {
+        bridge.push(item);
+        if (item.sig) seenSigs.add(item.sig);
+      } else if (item.isExam || item.isHw) {
+        high.push(item);
+      } else {
+        skip.push(item);
+      }
+    });
+
+    return { mother, high, bridge, skip, total: probs.length };
+  }
+
+  function renderFamilyOverviewColumnHtml(f) {
+    const fid = f.id;
+    const probs = (f.prob_ids || []).map(pid => PROB_MAP.get(pid)).filter(Boolean);
+    const formCounts = {};
+    probs.forEach(p => { const fm = detectPaperForm(p); formCounts[fm] = (formCounts[fm] || 0) + 1; });
+    const reuseCnt = famReuseCount(f);
+    const t14 = famT14Tier(f);
+    const prof = computePoolProfile(f, probs, formCounts, reuseCnt);
+    const plan = computeFamilyStudyPlan(f);
+    const ovHeadAnchor = `ov:${fid}::head`;
+
+    // Block 1: Positioning, roles, K points & math risks (ALL atomic lines!)
+    const roleChips = prof.roles.map(r => `<span class="fam-chip ${r.cls}">${escapeHtml(r.label)}</span>`).join("");
+    const metaRawLines = [
+      `**考场定位**：${prof.style}`,
+      f.sub ? `**本类概览**：${f.sub}` : "",
+      ...(f.k_codes || []).map(kc => {
+        const kd = K_DETAILS[kc];
+        const title = (kd && kd.title) || K_MAP[kc] || "";
+        const main = (kd && kd.main) ? ` — ${kd.main}` : "";
+        return `**${kc}${title ? " · " + title : ""}**${main}`;
+      }),
+      ...((f.math_risks || []).map(r => `⚠️ **易错二级结论（${r.cat || "数学"}）**：${r.name}`))
+    ].filter(Boolean).join("\n");
+
+    const csRefSet = new Set();
+    (f.k_codes || []).forEach(kc => {
+      const kd = K_DETAILS[kc];
+      (kd && kd.refs ? kd.refs : []).forEach(r => { if (String(r).startsWith("Q") && CS_MAP.has(r)) csRefSet.add(r); });
+    });
+    const csChips = Array.from(csRefSet).map(cid =>
+      `<button class="cs-chip" type="button" data-action="open-cs" data-cs="${escapeHtml(cid)}">📋 ${escapeHtml(cid)} · ${escapeHtml(CS_MAP.get(cid).title)}</button>`
+    ).join("");
+
+    // Block 2: Mother computation skeleton (ALL atomic lines!)
+    const cmpRows = Array.isArray(f.compare_rows) ? f.compare_rows : [];
+    const skeletonHtml = cmpRows.length ? cmpRows.map((cr, idx) => {
+      const stepLines = splitToAtomicLines(cr.mother || "", `ov:${fid}::sk${idx}`);
+      return `
+        <div class="ov-step-row">
+          <div class="ov-step-lbl">${renderRichText(cr.step || `Step ${idx}`)}</div>
+          ${renderAtomicSequence(stepLines, 0)}
+        </div>
+      `;
+    }).join("") : `<div class="muted">本考点题池暂未提取步骤对照骨架，可直接点下方代表题进入主线拆解。</div>`;
+
+    // Block 3: Variation comparison (where changed -> how computation changes, ALL atomic lines!)
+    const diffsHtml = cmpRows.map((cr, idx) => {
+      const changedVars = (cr.variants || []).filter(v => !v.same && (v.diff || v.cause));
+      if (!changedVars.length) return "";
+      const rows = changedVars.map((v, vi) => {
+        const lineTxt = [
+          v.cause ? `**变动**：${v.cause}` : "",
+          v.diff ? `**计算变化**：${v.diff}` : ""
+        ].filter(Boolean).join(" → ");
+        const jumpBtn = v.anchor
+          ? `<button class="ov-prob-jump" type="button" data-action="pick-prob" data-prob-id="${escapeHtml(v.anchor)}" title="点击切到这道题的黑板开做">↗ ${escapeHtml(v.label || "查看该题")}</button>`
+          : `<span class="ov-prob-lbl">${escapeHtml(v.label || "")}</span>`;
+        return `
+          <div class="ov-var-row">
+            <div class="ov-var-head">${jumpBtn}</div>
+            ${renderAtomicSequence(splitToAtomicLines(lineTxt, `ov:${fid}::df${idx}_${vi}`), 0)}
+          </div>
+        `;
+      }).join("");
+      return `
+        <div class="ov-diff-group">
+          <div class="ov-step-lbl">${renderRichText(cr.step || `Step ${idx}`)} · 变形对照（${changedVars.length} 处）</div>
+          ${rows}
+        </div>
+      `;
+    }).filter(Boolean).join("");
+
+    // Block 4: 4-tier drilling efficiency plan (ALL atomic lines + clickable jumps!)
+    const renderTierItem = (it, keyPrefix, badgeCls) => {
+      const reasonTxt = it.reasons.join(" · ") || "常规练习";
+      const diffBrief = it.changed.slice(0, 2).map(r => `${r.step}：${r.cause || r.diff}`).join("；");
+      const lineTxt = diffBrief
+        ? `**推荐理由**：${reasonTxt} ｜ **差异**：${diffBrief}`
+        : `**推荐理由**：${reasonTxt}`;
+      return `
+        <div class="ov-plan-item ${badgeCls}">
+          <div class="ov-plan-top">
+            <button class="ov-plan-title" type="button" data-action="pick-prob" data-prob-id="${escapeHtml(it.p.id)}" title="点击进入该题做题黑板">↗ ${renderRichText(it.p.title)}</button>
+            <div class="ov-plan-tags">${renderPrioritySourceTags(it.p)}</div>
+          </div>
+          ${renderAtomicSequence(splitToAtomicLines(lineTxt, `ov:${fid}::${keyPrefix}_${it.p.id}`), 0)}
+        </div>
+      `;
+    };
+
+    const planHtml = `
+      ${plan.mother ? `
+        <div class="ov-tier-title is-mother">① 一通百通 · 母题（必做 1 题）</div>
+        ${renderTierItem(plan.mother, "m", "is-mother")}
+      ` : ""}
+      ${plan.high.length ? `
+        <div class="ov-tier-title is-high">② 考场最可能出 · 高权重代表（必做 ${plan.high.length} 题）</div>
+        ${plan.high.map((it, i) => renderTierItem(it, "h" + i, "is-high")).join("")}
+      ` : ""}
+      ${plan.bridge.length ? `
+        <div class="ov-tier-title is-bridge">③ 补齐盲区 · 最小变式集（按需选 ${Math.min(plan.bridge.length, 3)}/${plan.bridge.length} 题）</div>
+        ${plan.bridge.map((it, i) => renderTierItem(it, "b" + i, "is-bridge")).join("")}
+      ` : ""}
+      ${plan.skip.length ? `
+        <details class="ov-skip-box">
+          <summary>④ 同构重复 / 低增量题（${plan.skip.length} 题 · 可跳过或考前速扫）</summary>
+          <div style="margin-top:6px;">
+            ${plan.skip.map((it, i) => renderTierItem(it, "s" + i, "is-skip")).join("")}
+          </div>
+        </details>
+      ` : ""}
+    `;
+
+    // Block 5: Time-budget strategy (ALL atomic lines!)
+    const firstHigh = plan.high[0] ? stripTexShort(plan.high[0].p.title, 20) : (plan.mother ? stripTexShort(plan.mother.p.title, 20) : "任选 1 题");
+    const motherName = plan.mother ? stripTexShort(plan.mother.p.title, 20) : "母题";
+    const timeRaw = [
+      `**极速保命（3–5 分钟）**：看懂上方母题骨架，只做 **${firstHigh}**。`,
+      `**高效通关（10–15 分钟）**：做透母题 **${motherName}** + ${plan.high.length ? `${plan.high.length} 道高权重代表` : "变化最大的 1–2 道变式"}。`,
+      `**完整收口**：再把「④ 同构重复」折叠区扫一遍题干，确认自己第一反应都能套上母题步骤。`
+    ].join("\n");
+
+    return `
+      <section class="col col-main ov-col ${state.pinned ? "pinned" : ""}" id="col_0" data-col-level="0"${colWidthAttr(0)}>
+        <div class="col-head">
+          <div class="col-head-meta">
+            <div class="col-badge">COL 0 · 🧭 考点题池总览（全部内容皆可追问）</div>
+            <div class="col-title">${escapeHtml(stripTexShort(f.name, 26))} · 共 ${probs.length} 题</div>
+          </div>
+          <div style="display:flex;gap:4px;flex:0 0 auto;">
+            <button class="pill pill-sm pill-primary" type="button" data-action="close-fam-overview" title="返回做题黑板">↩ 回到做题</button>
+          </div>
+        </div>
+        <div class="col-body" id="colBody_0">
+          <div class="ov-hero">
+            <div class="prob-meta-row">
+              <span class="fam-chip ${t14.rank === 0 ? "prob" : (t14.rank === 1 ? "star" : "")}">${escapeHtml(t14.label)}</span>
+              ${roleChips}
+              ${reuseCnt > 0 ? `<span class="fam-chip reuse">复用 ${reuseCnt} 处</span>` : ""}
+              ${(f.hw_count || f.exam_count) ? `<span class="fam-chip">作业 ${f.hw_count} / 真题 ${f.exam_count}</span>` : ""}
+            </div>
+            <div class="prob-title-row" data-anchor-el="${escapeHtml(ovHeadAnchor)}">
+              <h2 class="prob-title" style="margin:0;">${renderRichText(f.name)}</h2>
+              <div class="prob-title-tools">
+                <button class="pill pill-sm pill-primary" type="button" data-action="compose-overview" data-fam-id="${escapeHtml(fid)}" title="对整类题的考法、本质或抢分策略直接提问">💬 问这整类题</button>
+                ${inlineArrowHtml(ovHeadAnchor, null, state.activePath[0] === ovHeadAnchor)}
+              </div>
+            </div>
+            ${renderComposerHtml(ovHeadAnchor)}
+            ${csChips ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;">${csChips}</div>` : ""}
+          </div>
+
+          <div class="ov-section">
+            <div class="ov-sec-head">1 · 考场定位与涉及知识点</div>
+            ${renderAtomicSequence(splitToAtomicLines(metaRawLines, `ov:${fid}::meta`), 0)}
+          </div>
+
+          <div class="ov-section">
+            <div class="ov-sec-head">2 · 通用计算主线（${f.mother_label ? renderRichText(f.mother_label) : "母题骨架"}）</div>
+            ${skeletonHtml}
+          </div>
+
+          ${diffsHtml ? `
+          <div class="ov-section">
+            <div class="ov-sec-head">3 · 题海变化对照（哪里变了 → 计算怎么变）</div>
+            ${diffsHtml}
+          </div>` : ""}
+
+          <div class="ov-section">
+            <div class="ov-sec-head">4 · 刷题效率最大化路线（按真实证据透明排序）</div>
+            ${planHtml}
+          </div>
+
+          <div class="ov-section">
+            <div class="ov-sec-head">5 · 按剩余时间怎么刷</div>
+            ${renderAtomicSequence(splitToAtomicLines(timeRaw, `ov:${fid}::time`), 0)}
+          </div>
+        </div>
+        <div class="col-resizer" data-resize-col="0" role="separator" aria-orientation="vertical" aria-label="调整总览栏宽度" title="拖动调整此栏宽度（双击恢复默认）"></div>
+      </section>
+    `;
+  }
+
   function renderMainColumnHtml() {
+    if (state.overviewFamId && FAM_MAP.has(state.overviewFamId)) {
+      return renderFamilyOverviewColumnHtml(FAM_MAP.get(state.overviewFamId));
+    }
     const p = curProb();
     if (!p) return `<section class="col col-main" id="col_0"><div class="col-body">本章暂无题目。</div></section>`;
     const probBody = state.problemCollapsed ? "none" : "block";
@@ -1724,7 +2038,7 @@
         <div class="col-body" id="colBody_0">
           <div class="problem-blk">
             <div class="prob-meta-row">
-              ${p.family && FAM_MAP.has(p.family) ? `<button class="tag-mini fam-tag" type="button" data-action="open-prob-family" data-fam-id="${escapeHtml(p.family)}" title="点击在考点题池抽屉中定位本池">📂 ${escapeHtml(stripTexShort(FAM_MAP.get(p.family).name, 16))}</button>` : ""}
+              ${p.family && FAM_MAP.has(p.family) ? `<button class="tag-mini fam-tag" type="button" data-action="open-prob-family" data-fam-id="${escapeHtml(p.family)}" title="点击在考点题池抽屉中定位本池">📂 ${escapeHtml(stripTexShort(FAM_MAP.get(p.family).name, 16))}</button><button class="tag-mini ov-tag" type="button" data-action="open-fam-overview" data-fam-id="${escapeHtml(p.family)}" title="打开本题型的总览（知识点/母题骨架/变化对照/刷题效率路线，全部可追问）">🧭 题型总览</button>` : ""}
               ${p.star_label ? `<span class="tag-mini star">${escapeHtml(p.star_label)}</span>` : ""}
               ${renderPrioritySourceTags(p)}
               ${kBadges}
@@ -1761,6 +2075,11 @@
   }
 
   function describeAnchor(anchorId) {
+    if (String(anchorId || "").startsWith("ov:")) {
+      const mOv = String(anchorId).match(/^ov:([^:]+)::/);
+      const fam = mOv ? FAM_MAP.get(mOv[1]) : null;
+      return { badge: "题型总览", title: fam ? stripTexShort(fam.name, 20) : "考点题池总览" };
+    }
     const p = curProb();
     const st = p && (p.steps || []).find(x => x.id === anchorId);
     if (st) return { badge: st.label || "步骤", title: st.title, step: st };
@@ -2388,6 +2707,7 @@
       if (state.probHistory.length > 20) state.probHistory.shift();
     }
     state.currentProbId = targetProbId;
+    state.overviewFamId = "";
     state.activePath = [];
     state.onlyMain = false;
     activeComposer = null;
@@ -2688,6 +3008,7 @@
           <div class="fam-head" data-action="toggle-fam" data-fam-id="${escapeHtml(f.id)}">
             <div class="fam-title-row">
               <div class="fam-title">${isCollapsed ? "▸" : "▾"} ${renderRichText(f.name)}</div>
+              <button class="pill pill-sm ov-mini-btn" type="button" data-action="open-fam-overview" data-fam-id="${escapeHtml(f.id)}" title="打开本考点题池总览（全部内容可追问）">🧭 总览</button>
               <span class="muted" style="flex:0 0 auto;">${matchedProbs.length} 题</span>
             </div>
             <div class="fam-metrics">
@@ -2913,6 +3234,53 @@
     if (act === "open-prob-family") {
       document.getElementById("probDrawer").classList.add("open");
       renderProblemDrawer(el.dataset.famId);
+      return;
+    }
+    if (act === "open-fam-overview") {
+      e.stopPropagation();
+      const fid = el.dataset.famId || (curProb() && curProb().family) || "";
+      if (!fid || !FAM_MAP.has(fid)) return;
+      document.getElementById("probDrawer").classList.remove("open");
+      state.overviewFamId = fid;
+      state.activePath = [];
+      activeComposer = null;
+      expandedDepthSlivers.clear();
+      Object.keys(qaStripOpen).forEach(k => { delete qaStripOpen[k]; });
+      saveState();
+      renderBoard(false);
+      document.getElementById("boardScroll").scrollLeft = 0;
+      const b0 = document.getElementById("colBody_0");
+      if (b0) b0.scrollTop = 0;
+      return;
+    }
+    if (act === "close-fam-overview") {
+      state.overviewFamId = "";
+      state.activePath = [];
+      activeComposer = null;
+      saveState();
+      renderBoard(false);
+      document.getElementById("boardScroll").scrollLeft = 0;
+      return;
+    }
+    if (act === "compose-overview") {
+      e.stopPropagation();
+      const fid = el.dataset.famId || state.overviewFamId;
+      const fam = FAM_MAP.get(fid);
+      if (!fam) return;
+      const ovAnchor = `ov:${fid}::head`;
+      if (activeComposer && activeComposer.afterElKey === ovAnchor) {
+        activeComposer = null;
+      } else {
+        activeComposer = {
+          anchorId: ovAnchor,
+          anchorKind: "overview",
+          sourceLevel: 0,
+          afterElKey: ovAnchor,
+          contextSnippet: `针对整类题型：${stripTexShort(fam.name, 28)}`,
+          defaultLabel: ""
+        };
+      }
+      renderBoard(false);
       return;
     }
     if (act === "toggle-fam") {
