@@ -1013,6 +1013,22 @@ body.is-resizing, body.is-resizing * {
 }
 .ov-skip-box > summary { cursor: pointer; font-size: 11.5px; color: var(--muted); font-weight: 600; }
 
+/* Drawer per-problem priority badges */
+.prob-list-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.prio-badge {
+  flex: 0 0 auto;
+  font-size: 10px; font-weight: 700; line-height: 1.3;
+  padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+  border: 1px solid transparent;
+}
+.prio-badge.tier-mother { color: var(--gold); background: rgba(244, 185, 66, 0.16); border-color: rgba(244, 185, 66, 0.45); }
+.prio-badge.tier-high { color: var(--pink); background: rgba(255, 107, 157, 0.16); border-color: rgba(255, 107, 157, 0.45); }
+.prio-badge.tier-bridge { color: var(--emerald); background: rgba(62, 224, 168, 0.14); border-color: rgba(62, 224, 168, 0.42); }
+.prio-badge.tier-skip { color: var(--muted); background: rgba(141, 162, 190, 0.10); border-color: rgba(141, 162, 190, 0.25); }
+.prob-prio-reason { font-size: 10.5px; color: rgba(141, 162, 190, 0.88); margin-top: 2px; line-height: 1.35; }
+.prob-list-item.is-tier-skip { opacity: 0.72; }
+.prob-list-item.is-tier-skip:hover { opacity: 1; }
+
 @media (max-width: 900px) {
   :root { --col0-w: 90vw; --col-w: 90vw; --col-gap: 18px; }
   .col, .col-main { flex: 0 0 var(--col-w) !important; width: var(--col-w) !important; }

@@ -3003,12 +3003,30 @@
         .map(r => `<span class="fam-chip ${r.cls}">${escapeHtml(r.label)}</span>`)
         .join("");
 
+      const plan = computeFamilyStudyPlan(f);
+      const tierByPid = new Map();
+      const registerTier = (it, rank, badge, cls) => {
+        if (!it || !it.p) return;
+        const rTxt = (it.reasons || []).slice(0, 3).join(" · ");
+        tierByPid.set(it.p.id, { rank, badge, cls, score: it.score || 0, reason: rTxt });
+      };
+      if (plan.mother) registerTier(plan.mother, 0, "① 母题必做", "tier-mother");
+      (plan.high || []).forEach(it => registerTier(it, 1, "② 考场高权", "tier-high"));
+      (plan.bridge || []).forEach(it => registerTier(it, 2, "③ 补盲变式", "tier-bridge"));
+      (plan.skip || []).forEach(it => registerTier(it, 3, "④ 可跳/同构", "tier-skip"));
+
+      const sortedVisibleProbs = [...visibleProbs].sort((a, b) => {
+        const ta = tierByPid.get(a.id) || { rank: 4, score: 0 };
+        const tb = tierByPid.get(b.id) || { rank: 4, score: 0 };
+        return ta.rank - tb.rank || tb.score - ta.score;
+      });
+
       return `
         <div class="fam-group ${hasCur ? "has-active" : ""} ${isCollapsed ? "collapsed" : ""}" data-fam-id="${escapeHtml(f.id)}">
           <div class="fam-head" data-action="toggle-fam" data-fam-id="${escapeHtml(f.id)}">
             <div class="fam-title-row">
               <div class="fam-title">${isCollapsed ? "▸" : "▾"} ${renderRichText(f.name)}</div>
-              <button class="pill pill-sm ov-mini-btn" type="button" data-action="open-fam-overview" data-fam-id="${escapeHtml(f.id)}" title="打开本考点题池总览（全部内容可追问）">🧭 总览</button>
+              <button class="pill pill-sm ov-mini-btn" type="button" data-action="open-fam-overview" data-fam-id="${escapeHtml(f.id)}" title="打开本考点题池总览（全部内容可追问）">🧭 题型总览</button>
               <span class="muted" style="flex:0 0 auto;">${matchedProbs.length} 题</span>
             </div>
             <div class="fam-metrics">
@@ -3022,13 +3040,21 @@
             ${formBarHtml ? `<div class="fam-form-bar fam-form-head"><span class="muted" style="font-size:10.5px;">筛选形式：</span>${formBarHtml}</div>` : ""}
           </div>
           <div class="fam-probs">
-            ${visibleProbs.map((p, i) => {
+            ${sortedVisibleProbs.map((p, i) => {
               const fm = detectPaperForm(p);
               const fmTag = fm !== "综合计算" ? ` <span class="muted" style="font-weight:400;font-size:10.5px;">[${fm}]</span>` : "";
               const pTags = cleanPriorityTags(p).map(t => `<span class="mini-src ${t.cls}">${escapeHtml(t.label)}</span>`).join(" ");
-              return `<div class="prob-list-item ${p.id === state.currentProbId ? "active" : ""}" data-action="pick-prob" data-prob-id="${escapeHtml(p.id)}">
-                <div style="font-weight:600;color:var(--ivory);">${i + 1}. ${renderRichText(p.title)}${fmTag}</div>
+              const ti = tierByPid.get(p.id);
+              const tierBadge = ti ? `<span class="prio-badge ${ti.cls}">${escapeHtml(ti.badge)}</span>` : "";
+              const tierReason = (ti && ti.reason) ? `<div class="prob-prio-reason">${escapeHtml(ti.reason)}</div>` : "";
+              const skipCls = (ti && ti.rank === 3) ? "is-tier-skip" : "";
+              return `<div class="prob-list-item ${p.id === state.currentProbId ? "active" : ""} ${skipCls}" data-action="pick-prob" data-prob-id="${escapeHtml(p.id)}">
+                <div class="prob-list-top">
+                  <div style="font-weight:600;color:var(--ivory);min-width:0;flex:1;">${i + 1}. ${renderRichText(p.title)}${fmTag}</div>
+                  ${tierBadge}
+                </div>
                 <div class="muted" style="margin-top:2px;">${(p.k_codes || []).slice(0, 4).join(" · ")}${pTags ? " " + pTags : ""}</div>
+                ${tierReason}
               </div>`;
             }).join("")}
           </div>
