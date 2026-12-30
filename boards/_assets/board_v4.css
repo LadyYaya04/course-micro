@@ -422,6 +422,63 @@ a:hover { text-decoration: underline; }
   font-size: 10px; padding: 1px 6px; border-radius: var(--pill);
   border: 1px solid rgba(74, 212, 247, 0.34); color: var(--cyan); background: var(--cyan-soft);
 }
+.tag-mini.k-badge-btn {
+  display: inline-flex; align-items: center; gap: 3px;
+  cursor: pointer; line-height: 1.5;
+  transition: border-color .14s, background .14s, color .14s, box-shadow .14s, transform .12s;
+}
+.tag-mini.k-badge-btn:hover {
+  border-color: var(--cyan); background: rgba(74, 212, 247, 0.24);
+  color: #fff; box-shadow: 0 0 10px rgba(74, 212, 247, 0.30);
+}
+.tag-mini.k-badge-btn.is-active {
+  border-color: var(--cyan); background: rgba(74, 212, 247, 0.30);
+  color: #fff; font-weight: 700; box-shadow: 0 0 12px rgba(74, 212, 247, 0.42);
+}
+.tag-mini.k-badge-btn .k-q-dot {
+  font-size: 9.5px; color: #e2ceff; opacity: 0.92;
+}
+/* Knowledge-point detail column block */
+.kp-card {
+  margin-bottom: 12px; padding-bottom: 10px;
+  border-bottom: 1px solid rgba(74, 212, 247, 0.18);
+}
+.kp-head-title {
+  font-size: 13.5px; font-weight: 700; color: var(--ivory); line-height: 1.45;
+  margin-bottom: 4px;
+}
+.kp-meta-line {
+  font-size: 11px; color: var(--gold); margin-bottom: 6px;
+}
+.kp-sec-title {
+  font-size: 11px; font-weight: 700; color: var(--cyan);
+  margin: 8px 0 3px; letter-spacing: 0.3px;
+}
+.kp-sec-title.is-exp { color: var(--emerald); }
+.kp-sec-title.is-trap { color: var(--pink); }
+.kp-trap-box {
+  margin-top: 6px; padding: 4px 6px 4px 8px;
+  border-left: 2px solid rgba(255, 107, 157, 0.58);
+  background: rgba(255, 107, 157, 0.06);
+  border-radius: 0 6px 6px 0;
+}
+.kp-quick-row {
+  display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px;
+}
+.kp-rel-probs {
+  margin-top: 9px; padding-top: 7px;
+  border-top: 1px dashed rgba(141, 162, 190, 0.18);
+}
+.kp-rel-list {
+  display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px;
+}
+.kp-prob-chip {
+  font-size: 11px; padding: 2px 8px; border-radius: var(--pill); cursor: pointer;
+  border: 1px solid rgba(244, 185, 66, 0.38); background: rgba(244, 185, 66, 0.08);
+  color: var(--gold); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  transition: border-color .14s, background .14s, color .14s;
+}
+.kp-prob-chip:hover { border-color: var(--gold); background: rgba(244, 185, 66, 0.22); color: #fff; }
 .tag-mini.star { border-color: rgba(244, 185, 66, 0.48); color: var(--gold); background: var(--gold-soft); }
 .tag-mini.hw { border-color: rgba(62, 224, 168, 0.48); color: var(--emerald); background: var(--emerald-soft); }
 .prob-title-row {

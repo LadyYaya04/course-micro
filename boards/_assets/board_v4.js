@@ -1158,6 +1158,33 @@
       return ovLines.join("\n");
     }
 
+    // Handle Knowledge-Point anchors (kp:<kCode>) with BOTH full K-point content and current problem context!
+    const mKp = String(node.anchorId || "").match(/^kp:([^:]+)/);
+    if (mKp || node.anchorKind === "kpoint") {
+      const kc = mKp ? mKp[1] : "";
+      const kd = (kc && K_DETAILS[kc]) || null;
+      const kTitle = (kd && kd.title) || (kc && K_MAP[kc]) || kc;
+      const p = (node.probId && PROB_MAP.get(node.probId)) || curProb();
+      const kpLines = [
+        `【知识点】《${DATA.subject}》${DATA.title} · ${kc}${kTitle ? " " + kTitle : ""}`,
+        (kd && kd.main) ? `【核心公式/定义】${safeTruncateTex(kd.main, 420)}` : "",
+        (kd && kd.explain) ? `【大白话要点】${safeTruncateTex(kd.explain, 260)}` : "",
+        (kd && kd.trap) ? `【易错避坑】${safeTruncateTex(kd.trap, 220)}` : "",
+        p ? `【当前正在做的题目】${p.title}：${String(p.stem || "").trim()}` : "",
+        node.contextSnippet ? `【卡住的位置】${node.contextSnippet}` : "",
+        `【我的问题】${node.label}`,
+        `请围绕上面这个知识点并结合当前题目详细讲透：先用大白话说明物理/数学含义和适用条件，再讲清公式怎么记、怎么代入当前题、最容易在哪里踩坑。矢量请用 \\boldsymbol{} 或 \\vec{} 与标量严格区分；独立公式请单独占一行用 \`$$...$$\` 写。`
+      ].filter(Boolean);
+      const forceDrawKp = !!(state.drawMode || node.anchorKind === "draw");
+      kpLines.push(
+        `注意：我这边只显示文字和内置画板，**看不到外部图片**，请不要插入网图或写“见上图”。`,
+        forceDrawKp
+          ? `请务必在回答末尾的「### 分步作图参数」下输出一段 JSON 画图指令（不要写 SVG 代码），我的页面会自动渲染成可单步回放的示意图。`
+          : `如果配示意图更直观（如矢量/场线、光路、电路、波形、围道等），请在回答末尾的「### 分步作图参数」下输出 JSON 画图指令（不要写 SVG 代码）；纯文字公式够清楚可省略。`
+      );
+      return kpLines.join("\n");
+    }
+
     // Bind strictly to node's originating problem to prevent cross-problem mixup if user switches problems mid-flight!
     const p = (node.probId && PROB_MAP.get(node.probId)) || curProb();
     const stemClean = p ? String(p.stem || "").trim() : "";
@@ -1309,13 +1336,18 @@
           continue;
         }
       }
-      // 3. Step detail lines inside Col 1 (format: <stepId>-det::L...)
+      // 3. Step detail lines inside Col 1 (format: <stepId>-det::L...) or Knowledge-point lines (kp:<kCode>::main/exp/trap::L...)
       if (p) {
         const detStep = (p.steps || []).find(s => stripped.startsWith(`${s.id}-det::`));
         if (detStep && detStep.id !== cur) {
           cur = detStep.id;
           continue;
         }
+      }
+      const mKpLine = stripped.match(/^(kp:[^:]+)::(?:main|exp|trap)::/);
+      if (mKpLine && mKpLine[1] !== cur) {
+        cur = mKpLine[1];
+        continue;
       }
       // 4. Reached Col 0 root anchor
       break;
@@ -1816,7 +1848,7 @@
       ...(f.k_codes || []).map(kc => {
         const kd = K_DETAILS[kc];
         const title = (kd && kd.title) || K_MAP[kc] || "";
-        const main = (kd && kd.main) ? ` — ${kd.main}` : "";
+        const main = (kd && kd.main) ? ` — ${safeTruncateTex(kd.main, 220)}` : "";
         return `**${kc}${title ? " · " + title : ""}**${main}`;
       }),
       ...((f.math_risks || []).map(r => `⚠️ **易错二级结论（${r.cat || "数学"}）**：${r.name}`))
@@ -1938,6 +1970,7 @@
               ${roleChips}
               ${reuseCnt > 0 ? `<span class="fam-chip reuse">复用 ${reuseCnt} 处</span>` : ""}
               ${(f.hw_count || f.exam_count) ? `<span class="fam-chip">作业 ${f.hw_count} / 真题 ${f.exam_count}</span>` : ""}
+              ${renderKBadgeBtns(f.k_codes)}
             </div>
             <div class="prob-title-row" data-anchor-el="${escapeHtml(ovHeadAnchor)}">
               <h2 class="prob-title" style="margin:0;">${renderRichText(f.name)}</h2>
@@ -1981,6 +2014,18 @@
     `;
   }
 
+  function renderKBadgeBtns(kCodes) {
+    return (kCodes || []).map(k => {
+      const kd = K_DETAILS[k];
+      const kTitle = (kd && kd.title) || K_MAP[k] || "";
+      const kAnchor = `kp:${k}`;
+      const isAct = state.activePath[0] === kAnchor;
+      const st = subtreeStats(kAnchor);
+      const tip = kTitle ? `点击展开知识点：${k} · ${stripTexShort(kTitle, 32)}` : `点击展开知识点 ${k}`;
+      return `<button class="tag-mini k-badge-btn ${isAct ? "is-active" : ""}" type="button" data-action="open-kpoint" data-kcode="${escapeHtml(k)}" data-anchor-el="${escapeHtml(kAnchor)}" title="${escapeHtml(tip)}">${escapeHtml(k)}${st.total ? `<span class="k-q-dot">·${st.total}</span>` : ""}</button>`;
+    }).join("");
+  }
+
   function renderMainColumnHtml() {
     if (state.overviewFamId && FAM_MAP.has(state.overviewFamId)) {
       return renderFamilyOverviewColumnHtml(FAM_MAP.get(state.overviewFamId));
@@ -2018,7 +2063,7 @@
       `;
     }).join("");
 
-    const kBadges = (p.k_codes || []).map(k => `<span class="tag-mini">${escapeHtml(k)}</span>`).join("");
+    const kBadges = renderKBadgeBtns(p.k_codes);
     const probAnchor = `${p.id}::prob`;
     const sibAnchor = `${p.id}::siblings`;
     const sibStats = subtreeStats(sibAnchor);
@@ -2075,6 +2120,12 @@
   }
 
   function describeAnchor(anchorId) {
+    if (String(anchorId || "").startsWith("kp:")) {
+      const kc = String(anchorId).slice(3);
+      const kd = K_DETAILS[kc] || null;
+      const title = (kd && kd.title) || K_MAP[kc] || kc;
+      return { badge: `📘 知识点 ${kc}`, title: stripTexShort(title, 22), kCode: kc, kDetail: kd };
+    }
     if (String(anchorId || "").startsWith("ov:")) {
       const mOv = String(anchorId).match(/^ov:([^:]+)::/);
       const fam = mOv ? FAM_MAP.get(mOv[1]) : null;
@@ -2148,7 +2199,55 @@
     const list = state.branches[anchorId] || [];
     let topSection = "";
 
-    if (desc.step) {
+    if (desc.kCode) {
+      const kc = desc.kCode;
+      const kd = desc.kDetail || {};
+      const fullTitle = kd.title || K_MAP[kc] || kc;
+      const csChips = (kd.refs || []).filter(r => String(r).startsWith("Q") && CS_MAP.has(r)).map(cid =>
+        `<button class="cs-chip" type="button" data-action="open-cs" data-cs="${escapeHtml(cid)}">📋 ${escapeHtml(cid)} · ${escapeHtml(CS_MAP.get(cid).title)}</button>`
+      ).join("");
+      const curP = curProb();
+      const relProbs = PROBLEMS.filter(x => (!curP || x.id !== curP.id) && (x.k_codes || []).includes(kc)).slice(0, 8);
+      const relProbsHtml = relProbs.length ? `
+        <div class="kp-rel-probs">
+          <div class="muted" style="font-size:11px;">📚 本章用到 <strong>${escapeHtml(kc)}</strong> 的其他题（点一下跳转，顶部可返回上一题）：</div>
+          <div class="kp-rel-list">${relProbs.map(rp =>
+            `<button class="kp-prob-chip" type="button" data-action="jump-prob" data-prob-id="${escapeHtml(rp.id)}" data-step-idx="-1">↗ ${escapeHtml(stripTexShort(rp.title, 24))}</button>`
+          ).join("")}</div>
+        </div>
+      ` : "";
+      const figRefs = (kd.fig_links || []).map(r => splitFigRef(r).baseId).filter((b, i, arr) => b && SVG_MAP[b] && arr.indexOf(b) === i).slice(0, 2);
+      const figsHtml = figRefs.map(baseId => {
+        const fm = FIG_META[baseId] || {};
+        return `
+          <div style="margin-top:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+              <span class="muted" style="font-size:11px;">📐 ${escapeHtml(fm.title || baseId)}</span>
+              <button class="pill pill-sm" type="button" data-action="zoom-fig" data-fig-id="${escapeHtml(baseId)}">🔍 放大看图</button>
+            </div>
+            <div class="fig-stage-canvas ${state.figDark ? "is-dark" : ""}" style="cursor:pointer;" data-action="zoom-fig" data-fig-id="${escapeHtml(baseId)}">${SVG_MAP[baseId]}</div>
+          </div>
+        `;
+      }).join("");
+
+      topSection = `
+        <div class="kp-card">
+          <div class="kp-head-title">📘 ${escapeHtml(kc)} · ${renderRichText(fullTitle)}</div>
+          ${kd.meta ? `<div class="kp-meta-line">${renderRichText(kd.meta)}</div>` : ""}
+          ${csChips ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;">${csChips}</div>` : ""}
+          ${kd.main ? `<div class="kp-sec-title">核心公式与要点（悬停行尾 + 或划词可继续深挖）</div>${renderAtomicSequence(splitToAtomicLines(kd.main, `kp:${kc}::main`), colLevel)}` : `<div class="muted" style="font-size:12px;">本章讲义未收录 ${escapeHtml(kc)} 的详述，可直接点下方按钮让 Gemini 速讲。</div>`}
+          ${kd.explain ? `<div class="kp-sec-title is-exp">大白话理解与思路</div>${renderAtomicSequence(splitToAtomicLines(kd.explain, `kp:${kc}::exp`), colLevel)}` : ""}
+          ${kd.trap ? `<div class="kp-trap-box"><div class="kp-sec-title is-trap" style="margin-top:0;">⚠️ 考场易错避坑</div>${renderAtomicSequence(splitToAtomicLines(kd.trap, `kp:${kc}::trap`), colLevel)}</div>` : ""}
+          ${figsHtml}
+          <div class="kp-quick-row">
+            <button class="quick-ask-chip" type="button" data-action="kpoint-quick-ask" data-kcode="${escapeHtml(kc)}" data-q="请用大白话把知识点 ${escapeHtml(kc)} 讲透：它的物理/数学本质是什么，公式怎么记不容易混？">💡 大白话讲透 ${escapeHtml(kc)}</button>
+            <button class="quick-ask-chip" type="button" data-action="kpoint-quick-ask" data-kcode="${escapeHtml(kc)}" data-q="知识点 ${escapeHtml(kc)} 具体怎么应用在当前这道题里？哪一步用到了它？">🔗 怎么用在本题里</button>
+            <button class="quick-ask-chip" type="button" data-action="kpoint-quick-ask" data-kcode="${escapeHtml(kc)}" data-q="考知识点 ${escapeHtml(kc)} 时最容易踩什么坑、漏什么条件？">⚠️ 容易踩什么坑</button>
+          </div>
+          ${relProbsHtml}
+        </div>
+      `;
+    } else if (desc.step) {
       const st = desc.step;
       const csChips = (st.refs || []).filter(r => r.startsWith("Q") && CS_MAP.has(r)).map(cid =>
         `<button class="cs-chip" type="button" data-action="open-cs" data-cs="${escapeHtml(cid)}">📋 ${escapeHtml(cid)} · ${escapeHtml(CS_MAP.get(cid).title)}</button>`
@@ -2308,6 +2407,11 @@
     const p = curProb();
     const st = p && (p.steps || []).find(x => x.id === anchorId);
     if (st) return `${st.label || "步骤"} · ${stripTexShort(st.title, 12)}`;
+    if (String(anchorId || "").startsWith("kp:")) {
+      const m = String(anchorId).match(/^kp:([^:]+)/);
+      const kc = m ? m[1] : String(anchorId).slice(3);
+      return String(anchorId).includes("::") ? `知识点 ${kc} · 行内` : `知识点 ${kc}`;
+    }
     const f = findBranchNode(anchorId);
     if (f) return `追问「${stripTexShort(f.node.label, 12)}」`;
     if (anchorId.endsWith("::prob")) return "题干整体";
@@ -2674,7 +2778,7 @@
       const idx = state.activePath.indexOf(anchorId);
       if (idx >= 0) { state.activePath = state.activePath.slice(0, idx + 1); saveState(); renderBoard(true); return; }
       const p = curProb();
-      if ((p && (p.steps || []).some(s => s.id === anchorId)) || anchorId.endsWith("::prob") || anchorId.endsWith("::siblings") || anchorId.endsWith("::draw")) {
+      if ((p && (p.steps || []).some(s => s.id === anchorId)) || anchorId.startsWith("kp:") || anchorId.endsWith("::prob") || anchorId.endsWith("::siblings") || anchorId.endsWith("::draw")) {
         if (p) {
           const hitStep = (p.steps || []).find(s => s.id === anchorId);
           if (hitStep) syncActiveFigFromStep(hitStep);
@@ -3447,6 +3551,23 @@
           if (nodeEl) nodeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
       }, 45);
+      return;
+    }
+    if (act === "open-kpoint") {
+      e.stopPropagation();
+      const kc = el.dataset.kcode;
+      if (!kc) return;
+      openAnchorColumn(`kp:${kc}`, 0);
+      return;
+    }
+    if (act === "kpoint-quick-ask") {
+      e.stopPropagation();
+      const kc = el.dataset.kcode;
+      const qTxt = (el.dataset.q || "").trim();
+      if (!kc || !qTxt) return;
+      const kd = K_DETAILS[kc];
+      const kTitle = (kd && kd.title) || K_MAP[kc] || "";
+      await createAndAsk(`kp:${kc}`, "kpoint", qTxt, `针对知识点 ${kc}${kTitle ? " · " + stripTexShort(kTitle, 28) : ""}`, 0, "auto");
       return;
     }
     if (act === "open-anchor") { e.stopPropagation(); openAnchorColumn(el.dataset.anchor, el.dataset.level !== undefined ? Number(el.dataset.level) : undefined); return; }
