@@ -97,7 +97,7 @@
       pinned: true,
       onlyMain: false,
       predictEnabled: true,  // default ON: 🔮 预判+逆推
-      drawMode: IS_VISUAL_SUBJECT, // default ON for 应用光学 & 模拟电子技术基础
+      drawMode: false,       // default OFF so normal concept/math questions never trigger Gemini's text-AI refusal router; diagram buttons & visual questions still auto-activate JSON schema!
       figDark: true,
       figFocusOn: true,
       problemCollapsed: false,
@@ -122,6 +122,8 @@
       const p = JSON.parse(raw);
       const st = Object.assign(def, p);
       if (!st.anchorMeta || typeof st.anchorMeta !== "object") st.anchorMeta = {};
+      // Always start fresh sessions with forced drawMode OFF so persisted visual-subject defaults don't trigger Gemini text-AI refusals
+      st.drawMode = false;
       if (!PROB_MAP.has(st.currentProbId) && PROBLEMS[0]) st.currentProbId = PROBLEMS[0].id;
       if (st.overviewFamId && !FAM_MAP.has(st.overviewFamId)) st.overviewFamId = "";
       return st;
@@ -744,8 +746,8 @@
 
   function isModelRefusal(text) {
     const t = String(text || "").trim();
-    if (!t || t.length > 160) return false;
-    return /请恕我爱莫能助|我只是一个语言模型|不能理解或回复你的这个问题|无法回答这个问题|I'm just a language model|I cannot help with that/i.test(t);
+    if (!t || t.length > 220) return false;
+    return /请恕我爱莫能助|我只是一个(?:文本|文字|语言)\s*(?:AI|人工智能|模型)|作为(?:一个)?(?:文本|语言)\s*(?:AI|模型)|在这方面没法帮到你|无法在这方面帮到你|不能理解或回复你的这个问题|无法回答这个问题|我无法帮你(?:画|生成|绘制|创建)图|I(?:'m| am) (?:just )?a text(?:-based)? AI|I(?:'m| am) (?:just )?a language model|I cannot (?:help|assist) with that|can't help with that/i.test(t);
   }
 
   /* ---------------------------------------------------------------
@@ -1041,8 +1043,9 @@
     });
   }
 
-  function askGeminiWeb(promptText, onStatus) {
+  function askGeminiWeb(promptText, onStatus, opts) {
     if (!bridgeState.connected) return Promise.reject(new Error("EXT_NOT_CONNECTED"));
+    const freshChat = !!(opts && opts.freshChat);
     const reqId = (typeof crypto !== "undefined" && crypto.randomUUID)
       ? ("wb_" + crypto.randomUUID().slice(0, 12))
       : ("wb_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 100000));
@@ -1086,7 +1089,7 @@
         onStatus,
         touch: () => {}
       });
-      window.postMessage({ source: "ROUTEA_WB", type: "ASK_GEMINI_WEB", reqId, prompt: promptText }, "*");
+      window.postMessage({ source: "ROUTEA_WB", type: "ASK_GEMINI_WEB", reqId, prompt: promptText, freshChat }, "*");
     });
   }
 
@@ -1132,7 +1135,36 @@
   /* ---------------------------------------------------------------
    * Prompts: normal single ask + 🔮 predict+sibling + sibling-exam generator + weakness diagnosis
    * --------------------------------------------------------------- */
-  function buildSinglePrompt(node) {
+  function shouldIncludeDrawSchema(node) {
+    if (state.drawMode || node.anchorKind === "draw") return true;
+    const lbl = String(node.label || "");
+    return /画图|作图|怎么画|画一下|示意图|光路|波形|场线|矢量图|长什么样|图\s*[a-zA-Z0-9（(]|看图|图[一二三四]/i.test(lbl);
+  }
+
+  function appendDrawSchemaLines(lines, forceDraw) {
+    if (!forceDraw) {
+      lines.push(`说明：请直接用纯文字和 LaTeX 公式讲解即可，无需插入外部图片链接。`);
+      return;
+    }
+    lines.push(
+      `说明：只需输出纯文字、LaTeX 公式和纯文本 JSON 坐标数据即可，不需要调用生图工具或生成图片。`,
+      `请在回答末尾的「### 分步作图参数」下附一段纯文本 JSON 坐标数据（仅文本 JSON，不要写 SVG 代码）：`,
+      `### 分步作图参数`,
+      `\`\`\`json`,
+      `{"type":"vector_field|optics_ray|circuit_flow|waveform_plot","title":"图题","steps":[{"step":1,"note":"第1步"},{"step":2,"note":"第2步"}]}`,
+      `\`\`\``,
+      `字段速查（选 1 种 type，各元素用 step:1,2,3 标顺序，颜色可用 cyan/pink/gold/emerald/violet）：`,
+      `- vector_field（电磁场/大物/数理）：xRange:[-5,5], yRange:[-3.5,3.5], radials:[{cx,cy,r1,r2,count:8,dir:"out|in",sign:"+|-",color,label,step}], vectors:[{from:[x,y],to:[x,y],label,color,step}], curves:[{points:[[x,y],...],arrow:true,dashed,label,color,step}], circles:[{cx,cy,r,dashed,label,step}], points:[{x,y,label,color,step}], projections:[{from:[x,y],to:[x,y],label,step}], angles:[{vertex:[x,y],startDeg,endDeg,label,step}]`,
+      `- optics_ray（应用光学）：xRange:[-10,10], yRange:[-4.5,4.5], elements:[{type:"lens_pos|lens_neg|mirror_concave|mirror_convex|plane_mirror|aperture|object|image|point",x,y,h,f,label,dashed,step}], rays:[{mode:"parallel_then_focus|through_center|focus_then_parallel" 或 points:[[x,y],...],color,dashed,label,step}]`,
+      `- circuit_flow（模电）：cols:6, rows:3, components:[{type:"wire|resistor|capacitor|inductor|open|diode|bjt_npn|opamp|cccs|vsource|isource|ground|port|arrow",from:[c,r],to:[c,r],label,value,color,step}]`,
+      `- waveform_plot（波形）：xRange:[0,12.56], yRange:[-2,2], xLabel, yLabel, waves:[{kind:"sin|cos|half_rect|full_rect|square|triangle|exp_decay|exp_charge|hysteresis|polyline",amp,freq,color,dashed,label,step,points}], thresholds:[{y,x,label,color,step}]`
+    );
+  }
+
+  function buildSinglePrompt(node, opts) {
+    const pureTextOnly = !!(opts && opts.pureTextOnly);
+    const wantDraw = !pureTextOnly && shouldIncludeDrawSchema(node);
+
     // Handle Problem-Type Overview anchors strictly bound to the overview's family!
     const isOv = String(node.anchorId || "").startsWith("ov:") || node.anchorKind === "overview";
     if (isOv) {
@@ -1148,13 +1180,7 @@
         `【我的问题】${node.label}`,
         `请结合上面这类题型的整体思路与计算步骤详细解答：先说本质与判别方法，再讲具体怎么算、不同变形之间差哪一步、考场容易在哪里丢分。矢量请用 \\boldsymbol{} 或 \\vec{} 与标量严格区分；独立公式请单独占一行用 \`$$...$$\` 写。`
       ].filter(Boolean);
-      const forceDrawOv = !!(state.drawMode || node.anchorKind === "draw");
-      ovLines.push(
-        `注意：我这边只显示文字和内置画板，**看不到外部图片**，请不要插入网图或写“见上图”。`,
-        forceDrawOv
-          ? `请务必在回答末尾的「### 分步作图参数」下输出一段 JSON 画图指令（不要写 SVG 代码），我的页面会自动渲染成可单步回放的示意图。`
-          : `如果配示意图更直观（如矢量/场线、光路、电路、波形、围道等），请在回答末尾的「### 分步作图参数」下输出 JSON 画图指令（不要写 SVG 代码）；纯文字公式够清楚可省略。`
-      );
+      if (!pureTextOnly) appendDrawSchemaLines(ovLines, wantDraw);
       return ovLines.join("\n");
     }
 
@@ -1175,13 +1201,7 @@
         `【我的问题】${node.label}`,
         `请围绕上面这个知识点并结合当前题目详细讲透：先用大白话说明物理/数学含义和适用条件，再讲清公式怎么记、怎么代入当前题、最容易在哪里踩坑。矢量请用 \\boldsymbol{} 或 \\vec{} 与标量严格区分；独立公式请单独占一行用 \`$$...$$\` 写。`
       ].filter(Boolean);
-      const forceDrawKp = !!(state.drawMode || node.anchorKind === "draw");
-      kpLines.push(
-        `注意：我这边只显示文字和内置画板，**看不到外部图片**，请不要插入网图或写“见上图”。`,
-        forceDrawKp
-          ? `请务必在回答末尾的「### 分步作图参数」下输出一段 JSON 画图指令（不要写 SVG 代码），我的页面会自动渲染成可单步回放的示意图。`
-          : `如果配示意图更直观（如矢量/场线、光路、电路、波形、围道等），请在回答末尾的「### 分步作图参数」下输出 JSON 画图指令（不要写 SVG 代码）；纯文字公式够清楚可省略。`
-      );
+      if (!pureTextOnly) appendDrawSchemaLines(kpLines, wantDraw);
       return kpLines.join("\n");
     }
 
@@ -1198,25 +1218,12 @@
       stepLine,
       node.contextSnippet ? `【卡住的位置】${node.contextSnippet}` : "",
       `【我的问题】${node.label}`,
-      `请结合上面这道题目详细解答：先说明原理或依据的基础公式，再一步步代入讲清楚（不要跳步）。矢量请用 \\boldsymbol{} 或 \\vec{} 与标量严格区分；独立公式请单独占一行用 \`$$...$$\` 写。`
+      `请结合上面这道题目用纯文字和公式一步步详细解答：先说明原理或依据的基础公式，再一步步代入讲清楚（不要跳步）。矢量请用 \\boldsymbol{} 或 \\vec{} 与标量严格区分；独立公式请单独占一行用 \`$$...$$\` 写。`
     ].filter(Boolean);
 
-    const forceDraw = !!(state.drawMode || node.anchorKind === "draw");
-    lines.push(
-      `注意：我这边只显示文字和内置画板，**看不到外部图片**，请不要插入网图或写“见上图”。`,
-      forceDraw
-        ? `请务必在回答末尾的「### 分步作图参数」下输出一段 JSON 画图指令（不要写 SVG 代码），我的页面会自动渲染成可单步回放的示意图：`
-        : `如果这个问题配示意图更直观（如电场线/磁感线/矢量、光路、电路、波形、围道等），请在回答末尾的「### 分步作图参数」下输出一段 JSON 画图指令（不要写 SVG 代码），我的页面会自动画出可单步回放的图；如果纯文字公式已够清楚可省略该小节：`,
-      `### 分步作图参数`,
-      `\`\`\`json`,
-      `{"type":"vector_field|optics_ray|circuit_flow|waveform_plot","title":"图题","steps":[{"step":1,"note":"第1步画什么"},{"step":2,"note":"第2步画什么"}]}`,
-      `\`\`\``,
-      `字段速查（选 1 种 type，各元素用 step:1,2,3 标画图顺序，颜色可用 cyan/pink/gold/emerald/violet）：`,
-      `- vector_field（电磁场/大物/数理）：xRange:[-5,5], yRange:[-3.5,3.5], radials:[{cx,cy,r1,r2,count:8,dir:"out|in",sign:"+|-",color,label,step}], vectors:[{from:[x,y],to:[x,y],label,color,step}], curves:[{points:[[x,y],...],arrow:true,dashed,label,color,step}], circles:[{cx,cy,r,dashed,label,step}], points:[{x,y,label,color,step}], projections:[{from:[x,y],to:[x,y],label,step}], angles:[{vertex:[x,y],startDeg,endDeg,label,step}]`,
-      `- optics_ray（应用光学）：xRange:[-10,10], yRange:[-4.5,4.5], elements:[{type:"lens_pos|lens_neg|mirror_concave|mirror_convex|plane_mirror|aperture|object|image|point",x,y,h,f,label,dashed,step}], rays:[{mode:"parallel_then_focus|through_center|focus_then_parallel" 或 points:[[x,y],...],color,dashed,label,step}]`,
-      `- circuit_flow（模电）：cols:6, rows:3, components:[{type:"wire|resistor|capacitor|inductor|open|diode|bjt_npn|opamp|cccs|vsource|isource|ground|port|arrow",from:[c,r],to:[c,r],label,value,color,step}]`,
-      `- waveform_plot（波形）：xRange:[0,12.56], yRange:[-2,2], xLabel, yLabel, waves:[{kind:"sin|cos|half_rect|full_rect|square|triangle|exp_decay|exp_charge|hysteresis|polyline",amp,freq,color,dashed,label,step,points}], thresholds:[{y,x,label,color,step}]`
-    );
+    if (pureTextOnly) return lines.join("\n");
+
+    appendDrawSchemaLines(lines, wantDraw);
 
     if (state.predictEnabled) {
       const kNames = (p && p.k_codes ? p.k_codes : []).map(k => K_MAP[k] ? `${k}(${K_MAP[k]})` : k).slice(0, 4).join("、");
@@ -1581,7 +1588,8 @@
   /* ---------------------------------------------------------------
    * Direct in-place ask (NEVER forces basket drawer open; incremental status updates!)
    * --------------------------------------------------------------- */
-  async function askNodeInPlace(node, requestedMode, overridePrompt) {
+  async function askNodeInPlace(node, requestedMode, overridePrompt, opts) {
+    const reqOpts = opts || {};
     const mySeq = ++globalReqSeq;
     node._reqSeq = mySeq;
     if (!node.probId) node.probId = state.currentProbId;
@@ -1599,9 +1607,11 @@
       updateNodeLiveStatusDom(node.id);
       return;
     }
-    const prompt = overridePrompt || buildSinglePrompt(node);
+    const prompt = overridePrompt || buildSinglePrompt(node, reqOpts);
     nodeLiveStatus.set(node.id, {
-      text: mode === "web" ? "[1/4] 正在后台静默发给网页版 Gemini（不会跳页）…" : "⏳ 正在请求 Gemini API（原位等待）…",
+      text: reqOpts._retriedRefusal
+        ? "🔄 检测到 Gemini 误触发文本限制，已自动切换纯文字新对话重问中…"
+        : (mode === "web" ? "[1/4] 正在后台静默发给网页版 Gemini（不会跳页）…" : "⏳ 正在请求 Gemini API（原位等待）…"),
       isError: false
     });
     updateNodeLiveStatusDom(node.id);
@@ -1611,9 +1621,18 @@
             if (node._reqSeq !== mySeq) return;
             nodeLiveStatus.set(node.id, { text: msg, isError: false });
             updateNodeLiveStatusDom(node.id);
-          })
+          }, { freshChat: !!reqOpts.freshChat })
         : await callGeminiApi(prompt);
       if (node._reqSeq !== mySeq) return;
+      // Auto-heal canned Gemini refusals ("我只是一个文本 AI，在这方面没法帮到你" / "我只是一个语言模型")
+      if (isModelRefusal(ans) && !reqOpts._retriedRefusal) {
+        await askNodeInPlace(node, mode, buildSinglePrompt(node, { pureTextOnly: true }), {
+          pureTextOnly: true,
+          freshChat: true,
+          _retriedRefusal: true
+        });
+        return;
+      }
       applyAnswerToNode(node, ans);
     } catch (err) {
       if (node._reqSeq !== mySeq) return;
@@ -2284,7 +2303,7 @@
             ${n.answer
               ? renderAtomicSequence(splitToAtomicLines(n.answer, n.id), colLevel) +
                 (isModelRefusal(n.answer)
-                  ? `<div class="inline-status is-err">⚠️ 网页版 Gemini 本次返回了系统误拒答（常见于旧对话上下文干扰或误触发安全拦截）。建议切到 Gemini 标签页点一下左上角「发起新对话」，再点下方「🔄 重问」。</div>`
+                  ? `<div class="inline-status is-err">⚠️ 网页版 Gemini 误触发了「文本 AI / 语言模型」拒答（常见于旧对话串扰或误判生图意图）。点下方「🔄 重问」会自动改用纯文字精简提示词并开启新对话重发。</div>`
                   : "")
               : (!nodeLiveStatus.has(n.id) ? `<div class="inline-status is-err" style="color:var(--muted);border-left-color:var(--line-strong);background:transparent;">尚未生成回答。</div>` : "")}
             ${n.drawSpec ? `<div class="diag-mount" data-node-id="${escapeHtml(n.id)}"></div>` : ""}
@@ -3636,7 +3655,19 @@
       await createAndAsk(aid, "col", txt, "", lvl - 1, "auto");
       return;
     }
-    if (act === "retry-node") { const f = findBranchNode(el.dataset.id); if (f) await askNodeInPlace(f.node, "auto"); return; }
+    if (act === "retry-node") {
+      const f = findBranchNode(el.dataset.id);
+      if (f) {
+        const wasRefused = isModelRefusal(f.node.answer);
+        await askNodeInPlace(
+          f.node,
+          "auto",
+          wasRefused ? buildSinglePrompt(f.node, { pureTextOnly: f.node.anchorKind !== "draw" }) : undefined,
+          wasRefused ? { freshChat: true, pureTextOnly: f.node.anchorKind !== "draw" } : undefined
+        );
+      }
+      return;
+    }
     if (act === "pull-latest-node") {
       e.stopPropagation();
       const f = findBranchNode(el.dataset.id);
